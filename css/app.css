@@ -2731,3 +2731,14 @@ body:has(.pitem.open .nt-novo:focus) #fab,body:has(.pitem.open [data-ntedt]:focu
 .int-row .int-in{flex:1;min-width:0;padding:10px 12px;border-radius:12px;font-size:16px;font-weight:700;text-transform:uppercase}
 html:not([data-tema=dark]) .pi-int{border-color:rgba(0,0,0,.25);background:rgba(0,0,0,.05)}
 body:has(.pitem.open .int-in:focus) #fab{display:none!important}
+
+/* v654: filtro por quantidade (faixas) */
+.qtf-ln{align-items:center;gap:6px}
+.qtf-t{flex:none;font-size:12px;font-weight:800;opacity:.6;letter-spacing:.04em;text-transform:uppercase;padding-right:2px}
+.ntf.qtf{max-width:none;min-width:0;height:36px;padding:0 6px}
+.ntf.qtf i{font-size:13.5px;font-weight:800;line-height:1}
+.ntf.qtf.vz{opacity:.45}
+.ntf.qtf.on{background:#e5b92b;border-color:#e5b92b;color:#222}
+.ntf.qtf.on em{background:#222;color:#fff;border-color:#222}
+/* v656: faixas de quantidade sempre numa linha só dentro do botão */
+.ntf.qtf{white-space:nowrap;font-size:13px;padding-left:5px;padding-right:5px;letter-spacing:-.01em}

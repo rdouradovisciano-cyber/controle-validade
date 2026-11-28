@@ -1,0 +1,34 @@
+// Teste v654: filtro por quantidade: node qtd654-test.mjs <pasta> <capturas>
+import { chromium } from "playwright-core"; import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+const D = path.resolve(process.argv[2]), SHOT = process.argv[3];
+const srv = http.createServer((q, r) => { let f = path.join(D, q.url.split("?")[0]); if (f.endsWith("/")) f += "index.html"; if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  let b = fs.readFileSync(f); if (/\.(html|js)$/.test(f)) b = Buffer.from(b.toString().replace(/apiKey:\s*"[^"]*"/g, 'apiKey:"COLE_"').replace(/login:\s*\{\s*email:[^}]*\}/g, "login: null"));
+  r.writeHead(200, { "content-type": { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" }[path.extname(f)] || "application/octet-stream" }); r.end(b); }).listen(0);
+const br = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+const res = []; const ok = (n, c, x = "") => res.push((c ? "OK   " : "FALHA ") + n + (x ? "  → " + x : ""));
+const d0 = new Date(); const dt = n => { const d = new Date(d0); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const qs = [3, 5, 8, 10, 15, 15, 40, 50, 100, 250];
+const ps = qs.map((q, i) => ({ id: "p" + i, name: "Produto " + (i + 1), barcode: "78900" + (1000 + i), quantity: String(q), expiry: dt(i % 5), category: "Perecíveis", createdAt: Date.now(), addedBy: "T" }));
+const ctx = await br.newContext({ viewport: { width: 411, height: 860 }, hasTouch: true });
+await ctx.addInitScript(([ps]) => { if (localStorage.getItem("s")) return; localStorage.setItem("s", "1"); localStorage.setItem("validamais-dica-deslizar", "1"); localStorage.setItem("validamais-dica-scrub", "1"); localStorage.setItem("validamais-operador", JSON.stringify("Ronaldo Silva")); localStorage.setItem("validamais-perfil", "Perecíveis"); localStorage.setItem("validamais-produtos-v1", JSON.stringify(ps)); }, [ps]);
+const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", e => errs.push(e.message));
+await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(4000);
+const ids = () => pg.evaluate(() => [...document.querySelectorAll("#list article.pitem")].map(a => a.dataset.id).sort());
+const cont = () => pg.evaluate(() => [...document.querySelectorAll("#ntFiltro .qtf")].map(b => b.getAttribute("aria-label")));
+let c = await cont();
+ok("5 faixas com contagem", c.length === 5 && /1–5, 2 itens/.test(c[0]) && /6–10, 2 itens/.test(c[1]) && /11–30, 2 itens/.test(c[2]) && /31–60, 2 itens/.test(c[3]) && /60\+, 2 itens/.test(c[4]), JSON.stringify(c));
+ok("começa com todos os 10", (await ids()).length === 10);
+ok("não há mais a grade de etiquetas", !(await pg.$("#ntFiltro .ntf:not(.qtf):not(.ntf-x)")));
+await pg.screenshot({ path: SHOT + "/q654_barra.png" });
+await pg.tap('[data-qtfil="2"]'); await pg.waitForTimeout(300);
+let n = await ids(); ok("«11–30» mostra só quantidades 15 e 15", n.join() === ["p4", "p5"].join(), JSON.stringify(n));
+ok("linha mostra a faixa e o total", /11–30/.test(await pg.evaluate(() => document.querySelector(".ntf-nome").innerText)) && /2 itens/.test(await pg.evaluate(() => document.querySelector(".ntf-nome").innerText)));
+await pg.screenshot({ path: SHOT + "/q654_filtrado.png" });
+await pg.tap('[data-qtfil="4"]'); await pg.waitForTimeout(300);
+n = await ids(); ok("«60+» mostra 100 e 250", n.join() === ["p8", "p9"].join(), JSON.stringify(n));
+await pg.tap('[data-qtfil="4"]'); await pg.waitForTimeout(300);
+ok("tocar de novo na mesma faixa limpa o filtro", (await ids()).length === 10);
+await pg.tap('[data-qtfil="0"]'); await pg.waitForTimeout(300); await pg.tap('[data-qtfil="-1"]'); await pg.waitForTimeout(300);
+ok("«✕» limpa o filtro", (await ids()).length === 10);
+ok("sem erros de JS", errs.length === 0, errs.join(" | "));
+console.log(res.join("\n")); await br.close(); srv.close();

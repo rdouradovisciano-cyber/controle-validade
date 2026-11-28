@@ -179,24 +179,20 @@ const NT_CORES = [["rb", "Verde"], ["cm", "Azul"], ["pm", "Vermelho"], ["al", "A
 let ntNovo = null, ntEd = null, intNovo = null;   // intNovo = id do produto cujo «cód. interno» está sendo digitado
 const NT_FAV = ["Produto na area", "Já na promoção", "Rebaixa feita", "Câmara", "Etiqueta manual", "Conferir"];
 const NT_CURTO = { "produto na area": "Área", "ja na promocao": "Promo", "rebaixa feita": "Rebaixa", "camara": "Câmara", "etiqueta manual": "Etiqueta", "conferir": "Conferir" };
-// v638: filtro por etiqueta no lugar da busca (botões com as etiquetas que existem; marca uma ou mais; «Sem nota»)
-const ntSel = new Set();
-const ntChaves = id => notasDe(id).map(x => norm(x.t));
-const ntOk = p => !ntSel.size || (ntChaves(p.id).length ? ntChaves(p.id).some(k => ntSel.has(k)) : ntSel.has("__sem"));
+// v654: filtro por QUANTIDADE no lugar do filtro por etiqueta (faixas de Qtd; toque numa faixa para filtrar, toque de novo para limpar)
+const QT_FAIXAS = [["1–5", 1, 5], ["6–10", 6, 10], ["11–30", 11, 30], ["31–60", 31, 60], ["60+", 61, 1e9]];
+let qtSel = -1;
+const qtDe = p => { const n = parseFloat(String(p.quantity == null ? "" : p.quantity).replace(",", ".")); return isFinite(n) ? n : 0; };
+const ntOk = p => qtSel < 0 || (qtDe(p) >= QT_FAIXAS[qtSel][1] && qtDe(p) <= QT_FAIXAS[qtSel][2]);
 function ntFiltroPinta(cat) {
   const bar = document.getElementById("ntFiltro"); if (!bar) return;
-  const base = products.filter(p => !p.retirado && (!cat || p.category === cat)), m = new Map(); let sem = 0;
-  base.forEach(p => { const l = notasDe(p.id); if (!l.length) sem++; l.forEach(x => { const k = norm(x.t), o = m.get(k) || { n: x.t, c: 0, cor: x.c }; o.c++; m.set(k, o); }); });
-  [...ntSel].forEach(k => { if (k !== "__sem" && !m.has(k)) ntSel.delete(k); }); if (ntSel.has("__sem") && !sem) ntSel.delete("__sem");
-  if (!m.size) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
-  const info = new Map(), ch = [...m.entries()].sort((a, b) => b[1].c - a[1].c).slice(0, 12).map(([k, o]) => { const t = ntTipo(o.n), cor = NT_CORES.some(z => z[0] === o.cor) ? o.cor : t.c, ic = t.c === "ot" ? esc([...o.n.trim()].slice(0, 2).join("").toUpperCase()) : t.i; info.set(k, t.c === "ot" ? o.n : t.i + " " + o.n);
-    return `<button type="button" class="ntf tp-${cor}${ntSel.has(k) ? " on" : ""}" data-ntfil="${esc(k)}" aria-pressed="${ntSel.has(k)}" aria-label="${esc(o.n)}, ${o.c} itens" title="${esc(o.n)}"><i aria-hidden="true">${ic}</i><em>${o.c}</em></button>`; });
-  if (sem) { info.set("__sem", "Sem nota"); ch.push(`<button type="button" class="ntf tp-ot${ntSel.has("__sem") ? " on" : ""}" data-ntfil="__sem" aria-pressed="${ntSel.has("__sem")}" aria-label="Sem nota, ${sem} itens" title="Sem nota"><i aria-hidden="true">∅</i><em>${sem}</em></button>`); }
-  const qtd = base.filter(ntOk).length;
+  const base = products.filter(p => !p.retirado && (!cat || p.category === cat)); if (!base.length) { bar.classList.add("hidden"); bar.innerHTML = ""; qtSel = -1; return; }
+  const cont = QT_FAIXAS.map(([, a, b]) => base.filter(p => qtDe(p) >= a && qtDe(p) <= b).length);
   bar.classList.remove("hidden");
-  bar.innerHTML = `<div class="ntf-ln">${ch.join("")}${ntSel.size ? `<button type="button" class="ntf ntf-x" data-ntfil="" aria-label="Limpar filtro"><i aria-hidden="true">✕</i></button>` : ""}</div>` + (ntSel.size ? `<div class="ntf-nome" role="status">${[...ntSel].map(k => esc(info.get(k) || k)).join(" + ")} · <b>${qtd}</b> ${qtd === 1 ? "item" : "itens"}</div>` : `<div class="ntf-dica">Toque num ícone para filtrar e ver o nome</div>`);
+  const qtd = qtSel >= 0 ? cont[qtSel] : 0;
+  bar.innerHTML = `<div class="ntf-ln qtf-ln"><span class="qtf-t">Qtd</span>${QT_FAIXAS.map(([r], i) => `<button type="button" class="ntf qtf${qtSel === i ? " on" : ""}${cont[i] ? "" : " vz"}" data-qtfil="${i}" aria-pressed="${qtSel === i}" aria-label="Quantidade ${r}, ${cont[i]} itens"><i>${r}</i><em>${cont[i]}</em></button>`).join("")}${qtSel >= 0 ? `<button type="button" class="ntf ntf-x" data-qtfil="-1" aria-label="Limpar filtro"><i aria-hidden="true">✕</i></button>` : ""}</div>` + (qtSel >= 0 ? `<div class="ntf-nome" role="status">Quantidade <b>${QT_FAIXAS[qtSel][0]}</b> · <b>${qtd}</b> ${qtd === 1 ? "item" : "itens"}</div>` : `<div class="ntf-dica">Toque numa faixa para filtrar por quantidade</div>`);
 }
-document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-ntfil]"); if (!b) return; const k = b.dataset.ntfil; if (!k) ntSel.clear(); else if (ntSel.has(k)) ntSel.delete(k); else ntSel.add(k); render(); });   // ntNovo = id com o campo «outra nota» aberto; ntEd = {id,t,v} nota sendo editada
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-qtfil]"); if (!b) return; const i = Number(b.dataset.qtfil); qtSel = i < 0 || qtSel === i ? -1 : i; render(); });
 function notaEdita(id, t, novoT, cor) { const l = notasDe(id).map(x => norm(x.t) === norm(t) ? { ...x, t: (novoT || x.t).trim().slice(0, 60), ...(cor ? { c: cor } : {}) } : x); notaGrava(id, l); }
 const ntTag = (x, ex) => { const k = ntTipo(x.t), c = NT_CORES.some(z => z[0] === x.c) ? x.c : k.c; return `<span class="pi-tag tp-${c}"><i aria-hidden="true">${k.i}</i><b${ex ? ` data-nted="${esc(x.t)}" title="Toque para editar ou mudar a cor"` : ""}>${esc(x.t)}</b>${ex ? `<button type="button" class="pi-tagx" data-ntdel="${esc(x.t)}" aria-label="Tirar a nota ${esc(x.t)}">×</button>` : ""}</span>`; };
 // ícone por tipo de produto (só Perecíveis; dá para desligar em 🎨 Cores e prazos)
@@ -685,7 +681,7 @@ function render() {
   const nvF = novoF && !q && !retView;
   const agr = cat !== PER || gruposOn();   // Perecíveis: por padrão a lista inteira, só com a cor; o agrupamento por urgência é opção no menu ⋮
   { const mg = $("mnGrupos"); if (mg) { mg.classList.toggle("hidden", CATSET !== PER); $("mnGruposT").textContent = gruposOn() ? "Mostrar lista inteira (só cores)" : "Agrupar por urgência"; } }
-  const recOn = agr && !!cat && !q && !ntSel.size && !tierF && !nvF && !st && !acaoF && !retView;   // v463: só recolhe quando os títulos de grupo aparecem   // «Últimos lançados» ligado (buscando ou vendo retirados, o filtro fica de lado)
+  const recOn = agr && !!cat && !q && qtSel < 0 && !tierF && !nvF && !st && !acaoF && !retView;   // v463: só recolhe quando os títulos de grupo aparecem   // «Últimos lançados» ligado (buscando ou vendo retirados, o filtro fica de lado)
   const rows = retView ? products.filter(p => p.retirado).sort((a, b) => (Number(b.retEm) || 0) - (Number(a.retEm) || 0)) : products.filter(p => q ? ((p.name || "").toLowerCase().includes(q) || (p.barcode || "").includes(q) || String(p.codigo_balanca || "") === q || String(p.codigo_doacao || "").toLowerCase() === q)   // buscando: procura em TODOS os setores, com ou sem validade
       : (!p.retirado && (!cat || p.category === cat) && !((cat === "FLV" || cat === PER) && daysLeft(p.expiry) === null) && (!st || status(p) === st) && (!tierF || prioDe(p) === tierF) && (!acaoF || (daysLeft(p.expiry) ?? 9) <= 0) && (!nvF || lancMs(p) > 0) && ntOk(p)))
     .sort((a, b) => nvF ? lancMs(b) - lancMs(a) : cat ? (a.expiry || "9999").localeCompare(b.expiry || "9999")
