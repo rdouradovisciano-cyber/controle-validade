@@ -1813,10 +1813,10 @@ async function donationScanRun(code) {
 var taraOn;   // undefined ou true = com caixa; false = sem caixa (volta a "com caixa" após cada lançamento)
 function taraKg() { var v = Number((store.get("validamais-tara", {}) || {}).kg); return isFinite(v) && v >= 0 && v < 50 ? v : 2; }
 // v659: os 3 pesos de TARA mais usados viram botões (conta cada lançamento com TARA; começa com 1, 2 e 3 kg)
-const TARA_USO_K = "validamais-tara-uso", TARA_SEED = [2, 1, 3];
+const TARA_USO_K = "validamais-tara-uso", TARA_SEED = [2, 3];   // v663: sem o botão de 1 kg (a pedido)
 function taraTop() {
   const u = store.get(TARA_USO_K, {}) || {}, m = new Map(); TARA_SEED.forEach((v, i) => m.set(v, { n: Number(u[v]) || 0, o: i }));
-  Object.keys(u).forEach(k => { const v = Number(k); if (v > 0 && v < 50 && !m.has(v)) m.set(v, { n: Number(u[k]) || 0, o: 99 }); });
+  Object.keys(u).forEach(k => { const v = Number(k); if (v > 0 && v < 50 && v !== 1 && !m.has(v)) m.set(v, { n: Number(u[k]) || 0, o: 99 }); });
   const cur = taraKg(), top = [...m.entries()].sort((a, b) => b[1].n - a[1].n || a[1].o - b[1].o).map(x => x[0]).slice(0, 3);
   if (cur > 0 && !top.includes(cur)) top[2] = cur;
   return top.sort((a, b) => a - b);

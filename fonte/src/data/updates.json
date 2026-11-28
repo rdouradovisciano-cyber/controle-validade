@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-11-28T19:30:00-03:00",
+  "itens": [
+   "Doação: tirado o botão de TARA de 1 kg; ficam 2 kg e 3 kg, e o terceiro botão aparece quando outro peso passar a ser usado"
+  ]
+ },
+ {
   "t": "2026-11-28T19:20:00-03:00",
   "itens": [
    "Doação: se a TARA for desligada sem querer (valor 0), a linha da TARA continua aparecendo com os botões 1, 2 e 3 kg para ligar de novo com um toque"

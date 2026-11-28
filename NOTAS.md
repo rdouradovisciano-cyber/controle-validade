@@ -314,3 +314,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v658: filtro por quantidade **simplificado**: 4 botões iguais «Todos · Qtd 10+ · Qtd 30+ · Qtd 50+» (quantidade ≥ limite; `QT_FAIXAS` = [rótulo, mínimo]); sem selos de contagem, sem rótulo QTD, sem ✕; linha pequena «N itens com X ou mais» só quando filtrando; some se nenhum item tem ≥10. Para mudar os cortes: editar `QT_FAIXAS`.
 - v659/660: Doação (FLV): 3 botões com as TARAs mais usadas ao lado de «Com TARA» (`#tOpc`, `taraTop`, `taraUsa`; uso em `validamais-tara-uso` por aparelho; padrão 1/2/3 kg; a TARA atual sempre aparece). Teste: `tara659-test.mjs`.
 - v661: TARA desligada (0) não esconde mais a linha da TARA: mostra «TARA desligada» + botões 1/2/3 kg para religar com um toque (antes ficava sem como voltar).
+- v663: TARA_SEED = [2, 3] (sem botão de 1 kg; 1 kg nunca é sugerido por uso, só aparece se for a TARA atual).
