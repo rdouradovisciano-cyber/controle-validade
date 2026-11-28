@@ -2757,3 +2757,12 @@ html:not([data-tema=dark]) #ntFiltro .qtf.on{background:#e5b92b;color:#1b1b1b}
 
 /* v661: TARA desligada */
 .tararow #tCx:disabled{opacity:.6}
+/* v663: balões da TARA menores */
+.tararow{gap:4px;margin:0 0 6px}
+.tararow button{min-height:26px;padding:0 9px;font-size:12px;font-weight:700}
+.tararow .tpc{min-width:0;padding:0 8px}
+.tararow #tEdit{min-width:26px;min-height:26px}
+.tararow #tEdit .ic{width:14px;height:14px}
+#dLiq{font-size:12px}
+#dLiq{flex:1 0 100%;line-height:1.2;margin-top:1px}
+#dLiq:empty{display:none}
