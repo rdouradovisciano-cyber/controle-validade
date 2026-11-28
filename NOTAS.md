@@ -315,3 +315,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v659/660: Doação (FLV): 3 botões com as TARAs mais usadas ao lado de «Com TARA» (`#tOpc`, `taraTop`, `taraUsa`; uso em `validamais-tara-uso` por aparelho; padrão 1/2/3 kg; a TARA atual sempre aparece). Teste: `tara659-test.mjs`.
 - v661: TARA desligada (0) não esconde mais a linha da TARA: mostra «TARA desligada» + botões 1/2/3 kg para religar com um toque (antes ficava sem como voltar).
 - v663: TARA_SEED = [2, 3] (sem botão de 1 kg; 1 kg nunca é sugerido por uso, só aparece se for a TARA atual).
+- v664: botões de TARA fixos 2/4/6 kg (`taraTop` devolve [2,4,6]; o aprendizado por uso foi desligado, `taraUsa` só registra).
