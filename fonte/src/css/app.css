@@ -2750,3 +2750,7 @@ body:has(.pitem.open .int-in:focus) #fab{display:none!important}
 html:not([data-tema=dark]) #ntFiltro .qtf{border-color:rgba(0,0,0,.2);background:rgba(0,0,0,.04)}
 html:not([data-tema=dark]) #ntFiltro .qtf.on{background:#e5b92b;color:#1b1b1b}
 #ntFiltro .qtf-msg{margin:6px 2px 0;font-size:12.5px;font-weight:700;opacity:.85}
+
+/* v659: botões com as 3 TARAs mais usadas */
+.tararow .tcs{display:contents}
+.tararow .tpc{min-width:54px;padding:0 10px}

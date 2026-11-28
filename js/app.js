@@ -1812,12 +1812,23 @@ async function donationScanRun(code) {
 // ---------- TARA: padrão 2 kg, dá para pesar sem TARA ----------
 var taraOn;   // undefined ou true = com caixa; false = sem caixa (volta a "com caixa" após cada lançamento)
 function taraKg() { var v = Number((store.get("validamais-tara", {}) || {}).kg); return isFinite(v) && v >= 0 && v < 50 ? v : 2; }
+// v659: os 3 pesos de TARA mais usados viram botões (conta cada lançamento com TARA; começa com 1, 2 e 3 kg)
+const TARA_USO_K = "validamais-tara-uso", TARA_SEED = [2, 1, 3];
+function taraTop() {
+  const u = store.get(TARA_USO_K, {}) || {}, m = new Map(); TARA_SEED.forEach((v, i) => m.set(v, { n: Number(u[v]) || 0, o: i }));
+  Object.keys(u).forEach(k => { const v = Number(k); if (v > 0 && v < 50 && !m.has(v)) m.set(v, { n: Number(u[k]) || 0, o: 99 }); });
+  const cur = taraKg(), top = [...m.entries()].sort((a, b) => b[1].n - a[1].n || a[1].o - b[1].o).map(x => x[0]).slice(0, 3);
+  if (cur > 0 && !top.includes(cur)) top[2] = cur;
+  return top.sort((a, b) => a - b);
+}
+function taraUsa(v) { const u = store.get(TARA_USO_K, {}) || {}, k = String(Math.round(v * 1000) / 1000); u[k] = (Number(u[k]) || 0) + 1; store.set(TARA_USO_K, u); }
 function taraRefresh() {
   var row = $("dTara"); if (!row) return;
   var tem = dUnit === "kg" && taraKg() > 0; row.classList.toggle("hidden", !tem); if (!tem) return;
   var on = taraOn !== false, b = $("tCx");
   b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
   b.textContent = on ? "Com TARA (−" + fq(taraKg()) + " kg)" : "Sem TARA";
+  var op = $("tOpc"); if (op) op.innerHTML = taraTop().map(function (v) { return '<button type="button" class="tpc' + (v === taraKg() ? " on" : "") + '" data-tara="' + v + '" aria-pressed="' + (v === taraKg()) + '" aria-label="TARA de ' + fq(v) + ' kg">' + fq(v) + ' kg</button>'; }).join("");
   var raw = Number(String($("dPeso").value || "").replace(",", ".")), el = $("dLiq"), bad = false, t = "";
   if (raw > 0) { if (on) { var l = raw - taraKg(); bad = l <= 0; t = "Balança " + fq(raw) + " → líquido " + (bad ? "—" : fq(l) + " kg"); } else t = "Sem desconto: " + fq(raw) + " kg"; }
   else t = on ? "Digite o peso da balança" : "";
@@ -1825,6 +1836,7 @@ function taraRefresh() {
 }
 window.taraRefresh = taraRefresh;
 $("tCx").onclick = () => { taraOn = taraOn === false; taraRefresh(); };
+$("tOpc").onclick = e => { const b = e.target.closest("[data-tara]"); if (!b) return; const v = Number(b.dataset.tara); if (!(v > 0 && v < 50)) return; store.set("validamais-tara", { kg: v }); taraOn = true; taraRefresh(); toast("TARA: " + fq(v) + " kg"); };
 $("tEdit").onclick = () => {
   const r = prompt("Peso da TARA (caixa vazia), em kg (0 desliga):", String(taraKg()).replace(".", ","));
   if (r === null) return; const n = Number(String(r).replace(",", ".").trim());
@@ -1905,7 +1917,7 @@ async function dPesoAdd() { let q = Number(($("dPeso").value || "").replace(",",
     else if (q <= t) {
       const r = await askConfirm({ icon: "📦", title: "Menor que a TARA", big: fq(q), bigUnit: "kg", text: dSel, sub: `A TARA é de ${fq(t)} kg. Este peso é sem TARA?`, ok: "Sim, sem TARA", cancel: "Corrigir" });
       if (!r) return; meta.sem = true;
-    } else { meta.tara = t; q = Math.round((q - t) * 1000) / 1000; }
+    } else { meta.tara = t; taraUsa(t); q = Math.round((q - t) * 1000) / 1000; }
   }
   if (!(await dOddOk(dSel, dUnit, q))) return;
   dStatLearn(dSel, dUnit, q);
