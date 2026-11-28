@@ -1824,13 +1824,14 @@ function taraTop() {
 function taraUsa(v) { const u = store.get(TARA_USO_K, {}) || {}, k = String(Math.round(v * 1000) / 1000); u[k] = (Number(u[k]) || 0) + 1; store.set(TARA_USO_K, u); }
 function taraRefresh() {
   var row = $("dTara"); if (!row) return;
-  var tem = dUnit === "kg" && taraKg() > 0; row.classList.toggle("hidden", !tem); if (!tem) return;
-  var on = taraOn !== false, b = $("tCx");
+  var tem = dUnit === "kg"; row.classList.toggle("hidden", !tem); if (!tem) return;   // v661: com a TARA desligada (0) a linha continua aparecendo, para dar para ligar de novo
+  var off = taraKg() <= 0, on = !off && taraOn !== false, b = $("tCx"); b.disabled = off;
   b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
-  b.textContent = on ? "Com TARA (−" + fq(taraKg()) + " kg)" : "Sem TARA";
+  b.textContent = off ? "TARA desligada" : on ? "Com TARA (−" + fq(taraKg()) + " kg)" : "Sem TARA";
   var op = $("tOpc"); if (op) op.innerHTML = taraTop().map(function (v) { return '<button type="button" class="tpc' + (v === taraKg() ? " on" : "") + '" data-tara="' + v + '" aria-pressed="' + (v === taraKg()) + '" aria-label="TARA de ' + fq(v) + ' kg">' + fq(v) + ' kg</button>'; }).join("");
   var raw = Number(String($("dPeso").value || "").replace(",", ".")), el = $("dLiq"), bad = false, t = "";
-  if (raw > 0) { if (on) { var l = raw - taraKg(); bad = l <= 0; t = "Balança " + fq(raw) + " → líquido " + (bad ? "—" : fq(l) + " kg"); } else t = "Sem desconto: " + fq(raw) + " kg"; }
+  if (off) t = "Toque num valor para ligar a TARA";
+  else if (raw > 0) { if (on) { var l = raw - taraKg(); bad = l <= 0; t = "Balança " + fq(raw) + " → líquido " + (bad ? "—" : fq(l) + " kg"); } else t = "Sem desconto: " + fq(raw) + " kg"; }
   else t = on ? "Digite o peso da balança" : "";
   el.textContent = t; el.classList.toggle("bad", bad);
 }

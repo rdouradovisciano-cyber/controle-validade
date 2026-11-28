@@ -2754,3 +2754,6 @@ html:not([data-tema=dark]) #ntFiltro .qtf.on{background:#e5b92b;color:#1b1b1b}
 /* v659: botões com as 3 TARAs mais usadas */
 .tararow .tcs{display:contents}
 .tararow .tpc{min-width:54px;padding:0 10px}
+
+/* v661: TARA desligada */
+.tararow #tCx:disabled{opacity:.6}

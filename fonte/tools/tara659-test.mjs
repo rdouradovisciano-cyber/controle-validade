@@ -25,5 +25,12 @@ await pg.evaluate(() => localStorage.setItem("validamais-tara-uso", JSON.stringi
 await pg.evaluate(() => localStorage.setItem("validamais-tara", JSON.stringify({ kg: 2 })));
 await pg.reload(); await pg.waitForTimeout(3500); await pg.evaluate(() => document.getElementById("tbDoacao").click()); await pg.waitForTimeout(800); await abreProd();
 c = await chips(); ok("o mais usado (1,5 kg) entra nos 3 botões", c.some(x => /^1,5 kg/.test(x)) && c.length === 3, c.join("|"));
+// v661: TARA desligada sem querer (0) → dá para ligar de novo
+await pg.evaluate(() => { localStorage.setItem("validamais-tara", JSON.stringify({ kg: 0 })); localStorage.removeItem("validamais-tara-uso"); });
+await pg.reload(); await pg.waitForTimeout(3500); await pg.evaluate(() => document.getElementById("tbDoacao").click()); await pg.waitForTimeout(800); await abreProd();
+ok("TARA desligada: a linha continua visível com os botões", await pg.evaluate(() => { const r = document.getElementById("dTara"); return !r.classList.contains("hidden") && r.querySelectorAll(".tpc").length === 3 && /desligada/i.test(document.getElementById("tCx").innerText); }));
+await pg.screenshot({ path: SHOT + "/t659_off.png" });
+await pg.evaluate(() => document.querySelector('#tOpc [data-tara="2"]').click()); await pg.waitForTimeout(300);
+ok("tocar em 2 kg liga a TARA de novo", await pg.evaluate(() => JSON.parse(localStorage.getItem("validamais-tara")).kg === 2 && /Com TARA/.test(document.getElementById("tCx").innerText)));
 ok("sem erros de JS", errs.length === 0, errs.join(" | "));
 console.log(res.join("\n")); await br.close(); srv.close();
