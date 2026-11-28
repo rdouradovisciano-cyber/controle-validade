@@ -179,20 +179,19 @@ const NT_CORES = [["rb", "Verde"], ["cm", "Azul"], ["pm", "Vermelho"], ["al", "A
 let ntNovo = null, ntEd = null, intNovo = null;   // intNovo = id do produto cujo «cód. interno» está sendo digitado
 const NT_FAV = ["Produto na area", "Já na promoção", "Rebaixa feita", "Câmara", "Etiqueta manual", "Conferir"];
 const NT_CURTO = { "produto na area": "Área", "ja na promocao": "Promo", "rebaixa feita": "Rebaixa", "camara": "Câmara", "etiqueta manual": "Etiqueta", "conferir": "Conferir" };
-// v654: filtro por QUANTIDADE no lugar do filtro por etiqueta (faixas de Qtd; toque numa faixa para filtrar, toque de novo para limpar)
-const QT_FAIXAS = [["1–5", 1, 5], ["6–10", 6, 10], ["11–30", 11, 30], ["31–60", 31, 60], ["60+", 61, 1e9]];
+// v658: filtro por QUANTIDADE simplificado: só «Todos · 10+ · 30+ · 50+» (itens com aquela quantidade ou mais); sem contagens nem textos extras
+const QT_FAIXAS = [["Todos", 0], ["10+", 10], ["30+", 30], ["50+", 50]];
 let qtSel = -1;
 const qtDe = p => { const n = parseFloat(String(p.quantity == null ? "" : p.quantity).replace(",", ".")); return isFinite(n) ? n : 0; };
-const ntOk = p => qtSel < 0 || (qtDe(p) >= QT_FAIXAS[qtSel][1] && qtDe(p) <= QT_FAIXAS[qtSel][2]);
+const ntOk = p => qtSel < 1 || qtDe(p) >= QT_FAIXAS[qtSel][1];
 function ntFiltroPinta(cat) {
   const bar = document.getElementById("ntFiltro"); if (!bar) return;
-  const base = products.filter(p => !p.retirado && (!cat || p.category === cat)); if (!base.length) { bar.classList.add("hidden"); bar.innerHTML = ""; qtSel = -1; return; }
-  const cont = QT_FAIXAS.map(([, a, b]) => base.filter(p => qtDe(p) >= a && qtDe(p) <= b).length);
+  const base = products.filter(p => !p.retirado && (!cat || p.category === cat)); if (!base.some(p => qtDe(p) >= 10)) { bar.classList.add("hidden"); bar.innerHTML = ""; qtSel = -1; return; }
   bar.classList.remove("hidden");
-  const qtd = qtSel >= 0 ? cont[qtSel] : 0;
-  bar.innerHTML = `<div class="ntf-ln qtf-ln"><span class="qtf-t">Qtd</span>${QT_FAIXAS.map(([r], i) => `<button type="button" class="ntf qtf${qtSel === i ? " on" : ""}${cont[i] ? "" : " vz"}" data-qtfil="${i}" aria-pressed="${qtSel === i}" aria-label="Quantidade ${r}, ${cont[i]} itens"><i>${r}</i><em>${cont[i]}</em></button>`).join("")}${qtSel >= 0 ? `<button type="button" class="ntf ntf-x" data-qtfil="-1" aria-label="Limpar filtro"><i aria-hidden="true">✕</i></button>` : ""}</div>` + (qtSel >= 0 ? `<div class="ntf-nome" role="status">Quantidade <b>${QT_FAIXAS[qtSel][0]}</b> · <b>${qtd}</b> ${qtd === 1 ? "item" : "itens"}</div>` : `<div class="ntf-dica">Toque numa faixa para filtrar por quantidade</div>`);
+  const sel = qtSel < 1 ? 0 : qtSel, qtd = qtSel > 0 ? base.filter(ntOk).length : 0;
+  bar.innerHTML = `<div class="qtf-ln" role="group" aria-label="Filtrar por quantidade">${QT_FAIXAS.map(([r], i) => `<button type="button" class="qtf${sel === i ? " on" : ""}" data-qtfil="${i}" aria-pressed="${sel === i}"${i ? ` aria-label="Quantidade ${r.replace("+", " ou mais")}"` : ""}>${i ? "Qtd " : ""}${r}</button>`).join("")}</div>` + (qtSel > 0 ? `<div class="qtf-msg" role="status">${qtd} ${qtd === 1 ? "item" : "itens"} com ${QT_FAIXAS[qtSel][1]} ou mais</div>` : "");
 }
-document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-qtfil]"); if (!b) return; const i = Number(b.dataset.qtfil); qtSel = i < 0 || qtSel === i ? -1 : i; render(); });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-qtfil]"); if (!b) return; const i = Number(b.dataset.qtfil); qtSel = i < 1 || qtSel === i ? -1 : i; render(); });
 function notaEdita(id, t, novoT, cor) { const l = notasDe(id).map(x => norm(x.t) === norm(t) ? { ...x, t: (novoT || x.t).trim().slice(0, 60), ...(cor ? { c: cor } : {}) } : x); notaGrava(id, l); }
 const ntTag = (x, ex) => { const k = ntTipo(x.t), c = NT_CORES.some(z => z[0] === x.c) ? x.c : k.c; return `<span class="pi-tag tp-${c}"><i aria-hidden="true">${k.i}</i><b${ex ? ` data-nted="${esc(x.t)}" title="Toque para editar ou mudar a cor"` : ""}>${esc(x.t)}</b>${ex ? `<button type="button" class="pi-tagx" data-ntdel="${esc(x.t)}" aria-label="Tirar a nota ${esc(x.t)}">×</button>` : ""}</span>`; };
 // ícone por tipo de produto (só Perecíveis; dá para desligar em 🎨 Cores e prazos)
