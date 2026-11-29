@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-11-29T14:35:00-03:00",
+  "itens": [
+   "Busca: produtos retirados da loja não aparecem mais no resultado (continuam em «Retirados da loja»)"
+  ]
+ },
+ {
   "t": "2026-11-29T14:25:00-03:00",
   "itens": [
    "Filtro de quantidade: balões 10, 30 e 50 — cada um mostra os produtos com até aquela quantidade (10 → até 10, 30 → até 30, 50 → até 50)"

@@ -10,6 +10,7 @@ const d0 = new Date(); const dt = n => { const d = new Date(d0); d.setDate(d.get
 const qs = [3, 5, 8, 10, 15, 15, 40, 50, 100, 250];
 const ps = qs.map((q, i) => ({ id: "p" + i, name: "Produto " + (i + 1), barcode: "78900" + (1000 + i), quantity: String(q), expiry: dt(i % 5), category: "Perecíveis", createdAt: Date.now(), addedBy: "T" }));
 const ctx = await br.newContext({ viewport: { width: 411, height: 860 }, hasTouch: true });
+ps.push({ ...ps[6], id: "pr", name: "Produto 7 RETIRADO", retirado: true, retEm: Date.now() });
 await ctx.addInitScript(([ps]) => { if (localStorage.getItem("s")) return; localStorage.setItem("s", "1"); localStorage.setItem("validamais-dica-deslizar", "1"); localStorage.setItem("validamais-dica-scrub", "1"); localStorage.setItem("validamais-operador", JSON.stringify("Ronaldo Silva")); localStorage.setItem("validamais-perfil", "Perecíveis"); localStorage.setItem("validamais-produtos-v1", JSON.stringify(ps)); }, [ps]);
 const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", e => errs.push(e.message));
 await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(4000);
@@ -30,6 +31,6 @@ await pg.screenshot({ path: SHOT + "/q669.png" });
 await pg.tap('[data-qtfil="3"]'); await pg.waitForTimeout(300);
 ok("tocar de novo volta para Todos", (await ids()).length === 10);
 await pg.tap("#search"); await pg.keyboard.type("Produto 7"); await pg.waitForTimeout(400);
-ok("busca por nome filtra a lista", JSON.stringify(await ids()) === '["p6"]', JSON.stringify(await ids()));
+ok("busca por nome filtra a lista e ignora retirados", JSON.stringify(await ids()) === '["p6"]', JSON.stringify(await ids()));
 ok("sem erros de JS", errs.length === 0, errs.join(" | "));
 console.log(res.join("\n")); await br.close(); srv.close();
