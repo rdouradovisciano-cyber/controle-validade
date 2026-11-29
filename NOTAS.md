@@ -321,3 +321,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v665: linha da TARA = rótulo «TARA» + balões 2/4/6; tocar no balão ligado pesa sem TARA.
 - v666: campo do código interno abre teclado numérico (inputmode=numeric).
 - v667: busca por nome voltou (#search visível acima do filtro de quantidade).
+- v668: filtro de quantidade ganhou «Qtd −10» (menor que 10); índices: 0 Todos,1 −10,2 10+,3 30+,4 50+.
