@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-11-29T14:05:00-03:00",
+  "itens": [
+   "Voltou o campo de busca por nome/código na aba Validades (acima dos filtros de quantidade)"
+  ]
+ },
+ {
   "t": "2026-11-29T13:55:00-03:00",
   "itens": [
    "Código interno: ao digitar manualmente, já abre o teclado numérico"

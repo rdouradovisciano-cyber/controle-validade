@@ -2643,7 +2643,6 @@ html:not([data-tema=dark]) #scrub::before{background:rgba(0,0,0,.14)}
 @media (prefers-reduced-motion:reduce){.dsc-lista,.dsc-alca,.dsc-dedo,.dsc-bolha{animation:none}.dsc-bolha{opacity:1;transform:translateY(40px)}}
 
 /* v638: filtro por etiqueta no lugar da busca */
-#search{display:none!important}
 .ntfbar{display:flex;gap:7px;overflow-x:auto;white-space:nowrap;margin:0 0 10px;padding:2px 0 4px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .ntfbar::-webkit-scrollbar{display:none}
 .ntf{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;min-height:34px;border-radius:999px;border:1.5px solid var(--tb,#888);background:var(--tf,rgba(128,128,128,.15));color:var(--tt,inherit);font-size:13px;font-weight:800}
@@ -2771,3 +2770,6 @@ html:not([data-tema=dark]) #ntFiltro .qtf.on{background:#e5b92b;color:#1b1b1b}
 .tararow #tCx{background:transparent!important;color:var(--mut);padding:0 2px 0 0;min-height:26px;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 html[data-tema=dark] .tararow #tCx{background:transparent!important;color:#9fb0a6}
 .tararow .tpc{padding:0 11px;min-height:28px;font-size:13px}
+
+/* v667: busca por nome volta, discreta, acima dos filtros */
+#search{opacity:1;border-style:solid;font-size:14px;padding:9px 14px;margin:0 0 8px}

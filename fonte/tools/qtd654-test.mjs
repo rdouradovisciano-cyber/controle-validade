@@ -33,5 +33,8 @@ await pg.tap('[data-qtfil="3"]'); await pg.waitForTimeout(300);
 ok("tocar de novo no mesmo botão volta para Todos", (await ids()).length === 10 && JSON.stringify(await sel()) === '["Todos"]');
 await pg.tap('[data-qtfil="2"]'); await pg.waitForTimeout(300); await pg.tap('[data-qtfil="0"]'); await pg.waitForTimeout(300);
 ok("«Todos» limpa o filtro", (await ids()).length === 10);
+await pg.tap('[data-qtfil="0"]'); await pg.tap("#search"); await pg.keyboard.type("Produto 7"); await pg.waitForTimeout(400);
+ok("busca por nome filtra a lista", JSON.stringify(await ids()) === '["p6"]', JSON.stringify(await ids()));
+await pg.screenshot({ path: SHOT + "/q667_busca.png" });
 ok("sem erros de JS", errs.length === 0, errs.join(" | "));
 console.log(res.join("\n")); await br.close(); srv.close();
