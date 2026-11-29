@@ -322,3 +322,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v666: campo do código interno abre teclado numérico (inputmode=numeric).
 - v667: busca por nome voltou (#search visível acima do filtro de quantidade).
 - v668: filtro de quantidade ganhou «Qtd −10» (menor que 10); índices: 0 Todos,1 −10,2 10+,3 30+,4 50+.
+- v669: filtro de quantidade = balões 10/30/50 com lógica «até N» (<=); removido −10 e os «+».

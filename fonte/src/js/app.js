@@ -180,16 +180,16 @@ let ntNovo = null, ntEd = null, intNovo = null;   // intNovo = id do produto cuj
 const NT_FAV = ["Produto na area", "Já na promoção", "Rebaixa feita", "Câmara", "Etiqueta manual", "Conferir"];
 const NT_CURTO = { "produto na area": "Área", "ja na promocao": "Promo", "rebaixa feita": "Rebaixa", "camara": "Câmara", "etiqueta manual": "Etiqueta", "conferir": "Conferir" };
 // v658: filtro por QUANTIDADE simplificado: só «Todos · 10+ · 30+ · 50+» (itens com aquela quantidade ou mais); sem contagens nem textos extras
-const QT_FAIXAS = [["Todos", 0], ["−10", -10], ["10+", 10], ["30+", 30], ["50+", 50]];
+const QT_FAIXAS = [["Todos", 0], ["10", 10], ["30", 30], ["50", 50]];
 let qtSel = -1;
 const qtDe = p => { const n = parseFloat(String(p.quantity == null ? "" : p.quantity).replace(",", ".")); return isFinite(n) ? n : 0; };
-const ntOk = p => { if (qtSel < 1) return true; const v = QT_FAIXAS[qtSel][1]; return v < 0 ? qtDe(p) < -v : qtDe(p) >= v; };
+const ntOk = p => qtSel < 1 || qtDe(p) <= QT_FAIXAS[qtSel][1];   // v669: balão 10 = até 10 un., 30 = até 30, 50 = até 50
 function ntFiltroPinta(cat) {
   const bar = document.getElementById("ntFiltro"); if (!bar) return;
   const base = products.filter(p => !p.retirado && (!cat || p.category === cat)); if (!base.some(p => qtDe(p) >= 10)) { bar.classList.add("hidden"); bar.innerHTML = ""; qtSel = -1; return; }
   bar.classList.remove("hidden");
   const sel = qtSel < 1 ? 0 : qtSel, qtd = qtSel > 0 ? base.filter(ntOk).length : 0;
-  bar.innerHTML = `<div class="qtf-ln" role="group" aria-label="Filtrar por quantidade">${QT_FAIXAS.map(([r], i) => `<button type="button" class="qtf${sel === i ? " on" : ""}" data-qtfil="${i}" aria-pressed="${sel === i}"${i ? ` aria-label="Quantidade ${r.indexOf("−") === 0 ? "menor que " + r.slice(1) : r.replace("+", " ou mais")}"` : ""}>${i ? "Qtd " : ""}${r}</button>`).join("")}</div>` + (qtSel > 0 ? `<div class="qtf-msg" role="status">${qtd} ${qtd === 1 ? "item" : "itens"} com ${QT_FAIXAS[qtSel][1] < 0 ? "menos de " + -QT_FAIXAS[qtSel][1] : QT_FAIXAS[qtSel][1] + " ou mais"}</div>` : "");
+  bar.innerHTML = `<div class="qtf-ln" role="group" aria-label="Filtrar por quantidade">${QT_FAIXAS.map(([r], i) => `<button type="button" class="qtf${sel === i ? " on" : ""}" data-qtfil="${i}" aria-pressed="${sel === i}"${i ? ` aria-label="Até ${r} unidades"` : ""}>${r}</button>`).join("")}</div>` + (qtSel > 0 ? `<div class="qtf-msg" role="status">${qtd} ${qtd === 1 ? "item" : "itens"} com até ${QT_FAIXAS[qtSel][1]} un.</div>` : "");
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-qtfil]"); if (!b) return; const i = Number(b.dataset.qtfil); qtSel = i < 1 || qtSel === i ? -1 : i; render(); });
 function notaEdita(id, t, novoT, cor) { const l = notasDe(id).map(x => norm(x.t) === norm(t) ? { ...x, t: (novoT || x.t).trim().slice(0, 60), ...(cor ? { c: cor } : {}) } : x); notaGrava(id, l); }
