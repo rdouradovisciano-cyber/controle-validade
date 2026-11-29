@@ -18,7 +18,7 @@ const chips = () => pg.evaluate(() => [...document.querySelectorAll("#tOpc .tpc"
 let c = await chips(); ok("aparecem 3 botões de TARA fixos: 2, 4 e 6 kg (2 marcado)", c.join("|") === "2 kg*|4 kg|6 kg", c.join("|"));
 await pg.screenshot({ path: SHOT + "/t659_a.png" });
 await pg.evaluate(() => document.querySelector('#tOpc [data-tara="4"]').click()); await pg.waitForTimeout(300);
-c = await chips(); ok("tocar em 4 kg troca a TARA", c.join("|") === "2 kg|4 kg*|6 kg" && /4/.test(await pg.evaluate(() => document.getElementById("tCx").innerText)), c.join("|") + " / " + await pg.evaluate(() => document.getElementById("tCx").innerText));
+c = await chips(); ok("tocar em 4 kg troca a TARA", c.join("|") === "2 kg|4 kg*|6 kg" && (await pg.evaluate(() => document.getElementById("tCx").innerText.trim())) === "TARA", c.join("|"));
 ok("a escolha fica guardada", await pg.evaluate(() => JSON.parse(localStorage.getItem("validamais-tara")).kg === 4));
 // aprende com o uso: simula 4 lançamentos com TARA de 1,5
 await pg.evaluate(() => localStorage.setItem("validamais-tara-uso", JSON.stringify({ "1.5": 4, "3": 1 })));
@@ -28,9 +28,14 @@ c = await chips(); ok("os botões continuam 2, 4 e 6 (não mudam com o uso)", c.
 // v661: TARA desligada sem querer (0) → dá para ligar de novo
 await pg.evaluate(() => { localStorage.setItem("validamais-tara", JSON.stringify({ kg: 0 })); localStorage.removeItem("validamais-tara-uso"); });
 await pg.reload(); await pg.waitForTimeout(3500); await pg.evaluate(() => document.getElementById("tbDoacao").click()); await pg.waitForTimeout(800); await abreProd();
-ok("TARA desligada: a linha continua visível com os botões", await pg.evaluate(() => { const r = document.getElementById("dTara"); return !r.classList.contains("hidden") && r.querySelectorAll(".tpc").length === 3 && /desligada/i.test(document.getElementById("tCx").innerText); }));
+ok("TARA desligada: a linha continua visível com os botões", await pg.evaluate(() => { const r = document.getElementById("dTara"); return !r.classList.contains("hidden") && r.querySelectorAll(".tpc").length === 3 && /desligada/i.test(document.getElementById("dLiq").innerText); }));
 await pg.screenshot({ path: SHOT + "/t659_off.png" });
 await pg.evaluate(() => document.querySelector('#tOpc [data-tara="2"]').click()); await pg.waitForTimeout(300);
-ok("tocar em 2 kg liga a TARA de novo", await pg.evaluate(() => JSON.parse(localStorage.getItem("validamais-tara")).kg === 2 && /Com TARA/.test(document.getElementById("tCx").innerText)));
+ok("tocar em 2 kg liga a TARA de novo", await pg.evaluate(() => JSON.parse(localStorage.getItem("validamais-tara")).kg === 2 && !!document.querySelector("#tOpc .tpc.on")));
+await pg.evaluate(() => document.querySelector('#tOpc [data-tara="2"]').click()); await pg.waitForTimeout(300);
+ok("tocar de novo no balão ligado pesa sem TARA", await pg.evaluate(() => !document.querySelector("#tOpc .tpc.on") && /Sem TARA/.test(document.getElementById("dLiq").innerText)));
+await pg.screenshot({ path: SHOT + "/t659_sem.png" });
+await pg.evaluate(() => document.querySelector('#tOpc [data-tara="2"]').click()); await pg.waitForTimeout(300);
+ok("e mais um toque volta com TARA", await pg.evaluate(() => !!document.querySelector("#tOpc .tpc.on")));
 ok("sem erros de JS", errs.length === 0, errs.join(" | "));
 console.log(res.join("\n")); await br.close(); srv.close();

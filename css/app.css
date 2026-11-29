@@ -2766,3 +2766,8 @@ html:not([data-tema=dark]) #ntFiltro .qtf.on{background:#e5b92b;color:#1b1b1b}
 #dLiq{font-size:12px}
 #dLiq{flex:1 0 100%;line-height:1.2;margin-top:1px}
 #dLiq:empty{display:none}
+
+/* v665: «TARA» como rótulo simples + três balões */
+.tararow #tCx{background:transparent!important;color:var(--mut);padding:0 2px 0 0;min-height:26px;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+html[data-tema=dark] .tararow #tCx{background:transparent!important;color:#9fb0a6}
+.tararow .tpc{padding:0 11px;min-height:28px;font-size:13px}

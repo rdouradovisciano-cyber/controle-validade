@@ -317,3 +317,6 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v663: TARA_SEED = [2, 3] (sem botão de 1 kg; 1 kg nunca é sugerido por uso, só aparece se for a TARA atual).
 - v664: botões de TARA fixos 2/4/6 kg (`taraTop` devolve [2,4,6]; o aprendizado por uso foi desligado, `taraUsa` só registra).
 - v663/664: balões da TARA menores (26px, fonte 12px), texto «Digite o peso da balança» em linha própria.
+
+- v665: linha da TARA = rótulo «TARA» + balões 2/4/6; tocar no balão ligado pesa sem TARA.
+- v666: campo do código interno abre teclado numérico (inputmode=numeric).
