@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-11-30T19:50:00-03:00",
+  "itens": [
+   "Código interno: apertar OK agora salva sempre (o teclado não atrapalha mais o toque)",
+   "Foto do produto: corrigido o problema em que a foto tirada não era salva em alguns celulares (a lista atualizava enquanto a câmera estava aberta)"
+  ]
+ },
+ {
   "t": "2026-11-30T14:40:00-03:00",
   "itens": [
    "Saúde do app (FLV): nova lista «FLV sem código interno» com todos os produtos que ainda não têm o código"

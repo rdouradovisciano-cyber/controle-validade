@@ -633,8 +633,19 @@ async function phRestore(i) {
 const gruposOn = () => { try { return localStorage.getItem("validamais-grupos") === "1"; } catch (e) { return false; } };
 // v649: enquanto alguém digita uma etiqueta, redesenhos vindos de outros aparelhos esperam (antes apagavam o campo e fechavam o teclado)
 let renderPend = false;
-const ntDigitando = () => { const f = document.activeElement; return !!(f && f.matches && f.matches(".pitem.open .nt-novo, .pitem.open [data-ntedt], .pitem.open .int-in")); };
-document.addEventListener("pointerdown", e => { const f = document.activeElement; if (f && f.matches && f.matches(".nt-novo,[data-ntedt],.int-in") && e.target !== f) f.blur(); }, true);
+// v671: câmera/galeria abertas -> não redesenha a lista (o campo de foto sumia e a foto se perdia no Android)
+let fotoEsp = 0;
+function fotoEspFim(ms) { const t = fotoEsp; setTimeout(() => { if (fotoEsp === t) { fotoEsp = 0; if (renderPend) { renderPend = false; try { render(); } catch (e) {} } } }, ms); }
+document.addEventListener("visibilitychange", () => { if (fotoEsp && !document.hidden) fotoEspFim(4000); });
+window.addEventListener("focus", () => { if (fotoEsp) fotoEspFim(4000); });
+const fotoIn = cam => { const k = cam ? "validamais-fotoGCam" : "validamais-fotoGGal"; let i = document.getElementById(k); if (i) return i;
+  i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; if (cam) i.setAttribute("capture", "environment"); i.id = k; i.hidden = true;
+  i.addEventListener("change", () => { const f = i.files && i.files[0], id = i.dataset.fin; if (f && id) fotoSalva(id, f); i.value = ""; fotoEsp = 0; if (renderPend) { renderPend = false; setTimeout(() => { try { render(); } catch (e) {} }, 400); } });
+  document.body.appendChild(i); return i; };
+function fotoEscolhe(id, cam) { const i = fotoIn(cam); i.dataset.fin = id; fotoEsp = Date.now(); fotoEspFim(180000); i.click(); }
+const ntDigitando = () => { if (fotoEsp) return true; const f = document.activeElement; return !!(f && f.matches && f.matches(".pitem.open .nt-novo, .pitem.open [data-ntedt], .pitem.open .int-in")); };
+document.addEventListener("pointerdown", e => { const f = document.activeElement; if (f && f.matches && f.matches(".nt-novo,[data-ntedt],.int-in") && e.target !== f && !(e.target.closest && e.target.closest("[data-intok],[data-ntok]"))) f.blur(); }, true);   // v671: tocar em OK não fecha o teclado antes do clique (a lista era redesenhada e o OK sumia)
+document.addEventListener("mousedown", e => { if (e.target.closest && e.target.closest("[data-intok],[data-ntok]")) e.preventDefault(); }, true);
 document.addEventListener("focusout", () => { setTimeout(() => { if (renderPend && !ntDigitando()) { renderPend = false; try { render(); } catch (e) {} } }, 250); });
 function render() {
   if (ntDigitando()) { renderPend = true; return; } renderPend = false;
@@ -1270,7 +1281,7 @@ $("categoryFilter").onchange = render; $("statusFilter").onchange = render;
 $("list").addEventListener("change", e => { const n = e.target.closest && e.target.closest("[data-nota]"); if (n) notaAdd(n.dataset.nota, n.value); });
 $("list").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches("[data-nota]")) { e.preventDefault(); e.target.blur(); } else if (e.key === "Enter" && e.target.matches && e.target.matches(".int-in")) { e.preventDefault(); const b = e.target.parentElement.querySelector("[data-intok]"); if (b) b.click(); } });
 function fotoClique(e) { const pf = e.target.closest(".pi-foto"); if (!pf) return false; const id = pf.dataset.id, q = sel => pf.parentElement.querySelector(sel);
-  if (e.target.closest("[data-fz]")) fotoZoom(e.target.closest("[data-fz]").src); else if (e.target.closest("[data-fnet]")) { const pr = products.find(x => x.id === id); if (pr && ehRenato()) { window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(((pr.barcode || "") + " " + (pr.name || "")).trim()), "_blank", "noopener"); toast("Segure a imagem escolhida › Baixar imagem. Depois toque em «Escolher imagem» (ou «Outra imagem»)."); } } else if (e.target.closest("[data-fadd]")) { const f = q("[data-fin][capture]"); if (f) f.click(); } else if (e.target.closest("[data-fgal]")) { const f = q("[data-fin]:not([capture])"); if (f) f.click(); } else if (e.target.closest("[data-fdel]")) fotoApaga(id); return true; }
+  if (e.target.closest("[data-fz]")) fotoZoom(e.target.closest("[data-fz]").src); else if (e.target.closest("[data-fnet]")) { const pr = products.find(x => x.id === id); if (pr && ehRenato()) { window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(((pr.barcode || "") + " " + (pr.name || "")).trim()), "_blank", "noopener"); toast("Segure a imagem escolhida › Baixar imagem. Depois toque em «Escolher imagem» (ou «Outra imagem»)."); } } else if (e.target.closest("[data-fadd]")) { if (pf.closest("#fotoEd")) { const f = q("[data-fin][capture]"); if (f) f.click(); } else fotoEscolhe(id, true); } else if (e.target.closest("[data-fgal]")) { if (pf.closest("#fotoEd")) { const f = q("[data-fin]:not([capture])"); if (f) f.click(); } else fotoEscolhe(id, false); } else if (e.target.closest("[data-fdel]")) fotoApaga(id); return true; }
 const fotoMuda = e => { const f = e.target.closest && e.target.closest("[data-fin]"); if (f && f.files && f.files[0]) { fotoSalva(f.dataset.fin, f.files[0]); f.value = ""; } };
 $("list").addEventListener("change", fotoMuda); $("fotoEd").addEventListener("change", fotoMuda); $("fotoEd").addEventListener("click", fotoClique);
 $("list").onclick = e => { const nl = e.target.closest("[data-novolote]"); if (nl) { e.stopPropagation(); loteNovo(products.find(x => String(x.id) === String(nl.dataset.novolote))); return; } const lc = e.target.closest(".pi-lotes"); if (lc) { e.stopPropagation(); const ar = lc.closest(".pitem"); if (ar) loteLista(ar.dataset.id); return; }
