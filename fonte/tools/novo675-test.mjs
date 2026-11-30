@@ -13,7 +13,7 @@ const ctx = await br.newContext({ viewport: { width: 380, height: 800 }, hasTouc
 await ctx.addInitScript(([ps]) => { if (localStorage.getItem("s")) return; localStorage.setItem("s", "1"); localStorage.setItem("validamais-dica-deslizar", "1"); localStorage.setItem("validamais-dica-scrub", "1"); localStorage.setItem("validamais-operador", JSON.stringify("Ronaldo Silva")); localStorage.setItem("validamais-perfil", "Perecíveis"); localStorage.setItem("validamais-produtos-v1", JSON.stringify(ps)); }, [ps]);
 const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", e => errs.push(e.message));
 await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(4000);
-await pg.tap("#novoBtn"); await pg.waitForTimeout(500);
+await pg.evaluate(() => (document.querySelector("[data-novochip]") || document.getElementById("novoBtn")).click()); await pg.waitForTimeout(500);
 const tx = await pg.evaluate(() => { const b = document.getElementById("novoBar"); return [b.classList.contains("hidden"), (document.getElementById("novoX") || {}).innerText]; });
 ok("barra aparece com «← Voltar»", tx[0] === false && /Voltar/.test(tx[1]) && /←/.test(tx[1]), JSON.stringify(tx));
 await pg.screenshot({ path: SHOT + "/n675.png" });

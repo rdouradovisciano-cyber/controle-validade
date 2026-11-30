@@ -15,7 +15,7 @@ await ctx.addInitScript(([ps]) => { if (localStorage.getItem("s")) return; local
 const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", e => errs.push(e.message));
 await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(4000);
 const ids = () => pg.evaluate(() => [...document.querySelectorAll("#list article.pitem")].map(a => a.dataset.id).sort());
-const rot = () => pg.evaluate(() => [...document.querySelectorAll("#ntFiltro .qtf")].map(b => b.innerText.trim()));
+const rot = () => pg.evaluate(() => [...document.querySelectorAll("#ntFiltro .qtf:not(.qtf-novo)")].map(b => b.innerText.trim()));
 const sel = () => pg.evaluate(() => [...document.querySelectorAll("#ntFiltro .qtf.on")].map(b => b.innerText.trim()));
 ok("4 balões: Todos · 10 · 30 · 50", JSON.stringify(await rot()) === JSON.stringify(["Todos", "10", "30", "+50"]), JSON.stringify(await rot()));
 ok("«Todos» começa marcado e mostra os 10 itens", JSON.stringify(await sel()) === '["Todos"]' && (await ids()).length === 10);
@@ -32,5 +32,9 @@ await pg.tap('[data-qtfil="3"]'); await pg.waitForTimeout(300);
 ok("tocar de novo volta para Todos", (await ids()).length === 10);
 await pg.tap("#search"); await pg.keyboard.type("Produto 7"); await pg.waitForTimeout(400);
 ok("busca por nome filtra a lista e ignora retirados", JSON.stringify(await ids()) === '["p6"]', JSON.stringify(await ids()));
+ok("«Últimos» é um balão na mesma linha da barra", await pg.evaluate(() => { const a = document.querySelector("[data-novochip]"), b = document.querySelector('[data-qtfil="1"]'); return !!a && !!b && Math.abs(a.getBoundingClientRect().top - b.getBoundingClientRect().top) < 2; }));
+const datas = await pg.evaluate(() => [...document.querySelectorAll("#list .pitem .pi-sub")].map(e => e.innerText));
+ok("data só aparece quando falta mais de 7 dias", datas.length > 0 && datas.every(x => !/vence/.test(x)), JSON.stringify(datas.slice(0, 3)));
+await pg.screenshot({ path: SHOT + "/q678.png" });
 ok("sem erros de JS", errs.length === 0, errs.join(" | "));
 console.log(res.join("\n")); await br.close(); srv.close();

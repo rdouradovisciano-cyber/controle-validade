@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-11-30T21:00:00-03:00",
+  "itens": [
+   "Cartões mais limpos: a data de validade só aparece quando falta mais de 7 dias (ou com o cartão aberto) — o balão de dias já diz o resto",
+   "Filtro numa linha só e mais baixo: Todos · 10 · 30 · +50 · Últimos (o «Últimos lançados» virou um balão da própria barra)"
+  ]
+ },
+ {
   "t": "2026-11-30T20:50:00-03:00",
   "itens": [
    "Lista de validades: saiu o horário do lançamento («agora», «há 5 min») e a quantidade ficou maior e em destaque"
