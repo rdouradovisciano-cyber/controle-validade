@@ -331,3 +331,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v676: balões: 10 = até 10 · 30 = de 11 a 30 · +50 = acima de 50 (QT_FAIXAS[i][3] = limite inferior exclusivo).
 - v677: cartão da lista não mostra mais `.pi-lt` (há X min) nos Últimos lançados; `.pi-sub b` (Qtd) em destaque.
 - v678: (4) `.pi-sub` só mostra «· vence dd/mm» se dl>7, sem validade ou cartão aberto; (5) filtro 32px de altura, balão `data-novochip` «Últimos» dentro de #ntFiltro (esconde #novoBtn via `data-em-barra`; sem barra o link antigo continua).
+- v679: Admin travado ao operador «Renato» (`ehRenatoReal()`): PERFIL salvo «Admin» em outro nome vira null (escolhe FLV/PER); `adminSenha('Admin')` recusa; opção Admin some do seletor. Troca de perfil comum (não-Admin) continua com a senha. LIMITE: o nome é digitado no aparelho, então quem digitar «Renato» E souber a senha ainda entra — trocar a senha se ela vazou.

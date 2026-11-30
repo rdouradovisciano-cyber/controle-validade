@@ -8,7 +8,8 @@ const CATS = ["Ovos","FLV","Padaria","Laticínios","Mercearia","Bebidas","Congel
 // setor escolhido na abertura (sessionStorage): "FLV" (tudo que não é Perecíveis, como sempre foi) ou "Perecíveis" (cadastros e validades próprios)
 // perfil do aparelho (escolhido uma vez): "FLV" e "Perecíveis" entram direto e só nesse setor; "Admin" acessa os dois
 const PERFIL_K = "validamais-perfil";
-let PERFIL = (() => { try { const s = localStorage.getItem(PERFIL_K); return s === "FLV" || s === PER || s === "Admin" ? s : null; } catch (e) { return null; } })();
+let PERFIL = (() => { try { const s = localStorage.getItem(PERFIL_K); if (s === "Admin" && !ehRenatoReal()) return null;   // v679: Admin só no aparelho do Renato — em outro nome volta a escolher FLV/Perecíveis
+  return s === "FLV" || s === PER || s === "Admin" ? s : null; } catch (e) { return null; } })();
 // v629: «Ver como usuário normal» — o aparelho continua Admin, mas o app se comporta como o perfil FLV/Perecíveis até voltar
 const VER_K = "validamais-ver-como", PERFIL_REAL = PERFIL;
 const VER_COMO = (() => { try { const v = localStorage.getItem(VER_K); return PERFIL === "Admin" && (v === "FLV" || v === PER) ? v : null; } catch (e) { return null; } })();
@@ -44,6 +45,7 @@ function pinModal({ titulo, texto, ok = "Confirmar", dois = false }) {   // devo
     bg.onkeydown = e => { if (e.key === "Enter") go(); }; });
 }
 async function adminSenha(motivo) {   // true se a senha do Admin foi confirmada (ou criada, na primeira vez)
+  if (motivo === "Admin" && !ehRenatoReal()) { toast("O acesso Admin é só do Renato."); return false; }   // v679: mesmo com a senha, só o operador Renato vira Admin
   const r = await adminLer(); if (r.erro) { toast(r.erro); return false; }
   if (!r.h) {   // ainda não existe senha de Admin: quem entrar primeiro cria
     const n = await pinModal({ titulo: "Criar senha do Admin", texto: "Esta senha protege o acesso Admin em todos os aparelhos. Guarde-a: só você deve saber.", ok: "Criar senha", dois: true }); if (!n) return false;
@@ -56,7 +58,7 @@ function perfilEscolher(troca, comAdmin) {   // pergunta uma vez qual é o setor
   const bg = document.createElement("div"); bg.className = "askbg"; bg.id = "perfilBg";
   const op = (v, ic, t, s) => `<button type="button" class="perfop${PERFIL === v ? " on" : ""}" data-p="${v}"><span>${ic}</span><b>${t}</b><small>${s}</small></button>`;
   bg.innerHTML = `<div class="ask perfil"><div class="ai">👤</div><h3>${troca ? "Perfil deste aparelho" : "Qual é o seu setor?"}</h3><p>${troca ? "Escolha o novo perfil." : "Você escolhe uma vez e o app abre direto no seu setor."}</p>
-    ${op("FLV", "🥬", "FLV", "Hortifruti")}${op(PER, "🧀", "Perecíveis", "Validades e etiquetas")}${comAdmin || PERFIL === "Admin" ? op("Admin", "🛡️", "Admin", "Acesso a todos os setores") : ""}${troca ? '<button type="button" class="secondary" data-x style="margin-top:8px;width:100%">Cancelar</button>' : ""}</div>`;
+    ${op("FLV", "🥬", "FLV", "Hortifruti")}${op(PER, "🧀", "Perecíveis", "Validades e etiquetas")}${(comAdmin || PERFIL === "Admin") && ehRenatoReal() ? op("Admin", "🛡️", "Admin", "Acesso a todos os setores") : ""}${troca ? '<button type="button" class="secondary" data-x style="margin-top:8px;width:100%">Cancelar</button>' : ""}</div>`;
   const aplica = v => { try { localStorage.setItem(PERFIL_K, v); sessionStorage.removeItem("validamais-setor"); } catch (err) {} location.reload(); };
   let ocupado = false;
   bg.onclick = async e => { if (troca && (e.target === bg || e.target.closest("[data-x]"))) return bg.remove();
