@@ -2789,3 +2789,7 @@ html[data-tema=dark] .tararow #tCx{background:transparent!important;color:#9fb0a
 .novobar .novoback{flex:0 0 auto;min-height:38px;padding:0 14px 0 10px;font-size:15px;font-weight:800;white-space:nowrap}
 .novobar .novoback span{font-size:20px;line-height:1;margin-right:4px}
 .novobar .novotx{font-size:13px;font-weight:700;opacity:.85}
+
+/* v677: quantidade em destaque no cartão (sem o horário «agora/há X min») */
+#list .pitem .pi-sub b{font-size:1.22em;font-weight:900;color:var(--qtd,#ffd75e);letter-spacing:.01em}
+html[data-tema=light] #list .pitem .pi-sub b{color:#8a5a00}

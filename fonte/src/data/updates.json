@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-11-30T20:50:00-03:00",
+  "itens": [
+   "Lista de validades: saiu o horário do lançamento («agora», «há 5 min») e a quantidade ficou maior e em destaque"
+  ]
+ },
+ {
   "t": "2026-11-30T20:40:00-03:00",
   "itens": [
    "Filtro de quantidade: o balão 30 agora mostra de 11 a 30 unidades (os de até 10 ficam só no balão 10)"
