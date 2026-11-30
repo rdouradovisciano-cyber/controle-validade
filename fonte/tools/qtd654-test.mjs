@@ -17,7 +17,7 @@ await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeou
 const ids = () => pg.evaluate(() => [...document.querySelectorAll("#list article.pitem")].map(a => a.dataset.id).sort());
 const rot = () => pg.evaluate(() => [...document.querySelectorAll("#ntFiltro .qtf")].map(b => b.innerText.trim()));
 const sel = () => pg.evaluate(() => [...document.querySelectorAll("#ntFiltro .qtf.on")].map(b => b.innerText.trim()));
-ok("4 balões: Todos · 10 · 30 · 50", JSON.stringify(await rot()) === JSON.stringify(["Todos", "10", "30", "50"]), JSON.stringify(await rot()));
+ok("4 balões: Todos · 10 · 30 · 50", JSON.stringify(await rot()) === JSON.stringify(["Todos", "10", "30", "+50"]), JSON.stringify(await rot()));
 ok("«Todos» começa marcado e mostra os 10 itens", JSON.stringify(await sel()) === '["Todos"]' && (await ids()).length === 10);
 const qv = () => pg.evaluate(() => [...document.querySelectorAll("#list article.pitem")].map(a => Number((a.innerText.match(/Qtd (\d+)/) || [])[1])).sort((a, b) => a - b));
 await pg.tap('[data-qtfil="1"]'); await pg.waitForTimeout(300);
@@ -25,8 +25,8 @@ let v = await qv(); ok("balão 10 mostra só até 10 (inclui o 10)", JSON.string
 await pg.tap('[data-qtfil="2"]'); await pg.waitForTimeout(300);
 v = await qv(); ok("balão 30 mostra até 30", JSON.stringify(v) === "[3,5,8,10,15,15]", JSON.stringify(v));
 await pg.tap('[data-qtfil="3"]'); await pg.waitForTimeout(300);
-v = await qv(); ok("balão 50 mostra até 50", JSON.stringify(v) === "[3,5,8,10,15,15,40,50]", JSON.stringify(v));
-ok("linha pequena diz «até 50»", /até 50/.test(await pg.evaluate(() => (document.querySelector(".qtf-msg") || {}).innerText || "")));
+v = await qv(); ok("balão +50 mostra só acima de 50", JSON.stringify(v) === "[100,250]", JSON.stringify(v));
+ok("linha pequena diz «mais de 50»", /mais de 50/.test(await pg.evaluate(() => (document.querySelector(".qtf-msg") || {}).innerText || "")));
 await pg.screenshot({ path: SHOT + "/q669.png" });
 await pg.tap('[data-qtfil="3"]'); await pg.waitForTimeout(300);
 ok("tocar de novo volta para Todos", (await ids()).length === 10);

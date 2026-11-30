@@ -325,3 +325,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v669: filtro de quantidade = balões 10/30/50 com lógica «até N» (<=); removido −10 e os «+».
 - v670: busca ignora produtos retirados.
 - v671: foto do cartão usa inputs globais (`fotoIn/fotoEscolhe`) e a lista não redesenha enquanto a câmera está aberta (`fotoEsp`); OK do código interno não perde o toque (pointerdown/mousedown não desfocam). Causa provável do Juliano: input da foto estava dentro da lista e sumia num redesenho (sync) — não confirmado no aparelho.
+- v673: balão +50 = acima de 50 (>); 10 e 30 = até N.
