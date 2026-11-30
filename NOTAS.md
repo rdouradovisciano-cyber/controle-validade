@@ -328,3 +328,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v673: balão +50 = acima de 50 (>); 10 e 30 = até N.
 - v674: Cadastros › Novo cadastro simplificado: #cFotoBtn passou para dentro de .cfrow (Foto/Galeria/Internet em 1 linha), sem `<p class=note>`, PLU e cód. interno dentro de `<details id=cMais>` (`cMaisAuto()` abre quando há valor).
 - v675: barra dos «Últimos lançados» (#novoBar): botão #novoX agora «← Voltar» à esquerda (texto «Os 15 últimos lançados»).
+- v676: balões: 10 = até 10 · 30 = de 11 a 30 · +50 = acima de 50 (QT_FAIXAS[i][3] = limite inferior exclusivo).

@@ -23,7 +23,7 @@ const qv = () => pg.evaluate(() => [...document.querySelectorAll("#list article.
 await pg.tap('[data-qtfil="1"]'); await pg.waitForTimeout(300);
 let v = await qv(); ok("balão 10 mostra só até 10 (inclui o 10)", JSON.stringify(v) === "[3,5,8,10]", JSON.stringify(v));
 await pg.tap('[data-qtfil="2"]'); await pg.waitForTimeout(300);
-v = await qv(); ok("balão 30 mostra até 30", JSON.stringify(v) === "[3,5,8,10,15,15]", JSON.stringify(v));
+v = await qv(); ok("balão 30 mostra de 11 a 30", JSON.stringify(v) === "[15,15]", JSON.stringify(v));
 await pg.tap('[data-qtfil="3"]'); await pg.waitForTimeout(300);
 v = await qv(); ok("balão +50 mostra só acima de 50", JSON.stringify(v) === "[100,250]", JSON.stringify(v));
 ok("linha pequena diz «mais de 50»", /mais de 50/.test(await pg.evaluate(() => (document.querySelector(".qtf-msg") || {}).innerText || "")));
