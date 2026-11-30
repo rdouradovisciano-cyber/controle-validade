@@ -2423,6 +2423,10 @@ function saudeCalc() {
   const lk = (n, set, ean) => `<button type="button" class="shn" data-sn="${esc(n)}" data-ss="${esc(set)}">${esc(n)}</button>`;
   const semCod = grupos.filter(x => !x.barcode && !x.plu && !x.don);
   sec.push({ t: "Cadastros sem nenhum código", d: "Toque no nome para abrir o cadastro e preencher EAN, balança ou código interno.", n: semCod.length, it: semCod.map(x => lk(x.name, atual)) });
+  // FLV sem código interno (código de doação): uma linha por produto do FLV, ignora retirados; o EAN/balança aparece como pista
+  if (atual === "FLV") { const fl = new Map(); rawAllAtivos().forEach(p => { if (setSet(p) !== "FLV" || p.retirado) return; const k = norm(p.name), o = fl.get(k) || { n: p.name, don: false, ean: "", plu: "" }; if (String(p.codigo_doacao || "").trim()) o.don = true; if (!o.ean && p.barcode) o.ean = String(p.barcode).trim(); if (!o.plu && p.codigo_balanca) o.plu = String(p.codigo_balanca).trim(); fl.set(k, o); });
+    const sc = [...fl.values()].filter(o => !o.don).sort((a, b) => a.n.localeCompare(b.n, "pt-BR"));
+    sec.push({ t: "FLV sem código interno", d: "Produtos do FLV que ainda não têm o código interno (doação). Toque no nome para abrir o cadastro e preencher.", n: sc.length, it: sc.map(o => `<div class="shrow">${lk(o.n, "FLV")}<small>${o.ean ? " · EAN " + esc(o.ean) : ""}${o.plu ? " · balança " + esc(o.plu) : ""}</small></div>`) }); }
   // códigos repetidos (todos os setores)
   const m = new Map(), lots = rawAllAtivos();
   lots.forEach(p => { const set = setSet(p); [["ean", p.barcode], ["plu", p.codigo_balanca], ["doa", p.codigo_doacao]].forEach(([t, c]) => { const k = codChave(t, c); if (!k) return; const o = m.get(k) || { t, c: String(c).trim(), e: new Map() }; o.e.set(norm(p.name), o.e.get(norm(p.name)) || { n: p.name, set }); m.set(k, o); }); });
