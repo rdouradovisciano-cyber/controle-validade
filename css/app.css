@@ -2783,3 +2783,9 @@ html[data-tema=dark] .tararow #tCx{background:transparent!important;color:#9fb0a
 .cmais>summary::-webkit-details-marker{display:none}
 .cmais>summary::before{content:"＋ ";font-weight:900}
 .cmais[open]>summary::before{content:"－ "}
+
+/* v675: «Últimos lançados» — seta Voltar à esquerda no lugar de «Ver tudo» */
+.novobar{justify-content:flex-start;padding:8px 14px 8px 8px}
+.novobar .novoback{flex:0 0 auto;min-height:38px;padding:0 14px 0 10px;font-size:15px;font-weight:800;white-space:nowrap}
+.novobar .novoback span{font-size:20px;line-height:1;margin-right:4px}
+.novobar .novotx{font-size:13px;font-weight:700;opacity:.85}
