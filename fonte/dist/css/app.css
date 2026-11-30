@@ -2773,3 +2773,13 @@ html[data-tema=dark] .tararow #tCx{background:transparent!important;color:#9fb0a
 
 /* v667: busca por nome volta, discreta, acima dos filtros */
 #search{opacity:1;border-style:solid;font-size:14px;padding:9px 14px;margin:0 0 8px}
+
+/* v674: Novo cadastro mais limpo — foto/galeria/internet numa linha, códigos extras recolhidos */
+#cFoto .cfrow{margin-top:0;gap:6px}
+#cFoto .cfrow button,#cFotoBtn{flex:1;width:auto;min-height:42px;font-size:14px;padding:0 8px;white-space:nowrap}
+#cFoto{margin:10px 0 4px}
+.cmais{margin:12px 0 0}
+.cmais>summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--mut);padding:6px 0}
+.cmais>summary::-webkit-details-marker{display:none}
+.cmais>summary::before{content:"＋ ";font-weight:900}
+.cmais[open]>summary::before{content:"－ "}

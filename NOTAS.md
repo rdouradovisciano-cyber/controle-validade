@@ -326,3 +326,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v670: busca ignora produtos retirados.
 - v671: foto do cartão usa inputs globais (`fotoIn/fotoEscolhe`) e a lista não redesenha enquanto a câmera está aberta (`fotoEsp`); OK do código interno não perde o toque (pointerdown/mousedown não desfocam). Causa provável do Juliano: input da foto estava dentro da lista e sumia num redesenho (sync) — não confirmado no aparelho.
 - v673: balão +50 = acima de 50 (>); 10 e 30 = até N.
+- v674: Cadastros › Novo cadastro simplificado: #cFotoBtn passou para dentro de .cfrow (Foto/Galeria/Internet em 1 linha), sem `<p class=note>`, PLU e cód. interno dentro de `<details id=cMais>` (`cMaisAuto()` abre quando há valor).

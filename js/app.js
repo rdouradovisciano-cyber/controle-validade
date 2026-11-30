@@ -2191,6 +2191,7 @@ $("cEanAv").onclick = e => { const f = e.target.closest("[data-ceanfix]"), u = e
   if (f) { $("cEan").value = f.dataset.ceanfix; $("cEan").dispatchEvent(new Event("input")); const d = products.find(p => p.barcode === f.dataset.ceanfix); if (d) { const x = cadGroups().find(y => norm(y.name) === norm(d.name)); if (x) { cadAbrir(x); cadEanAviso(); } } }
   else if (u) { const x = cadGroups().find(y => norm(y.name) === norm(u.dataset.ceanuse)); if (x) { cadAbrir(x); cadEanAviso(); toast("Cadastro aberto para editar."); } } };
 $("cEan").oninput = () => { const v = $("cEan").value.replace(/\D/g, "").slice(0, 13); $("cEan").value = v; $("cEanN").textContent = v.length + "/13"; cadEanAviso(); };
+const cMaisAuto = () => { const d = $("cMais"); if (d && ($("cPlu").value || $("cDon").value)) d.open = true; };   // v674: «Mais códigos» abre sozinho quando há PLU/interno
 $("cPlu").oninput = () => { $("cPlu").value = $("cPlu").value.replace(/\D/g, "").slice(0, 6); };
 $("cDon").oninput = () => { $("cDon").value = $("cDon").value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12); };
 $("cBusca").oninput = cadPaint; $("cCancela").onclick = cadReset;
@@ -2230,7 +2231,7 @@ $("cLista").onclick = e => {
   if (b.dataset.ced !== undefined) { const x = cadGroups().find(y => y.k === b.dataset.ced); if (x) cadAbrir(x); return; }
   const x = cadGroups().find(y => y.k === b.dataset.cdel); if (x) cadExcluir(x); };
 function cadAbrir(x) { cadEdit = x.k;
-  $("cNome").value = x.name; $("cEan").value = x.barcode; $("cPlu").value = x.plu; $("cDon").value = x.don; $("cEanN").textContent = x.barcode.length + "/13";
+  $("cNome").value = x.name; $("cEan").value = x.barcode; $("cPlu").value = x.plu; $("cDon").value = x.don; cMaisAuto(); $("cEanN").textContent = x.barcode.length + "/13";
   $("cTitulo").textContent = "Editando cadastro"; $("cSalvar").textContent = "Salvar alterações"; $("cCancela").hidden = false;
   { cFotoFile = null; const d = fotoCache[fotoK(x.name)] || "", box = $("cFotoBox"); box.hidden = !d; box.innerHTML = d ? `<img class="pf-img" src="${d}" alt="Foto atual do produto"><div class="cfi"><b>Foto atual do produto</b><small class="muted">Para trocar, toque em «Trocar foto» e depois em «Salvar alterações».</small></div>` : ""; $("cFotoBtn").textContent = d ? "📷 Trocar foto do produto" : CAD_FOTO_TXT; }   // mostra a foto que o produto já tem e deixa trocar
   window.scrollTo(0, 0); }
@@ -2309,7 +2310,7 @@ async function cadScan(code) {
   const d = String(code).replace(/\D/g, "");
   sinal(!d || (!isScale(d) && d.length > 13) || (!isScale(d) && !cadEdit && products.some(p => p.barcode === d)) ? "erro" : "ok");
   if (!d) return toast("Esse código não é só de números. Digite-o no campo.");
-  if (isScale(d)) { $("cPlu").value = String(Number(parseScale(d).item)).slice(0, 6); toast("Etiqueta de balança: preenchi o código de balança (PLU)."); }
+  if (isScale(d)) { $("cPlu").value = String(Number(parseScale(d).item)).slice(0, 6); cMaisAuto(); toast("Etiqueta de balança: preenchi o código de balança (PLU)."); }
   else if (d.length > 13) return toast("Código com mais de 13 dígitos. Digite manualmente o que for válido.");
   else {
     const ja = achaEan(d);
