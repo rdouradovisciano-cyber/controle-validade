@@ -2470,6 +2470,7 @@ function listaIntAbrir(repinta) {
 }
 const ST_NOME = "__AUTOTESTE__";
 const setSet = p => setorDe(p) === PER ? PER : "FLV";
+const SCI_OK = "validamais-sem-interno-ok";   // v699: produtos do FLV que o Renato marcou OK (ficam fora da lista «sem código interno»)
 function saudeCalc() {
   const grupos = cadGroups(), sec = [], atual = SETOR === PER ? PER : "FLV";
   const lk = (n, set, ean) => `<button type="button" class="shn" data-sn="${esc(n)}" data-ss="${esc(set)}">${esc(n)}</button>`;
@@ -2477,8 +2478,8 @@ function saudeCalc() {
   sec.push({ t: "Cadastros sem nenhum código", d: "Toque no nome para abrir o cadastro e preencher EAN, balança ou código interno.", n: semCod.length, it: semCod.map(x => lk(x.name, atual)) });
   // FLV sem código interno (código interno): TODOS os produtos do FLV, em qualquer setor, inclusive os que já têm EAN/balança; mostra a lista inteira
   { const fl = new Map(); rawAllAtivos().forEach(p => { if (setSet(p) !== "FLV" || p.retirado) return; const k = norm(p.name), o = fl.get(k) || { n: p.name, don: false, ean: "", plu: "" }; if (String(p.codigo_doacao || "").trim()) o.don = true; if (!o.ean && p.barcode) o.ean = String(p.barcode).trim(); if (!o.plu && p.codigo_balanca) o.plu = String(p.codigo_balanca).trim(); fl.set(k, o); });
-    const sc = [...fl.values()].filter(o => !o.don).sort((a, b) => a.n.localeCompare(b.n, "pt-BR"));
-    sec.push({ t: "FLV sem código interno (todos)", d: "Todos os produtos do FLV que ainda não têm o código interno, inclusive os que já têm EAN ou código de balança. A lista completa aparece abaixo; toque no nome para abrir o cadastro e preencher.", n: sc.length, todos: true, it: [`<button type="button" class="shact pri" data-lint="1">Conferir pela lista do sistema</button>${store.get(LINT_LOG, null) ? ` <button type="button" class="shact" data-lint="log">Ver relatório da lista</button>` : ""}`].concat(sc.map(o => `<div class="shrow">${lk(o.n, "FLV")}<small>${o.ean ? ` · <button type="button" class="shcod" data-copia="${esc(o.ean)}" title="Toque para copiar">EAN ${esc(o.ean)} <i>⧉</i></button>` : ""}${o.plu ? " · balança " + esc(o.plu) : ""}${!o.ean && !o.plu ? " · sem EAN" : ""}</small></div>`)) }); }
+    const oks = new Set(store.get(SCI_OK, [])), todosSc = [...fl.values()].filter(o => !o.don).sort((a, b) => a.n.localeCompare(b.n, "pt-BR")), sc = todosSc.filter(o => !oks.has(norm(o.n))), nOk = todosSc.length - sc.length;   // v699: botão OK tira o produto da lista, mesmo sem código
+    sec.push({ t: "FLV sem código interno (todos)", d: "Todos os produtos do FLV que ainda não têm o código interno, inclusive os que já têm EAN ou código de balança. A lista completa aparece abaixo; toque no nome para abrir o cadastro e preencher.", n: sc.length, todos: true, it: [`<button type="button" class="shact pri" data-lint="1">Conferir pela lista do sistema</button>${store.get(LINT_LOG, null) ? ` <button type="button" class="shact" data-lint="log">Ver relatório da lista</button>` : ""}${nOk ? ` <button type="button" class="shact" data-scok="volta">Mostrar de novo os ${nOk} marcados com OK</button>` : ""}`].concat(sc.map(o => `<div class="shrow">${lk(o.n, "FLV")}<small>${o.ean ? ` · <button type="button" class="shcod" data-copia="${esc(o.ean)}" title="Toque para copiar">EAN ${esc(o.ean)} <i>⧉</i></button>` : ""}${o.plu ? " · balança " + esc(o.plu) : ""}${!o.ean && !o.plu ? " · sem EAN" : ""}</small><span class="shbts"><button type="button" class="shact" data-scok="${esc(norm(o.n))}" title="Tirar da lista (sem código interno)">OK</button></span></div>`)) }); }
   // códigos repetidos (todos os setores)
   const m = new Map(), lots = rawAllAtivos();
   lots.forEach(p => { const set = setSet(p); [["ean", p.barcode], ["plu", p.codigo_balanca], ["doa", p.codigo_doacao]].forEach(([t, c]) => { const k = codChave(t, c); if (!k) return; const o = m.get(k) || { t, c: String(c).trim(), e: new Map() }; o.e.set(norm(p.name), o.e.get(norm(p.name)) || { n: p.name, set }); m.set(k, o); }); });
@@ -2617,6 +2618,7 @@ function saudeAbrir() {
           if (v) { silTrocados.set(fotoK(nome), v); toast("✓ Deu certo: «" + nomeBonito(nome) + "» agora só com o produto."); } else { silTrocados.delete(fotoK(nome)); toast("Foto salva, mas ainda não deu para recortar o fundo. Tente uma com fundo branco liso."); }
           paint(); try { render(); } catch (e) {} }; }
       inp.click(); return; }
+    const so = e.target.closest("[data-scok]"); if (so) { const k = so.dataset.scok; if (k === "volta") store.set(SCI_OK, []); else { const a = new Set(store.get(SCI_OK, [])); a.add(k); store.set(SCI_OK, [...a]); toast("Tirado da lista. Dá para mostrar de novo no topo."); } paint(); return; }
     const li = e.target.closest("[data-lint]"); if (li) { listaIntAbrir(li.dataset.lint === "log" ? "log" : paint); return; }
     const ac = e.target.closest("[data-a]"); if (ac) { saudeAcao({ ...ac.dataset }, paint); return; }
     const n = e.target.closest("[data-sn]"); if (n) { const nome = n.dataset.sn, set = n.dataset.ss; bg.remove(); if (set && set !== (SETOR === PER ? PER : "FLV")) trocaSetor(set); $("navCadastros").click(); $("cBusca").value = nome; cadPaint(); window.scrollTo(0, 0); return; }

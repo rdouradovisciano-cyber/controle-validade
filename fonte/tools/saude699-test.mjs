@@ -1,0 +1,30 @@
+// Teste v699/v700: OK na lista sem código interno (Saúde) e topo sem logo: node interno653-test.mjs <pasta> <capturas>
+import { chromium } from "playwright-core"; import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+const D = path.resolve(process.argv[2]), SHOT = process.argv[3];
+const srv = http.createServer((q, r) => { let f = path.join(D, q.url.split("?")[0]); if (f.endsWith("/")) f += "index.html"; if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  let b = fs.readFileSync(f); if (/\.(html|js)$/.test(f)) b = Buffer.from(b.toString().replace(/apiKey:\s*"[^"]*"/g, 'apiKey:"COLE_"').replace(/login:\s*\{\s*email:[^}]*\}/g, "login: null"));
+  r.writeHead(200, { "content-type": { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" }[path.extname(f)] || "application/octet-stream" }); r.end(b); }).listen(0);
+const br = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+const res = []; const ok = (n, c, x = "") => res.push((c ? "OK   " : "FALHA ") + n + (x ? "  → " + x : ""));
+const d0 = new Date(); const dt = n => { const d = new Date(d0); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const mk = (id, name, bc, di, n) => ({ id, name, barcode: bc, ...(di ? { codigo_doacao: di } : {}), quantity: "1", expiry: dt(n), category: "Perecíveis", createdAt: Date.now(), addedBy: "T" });
+const ps = [{ ...mk("f1", "Banana prata", "789", "", 3), category: "FLV" }, { ...mk("f2", "Mamão papaya", "", "", 3), category: "FLV" }, mk("p1", "Produto com interno", "7890000000002", "88", 2)];
+const ctx = await br.newContext({ viewport: { width: 380, height: 800 }, hasTouch: true, isMobile: true });
+await ctx.addInitScript(([ps]) => { if (localStorage.getItem("s")) return; localStorage.setItem("s", "1"); localStorage.setItem("validamais-dica-deslizar", "1"); localStorage.setItem("validamais-dica-scrub", "1"); localStorage.setItem("validamais-operador", JSON.stringify("Renato")); localStorage.setItem("validamais-perfil", "Admin"); localStorage.setItem("validamais-produtos-v1", JSON.stringify(ps)); }, [ps]);
+const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", e => errs.push(e.message));
+await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(4000);
+await pg.waitForSelector("#moreBtn", { timeout: 20000 });
+const cab = await pg.evaluate(() => ({ logo: getComputedStyle(document.querySelector("h1"), "::before").display, tabTop: Math.round(document.querySelector(".tabbar").getBoundingClientRect().top), mais: !!document.getElementById("moreBtn").getBoundingClientRect().width }));
+ok("sem o ícone Valida+ e abas no topo", cab.logo === "none" && cab.tabTop < 30 && cab.mais, JSON.stringify(cab));
+await pg.screenshot({ path: SHOT + "/v700_admin.png" });
+await pg.tap("#moreBtn"); await pg.tap("#mnSaude"); await pg.waitForTimeout(500);
+const lin = () => pg.evaluate(() => [...document.querySelectorAll("#saudeModal .shrow")].map(r => r.innerText.replace(/\s+/g, " ")).filter(x => /Banana prata|Mamão papaya/.test(x)));
+let a = await lin(); ok("lista mostra os dois do FLV sem código", a.length === 2 && /OK/.test(a[0]), JSON.stringify(a));
+await pg.evaluate(() => [...document.querySelectorAll("#saudeModal .shrow")].find(r => /Banana prata/.test(r.innerText)).querySelector("[data-scok]").click()); await pg.waitForTimeout(400);
+a = await lin(); ok("OK tira «Banana prata» da lista", a.length === 1 && /Mamão/.test(a[0]), JSON.stringify(a));
+ok("fica guardado", await pg.evaluate(() => /banana prata/.test(localStorage.getItem("validamais-sem-interno-ok") || "")));
+ok("botão «Mostrar de novo» aparece", await pg.evaluate(() => !!document.querySelector('[data-scok="volta"]')));
+await pg.evaluate(() => document.querySelector('[data-scok="volta"]').click()); await pg.waitForTimeout(400);
+a = await lin(); ok("«Mostrar de novo» devolve o produto", a.length === 2, JSON.stringify(a));
+ok("sem erros de JS", errs.length === 0, errs.join("|"));
+console.log(res.join("\n")); await br.close(); srv.close();

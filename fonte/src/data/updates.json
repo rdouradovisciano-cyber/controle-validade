@@ -1,5 +1,17 @@
 [
  {
+  "t": "2026-12-01T18:45:00-03:00",
+  "itens": [
+   "Topo sem o ícone Valida+: a tela começa direto nas abas (Validades e Pesáveis); o menu ⋮ ficou no canto da linha das abas"
+  ]
+ },
+ {
+  "t": "2026-12-01T13:55:00-03:00",
+  "itens": [
+   "Saúde do app › FLV sem código interno: botão «OK» em cada produto tira ele da lista mesmo sem o código; botão «Mostrar de novo…» no topo desfaz"
+  ]
+ },
+ {
   "t": "2026-12-01T13:30:00-03:00",
   "itens": [
    "FLV: «Código de doação» passou a se chamar «Código interno» em todo o app (é o mesmo código, o mesmo nome do Perecíveis)"

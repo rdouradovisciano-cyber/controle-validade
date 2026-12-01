@@ -2803,3 +2803,14 @@ body #list .pitem > .pi-tags .pi-tag i{font-size:15px}
 #ntFiltro .qtf-ln{gap:5px!important}
 #ntFiltro .qtf-novo{font-size:12px!important}
 .ntfbar{margin:0 0 8px!important}
+
+/* v700: sem o ícone Valida+ no topo — a tela começa direto nas abas; o ⋮ fica sobre o canto da linha das abas;
+   os selos «online» e versão (só Admin) ficam numa linha fina embaixo das abas */
+header{display:contents!important}
+h1::before{display:none!important;content:none!important}
+.top{display:flex!important;flex-direction:column}
+.top .tabbar{order:1;padding:8px 54px 8px 8px!important}
+.top h1{order:2;flex:none!important;display:flex!important;align-items:center;gap:6px;min-height:0;padding:0 12px;margin:0}
+.top h1:has(.onchip:not(.hidden)),.top h1:has(.vertop:not(:empty)){padding:0 12px 8px}
+#moreBtn{position:absolute!important;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:12;height:40px!important;min-width:38px!important}
+body.hs #moreBtn{height:34px!important}
