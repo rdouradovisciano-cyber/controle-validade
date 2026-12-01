@@ -14,11 +14,16 @@ await ctx.addInitScript(([ps]) => { if (localStorage.getItem("s")) return; local
 const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", e => errs.push(e.message));
 await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(4000);
 const abre = id => pg.evaluate(id => { const a = document.querySelector(`#list .pitem[data-id="${id}"]`); if (a && !a.classList.contains("open")) a.querySelector(".pi-main").click(); }, id);
+await pg.waitForSelector("#list .pitem", { timeout: 20000 }); await pg.waitForTimeout(800);
 await pg.screenshot({ path: SHOT + "/v680_lista.png" });
 await abre("p1"); await pg.waitForTimeout(400);
 ok("cartão aberto mostra 5 ícones + Mais (Conferir/Outra escondidos)", await pg.evaluate(() => { const v = [...document.querySelectorAll(".pitem.open .nt-ic .nt-i")].filter(b => b.checkVisibility()); return v.length === 6; }));
 await pg.screenshot({ path: SHOT + "/v680_aberto.png" });
 await pg.tap(".pitem.open [data-ntmore]"); await pg.waitForTimeout(300);
 ok("tocar em Mais mostra Conferir e Outra", await pg.evaluate(() => [...document.querySelectorAll(".pitem.open .nt-ic .nt-i")].filter(b => b.checkVisibility()).length === 8));
+await pg.tap('.pitem.open [data-ntf="Câmara"]'); await pg.waitForTimeout(300);
+ok("tocar num ícone mostra o nome", /Câmara · marcada/.test(await pg.evaluate(() => document.body.innerText)));
+ok("marcada aparece pelo nome embaixo", await pg.evaluate(() => /Câmara/.test((document.querySelector(".pitem.open .nt-lista, .pitem.open .pi-tags") || {}).innerText || "")));
+await pg.screenshot({ path: SHOT + "/v690.png" });
 ok("sem erros de JS", errs.length === 0, errs.join("|"));
 console.log(res.join("\n")); await br.close(); srv.close();

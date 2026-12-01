@@ -339,3 +339,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v687: ícones das etiquetas rápidas um pouco maiores (22px, botão 46px) para facilitar identificação.
 - v688: removida a linha de texto `.nt-nm` (nomes/dica) acima/abaixo da faixa de ícones rápidos no cartão aberto; ficaram só os ícones.
 - v684: revertido o fundo neutro dos cartões (voltou o degradê por urgência; o resto do v680 fica: selo de quantidade, abas, 5 ícones+Mais, Retirar contorno); filtro 24px; `#hojeTop` escondido por CSS (calAbrir/calendário continuam no código, sem acesso).
+- v690: ícones de etiqueta sem texto (span oculto); identificação = toast com o nome ao tocar + lista das marcadas por nome (`.pi-tags`/linha abaixo) + title/aria-label.

@@ -2781,3 +2781,6 @@ html[data-tema=light] .pitem .actions .primary[data-ret]{color:#b42318;border-co
 #ntFiltro .qtf-novo .ic{width:11px;height:11px}
 #ntFiltro .qtf-msg{font-size:11.5px;margin:4px 2px 0}
 .ntfbar{margin:0 0 4px}
+
+/* v690: ícones sem letras — nome aparece ao tocar (aviso) e na linha de baixo quando marcado */
+.nt-i{-webkit-touch-callout:none;user-select:none}
