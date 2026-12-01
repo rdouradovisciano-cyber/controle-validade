@@ -2840,3 +2840,6 @@ html:root body #list .pitem:not(.prret) .pi-lead,html:root body #list .pitem:not
 html:root body #list .pitem:not(.prret) .pi-lead .ico-img,html:root body #list .pitem:not(.prret) .pi-lead .ico-lado.sil .ico-img{width:108px!important;height:104px!important}
 html:root body #list .pitem:not(.prret) .pi-badge{padding:7px 10px!important;font-size:.92em}
 html:root body #list .pitem:not(.prret) .pi-txt{flex-direction:row!important;align-items:center!important}
+
+/* v707: «Mudar layout» some do menu ⋮ */
+#mnVis{display:none!important}
