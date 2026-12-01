@@ -1,0 +1,10 @@
+import fs from "node:fs";
+const list = JSON.parse(fs.readFileSync("tools/lista-int-json.json", "utf8"));
+const linhas = list.map(x => `${x.c}|${x.t}`).join("\\n");
+const p = "src/js/app.js";
+let s = fs.readFileSync(p, "utf8");
+const re = /\/\/ ---------- lista do sistema[\s\S]*?\nconst LISTA_INT = "[^"]*";/;
+if (!re.test(s)) throw new Error("bloco LISTA_INT não encontrado");
+s = s.replace(re, `// ---------- lista do sistema (código do item / descrição, inventário 01/12/2026) ----------\n// formato: código|descrição. ${list.length} itens das folhas 2 a 6.\nconst LISTA_INT = "${linhas}";`);
+fs.writeFileSync(p, s);
+console.log("LISTA_INT atualizada com", list.length, "itens");

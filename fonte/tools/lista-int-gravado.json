@@ -1,0 +1,42 @@
+{
+  "em": "2026-12-01T14:04:26.089Z",
+  "feitos": [
+    {
+      "c": "123804",
+      "produto": "REPOLHO VERDE KG",
+      "id": "1efybeSh9o02KpoC8xxm",
+      "antes": "(de 123904"
+    },
+    {
+      "c": "133387",
+      "produto": "MACA RED IMP KG",
+      "id": "r49KmJT0SKHMblvgAfDW",
+      "antes": "(de 133397"
+    },
+    {
+      "c": "259728",
+      "produto": "BOBINA PICOTADA 34X45 C/500",
+      "id": "EtgRlOYq3gmmn6zvWhnh",
+      "antes": "(de 259729"
+    },
+    {
+      "c": "133101",
+      "produto": "ABOBORA MORANGA KG",
+      "id": "zLbCG0d4IlpjFVTZAisR",
+      "antes": "(de 133191"
+    },
+    {
+      "c": "123194",
+      "produto": "DEKOPON KG",
+      "id": "xLTp8A1qie6R8xeMr3S8",
+      "antes": "(de 123104"
+    },
+    {
+      "c": "164463",
+      "produto": "Pimenta americana 300g",
+      "id": "Hw90DfkN1YxsjmI9bnsx",
+      "antes": ""
+    }
+  ],
+  "erros": []
+}

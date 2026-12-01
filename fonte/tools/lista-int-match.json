@@ -1,0 +1,3408 @@
+{
+ "totalProdutos": 974,
+ "grupos": 822,
+ "entradasLista": 269,
+ "encontradas": 163,
+ "gravar": 0,
+ "atualizar": 0,
+ "jaOk": 157,
+ "faltaram": 106,
+ "codigosRepetidos": [
+  [
+   "134657",
+   [
+    "RUCULA HIDROP SITIO MACO",
+    "COENTRO E CEBOLINHA MACO"
+   ]
+  ]
+ ],
+ "descricoesRepetidas": [
+  [
+   "beterraba kg",
+   [
+    "125572",
+    "125612"
+   ]
+  ],
+  [
+   "maca gala importada kg",
+   [
+    "225608",
+    "228013"
+   ]
+  ]
+ ],
+ "ownerConflict": [],
+ "chosen": [
+  {
+   "c": "133187",
+   "t": "BANANA NANICA KG",
+   "produto": "BANANA NANICA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "c0QU95JriKgfIPFPQmfn"
+   ]
+  },
+  {
+   "c": "129641",
+   "t": "PESSEGO NACIONAL KG",
+   "produto": "PESSEGO NACIONAL KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "AU7tj2gP281o3ZGYJQU6"
+   ]
+  },
+  {
+   "c": "127221",
+   "t": "AMEIXA IMPORTADA KG",
+   "produto": "AMEIXA IMPORTADA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "eu4FL310GBb2Nj7hrwWj"
+   ]
+  },
+  {
+   "c": "129608",
+   "t": "AMEIXA NACIONAL KG",
+   "produto": "AMEIXA NACIONAL KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "HzVROrdDdYPbsZiaq2Pm"
+   ]
+  },
+  {
+   "c": "127216",
+   "t": "PESSEGO NAC 1KG",
+   "produto": "PESSEGO NAC 1KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "nABbVEd23r57Lw5I15oe"
+   ]
+  },
+  {
+   "c": "134276",
+   "t": "ROMA FRESCA KG",
+   "produto": "ROMA FRESCA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "jbbrtVuZmeM03Xv0jTU2"
+   ]
+  },
+  {
+   "c": "133186",
+   "t": "AVOCADO KG",
+   "produto": "AVOCADO KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "riHDY0etfpIZ6n6Idrpd"
+   ]
+  },
+  {
+   "c": "133184",
+   "t": "KIWI KG",
+   "produto": "KIWI KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "e7lf32urj8GaR467RASw"
+   ]
+  },
+  {
+   "c": "129703",
+   "t": "KIWI GOLD KG",
+   "produto": "KIWI GOLD KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "cGYKCzwxo6PWglMu6bxc"
+   ]
+  },
+  {
+   "c": "132849",
+   "t": "PITAYA KG",
+   "produto": "PITAYA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "AiOw4hYiuOFGghLqCOrG"
+   ]
+  },
+  {
+   "c": "130375",
+   "t": "MARACUJA AZEDO KG",
+   "produto": "MARACUJA AZEDO KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "gjiTgOCoAEN3SEi8lnGd"
+   ]
+  },
+  {
+   "c": "133185",
+   "t": "ABACATE KG",
+   "produto": "ABACATE KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "eaYBYtHXHHfEPuZFfkul"
+   ]
+  },
+  {
+   "c": "133181",
+   "t": "MAMAO FORMOSA KG",
+   "produto": "MAMAO FORMOSA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Tr5h2MTk3Jixa6YbUyik"
+   ]
+  },
+  {
+   "c": "133174",
+   "t": "MANGA TOMMY GRAN KG",
+   "produto": "MANGA TOMMY GRAN KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "2lZXVyaody83IL9AKzsl"
+   ]
+  },
+  {
+   "c": "133182",
+   "t": "MAMAO PAPAYA KG",
+   "produto": "MAMAO PAPAYA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "F2YceS0yBFOxvgcgDWuY"
+   ]
+  },
+  {
+   "c": "133225",
+   "t": "MANGA PALMER KG",
+   "produto": "MANGA PALMER KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "RZaNuURt3sfy6f8OVpK9"
+   ]
+  },
+  {
+   "c": "130828",
+   "t": "HASTE PQN PALMITO PUPUNHA IN NATURA",
+   "produto": "HASTE PQN PALMITO PUPUNHA IN NATURA",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "ytdVntfFpDoMh6pdVUFm"
+   ]
+  },
+  {
+   "c": "135571",
+   "t": "CENOURA KG",
+   "produto": "CENOURA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "zdhmhiPr6jfMv0tfkNK2"
+   ]
+  },
+  {
+   "c": "132853",
+   "t": "MELAO AMARELO KG",
+   "produto": "MELAO AMARELO KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "FHK33DcBMcFidKBPzCOp"
+   ]
+  },
+  {
+   "c": "133178",
+   "t": "MELAO PELE DE SAPO KG",
+   "produto": "MELAO PELE DE SAPO KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "wyiJS43TlEtcO68ZwrFP"
+   ]
+  },
+  {
+   "c": "128164",
+   "t": "MELAO MATISSE KG",
+   "produto": "MELAO MATISSE KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "RpXcv1Rwy6aSoFJVGBon"
+   ]
+  },
+  {
+   "c": "133177",
+   "t": "MELAO ORANGE KG",
+   "produto": "MELAO ORANGE KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "2mJbjopdGXXsEAZFAcPU"
+   ]
+  },
+  {
+   "c": "132855",
+   "t": "MELAO DOCE REDINHA KG",
+   "produto": "MELAO DOCE REDINHA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Chdtq4sNvvyjThDhuV8F"
+   ]
+  },
+  {
+   "c": "143056",
+   "t": "CENOURA BABY NAC UNIDADE",
+   "produto": "CENOURA BABY NAC UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Ltj4fhBz6Fdzc2LonH93"
+   ]
+  },
+  {
+   "c": "132856",
+   "t": "MELAO GALIA KG",
+   "produto": "MELAO GALIA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Rpgeyix46gd9CNQecjvK"
+   ]
+  },
+  {
+   "c": "132852",
+   "t": "MELANCIA BABY KG",
+   "produto": "MELANCIA BABY KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "VCF7ZviJmvNf9dI9TY02"
+   ]
+  },
+  {
+   "c": "130978",
+   "t": "MELANCIA UNIDADE",
+   "produto": "MELANCIA UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "gmpz51Q33HnFOQjFQ5QV"
+   ]
+  },
+  {
+   "c": "133935",
+   "t": "TOMATE ITALIANO KG",
+   "produto": "TOMATE ITALIANO KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "3YzdtndSmjkWTqfN1dsL"
+   ]
+  },
+  {
+   "c": "132882",
+   "t": "PCT TOMATE KG",
+   "produto": "PCT TOMATE KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "SHSX1SROHDSv0kqLxnp8"
+   ]
+  },
+  {
+   "c": "133354",
+   "t": "TOMATE GRANEL KG",
+   "produto": "TOMATE GRANEL KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "fC5KMQqOwZjKTcDYaHXJ"
+   ]
+  },
+  {
+   "c": "148326",
+   "t": "ENT ETIQUETA BALANCA UNIDADE",
+   "produto": "ENT ETIQUETA BALANCA UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "mNqjvMLgmns5hOFY0Gxr"
+   ]
+  },
+  {
+   "c": "151244",
+   "t": "MACA FUJI KG",
+   "produto": "MACA FUJI KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "sLHIXmZhA5k4kmIwpC2R"
+   ]
+  },
+  {
+   "c": "151210",
+   "t": "NECTARINA NACIONAL KG",
+   "produto": "NECTARINA NACIONAL KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "lOtjNaUISXvNKOB4Sg1r"
+   ]
+  },
+  {
+   "c": "151213",
+   "t": "PESSEGO IMP KG",
+   "produto": "PESSEGO IMP KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "DHS89MiKWJK2itHUOREs"
+   ]
+  },
+  {
+   "c": "151215",
+   "t": "CEREJA KG",
+   "produto": "CEREJA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "lqvqNdGLXf8ZBI02pxml"
+   ]
+  },
+  {
+   "c": "151238",
+   "t": "MELANCIA AMARELA KG",
+   "produto": "MELANCIA AMARELA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "pjTUJP38fZrnjb6UdQhC"
+   ]
+  },
+  {
+   "c": "125572",
+   "t": "BETERRABA KG",
+   "produto": "BETERRABA KG",
+   "status": "descricao repetida na lista",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "KT6gtkBCayaEEcDyaGmD"
+   ]
+  },
+  {
+   "c": "134000",
+   "t": "ABACAXI PEROLA UNIDADE",
+   "produto": "ABACAXI PEROLA UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "OEyfSL9rOVWKVvtSUrSu"
+   ]
+  },
+  {
+   "c": "133351",
+   "t": "BATATA ESPECIAL KG KG",
+   "produto": "BATATA ESPECIAL KG",
+   "status": "OK (ja tinha)",
+   "como": "compacto",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "HodR5MmR0SS2TGm19rm8"
+   ]
+  },
+  {
+   "c": "130598",
+   "t": "BATATA P FRITAR UNID",
+   "produto": "BATATA P FRITAR UNID",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "8KQZH5yTeYp2mVUprrdI"
+   ]
+  },
+  {
+   "c": "130613",
+   "t": "BATATA P ASSAR UNID",
+   "produto": "BATATA P ASSAR UNID",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "XEI4KCJaGnFZfcJfFxeD"
+   ]
+  },
+  {
+   "c": "132506",
+   "t": "COG SHIITAKE 200 G",
+   "produto": "COG SHIITAKE 200 G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "BXqsaplQVhbj46P9bgIp"
+   ]
+  },
+  {
+   "c": "132512",
+   "t": "CHAMPION PARIS UNID",
+   "produto": "CHAMPION PARIS UNID",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "nrpydX3Lc5XiwFw5tyPE"
+   ]
+  },
+  {
+   "c": "132505",
+   "t": "COG SHIMEJI PRETO 200 G",
+   "produto": "COG SHIMEJI PRETO 200 G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "5HdWEUiIIS3E3Ijt1OUo"
+   ]
+  },
+  {
+   "c": "134662",
+   "t": "HORTELA SITIO HIROMI MACO",
+   "produto": "HORTELA SITIO HIROMI MACO",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "YM1ABmgb5KU6TEB818G1"
+   ]
+  },
+  {
+   "c": "134657",
+   "t": "RUCULA HIDROP SITIO MACO",
+   "produto": "RUCULA HIDROP SITIO MACO",
+   "status": "codigo repetido na lista",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "69XyTs4GhKiSNYFVjVj7"
+   ]
+  },
+  {
+   "c": "132492",
+   "t": "SALSA SITIO HIROMI UNIDADE",
+   "produto": "SALSA SITIO HIROMI UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "dtT0jowuOFRtNzweKMDr"
+   ]
+  },
+  {
+   "c": "123804",
+   "t": "REPOLHO VERDE KG",
+   "produto": "REPOLHO VERDE KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "1efybeSh9o02KpoC8xxm"
+   ]
+  },
+  {
+   "c": "132494",
+   "t": "COENTRO UNIDADE",
+   "produto": "COENTRO UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "KxF9HOa5IqirpQHWqjcp"
+   ]
+  },
+  {
+   "c": "132487",
+   "t": "ALFACE CRESPA UNIDADE",
+   "produto": "ALFACE CRESPA UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "bz2mlgvKqZjeXA3syURd"
+   ]
+  },
+  {
+   "c": "132488",
+   "t": "ALFACE AMERICANA BDJ 300GR",
+   "produto": "ALFACE AMERICANA BDJ 300GR",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "a40KWtUbwCypYzgq1Rzq"
+   ]
+  },
+  {
+   "c": "132502",
+   "t": "MANJERICAO UNIDADE",
+   "produto": "MANJERICAO UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "prJfaZL4GIxZUIv96eUX"
+   ]
+  },
+  {
+   "c": "134638",
+   "t": "AGRIAO HIDROP SITIO MACO",
+   "produto": "AGRIAO HIDROP SITIO MACO",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "jpoGJp3o4TzDdndeOYaq"
+   ]
+  },
+  {
+   "c": "132498",
+   "t": "ESPINAFRE UNIDADE",
+   "produto": "ESPINAFRE UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "VfBQO0boZMzCjLZSgzsI"
+   ]
+  },
+  {
+   "c": "132495",
+   "t": "COUVE MANTEIGA UNIDADE",
+   "produto": "COUVE MANTEIGA UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Jvi4CfxoGPtHa8VBwhtA"
+   ]
+  },
+  {
+   "c": "134652",
+   "t": "BICOLOR HIDROP SITIO UNID",
+   "produto": "BICOLOR HIDROP SITIO UNID",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "8PHulYnGNS4rbQEe60Xh"
+   ]
+  },
+  {
+   "c": "134639",
+   "t": "ALFACE CRESPA HIDROP UNID",
+   "produto": "ALFACE CRESPA HIDROP UNID",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "374JfOfYnB3TrWPOT9uP"
+   ]
+  },
+  {
+   "c": "132497",
+   "t": "ESCAROLA UNIDADE",
+   "produto": "ESCAROLA UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "NMRLTDkWaitPlsjRTnuI"
+   ]
+  },
+  {
+   "c": "132500",
+   "t": "ALHO PORO UNIDADE",
+   "produto": "ALHO PORO UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "tCIRSWLpPY6DWHBXMbhJ"
+   ]
+  },
+  {
+   "c": "123815",
+   "t": "BROCOLIS NINJA BDJ SANTA MONICA",
+   "produto": "BROCOLIS NINJA BDJ SANTA MONICA",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "UjbTEQsM7qYivf7f0gPT"
+   ]
+  },
+  {
+   "c": "134640",
+   "t": "ALFACE CRESPA ROXA S UNID",
+   "produto": "ALFACE CRESPA ROXA S UNID",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "7hFtTPysn4HUSB1yclse"
+   ]
+  },
+  {
+   "c": "134643",
+   "t": "ALFACE MIMOSA HIDROP UNID",
+   "produto": "ALFACE MIMOSA HIDROP UNID",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "TRVCgNr4fISkkdC7IwWt"
+   ]
+  },
+  {
+   "c": "134657",
+   "t": "COENTRO E CEBOLINHA MACO",
+   "produto": "COENTRO E CEBOLINHA MACO",
+   "status": "codigo repetido na lista",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "yixfzXEtcPZZqITYSvSh"
+   ]
+  },
+  {
+   "c": "132486",
+   "t": "ALFACE LISA UNIDADE",
+   "produto": "ALFACE LISA UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "wuyFzhipW7facCV8tELT"
+   ]
+  },
+  {
+   "c": "133172",
+   "t": "PERA PORTUGUESA KG",
+   "produto": "PERA PORTUGUESA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "gl9RPKQBGdgpHW15MMXm"
+   ]
+  },
+  {
+   "c": "133353",
+   "t": "BANANA MACA KG",
+   "produto": "BANANA MACA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "v7WtK55qUI6EXqdvEHPw"
+   ]
+  },
+  {
+   "c": "133387",
+   "t": "MACA RED IMP KG",
+   "produto": "MACA RED IMP KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "r49KmJT0SKHMblvgAfDW"
+   ]
+  },
+  {
+   "c": "133352",
+   "t": "VAGEM MACARRAO KG",
+   "produto": "VAGEM MACARRAO KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "4Qj9uyjRqyeCxllZlBby"
+   ]
+  },
+  {
+   "c": "133173",
+   "t": "MACA GRANSMITH KG",
+   "produto": "MACA GRANSMITH KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "jo3Qcx5rdHDyrObjX6KI"
+   ]
+  },
+  {
+   "c": "133332",
+   "t": "CEBOLA KG KG",
+   "produto": "CEBOLA KG KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "AgKbSNHkO6U5fk0vq8mu"
+   ]
+  },
+  {
+   "c": "132977",
+   "t": "CEBOLA ROXA KG",
+   "produto": "CEBOLA ROXA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "EtdIpZCmD3l0qojNkAEk"
+   ]
+  },
+  {
+   "c": "133189",
+   "t": "BANANA PRATA KG",
+   "produto": "BANANA PRATA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "dVHnOyBlJVQsFrCkOHtC"
+   ]
+  },
+  {
+   "c": "255062",
+   "t": "ALFACE ALL GREEN 180G NEWGREEN",
+   "produto": "ALFACE ALL GREEN 180G NEWGREEN",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "yeGz8OoKa3vem6yIv1Wr"
+   ]
+  },
+  {
+   "c": "255064",
+   "t": "ALFACEPREMIUM 150G NEWGREEN",
+   "produto": "ALFACEPREMIUM 150G NEWGREEN",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "QhJNDnFG0WWAJlzpN2KM"
+   ]
+  },
+  {
+   "c": "255065",
+   "t": "ALFACE AMERICANA 200G NEWGREEN",
+   "produto": "ALFACE AMERICANA 200G NEWGREEN",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "2iLhFcPaRGp5jaoDVGHM"
+   ]
+  },
+  {
+   "c": "255067",
+   "t": "RUCULA 140G NEWGREEN",
+   "produto": "RUCULA 140G NEWGREEN",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "GTWooYtch4VqiiayaRVy"
+   ]
+  },
+  {
+   "c": "259728",
+   "t": "BOBINA PICOTADA 34X45 C/500",
+   "produto": "BOBINA PICOTADA 34X45 C/500",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "EtgRlOYq3gmmn6zvWhnh"
+   ]
+  },
+  {
+   "c": "261428",
+   "t": "COUVE MANTEIGA ORG UN MM",
+   "produto": "COUVE MANTEIGA ORG UN MM",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "50wtWLu8DJnksUXHBpIq"
+   ]
+  },
+  {
+   "c": "261432",
+   "t": "MACA ORG 400G MM",
+   "produto": "MACA ORG 400G MM",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "lE8aMPgT5TME6ThFQQaG"
+   ]
+  },
+  {
+   "c": "261396",
+   "t": "ALFACE CRESPA VERDE ORG 180G MM",
+   "produto": "ALFACE CRESPA VERDE ORG 180G MM",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "C99pTzCkNAr77eUahV2K"
+   ]
+  },
+  {
+   "c": "261398",
+   "t": "BATATA DOCE ROSADA ORG 600G MM",
+   "produto": "BATATA DOCE ROSADA ORG 600G MM",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "kvOTAJrHcAengAA8rTVF"
+   ]
+  },
+  {
+   "c": "261399",
+   "t": "BATATA ORG 600G MM",
+   "produto": "BATATA ORG 600G MM",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "8L1z2OrX09dzzLKda8mf"
+   ]
+  },
+  {
+   "c": "261425",
+   "t": "BROCOLIS NINJA ORG UN MM",
+   "produto": "BROCOLIS NINJA ORG UN MM",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "ey66x9fmpdLeUaA5eblS"
+   ]
+  },
+  {
+   "c": "261427",
+   "t": "CENOURA ORG 600G MM",
+   "produto": "CENOURA ORG 600G MM",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "kpUu4cWX5kTlItCotQM5"
+   ]
+  },
+  {
+   "c": "261436",
+   "t": "REPOLHO VERDE ORG 500G MM",
+   "produto": "REPOLHO VERDE ORG 500G MM",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "qMiiV0crpfQg8OfGb3aw"
+   ]
+  },
+  {
+   "c": "261395",
+   "t": "ALFACE AMERICANA ORG 250G MM",
+   "produto": "ALFACE AMERICANA ORG 250G MM",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "NXrlQCunvB79ZHaGvUYE"
+   ]
+  },
+  {
+   "c": "262094",
+   "t": "ESPINAFRE HIGI POTE 140G",
+   "produto": "ESPINAFRE HIGI POTE 140G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "LiBwsSvBBYdGE2gau5pc"
+   ]
+  },
+  {
+   "c": "262096",
+   "t": "RUCULA HIGI POTE 140G",
+   "produto": "RUCULA HIGI POTE 140G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "d0Qr1dvl6qsRkMI9owFG"
+   ]
+  },
+  {
+   "c": "262098",
+   "t": "MIX TROPICAL HIGI POTE 160G",
+   "produto": "MIX TROPICAL HIGI POTE 160G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Nhiz0LGXIOcxqcWluTQk"
+   ]
+  },
+  {
+   "c": "262100",
+   "t": "ABOBORA CRUA HIGI BAG VACUO 400G",
+   "produto": "ABOBORA CRUA HIGI BAG VACUO 400G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Rnd3W2yzfBhIqSFVdrUC"
+   ]
+  },
+  {
+   "c": "262102",
+   "t": "ALFACE MIMOSA VERDE BABY POTE",
+   "produto": "ALFACE MIMOSA VERDE BABY POTE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "36LeY1Vh5vNBpLOWKOmo"
+   ]
+  },
+  {
+   "c": "262091",
+   "t": "ALFACE AMERICANA C/CEN HIGI 150G",
+   "produto": "ALFACE AMERICANA C/CEN HIGI 150G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "8uqc9fyNhTaHeRuRRO6c"
+   ]
+  },
+  {
+   "c": "262092",
+   "t": "ALFACE CRESPA VERDE HIGI POTE 140G",
+   "produto": "ALFACE CRESPA VERDE HIGI POTE 140G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "4plksG7ExKnsvi3c4cUO"
+   ]
+  },
+  {
+   "c": "262104",
+   "t": "ALFACE FRISEE VERDE BABY POTE",
+   "produto": "ALFACE FRISEE VERDE BABY POTE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "bsbn50vOz1hOAMq1a6R7"
+   ]
+  },
+  {
+   "c": "262111",
+   "t": "MIX LISA HIGI POTE 140G",
+   "produto": "MIX LISA HIGI POTE 140G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "axcDBudHKKzEwKedUTGb"
+   ]
+  },
+  {
+   "c": "262090",
+   "t": "AGRIAO HIGI POTE 140G",
+   "produto": "AGRIAO HIGI POTE 140G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "yOtChGY4P5QOz9g1j2Q9"
+   ]
+  },
+  {
+   "c": "262093",
+   "t": "COUVE MANTEIGA HIGI POTE 180G",
+   "produto": "COUVE MANTEIGA HIGI POTE 180G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "cxjRr9XjddJg8Svwv0WL"
+   ]
+  },
+  {
+   "c": "262084",
+   "t": "MIX FOLHAS HIGI POTE 140G",
+   "produto": "MIX FOLHAS HIGI POTE 140G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "7sV18vh9Hs1fiIXa0diV"
+   ]
+  },
+  {
+   "c": "262099",
+   "t": "KIT YAKISSSOBA HIGI BAG 350G",
+   "produto": "KIT YAKISSSOBA HIGI BAG 350G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "RpkVypyhpBHrkaYQ7bc7"
+   ]
+  },
+  {
+   "c": "262103",
+   "t": "ALFACE LISA VERDE BABY POTE",
+   "produto": "ALFACE LISA VERDE BABY POTE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "yPCVfHk8xoHjLfWSgb6s"
+   ]
+  },
+  {
+   "c": "133101",
+   "t": "ABOBORA MORANGA KG",
+   "produto": "ABOBORA MORANGA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "zLbCG0d4IlpjFVTZAisR"
+   ]
+  },
+  {
+   "c": "133355",
+   "t": "ABOBORA JAPONESA KG",
+   "produto": "ABOBORA JAPONESA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "u5ZvKXoGqmWgDFkBfh4D"
+   ]
+  },
+  {
+   "c": "128154",
+   "t": "OVO CAIPIRA BDJ 20 UN G LIVRE OLG",
+   "produto": "OVO CAIPIRA BDJ 20 UN G LIVRE OLG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "LAfR3N4GPz8cK6Cnx4WW"
+   ]
+  },
+  {
+   "c": "128015",
+   "t": "OVO CODORNA 30 UN",
+   "produto": "OVO CODORNA 30 UN",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "4J4FLYmdWXOeFMFxMAdW"
+   ]
+  },
+  {
+   "c": "133207",
+   "t": "UVA NIAGARA KG",
+   "produto": "UVA NIAGARA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Yu4phyVjSHrh7Qx7soVe"
+   ]
+  },
+  {
+   "c": "128512",
+   "t": "UVA VERM S/ SEMENTE UNIDADE",
+   "produto": "UVA VERM S/ SEMENTE UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "zyygmy7Pr81XOUoovGCs"
+   ]
+  },
+  {
+   "c": "128514",
+   "t": "UVA BRC S/ SEMENTE UNIDADE",
+   "produto": "UVA BRC S/ SEMENTE UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Ej0Unwa1h0Be0mUehv0k"
+   ]
+  },
+  {
+   "c": "128341",
+   "t": "MIRTILO UNIDADE",
+   "produto": "MIRTILO UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "LeAUpJchHjJEOg5SKuPs"
+   ]
+  },
+  {
+   "c": "128342",
+   "t": "FRAMBOESA BDJ",
+   "produto": "FRAMBOESA BDJ",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "5C6lixZBnYrQ3WNj3hFY"
+   ]
+  },
+  {
+   "c": "128256",
+   "t": "CEBOLINHA FATIADA 60G",
+   "produto": "CEBOLINHA FATIADA 60G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "z99aDwoMnOgOegfTbotX"
+   ]
+  },
+  {
+   "c": "128262",
+   "t": "ALF AMERIC BOLA 250G",
+   "produto": "ALF AMERIC BOLA 250G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "EkfnCnxZG3E8dQcXpym4"
+   ]
+  },
+  {
+   "c": "128258",
+   "t": "SALSA PICADA 60G",
+   "produto": "SALSA PICADA 60G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "ghf0uH3POLtMWSHw1tAk"
+   ]
+  },
+  {
+   "c": "128340",
+   "t": "UCHUVAS PHISALLIS UNIDADE",
+   "produto": "UCHUVAS PHISALLIS UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "yzyq4Gp7kWv6XMSlNtj7"
+   ]
+  },
+  {
+   "c": "128343",
+   "t": "AMORA UNIDADE",
+   "produto": "AMORA UNIDADE",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "IkaNetkyGuUGm7PfT99U"
+   ]
+  },
+  {
+   "c": "128246",
+   "t": "ALF AMERIC HIGIE 250G",
+   "produto": "ALF AMERIC HIGIE 250G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "FP7dBZjP0ebPrcma758t"
+   ]
+  },
+  {
+   "c": "123464",
+   "t": "LARANJA POWELL IMPORTADA GNEL",
+   "produto": "LARANJA POWELL IMPORTADA GNEL",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "uFr4uetgCdogQxTPcH39"
+   ]
+  },
+  {
+   "c": "123202",
+   "t": "LARANJA PERA 3KG",
+   "produto": "LARANJA PERA 3KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "GXr1ybueaOeROuPLHPCl"
+   ]
+  },
+  {
+   "c": "123194",
+   "t": "DEKOPON KG",
+   "produto": "DEKOPON KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "xLTp8A1qie6R8xeMr3S8"
+   ]
+  },
+  {
+   "c": "123170",
+   "t": "MIX DE BERRIES 200G",
+   "produto": "MIX DE BERRIES 200G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "TkTFAFa5ijKTd4vX9qHp"
+   ]
+  },
+  {
+   "c": "123474",
+   "t": "MEXERICA MURKOT KG",
+   "produto": "MEXERICA MURKOT KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "A8egA1YbK9r7HAijvz57"
+   ]
+  },
+  {
+   "c": "123113",
+   "t": "COUVE FLOR E BROCOLI 200G",
+   "produto": "COUVE FLOR E BROCOLI 200G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "bIqSSe5wg58BI2jmpfRc"
+   ]
+  },
+  {
+   "c": "123475",
+   "t": "LIMAO TAITI KG",
+   "produto": "LIMAO TAITI KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "gnSbNq1cdVLk8NwBPmPi"
+   ]
+  },
+  {
+   "c": "123465",
+   "t": "LIMAO SICILIANO KG",
+   "produto": "LIMAO SICILIANO KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "hnaoUr2jqwfrhWFuEriy"
+   ]
+  },
+  {
+   "c": "123476",
+   "t": "LARANJA PERA KG",
+   "produto": "LARANJA PERA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "2Kpr7WXx5XAvPXv6NXuE"
+   ]
+  },
+  {
+   "c": "123125",
+   "t": "MEXERICA PONKAN KG",
+   "produto": "MEXERICA PONKAN KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "rpwYeJzT5mZpk8kVIqAL"
+   ]
+  },
+  {
+   "c": "125616",
+   "t": "BATATA DOCE ROXA KG",
+   "produto": "BATATA DOCE ROXA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "b311AD1vne5WpsEQ0OTq"
+   ]
+  },
+  {
+   "c": "125265",
+   "t": "PEPINO COMUM KG",
+   "produto": "PEPINO COMUM KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "jFxYcJ2tuvVbGkZ2Sz7x"
+   ]
+  },
+  {
+   "c": "125565",
+   "t": "PIMENTAO VERMELHO KG",
+   "produto": "PIMENTAO VERMELHO KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "n45Z0uZjE7B3YpWNVeGP"
+   ]
+  },
+  {
+   "c": "125573",
+   "t": "BERINJELA KG",
+   "produto": "BERINJELA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "v73q5mJsAynxt2zawYHj"
+   ]
+  },
+  {
+   "c": "125612",
+   "t": "BETERRABA KG",
+   "produto": "BETERRABA KG",
+   "status": "descricao repetida na lista",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "KT6gtkBCayaEEcDyaGmD"
+   ]
+  },
+  {
+   "c": "125245",
+   "t": "MANDIOQUINHA BDJ",
+   "produto": "MANDIOQUINHA BDJ",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "oP997O4G5VeWd98NdXaw"
+   ]
+  },
+  {
+   "c": "125275",
+   "t": "CHUCHU KG",
+   "produto": "CHUCHU KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "0vivFtppDw2cNz355SJP"
+   ]
+  },
+  {
+   "c": "125609",
+   "t": "PIMENTAO AMARELO KG",
+   "produto": "PIMENTAO AMARELO KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "2IWCTNVD4TLEQuQuA2yP"
+   ]
+  },
+  {
+   "c": "125626",
+   "t": "ABOBRINHA BRASILEIRA KG",
+   "produto": "ABOBRINHA BRASILEIRA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "MEiiKVF6SRI6xXq2nTkq"
+   ]
+  },
+  {
+   "c": "125621",
+   "t": "PEPINO JAPONES KG",
+   "produto": "PEPINO JAPONES KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "KBeywMW59xhasr7sWAFJ"
+   ]
+  },
+  {
+   "c": "125449",
+   "t": "PIMENTAO MISTO KG",
+   "produto": "PIMENTAO MISTO KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "ryb3zNee3va5bpSHlWDZ"
+   ]
+  },
+  {
+   "c": "125274",
+   "t": "PCT BAT DOCE RX KG",
+   "produto": "PCT BAT DOCE RX KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "eB0QZUudaTfXoYUVvPtd"
+   ]
+  },
+  {
+   "c": "125276",
+   "t": "PCT PIMEN VERDE KG",
+   "produto": "PCT PIMEN VERDE KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "iA46a4TVZlPyv6s2vkFt"
+   ]
+  },
+  {
+   "c": "125608",
+   "t": "PIMENTAO VERDE KG",
+   "produto": "PIMENTAO VERDE KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "JGGBdF0gOzllHTtQurUq"
+   ]
+  },
+  {
+   "c": "156435",
+   "t": "CARAMBOLA BDJ 500G",
+   "produto": "CARAMBOLA BDJ 500G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "vpWTj9W4Xa8DTQrtP5AJ"
+   ]
+  },
+  {
+   "c": "164460",
+   "t": "GENGIBRE 200G",
+   "produto": "GENGIBRE 200G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "NxRQ2SA2g193WD7gG9Ld"
+   ]
+  },
+  {
+   "c": "164461",
+   "t": "INHAME 500G",
+   "produto": "INHAME 500G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "PaD0ahgAhJrLbqVe1T7i"
+   ]
+  },
+  {
+   "c": "164463",
+   "t": "PIMENTA AMERICANA 300G",
+   "produto": "Pimenta americana 300g",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Hw90DfkN1YxsjmI9bnsx"
+   ]
+  },
+  {
+   "c": "164465",
+   "t": "PIMENTA CAMBUCI 250G",
+   "produto": "PIMENTA CAMBUCI 250G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "edRn2DM4MbSKm1cEbhhv"
+   ]
+  },
+  {
+   "c": "164466",
+   "t": "PIMENTA DE CHEIRO120G NAC",
+   "produto": "PIMENTA DE CHEIRO120G NAC",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "oZPUn2WSfsAlBH65Blar"
+   ]
+  },
+  {
+   "c": "164467",
+   "t": "PIMENTA VERMELHA 120G",
+   "produto": "PIMENTA VERMELHA 120G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "YrX532HyfRdBqn3fuhkE"
+   ]
+  },
+  {
+   "c": "164468",
+   "t": "QUIABO 300G",
+   "produto": "QUIABO 300G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "s8y5XImJzR9G9yYNNWGn"
+   ]
+  },
+  {
+   "c": "164469",
+   "t": "VAGEM MACARRAO 350G",
+   "produto": "VAGEM MACARRAO 350G",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "T2thB7seM3Mxx4ssdXaN"
+   ]
+  },
+  {
+   "c": "225608",
+   "t": "MACA GALA IMPORTADA KG",
+   "produto": "MACA GALA IMPORTADA KG",
+   "status": "descricao repetida na lista",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Jii8FE9G5t9BQk5yV5hT"
+   ]
+  },
+  {
+   "c": "228013",
+   "t": "MACA GALA IMPORTADA KG",
+   "produto": "MACA GALA IMPORTADA KG",
+   "status": "descricao repetida na lista",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Jii8FE9G5t9BQk5yV5hT"
+   ]
+  },
+  {
+   "c": "228230",
+   "t": "ALHO GRANEL KG PREMIUM",
+   "produto": "ALHO GRANEL KG PREMIUM",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "snX0GYLLJTjv15EOcBRU"
+   ]
+  },
+  {
+   "c": "228575",
+   "t": "OVO BRANCO JUMBO C 10 UNID",
+   "produto": "OVO BRANCO JUMBO C 10 UNID",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "8wvC3QRSm5EhFz3sKmf9"
+   ]
+  },
+  {
+   "c": "232861",
+   "t": "OVO BCO GDE 5 DUZ MEMBERS MARK",
+   "produto": "OVO BCO GDE 5 DUZ MEMBERS MARK",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "WienKB3pZPOtvSt76OGy"
+   ]
+  },
+  {
+   "c": "235223",
+   "t": "PERA ASIATICA KG",
+   "produto": "PERA ASIATICA KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "0iS4qt22bZbiBmbxZYMo"
+   ]
+  },
+  {
+   "c": "235226",
+   "t": "MACA PINK LADY KG",
+   "produto": "MACA PINK LADY KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "wn4lyBxvmVh45nhgA7CX"
+   ]
+  },
+  {
+   "c": "242402",
+   "t": "CEBOLINHA PARA CONSERVA TM 1KG",
+   "produto": "CEBOLINHA PARA CONSERVA TM 1KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "pYGWGRw5VzW5FzoRB3ZL"
+   ]
+  },
+  {
+   "c": "242424",
+   "t": "TOMATE FONTE VERDE KG",
+   "produto": "TOMATE FONTE VERDE KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "n3LmkdaGpBWU2rv1AflW"
+   ]
+  },
+  {
+   "c": "246370",
+   "t": "LARANJA LIMA LUCATO 1,5KG",
+   "produto": "LARANJA LIMA LUCATO 1,5KG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "uoUL8jIfotqpMC7wjUtH"
+   ]
+  },
+  {
+   "c": "249950",
+   "t": "MACA 1KG MEMBERS MARK",
+   "produto": "MACA 1KG MEMBERS MARK",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "pnYU0ofOqm2xN7QnjiKK"
+   ]
+  },
+  {
+   "c": "252630",
+   "t": "OVOS BCO MEMBERS 5 DZ OLG",
+   "produto": "OVOS BCO MEMBERS 5 DZ OLG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "SYJIKF5wRY2mHBDk4i8O"
+   ]
+  },
+  {
+   "c": "252629",
+   "t": "OVOS VERM MEMBERS 5 DZ OLG",
+   "produto": "OVOS VERM MEMBERS 5 DZ OLG",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "y3NbDjkQeRUlcWSBRyIt"
+   ]
+  },
+  {
+   "c": "253448",
+   "t": "OVO BCO GDE C 20 MEMBERS MARK",
+   "produto": "OVO BCO GDE C 20 MEMBERS MARK",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "Ahw5yKBiWh8iHxFjQfMY"
+   ]
+  },
+  {
+   "c": "253449",
+   "t": "OVO VERM GDE C 20 MEMBERS MARK",
+   "produto": "OVO VERM GDE C 20 MEMBERS MARK",
+   "status": "OK (ja tinha)",
+   "como": "exato",
+   "qtd": 1,
+   "cats": "FLV",
+   "ids": [
+    "eS0nxMWF4rTHyV3976Gp"
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "c": "128148",
+   "t": "CAJU 350G BANDEJA",
+   "perto": []
+  },
+  {
+   "c": "133582",
+   "t": "COCO VERDE UNIDA UNIDADE",
+   "perto": [
+    {
+     "nome": "Coco Verde un",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "133190",
+   "t": "COCO SECO KG",
+   "perto": [
+    {
+     "nome": "COCO SECO",
+     "score": 0.8
+    }
+   ]
+  },
+  {
+   "c": "130829",
+   "t": "HASTE DE PALMITO PUPUNHA IN NATURA",
+   "perto": [
+    {
+     "nome": "HASTE PQN PALMITO PUPUNHA IN NATURA",
+     "score": 0.8333333333333334
+    }
+   ]
+  },
+  {
+   "c": "130825",
+   "t": "SPAGUETTI DE PALMITO PUPUNHA IN NATURA",
+   "perto": [
+    {
+     "nome": "HASTE PQN PALMITO PUPUNHA IN NATURA",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "130826",
+   "t": "TOLETE DE PALMITO PUPUNHA IN NATURA",
+   "perto": [
+    {
+     "nome": "HASTE PQN PALMITO PUPUNHA IN NATURA",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "132323",
+   "t": "MANDIOCA 800G",
+   "perto": [
+    {
+     "nome": "MANDIOCA DESCASCADA",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "132348",
+   "t": "RUCULA HIGIENIZADA UND",
+   "perto": []
+  },
+  {
+   "c": "147612",
+   "t": "MILHO VERDE 900G",
+   "perto": [
+    {
+     "nome": "Milho 900g benassi",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "Milho",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "151266",
+   "t": "ALHO KG",
+   "perto": [
+    {
+     "nome": "SALSICHA COM ALHO KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "ALHO GRANEL KG PREMIUM",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "CHUCHU KG",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "151248",
+   "t": "PERA WILLIAMS KG",
+   "perto": [
+    {
+     "nome": "PERA ASIATICA KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "PERA WILLIANS KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "LARANJA PERA KG",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "153581",
+   "t": "MORANGO BDJ 1.0KG",
+   "perto": [
+    {
+     "nome": "Danone morango 1,25kg",
+     "score": 0.5
+    },
+    {
+     "nome": "Batavo morango 1,15kg",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "156437",
+   "t": "MANDIOQUINHA BENASSI BD 500G",
+   "perto": [
+    {
+     "nome": "Mandioquinha benassi",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "Inhame Benassi 500g",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "CENOURA BENASSI 500G",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "156436",
+   "t": "KIWI BD 600G",
+   "perto": [
+    {
+     "nome": "Kiwi 600g",
+     "score": 0.8
+    },
+    {
+     "nome": "KIWI SUNGOLD ZESPRI BD 440G",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "132518",
+   "t": "COGUMELO SHIMEJI BRANCO 200G",
+   "perto": []
+  },
+  {
+   "c": "132513",
+   "t": "COGUMELO SHITAKE FATIADO 200G",
+   "perto": [
+    {
+     "nome": "SHITAKE FATIADO",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "132517",
+   "t": "COGUMELO PORTO BELO 200G",
+   "perto": []
+  },
+  {
+   "c": "134962",
+   "t": "SALSA E CEBOLINHA PI 70G",
+   "perto": []
+  },
+  {
+   "c": "132496",
+   "t": "COUVE FLOR BAND. UNIDADE",
+   "perto": [
+    {
+     "nome": "Couve flor",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "COUVE MANTEIGA UNIDADE",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "134641",
+   "t": "ALFACE LISA HIDROP S UNID",
+   "perto": [
+    {
+     "nome": "ALFACE CRESPA HIDROP UNID",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "ALFACE MIMOSA HIDROP UNID",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "ALFACE CRESPA ROXA S UNID",
+     "score": 0.6
+    }
+   ]
+  },
+  {
+   "c": "134642",
+   "t": "ALFACE LISA HIG 170G 170G",
+   "perto": [
+    {
+     "nome": "ALFACE LISA HIDRO",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "ALFACE LISA UNIDADE",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "ALFACE LISA UNIDADE (Etiqueta)",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "132501",
+   "t": "ALECRIM UNIDADE",
+   "perto": [
+    {
+     "nome": "AMORA UNIDADE",
+     "score": 0.5
+    },
+    {
+     "nome": "COENTRO UNIDADE",
+     "score": 0.5
+    },
+    {
+     "nome": "MIRTILO UNIDADE",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "134963",
+   "t": "SALSA PIC HIG 70G SI 70G",
+   "perto": []
+  },
+  {
+   "c": "134668",
+   "t": "RABANETE BDJ 400G SI 400G",
+   "perto": []
+  },
+  {
+   "c": "134667",
+   "t": "TRIO 1 RUC AGR CRE UNID",
+   "perto": []
+  },
+  {
+   "c": "134646",
+   "t": "ALFACE ROXA HIDROP S UNID",
+   "perto": [
+    {
+     "nome": "ALFACE CRESPA ROXA S UNID",
+     "score": 0.8
+    },
+    {
+     "nome": "ALFACE CRESPA HIDROP UNID",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "ALFACE MIMOSA HIDROP UNID",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "132503",
+   "t": "BROCOLIS NINJA BAND. UNIDADE",
+   "perto": []
+  },
+  {
+   "c": "132857",
+   "t": "PERA PACKANS KG",
+   "perto": [
+    {
+     "nome": "PERA ASIATICA KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "PERA WILLIANS KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "LARANJA PERA KG",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "133852",
+   "t": "PERA D ANJOU KG",
+   "perto": [
+    {
+     "nome": "PERA ASIATICA KG",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "PERA WILLIANS KG",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "LARANJA PERA KG",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "129548",
+   "t": "MORANGO MORANGO BDJ 250 GR",
+   "perto": []
+  },
+  {
+   "c": "127895",
+   "t": "MACA FUJI IMPORTADA",
+   "perto": [
+    {
+     "nome": "MACA FUJI KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "MACA GALA IMPORTADA KG",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "MACA FUJI IMP UNIDADE",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "138132",
+   "t": "MACA FUJI DISNEY PCT 1.0KG",
+   "perto": [
+    {
+     "nome": "MACA PINK LADY 1.0KG",
+     "score": 0.5454545454545454
+    }
+   ]
+  },
+  {
+   "c": "142269",
+   "t": "MACA TURMA DA MONICA 1KG",
+   "perto": [
+    {
+     "nome": "Maçã Mônica",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "136020",
+   "t": "CEBOLA ROXA 1KG FUGITA",
+   "perto": [
+    {
+     "nome": "Cebola roxa fugita 1kg",
+     "score": 1
+    },
+    {
+     "nome": "Cebola roxa benassi 1kg",
+     "score": 0.75
+    },
+    {
+     "nome": "CEBOLA CONSERVA 1KG FUGITA",
+     "score": 0.75
+    }
+   ]
+  },
+  {
+   "c": "132850",
+   "t": "BANANA TERRA KG",
+   "perto": [
+    {
+     "nome": "BANANA TERRA",
+     "score": 0.8
+    },
+    {
+     "nome": "BANANA NANICA KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "BANANA PRATA KG",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "253454",
+   "t": "UVA BRANCA IMP KG",
+   "perto": [
+    {
+     "nome": "PESSEGO IMP KG",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "SALSICHA BRANCA KG",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "NECTARINA IMP KG",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "255045",
+   "t": "PERA FORELLE 1KG IMP",
+   "perto": [
+    {
+     "nome": "Pera forelle 1kg",
+     "score": 0.8571428571428571
+    },
+    {
+     "nome": "Pera forelle 1kg (Etiqueta)",
+     "score": 0.75
+    },
+    {
+     "nome": "PERA ERCOLINI 1KG",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "255063",
+   "t": "ALFACE SELECAO 180G NEWGREEN",
+   "perto": [
+    {
+     "nome": "ALFACE ALL GREEN 180G NEWGREEN",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "ALFACE AMERICANA 200G NEWGREEN",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "255066",
+   "t": "ALFACE DA ESTACAO 180G NEWGREEN",
+   "perto": [
+    {
+     "nome": "ALFACE ALL GREEN 180G NEWGREEN",
+     "score": 0.6
+    },
+    {
+     "nome": "DA ESTAÇÃO GREEN",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "255103",
+   "t": "CEBOLA ROXA BENASSI SP 1 KG",
+   "perto": [
+    {
+     "nome": "CEBOLA ROXA KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "Cebola roxa benassi 1kg",
+     "score": 0.6
+    },
+    {
+     "nome": "CEBOLA KG KG",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "256273",
+   "t": "COCO AUTENTICOCO IN NATURA 450G",
+   "perto": []
+  },
+  {
+   "c": "259859",
+   "t": "OVO BRANCO GRD 20 UND BULNEZ",
+   "perto": []
+  },
+  {
+   "c": "261435",
+   "t": "PIMENTAO VERMELHO ORG 400G MM",
+   "perto": [
+    {
+     "nome": "Pimentão vermelho org",
+     "score": 0.75
+    },
+    {
+     "nome": "MACA ORG 400G MM",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "PIMENTÃO VERDE ORG",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "261433",
+   "t": "PEPINO JAPONES ORG 400G MM",
+   "perto": [
+    {
+     "nome": "Pepino org 400g",
+     "score": 0.75
+    },
+    {
+     "nome": "MACA ORG 400G MM",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "PEPINO JAPONES KG",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "261446",
+   "t": "TOMATE SALADA ORG 500G MM",
+   "perto": [
+    {
+     "nome": "TOMATE ITALIANO ORG 500G MM",
+     "score": 0.8
+    },
+    {
+     "nome": "TOMATE ORG 500G",
+     "score": 0.75
+    },
+    {
+     "nome": "REPOLHO VERDE ORG 500G MM",
+     "score": 0.6
+    }
+   ]
+  },
+  {
+   "c": "261429",
+   "t": "LIMAO TAHITI ORG 500G MM",
+   "perto": [
+    {
+     "nome": "Limão orga 500g mm",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "TOMATE ITALIANO ORG 500G MM",
+     "score": 0.6
+    },
+    {
+     "nome": "REPOLHO VERDE ORG 500G MM",
+     "score": 0.6
+    }
+   ]
+  },
+  {
+   "c": "261397",
+   "t": "BANANA PRATA ORG 600G MM",
+   "perto": [
+    {
+     "nome": "Banana prata ORG MM",
+     "score": 0.8888888888888888
+    },
+    {
+     "nome": "BATATA ORG 600G MM",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "CEBOLA ORG 600G MM",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "261423",
+   "t": "ABOBORA JAPONESA ORG 600G MM",
+   "perto": [
+    {
+     "nome": "BATATA ORG 600G MM",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "CEBOLA ORG 600G MM",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "CENOURA ORG 600G MM",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "261424",
+   "t": "BERINJELA ORG 600G MM",
+   "perto": [
+    {
+     "nome": "BATATA ORG 600G MM",
+     "score": 0.75
+    },
+    {
+     "nome": "CEBOLA ORG 600G MM",
+     "score": 0.75
+    },
+    {
+     "nome": "CENOURA ORG 600G MM",
+     "score": 0.75
+    }
+   ]
+  },
+  {
+   "c": "261434",
+   "t": "PIMENTAO VERDE ORG 400G MM",
+   "perto": [
+    {
+     "nome": "PIMENTÃO VERDE ORG",
+     "score": 0.75
+    },
+    {
+     "nome": "MACA ORG 400G MM",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "REPOLHO VERDE ORG 500G MM",
+     "score": 0.6
+    }
+   ]
+  },
+  {
+   "c": "262101",
+   "t": "MANDIOCA CRUA HIGI BAG VACUO 500G",
+   "perto": [
+    {
+     "nome": "ABOBORA CRUA HIGI BAG VACUO 400G",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "263362",
+   "t": "TOMATE RAMA KANO 450G",
+   "perto": [
+    {
+     "nome": "Tomate rama 450g",
+     "score": 0.8571428571428571
+    },
+    {
+     "nome": "Tomate grape 450g Members",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "263355",
+   "t": "MINI TOMATE KANO 180G",
+   "perto": [
+    {
+     "nome": "Tomate cano 180g",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "Tomate especial 180g",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "TOMATE GRAPE 180G ORG",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "133845",
+   "t": "ABOBORA PESCOCO KG",
+   "perto": [
+    {
+     "nome": "ABOBORA HALLOWEEN KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "ABOBORA PAULISTA KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "ABOBORA JAPONESA KG",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "128011",
+   "t": "OVO BCO GDE 1 DU MEMBERS MARK",
+   "perto": [
+    {
+     "nome": "OVO BCO GDE C 20 MEMBERS MARK",
+     "score": 0.7142857142857143
+    },
+    {
+     "nome": "OVO BCO GDE 5 DUZ MEMBERS MARK",
+     "score": 0.7142857142857143
+    },
+    {
+     "nome": "OVO VERM GDE C 20 MEMBERS MARK",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "128132",
+   "t": "OVO GRANDE VERM 18UN KORIN OLG",
+   "perto": []
+  },
+  {
+   "c": "127852",
+   "t": "UVA NIAGARA 500G BDJ 500G",
+   "perto": [
+    {
+     "nome": "Uva Niágara 0,500g",
+     "score": 0.75
+    },
+    {
+     "nome": "UVA THOMPSON 500G BDJ 500G",
+     "score": 0.75
+    },
+    {
+     "nome": "Uva preta 500g",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "127859",
+   "t": "CARAMBOLA 500G BDJ 500G",
+   "perto": [
+    {
+     "nome": "CARAMBOLA BDJ 500G",
+     "score": 1
+    },
+    {
+     "nome": "UVA THOMPSON 500G BDJ 500G",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "128273",
+   "t": "SALADA CAMPESTRE 200G",
+   "perto": [
+    {
+     "nome": "SALADA CAMPESTRE FRESCA",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "128252",
+   "t": "COUVE MANTEIGA 200G",
+   "perto": [
+    {
+     "nome": "COUVE MANTEIGA UNIDADE",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "COUVE MANTEIGA SALADA",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "COUVE MANTEIGA ORG UN MM",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "128270",
+   "t": "SEL DE VEGETAIS 300G",
+   "perto": []
+  },
+  {
+   "c": "128253",
+   "t": "CENOURA RALADA 250G",
+   "perto": []
+  },
+  {
+   "c": "128255",
+   "t": "REPOLHO FATIADO 250G",
+   "perto": []
+  },
+  {
+   "c": "128260",
+   "t": "ABOBORA JAPONESA 400G",
+   "perto": [
+    {
+     "nome": "ABOBORA JAPONESA KG",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "128249",
+   "t": "SALADA TROPICAL 200G",
+   "perto": [
+    {
+     "nome": "TROPICAL",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "128251",
+   "t": "MIX FOLHAS 200G",
+   "perto": [
+    {
+     "nome": "MIX DE BERRIES 200G",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "MIX FOLHAS HIGI POTE 140G",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "128247",
+   "t": "RUCULA FATIADA 150G",
+   "perto": []
+  },
+  {
+   "c": "128254",
+   "t": "PRIMAVERA MIX 250G",
+   "perto": [
+    {
+     "nome": "MIX PRIMAVERA FRESCA",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "128272",
+   "t": "KIT SOPAO 300G",
+   "perto": []
+  },
+  {
+   "c": "128257",
+   "t": "CHEIRO VERDE 60G",
+   "perto": [
+    {
+     "nome": "CHEIRO VERDE LA VITTA",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "128248",
+   "t": "SALADA RIVIERA 250G",
+   "perto": [
+    {
+     "nome": "RIVIERA",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "128250",
+   "t": "SALADA VERAO 200G",
+   "perto": [
+    {
+     "nome": "SALADA VERÃO 300G",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "128271",
+   "t": "KIT YAKISSOBA 300G",
+   "perto": [
+    {
+     "nome": "KIT YAKISSOBA VILLA",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "123135",
+   "t": "LIMAO PCT 1KG",
+   "perto": [
+    {
+     "nome": "Limão Tahiti Members 1kg",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "LIMAO TAITI 1KG BENASSI",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "Limão Tahiti 1kg IDE",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "123154",
+   "t": "LARANJA LIMA PCT 2KG",
+   "perto": []
+  },
+  {
+   "c": "123107",
+   "t": "LARANJA PERA SC 3 KG PCT 3KG",
+   "perto": [
+    {
+     "nome": "Laranja pêra 3 kg members",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "LARANJA PERA KG",
+     "score": 0.6
+    },
+    {
+     "nome": "LARANJA PERA 3KG",
+     "score": 0.6
+    }
+   ]
+  },
+  {
+   "c": "123483",
+   "t": "LARANJA BAHIA KG",
+   "perto": [
+    {
+     "nome": "LARANJA PERA KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "Laranja pêra 3 kg members",
+     "score": 0.5
+    },
+    {
+     "nome": "Laranja lima IDE 2 kg",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "123115",
+   "t": "LIMAO TAITI 1KG",
+   "perto": [
+    {
+     "nome": "LIMAO TAITI 1KG BENASSI",
+     "score": 0.8571428571428571
+    },
+    {
+     "nome": "LIMAO TAITI KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "Limão Tahiti Members 1kg",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "125655",
+   "t": "ABOBRINHA KG",
+   "perto": [
+    {
+     "nome": "ABOBRINHA BRASILEIRA KG",
+     "score": 0.8
+    },
+    {
+     "nome": "ABOBRINHA ITALIANA KG",
+     "score": 0.8
+    },
+    {
+     "nome": "CHUCHU KG",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "125277",
+   "t": "ABOB ITALIANA KG",
+   "perto": [
+    {
+     "nome": "ABOBRINHA ITALIANA KG",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "125574",
+   "t": "PCT PEPINO JAPONES KG",
+   "perto": [
+    {
+     "nome": "PEPINO JAPONES KG",
+     "score": 0.8571428571428571
+    },
+    {
+     "nome": "PCT TOMATE KG",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "PEPINO COMUM KG",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "159430",
+   "t": "CEBOLA PACOTE 1 KG",
+   "perto": [
+    {
+     "nome": "CEBOLA KG KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "CEBOLA ROXA KG",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "159431",
+   "t": "BATATA PACOTE 1 KG",
+   "perto": [
+    {
+     "nome": "BATATA ESPECIAL KG",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "BATATA DOCE ROXA KG",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "160744",
+   "t": "UVA BRANCA SEM SEMENTE 500G",
+   "perto": [
+    {
+     "nome": "UVA VITORIA SEM SEMENTE 500G",
+     "score": 0.8
+    },
+    {
+     "nome": "Uva branca doce uva 500g",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "Uva branca Natural 500g",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "160745",
+   "t": "UVA VERMELHA SEM SEMENTE 500G",
+   "perto": [
+    {
+     "nome": "UVA VITORIA SEM SEMENTE 500G",
+     "score": 0.8
+    },
+    {
+     "nome": "Uva vermelha doce uva 500g",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "Uva vermelha natural 500g",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "164177",
+   "t": "MORANGO BDJ 400G",
+   "perto": [
+    {
+     "nome": "Morango 400g",
+     "score": 0.8
+    }
+   ]
+  },
+  {
+   "c": "165934",
+   "t": "ALFACE AMERICANA BDJ 500G",
+   "perto": [
+    {
+     "nome": "ALFACE AMERICANA BDJ 300GR",
+     "score": 0.75
+    },
+    {
+     "nome": "CARAMBOLA BDJ 500G",
+     "score": 0.5714285714285714
+    },
+    {
+     "nome": "ALFACE AMERICANA 200G NEWGREEN",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "169831",
+   "t": "TOMATE GRAPE 450G MEMBERS MARK M",
+   "perto": [
+    {
+     "nome": "Tomate grape 450g Members",
+     "score": 0.8
+    },
+    {
+     "nome": "TOMATE GRAPE 800G MEMBERS MARK MINI",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "TOMATE ITA COL MEMBERS MARK 600GR",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "193674",
+   "t": "ABOBRINHA ITALIANA ORG 600G MEMBER",
+   "perto": [
+    {
+     "nome": "ABOBRINHA ITALIANA ORG 600G MM",
+     "score": 0.8
+    },
+    {
+     "nome": "ABOBRINHA ITALIANA ORG 600G MEMBERS",
+     "score": 0.8
+    },
+    {
+     "nome": "ABOBRINHA ITALIANA 400G",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "229268",
+   "t": "UVA VERMELHA SEM SEMENTE KG",
+   "perto": [
+    {
+     "nome": "UVA VITORIA SEM SEMENTE 500G",
+     "score": 0.6
+    },
+    {
+     "nome": "GOIABA VERMELHA KG",
+     "score": 0.5
+    },
+    {
+     "nome": "UVA NIAGARA KG",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "229270",
+   "t": "MACA GALA KG",
+   "perto": [
+    {
+     "nome": "MACA GALA IMPORTADA KG",
+     "score": 0.8571428571428571
+    },
+    {
+     "nome": "MACA GRANSMITH KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "MACA FUJI KG",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "229273",
+   "t": "PERA WILLIAMS",
+   "perto": []
+  },
+  {
+   "c": "235594",
+   "t": "OVO ORG CAIP MEMBERS MARK 20UND O",
+   "perto": [
+    {
+     "nome": "OVO ORG CAIP MEMBERS MARK 20UND OLG",
+     "score": 0.8571428571428571
+    },
+    {
+     "nome": "BERINJELA ORG 600G MEMBERS MARK",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "235737",
+   "t": "LARANJA PERA BENASSI 3KG",
+   "perto": [
+    {
+     "nome": "LARANJA PERA 3KG",
+     "score": 0.8571428571428571
+    },
+    {
+     "nome": "LARANJA PÊRA 3KG LUCATO",
+     "score": 0.75
+    },
+    {
+     "nome": "LARANJA PERA KG",
+     "score": 0.5714285714285714
+    }
+   ]
+  },
+  {
+   "c": "241236",
+   "t": "OVO GDE 20UN BCO MEMBER S MARK OL",
+   "perto": [
+    {
+     "nome": "OVO GDE 30UN VERM MEMBER S MARK OLG",
+     "score": 0.625
+    },
+    {
+     "nome": "OVO BCO GDE C 20 MEMBERS MARK",
+     "score": 0.5333333333333333
+    },
+    {
+     "nome": "OVO BCO GDE 5 DUZ MEMBERS MARK",
+     "score": 0.5333333333333333
+    }
+   ]
+  },
+  {
+   "c": "241238",
+   "t": "OVO GDE 20UN VERM MEMBER S MARK O",
+   "perto": [
+    {
+     "nome": "OVO GDE 30UN VERM MEMBER S MARK OLG",
+     "score": 0.75
+    },
+    {
+     "nome": "OVO VERM GDE C 20 MEMBERS MARK",
+     "score": 0.5333333333333333
+    }
+   ]
+  },
+  {
+   "c": "241237",
+   "t": "OVO GDE 30UN BCO MEMBER S MARK OL",
+   "perto": [
+    {
+     "nome": "OVO GDE 30UN VERM MEMBER S MARK OLG",
+     "score": 0.75
+    },
+    {
+     "nome": "OVO BCO GDE C 20 MEMBERS MARK",
+     "score": 0.5333333333333333
+    },
+    {
+     "nome": "OVO BCO GDE 5 DUZ MEMBERS MARK",
+     "score": 0.5333333333333333
+    }
+   ]
+  },
+  {
+   "c": "241234",
+   "t": "OVO GDE 30UN VERM MEMBER S MARK O",
+   "perto": [
+    {
+     "nome": "OVO GDE 30UN VERM MEMBER S MARK OLG",
+     "score": 0.875
+    },
+    {
+     "nome": "OVO VERM GDE C 20 MEMBERS MARK",
+     "score": 0.5333333333333333
+    }
+   ]
+  },
+  {
+   "c": "246866",
+   "t": "TOMATE GRAPE 800G MEMBERS MARK M",
+   "perto": [
+    {
+     "nome": "TOMATE GRAPE 800G MEMBERS MARK MINI",
+     "score": 0.8333333333333334
+    },
+    {
+     "nome": "Tomate grape 450g Members",
+     "score": 0.6
+    },
+    {
+     "nome": "TOMATE ITA COL MEMBERS MARK 600GR",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "250147",
+   "t": "MACA GOLDEN KG",
+   "perto": [
+    {
+     "nome": "MACA GRANSMITH KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "MACA FUJI KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "BANANA MACA KG",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "252312",
+   "t": "PESSEGO APPC CAXETA 1 KG",
+   "perto": [
+    {
+     "nome": "PESSEGO NACIONAL KG",
+     "score": 0.5
+    },
+    {
+     "nome": "PESSEGO IMP KG",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "252800",
+   "t": "OVO ORG CAIPIRA TOCA C 20 UND OLG",
+   "perto": [
+    {
+     "nome": "OVO CAIPIRA BDJ 20 UN G LIVRE OLG",
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "c": "253060",
+   "t": "LARANJA LIMA PCT 1,5KG MEMBERS MAR",
+   "perto": [
+    {
+     "nome": "Laranja lima Members 1,5kg",
+     "score": 0.8333333333333334
+    },
+    {
+     "nome": "LARANJA LIMA LUCATO 1,5KG",
+     "score": 0.6666666666666666
+    }
+   ]
+  },
+  {
+   "c": "253062",
+   "t": "LIMAO TAHITI PCT 1KG MEMBERS MARK",
+   "perto": [
+    {
+     "nome": "Limão Tahiti Members 1kg",
+     "score": 0.8
+    },
+    {
+     "nome": "Limão Tahiti 1kg IDE",
+     "score": 0.6
+    },
+    {
+     "nome": "MACA 1KG MEMBERS MARK",
+     "score": 0.6
+    }
+   ]
+  },
+  {
+   "c": "253059",
+   "t": "LARANJA PERA PCT 3KG MEMBERS MAR",
+   "perto": [
+    {
+     "nome": "LARANJA PERA 3KG",
+     "score": 0.6666666666666666
+    },
+    {
+     "nome": "LARANJA PÊRA 3KG LUCATO",
+     "score": 0.6
+    },
+    {
+     "nome": "Laranja pêra 3 kg members",
+     "score": 0.5454545454545454
+    }
+   ]
+  },
+  {
+   "c": "253063",
+   "t": "TANGERINA PCT 1KG MEMBERS MARK",
+   "perto": [
+    {
+     "nome": "Tangerina Members 1kg",
+     "score": 0.75
+    },
+    {
+     "nome": "MACA 1KG MEMBERS MARK",
+     "score": 0.6666666666666666
+    }
+   ]
+  }
+ ]
+}
