@@ -2651,29 +2651,20 @@ html[data-tema=dark] .tp-ar{--tf:#10332f;--tb:#2a6b65;--tt:#bdf0ea}
 
 /* v645: área de etiquetas do cartão aberto — só ícones, discreta e limpa */
 .pitem.open .nt-ic{display:flex;gap:8px;margin:2px 0 6px}
-.nt-i{flex:1 1 0;max-width:48px;height:42px;padding:0;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:inherit;transition:background .15s,border-color .15s,transform .1s}
-.nt-i i{font-style:normal;font-size:19px;line-height:1;filter:grayscale(.75);opacity:.5;transition:opacity .15s,filter .15s}
+.nt-i{flex:1 1 0;max-width:48px;height:44px;padding:0;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--tf,rgba(255,255,255,.05));border:1px solid var(--tb,rgba(255,255,255,.16));color:var(--tt,inherit);transition:background .15s,border-color .15s,transform .1s,box-shadow .15s}
+.nt-i i{font-style:normal;font-size:20px;line-height:1;filter:none;opacity:1}
+.nt-i span{display:none}
 .nt-i:active{transform:scale(.94)}
-.nt-i.on{background:var(--tf);border:1.5px solid var(--tl);box-shadow:0 0 0 3px rgba(255,255,255,.06)}
-.nt-i.on i{filter:none;opacity:1}
-.nt-plus{font-size:20px;font-weight:600;opacity:.7;border-style:dashed;background:transparent}
-.nt-plus.on{opacity:1;border-style:solid;background:rgba(255,255,255,.08);border-color:#e5b92b}
+.nt-i.on{border:2px solid var(--tl,#e5b92b);box-shadow:0 0 0 3px color-mix(in srgb,var(--tl,#e5b92b) 22%,transparent)}
+.nt-plus,.nt-more{--tf:rgba(255,255,255,.05);--tb:rgba(255,255,255,.16);--tt:inherit;--tl:#bdbdc9;background:var(--tf);border-style:dashed;color:inherit}
+.nt-plus i,.nt-more i{font-size:20px;font-weight:600;opacity:.75}
+.nt-plus.on,.nt-more.opn{opacity:1;border-style:solid;background:rgba(255,255,255,.08);border-color:#e5b92b;--tl:#e5b92b}
 .nt-nm{font-size:12.5px;line-height:1.35;font-weight:700;opacity:.85;margin:0 2px 8px;min-height:17px}
 .nt-dica{font-weight:500;opacity:.45}
 .pitem.open .nt-novo{display:block;width:100%;margin:0 0 8px;padding:10px 14px;border-radius:12px;font-size:15px}
-html:not([data-tema=dark]) .nt-i{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.18)}
+html:not([data-tema=dark]) .nt-i{background:var(--tf,rgba(0,0,0,.04));border-color:var(--tb,rgba(0,0,0,.18))}
+html:not([data-tema=dark]) .nt-plus,html:not([data-tema=dark]) .nt-more{--tf:rgba(0,0,0,.03);--tb:rgba(0,0,0,.18);background:var(--tf)}
 .nt-lista{margin:0 0 8px}
-
-/* v646: nomezinho bem pequeno embaixo de cada ícone */
-.nt-i{flex-direction:column;gap:2px;height:52px;max-width:56px;padding:3px 0 2px}
-.nt-i i{font-size:19px}
-.nt-i span{font-size:9.5px;line-height:1;font-weight:700;letter-spacing:.01em;opacity:.55;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nt-i.on span{opacity:.95}
-.nt-plus i{font-size:19px;font-weight:500;opacity:.7;filter:none}
-/* v646b: espaço entre ícone e nomezinho; nomes cabem inteiros */
-.nt-i{height:56px;gap:4px;padding:5px 0 4px;justify-content:center}
-.nt-i i{height:22px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:22px}
-.nt-i span{font-size:9px;letter-spacing:0;text-overflow:clip;overflow:visible}
 /* v648: na aba Pesáveis some o aviso vermelho «VENCEM HOJE» (continua nas Validades) */
 body[data-tab="Pesaveis"] #todayBanner{display:none!important}
 

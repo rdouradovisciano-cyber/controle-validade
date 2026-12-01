@@ -1,7 +1,7 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 30/11/2026 · versão 685.
+> Última atualização: 30/11/2026 · versão 686.
 
 ## O que é
 App PWA de controle de validade de loja. JavaScript puro + Firebase Firestore, publicado no GitHub Pages
@@ -335,3 +335,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v680-683: visual: fundo neutro dos cartões (stripe lateral), `.pi-qt` selo de quantidade (testes agora leem `.pi-qt b`, não «Qtd N»), tabbar 34px, `.nt-ic` com 5 favoritos + `data-ntmore` (Mais: Conferir `.nt-x` e ＋Outra; `ntMaisId`; abre sozinho se há etiqueta Conferir/edição/nova), Retirar em contorno (confirmação com motivo já existia).
 - v684: data do dia saiu do topo: `#hojeTop` ficou só o ícone do calendário (`hojeTop()` não desenha mais `<b>dd/mm</b>`; `title`/`aria-label` = «Abrir calendário»). `.hojeTop.htm` virou quadrado de 34px (30px em `body.hs`, 46px no vidro), sem padding de texto; clique e teclado continuam abrindo `calAbrir`.
 - v685: calendário removido de vez: saiu o `#hojeTop` do cabeçalho (fica a marca e o menu ⋮), a função `hojeTop()`, `calAbrir()`/`#calModal`, os handlers e o intervalo de 60 s. CSS `.hojeTop*` e `.calh/.calg/.cald/.call/.calp` removidos. Não há outro atalho para o calendário.
+- v686: etiquetas rápidas do cartão de produto (`.nt-i`, NT_FAV) mostram só o ícone, sem o nome embaixo; cada uma fica sempre com a cor do seu tipo (produto na área, câmera, etiqueta, promoção, rebaixa, conferir), e o estado ativo ganha borda/sombra mais forte.
