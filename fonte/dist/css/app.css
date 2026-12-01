@@ -2790,3 +2790,6 @@ html[data-tema=light] .pitem .actions .primary[data-ret]{color:#b42318;border-co
 .pi-tags .pi-tag{padding:0;width:30px;height:28px;justify-content:center;border-radius:9px;border-left-width:1px;gap:0}
 .pi-tags .pi-tag b,.pi-tags .pi-tag small{display:none}
 .pi-tags .pi-tag i{font-size:16px;line-height:1}
+
+/* v693: sem notificação de validade — some do menu */
+#mnNotif{display:none!important}

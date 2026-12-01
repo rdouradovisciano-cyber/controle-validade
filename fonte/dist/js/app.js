@@ -732,8 +732,7 @@ function render() {
   $("acaoBar").classList.toggle("hidden", !acaoF);
   { const nb = $("novoBar"), bt = $("novoBtn"); if (nb) nb.classList.toggle("hidden", !nvF);   // botão «🆕 Últimos lançados» (com quantos entraram nos últimos 30 min) · faixa quando o filtro está ligado
     if (bt) { const n30 = base.filter(p => { const t = lancMs(p); return t > 0 && Date.now() - t < NOVO_MS; }).length; bt.classList.toggle("hidden", nvF || retView); bt.innerHTML = ico("his") + "Últimos lançados" + (n30 ? ` <i>${n30}</i>` : ""); } }
-  { const urg = base.filter(p => { const k = prioDe(p); return k === "v" || k === "h" || k === "a"; }).length; try { if (base.some(p => prioDe(p) === "v") && fxOn() && !window.__sirV) { window.__sirV = 1;   // o Chrome só deixa vibrar depois do primeiro toque na tela: espera esse toque
-      document.addEventListener("pointerdown", () => { try { if (fxOn() && navigator.vibrate) navigator.vibrate([250, 120, 250, 120, 450]); } catch (e) {} }, { once: true, passive: true }); } } catch (e) {} try { if (navigator.setAppBadge) { if (urg > 0) navigator.setAppBadge(urg).catch(() => {}); else navigator.clearAppBadge && navigator.clearAppBadge().catch(() => {}); } } catch (e) {} }   // número no ícone do app = itens em vermelho
+  { try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); } catch (e) {} }   // v693: sem sirene de vibração e sem número no ícone
   { const n = rows.length, lt = $("listTotal"); lt.classList.toggle("hidden", !n); lt.textContent = retView ? `${n} ${n === 1 ? "item retirado" : "itens retirados"}` : `${n} ${n === 1 ? "item" : "itens"} na lista`; }
   if (typeof renderPesaveis === "function") renderPesaveis();
   if (openId) fotoCarrega(openId);
@@ -3391,6 +3390,7 @@ async function notifGravaCache(c) {   // o service worker lê esta cópia para a
   try { const ch = await caches.open("vm-cfg"); await ch.put("vm-cfg.json", new Response(JSON.stringify({ on: c.on, dias: c.dias, setores: c.setores, ultimo: c.ultimo, pid: fb.projectId || "", key: fb.apiKey || "" }), { headers: { "content-type": "application/json" } })); } catch (e) { console.warn(e); }
 }
 async function notifSalva(c) {
+  c = { ...c, on: false };   // v693: sempre desligada
   store.set(NTK, c); await notifGravaCache(c);
   try { const reg = await navigator.serviceWorker.ready;
     if (reg.periodicSync) { if (c.on) await reg.periodicSync.register("vm-venc", { minInterval: 3600 * 1000 }); else await reg.periodicSync.unregister("vm-venc"); } } catch (e) { console.warn(e); }
@@ -3415,7 +3415,8 @@ function notifTexto(l, dias) {
   const resto = total > 3 ? `+ ${total - 3} produto${total - 3 > 1 ? "s" : ""}` : "";
   return { title: titulo, body: [resumo, ...itens, resto].filter(Boolean).join("\n") };
 }
-async function notifVerifica(forcar) {   // avisa no máximo uma vez por dia (ou quando o usuário pede o teste)
+async function notifVerifica(forcar) {   // v693: notificação de validade DESLIGADA (não avisa nem vibra ao abrir o app)
+  if (!forcar || true) return false;
   try { const c = notifCfg(); if (!notifSuporte() || Notification.permission !== "granted" || (!c.on && !forcar)) return false; if (!forcar && (new Date().getHours() < NOTIF_HORA || c.ultimo === diaKey() || !(db ? window.__hReady : true))) return false;
     const l = notifLista(c); if (!l.length) { if (forcar) toast("Nenhum produto dentro do prazo escolhido. Está tudo em dia."); return false; }
     const t = notifTexto(l, c.dias), reg = await navigator.serviceWorker.ready;
@@ -3426,8 +3427,11 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 // app aberto antes das 08h: dispara na hora certa; depois confere de novo a cada 15 min (cobre o celular que dormiu)
 function notifAgenda() { const n = new Date(), alvo = new Date(n.getFullYear(), n.getMonth(), n.getDate(), NOTIF_HORA, 0, 5); if (alvo > n) setTimeout(() => { notifVerifica(); notifAgenda(); }, alvo - n); else setTimeout(() => { notifVerifica(); notifAgenda(); }, 15 * 60 * 1000); }
 notifAgenda();
+// v693: limpa o que já estava ligado nos aparelhos (aviso em segundo plano e cópia lida pelo service worker)
+try { store.set(NTK, { on: false }); notifGravaCache({ on: false }); if (navigator.serviceWorker) navigator.serviceWorker.ready.then(r => r.periodicSync && r.periodicSync.unregister("vm-venc")).catch(() => {}); } catch (e) {}
 // Perecíveis: ao abrir o app o navegador pede a permissão (uma vez por abertura) e o aviso diário das 08h fica ligado, sem opção de desligar
 async function notifPerObrig(gesto) {
+  return;   // v693: não pede mais permissão nem liga o aviso diário
   try { if (PERFIL !== PER || !notifSuporte()) return;
     if (Notification.permission === "default" && (gesto || !sessionStorage.getItem("vm-notif-pedido"))) {
       sessionStorage.setItem("vm-notif-pedido", "1");
