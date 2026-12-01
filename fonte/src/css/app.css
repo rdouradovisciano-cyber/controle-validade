@@ -2858,3 +2858,6 @@ html:root body #list .pitem .pi-txt .pi-tags .pi-tag{width:24px;height:22px;box-
 html:root body #list .pitem .pi-txt .pi-tags{flex:0 0 100%!important;width:100%;display:flex!important;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:5px!important;margin:3px 0 0!important;padding:0!important;background:none!important;border:0!important}
 html:root body #list .pitem .pi-txt .pi-tags .pi-tag{flex:0 0 28px;width:28px!important;height:26px!important;min-height:0!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:8px!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;box-shadow:none!important}
 html:root body #list .pitem .pi-txt .pi-tags .pi-tag i{font-size:15px!important;line-height:1;font-style:normal}
+
+/* v713: ⋮ na mesma base/altura das abas (34px, topo 8px) */
+html:root body #moreBtn{top:calc(env(safe-area-inset-top) + 8px)!important;height:34px!important;min-height:34px!important;min-width:38px!important;line-height:1!important;padding:0!important;display:flex;align-items:center;justify-content:center}
