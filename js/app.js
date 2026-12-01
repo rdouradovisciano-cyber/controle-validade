@@ -1429,11 +1429,11 @@ function pintaSetor() {   // botões do setor (agora dentro do menu ⋮) conform
   const ch = $("setorChip"); if (ch) ch.querySelectorAll("[data-s]").forEach(b => { b.hidden = false; b.classList.toggle("on", b.dataset.s === SETOR); b.setAttribute("aria-pressed", b.dataset.s === SETOR); b.onclick = () => { trocaSetor(b.dataset.s); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } }; });
   const outros = ["FLV", PER].filter(x => x !== SETOR), nome = x => x;
   [["mnSetor", "mnSetorT", outros[0]], ["mnSetor2", "mnSetor2T", outros[1]]].forEach(([b, t, alvo]) => { if ($(b)) { $(t).textContent = "Ir para " + nome(alvo); $(b).onclick = () => { trocaSetor(alvo); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } }; } }); }
-function hojeTop() {   // data de hoje no topo, simples: «Terça-feira, 10 de novembro»
+function hojeTop() {   // botão do calendário no topo (sem a data do dia)
   const el = $("hojeTop"); if (!el) return; const d = new Date();
-  const sem = d.toLocaleDateString("pt-BR", { weekday: "long" }), txt = sem.charAt(0).toUpperCase() + sem.slice(1) + ", " + d.getDate() + " de " + d.toLocaleDateString("pt-BR", { month: "long" }), dd = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
-  if (el.dataset.k === dd) return; el.dataset.k = dd; el.className = "hojeTop ht htm"; el.setAttribute("datetime", d.toISOString().slice(0, 10)); el.setAttribute("role", "button"); el.tabIndex = 0;
-  el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>${dd}</b>`; el.title = txt + " de " + d.getFullYear() + " — toque para abrir o calendário"; el.setAttribute("aria-label", txt + ". Abrir calendário");
+  const k = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
+  if (el.dataset.k === k) return; el.dataset.k = k; el.className = "hojeTop ht htm"; el.setAttribute("datetime", d.toISOString().slice(0, 10)); el.setAttribute("role", "button"); el.tabIndex = 0;
+  el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`; el.title = "Abrir calendário"; el.setAttribute("aria-label", "Abrir calendário");
 }
 function calAbrir() {
   if ($("calModal")) return;

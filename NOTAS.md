@@ -1,7 +1,7 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 24/11/2026 · versão 627.
+> Última atualização: 30/11/2026 · versão 684.
 
 ## O que é
 App PWA de controle de validade de loja. JavaScript puro + Firebase Firestore, publicado no GitHub Pages
@@ -333,3 +333,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v678: (4) `.pi-sub` só mostra «· vence dd/mm» se dl>7, sem validade ou cartão aberto; (5) filtro 32px de altura, balão `data-novochip` «Últimos» dentro de #ntFiltro (esconde #novoBtn via `data-em-barra`; sem barra o link antigo continua).
 - v679: Admin travado ao operador «Renato» (`ehRenatoReal()`): PERFIL salvo «Admin» em outro nome vira null (escolhe FLV/PER); `adminSenha('Admin')` recusa; opção Admin some do seletor. Troca de perfil comum (não-Admin) continua com a senha. LIMITE: o nome é digitado no aparelho, então quem digitar «Renato» E souber a senha ainda entra — trocar a senha se ela vazou.
 - v680-683: visual: fundo neutro dos cartões (stripe lateral), `.pi-qt` selo de quantidade (testes agora leem `.pi-qt b`, não «Qtd N»), tabbar 34px, `.nt-ic` com 5 favoritos + `data-ntmore` (Mais: Conferir `.nt-x` e ＋Outra; `ntMaisId`; abre sozinho se há etiqueta Conferir/edição/nova), Retirar em contorno (confirmação com motivo já existia).
+- v684: data do dia saiu do topo: `#hojeTop` ficou só o ícone do calendário (`hojeTop()` não desenha mais `<b>dd/mm</b>`; `title`/`aria-label` = «Abrir calendário»). `.hojeTop.htm` virou quadrado de 34px (30px em `body.hs`, 46px no vidro), sem padding de texto; clique e teclado continuam abrindo `calAbrir`.
