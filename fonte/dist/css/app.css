@@ -2843,3 +2843,6 @@ html:root body #list .pitem:not(.prret) .pi-txt{flex-direction:row!important;ali
 
 /* v707: «Mudar layout» some do menu ⋮ */
 #mnVis{display:none!important}
+
+/* v708: «Agrupar por urgência» some do menu ⋮ */
+#mnGrupos{display:none!important}

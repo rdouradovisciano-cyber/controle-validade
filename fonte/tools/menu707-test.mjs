@@ -14,7 +14,7 @@ await ctx.addInitScript(([ps]) => { if (localStorage.getItem("s")) return; local
 const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", e => errs.push(e.message));
 await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(4000);
 await pg.tap("#moreBtn"); await pg.waitForTimeout(400);
-ok("menu ⋮ abre sem «Mudar layout»", await pg.evaluate(() => { const m = document.getElementById("moreMenu"); return !m.classList.contains("hidden") && !/Mudar layout/.test([...m.querySelectorAll("button")].filter(b => b.checkVisibility()).map(b => b.innerText).join("|")); }));
+ok("menu ⋮ abre sem «Mudar layout» nem «Agrupar»", await pg.evaluate(() => { const m = document.getElementById("moreMenu"); return !m.classList.contains("hidden") && !/Mudar layout|Agrupar/.test([...m.querySelectorAll("button")].filter(b => b.checkVisibility()).map(b => b.innerText).join("|")); }));
 await pg.screenshot({ path: SHOT + "/m707.png" });
 ok("sem erros de JS", errs.length === 0, errs.join("|"));
 console.log(res.join("\n")); await br.close(); srv.close();

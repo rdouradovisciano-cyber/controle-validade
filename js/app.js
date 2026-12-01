@@ -634,7 +634,7 @@ async function phRestore(i) {
     else products.push({ ...data, id: uid(), updatedAt: Date.now() }); });
   e.rest = true; store.set(PLK, phLog); if (!db) { persist(); render(); } phDraw(); toast(e.it.length + " produto(s) restaurado(s).");
 }
-const gruposOn = () => { try { return localStorage.getItem("validamais-grupos") === "1"; } catch (e) { return false; } };
+const gruposOn = () => false;   // v708: «Agrupar por urgência» removido do menu — Perecíveis fica sempre na lista inteira (só cores)
 // v649: enquanto alguém digita uma etiqueta, redesenhos vindos de outros aparelhos esperam (antes apagavam o campo e fechavam o teclado)
 let renderPend = false;
 // v671: câmera/galeria abertas -> não redesenha a lista (o campo de foto sumia e a foto se perdia no Android)
