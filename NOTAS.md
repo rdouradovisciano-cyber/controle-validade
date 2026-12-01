@@ -1,7 +1,7 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 30/11/2026 · versão 687.
+> Última atualização: 30/11/2026 · versão 688.
 
 ## O que é
 App PWA de controle de validade de loja. JavaScript puro + Firebase Firestore, publicado no GitHub Pages
@@ -337,3 +337,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v685: calendário removido de vez: saiu o `#hojeTop` do cabeçalho (fica a marca e o menu ⋮), a função `hojeTop()`, `calAbrir()`/`#calModal`, os handlers e o intervalo de 60 s. CSS `.hojeTop*` e `.calh/.calg/.cald/.call/.calp` removidos. Não há outro atalho para o calendário.
 - v686: etiquetas rápidas do cartão de produto (`.nt-i`, NT_FAV) mostram só o ícone, sem o nome embaixo; cada uma fica sempre com a cor do seu tipo (produto na área, câmera, etiqueta, promoção, rebaixa, conferir), e o estado ativo ganha borda/sombra mais forte.
 - v687: ícones das etiquetas rápidas um pouco maiores (22px, botão 46px) para facilitar identificação.
+- v688: removida a linha de texto `.nt-nm` (nomes/dica) acima/abaixo da faixa de ícones rápidos no cartão aberto; ficaram só os ícones.
