@@ -294,9 +294,6 @@ body.mao1 .fabscan{height:64px;font-size:18px;padding:0 28px}
 .dupr button{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--g);color:#fff;font-weight:800}
 .onchip{font-size:11px;font-weight:700;min-height:0;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;border:0;white-space:nowrap}
 .onchip.on{color:#b9f6ca}
-/* data de hoje no topo (ex.: DOM · 08 NOV) */
-.hojeTop{flex:none;display:inline-flex;align-items:center;color:#fff;font-size:14.5px;font-weight:900;letter-spacing:.06em;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-body.hs .hojeTop{font-size:13px}
 .topdo{touch-action:pan-x;overscroll-behavior-x:contain;display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;margin:8px 0;padding:6px 10px;border:1px solid var(--ln);border-radius:12px;background:var(--lt2);font-size:12.5px;scrollbar-width:none}
 .topdo::-webkit-scrollbar{display:none}
 
@@ -1879,11 +1876,6 @@ html[data-tema="light"] .hc.F .hav .eav,html[data-tema="light"] .hc.N .hav .eav{
 .pitem .pi-op{display:inline;margin:0;font-size:inherit;font-weight:800;opacity:1;white-space:normal;color:#d8cfae}
 html[data-tema="light"] .pitem .pi-op{color:#5a4a1c}
 
-/* topo: data de hoje simples */
-.hojeTop.ht{flex:1;min-width:0;font-size:16px;font-weight:800;letter-spacing:0;text-transform:none;text-shadow:none;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.hs .hojeTop.ht{font-size:14px}
-html[data-tema="light"] .hojeTop.ht{color:#fff}
-
 /* romaneio: coluna Nº (ordem de lançamento) */
 .rom th.rn,.rom td.rn{width:34px;text-align:center;font-variant-numeric:tabular-nums;opacity:.75}
 
@@ -2266,29 +2258,8 @@ body.adm-on header h1{display:flex;align-items:center;justify-content:center;gap
 body.adm-on #onChip{display:inline-flex!important;flex:none;align-items:center;margin:0!important;padding:4px 9px!important;font-size:11.5px;font-weight:800;color:#8fdca4;background:rgba(80,200,120,.14);border:1px solid rgba(80,200,120,.35);cursor:pointer}
 body.adm-on #onChip:not(.on){color:#9aa;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15)}
 body.adm-on #rodOn{display:none}
-/* v560 — data do topo: ícone + 17/11, abre o calendário */
-.hojeTop.htm{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0 auto;-webkit-tap-highlight-color:transparent}
-.hojeTop.htm svg{width:20px;height:20px;stroke:#f3d36b;fill:none;stroke-width:2;flex:none}
-.hojeTop.htm:active{transform:scale(.96)}
-html[data-tema="light"] .hojeTop.htm svg{stroke:#fff}
-.calh{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px;font-size:17px;color:#f3d36b}
-.calh button{width:42px;height:42px;border-radius:12px;font-size:24px;font-weight:900;background:#242830;color:#f3d36b;border:0}
-.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.calg s{text-decoration:none;color:#8d8a78;font-size:12px;font-weight:800;padding:4px 0}
-.cald{position:relative;min-height:44px;min-width:0;padding:0;border-radius:12px;border:0;background:transparent;color:#d8d4bd;font-size:15px;font-weight:800}
-.cald.tem{color:#ff8a7a}.cald.ven{color:#ff5c5c;text-decoration:line-through}
-.cald em{position:absolute;right:3px;top:2px;font-style:normal;font-size:9px;font-weight:900;color:#f3d36b}
-.cald.hj{background:linear-gradient(160deg,#f6dc82,#d9a21e);color:#1a1400}.cald.hj em{color:#1a1400}
-.cald.sel:not(.hj){outline:2px solid #f3d36b;outline-offset:-2px}
-.call{margin-top:12px}.call h3{margin:0 0 6px;font-size:14px;color:#f3d36b}.call h3::first-letter{text-transform:uppercase}
-.calp{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;margin-bottom:5px;border-radius:12px;background:rgba(255,255,255,.06)}.calp small{color:#bbb;white-space:nowrap}
-/* v561 — botão do calendário encostado à esquerda, mesma altura do ícone */
 header h1{display:flex;align-items:center;justify-content:flex-start;gap:8px}
-.hojeTop.htm{margin:0;height:34px;width:34px;box-sizing:border-box;padding:0;border-radius:10px;background:#15120a;border:1px solid rgba(230,195,76,.55);flex:none}
-.hojeTop.htm svg{width:16px;height:16px}
 body.adm-on header h1{justify-content:flex-start}
-body.hs .hojeTop.htm{height:30px;width:30px}
-html[data-tema="light"] .hojeTop.htm{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.5)}
 /* v562 — só Admin: versão no cabeçalho */
 .vertop{display:none}
 body.adm-on .vertop{cursor:pointer;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;flex:none;height:22px;padding:0 8px;border-radius:99px;font-size:11px;font-weight:800;color:#c9b568;background:rgba(230,195,76,.1);border:1px solid rgba(230,195,76,.3)}
@@ -2328,8 +2299,6 @@ body.vidro :is(#list,#plLista):not([data-visao=grade]) .pitem .pi-nome{font-size
 body.vidro .panel:has(> #list),body.vidro #list{background:transparent}
 body.vidro:not(.hs) header{height:78px}
 body.vidro:not(.hs) h1::before{width:48px!important;height:48px!important;border-radius:13px}
-body.vidro:not(.hs) .hojeTop.htm{height:46px;width:46px;padding:0;border-radius:13px}
-body.vidro:not(.hs) .hojeTop.htm svg{width:20px;height:20px}
 body.vidro:not(.hs) #onChip{font-size:13px!important;padding:6px 11px!important}
 body.vidro:not(.hs) .vertop{height:28px;font-size:12.5px;padding:0 10px}
 body.vidro:not(.hs) .tabbar button{min-height:56px;font-size:15px;border-radius:15px}

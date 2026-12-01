@@ -1,4 +1,4 @@
-// Teste v684: topo só com o botão do calendário (sem a data do dia): node topo684-test.mjs <pasta> <capturas>
+// Teste v685: calendário removido do topo (sem #hojeTop e sem #calModal): node topo685-test.mjs <pasta> <capturas>
 import { chromium } from "playwright-core"; import http from "node:http"; import fs from "node:fs"; import path from "node:path";
 const D = path.resolve(process.argv[2]), SHOT = process.argv[3];
 const srv = http.createServer((q, r) => { let f = path.join(D, q.url.split("?")[0]); if (f.endsWith("/")) f += "index.html"; if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
@@ -12,12 +12,11 @@ const ctx = await br.newContext({ viewport: { width: 380, height: 800 }, hasTouc
 await ctx.addInitScript(([ps]) => { if (localStorage.getItem("s")) return; localStorage.setItem("s", "1"); localStorage.setItem("validamais-dica-deslizar", "1"); localStorage.setItem("validamais-dica-scrub", "1"); localStorage.setItem("validamais-operador", JSON.stringify("Ronaldo Silva")); localStorage.setItem("validamais-perfil", "Perecíveis"); localStorage.setItem("validamais-produtos-v1", JSON.stringify(ps)); }, [ps]);
 const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", e => errs.push(e.message));
 await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(4000);
-const topo = await pg.evaluate(() => { const el = document.querySelector("#hojeTop"), r = el.getBoundingClientRect(); return { texto: el.textContent.trim(), temB: !!el.querySelector("b"), svg: !!el.querySelector("svg"), w: Math.round(r.width), h: Math.round(r.height), titulo: el.title, aria: el.getAttribute("aria-label") }; });
-ok("topo sem a data do dia", topo.texto === "" && !topo.temB, JSON.stringify(topo));
-ok("topo é o botão do calendário (ícone quadrado)", topo.svg && Math.abs(topo.w - topo.h) <= 2, `${topo.w}×${topo.h}`);
-ok("rótulos falam só do calendário", topo.titulo === "Abrir calendário" && topo.aria === "Abrir calendário");
-await pg.screenshot({ path: SHOT + "/v684_topo.png" });
-await pg.tap("#hojeTop"); await pg.waitForTimeout(400);
-ok("toque no topo abre o calendário", await pg.evaluate(() => !!document.querySelector("#calModal")));
+ok("topo sem #hojeTop", await pg.evaluate(() => !document.querySelector("#hojeTop")));
+ok("sem calendário (#calModal) no app", await pg.evaluate(() => !document.querySelector("#calModal")));
+ok("cabeçalho mantém a marca e o menu ⋮", await pg.evaluate(() => { const h = document.querySelector("header"), b = document.getElementById("moreBtn"); return !!h && !!b && b.checkVisibility(); }));
+await pg.screenshot({ path: SHOT + "/v685_topo.png" });
+await pg.tap("#moreBtn"); await pg.waitForTimeout(400);
+ok("menu ⋮ continua abrindo", await pg.evaluate(() => { const m = document.getElementById("moreMenu"); return !!m && !m.classList.contains("hidden"); }));
 ok("sem erros de JS", errs.length === 0, errs.join("|"));
 console.log(res.join("\n")); await br.close(); srv.close();
