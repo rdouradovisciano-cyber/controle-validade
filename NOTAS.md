@@ -354,3 +354,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v708: `gruposOn()` sempre false e `#mnGrupos` escondido (Perecíveis sempre lista inteira; FLV segue agrupado como antes).
 - v709: `#mnErro` (Feedback) escondido no menu ⋮; a tela continua no código sem acesso.
 - v711: `.pi-tags` agora dentro de `.pi-sub2` (fim da linha de chips), não mais sobre a foto.
+- v712: `.pi-tags` padronizadas (28×26, fundo neutro, linha própria).
