@@ -348,3 +348,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v698: nome único «Código interno» (antes «Código de doação» no FLV) em todos os textos visíveis; campos internos (`codigo_doacao`, ids `cDoacao`/`cDon`/`dCod`) NÃO mudaram.
 - v699: Saúde › «FLV sem código interno»: botão OK por linha (`data-scok`), guarda nomes normalizados em `validamais-sem-interno-ok` (só neste aparelho); «Mostrar de novo os N marcados» limpa.
 - v700: topo sem logo: `header{display:contents}`, `h1::before` oculto, `#moreBtn` absolute no canto da linha das abas, `.top h1` (chips online/versão, só Admin) numa linha fina abaixo das abas.
+- v701: cartão da lista (`#list .pitem:not(.prret)`) compacto: foto 120x112, `.pi-txt` flex-wrap corrido (nome 100% + chips), `.pi-sub2{display:contents}`, tags-ícone sobre a foto (esq/baixo). Plantas (#plLista) não mudou.

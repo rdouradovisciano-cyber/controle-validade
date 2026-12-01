@@ -2814,3 +2814,29 @@ h1::before{display:none!important;content:none!important}
 .top h1:has(.onchip:not(.hidden)),.top h1:has(.vertop:not(:empty)){padding:0 12px 8px}
 #moreBtn{position:absolute!important;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:12;height:40px!important;min-width:38px!important}
 body.hs #moreBtn{height:34px!important}
+
+/* v701: cartão compacto SEM espaços vazios — foto maior, nome + chips (qtd, lote, quem lançou) corridos no mesmo bloco, etiquetas-ícone em cima da foto */
+html:root body #list .pitem:not(.prret) .pi-main{display:flex!important;align-items:center;gap:6px;padding:6px 10px 6px 4px!important;min-height:0}
+html:root body #list .pitem:not(.prret) .pi-lead{flex:none;width:120px;height:112px;margin:0!important;display:flex;align-items:center;justify-content:center;align-self:center}
+html:root body #list .pitem:not(.prret) .pi-lead .ico-lado,html:root body #list .pitem:not(.prret) .pi-lead .ico-lado.sil{width:120px!important;height:112px!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:0}
+html:root body #list .pitem:not(.prret) .pi-lead .ico-img,html:root body #list .pitem:not(.prret) .pi-lead .ico-lado.sil .ico-img{width:120px!important;height:112px!important;padding:3px!important;object-fit:contain}
+html:root body #list .pitem:not(.prret) .pi-lead:has(.ico-vazio) .ico-tile,html:root body #list .pitem:not(.prret) .pi-lead .ico-vazio{width:84px;height:84px}
+html:root body #list .pitem:not(.prret) .pi-txt{flex:1 1 0;min-width:0;display:flex!important;flex-wrap:wrap;align-content:center;align-items:center;gap:5px 6px;padding:0!important}
+html:root body #list .pitem:not(.prret) .pi-nome{flex:0 0 100%;margin:0!important;line-height:1.15}
+html:root body #list .pitem:not(.prret) .pi-sub{display:inline-flex!important;margin:0!important;flex-wrap:nowrap;align-items:center}
+html:root body #list .pitem:not(.prret) .pi-sub2{display:contents!important}
+html:root body #list .pitem:not(.prret) .pi-badge{align-self:center;margin:0!important}
+/* etiquetas-ícone sobre o canto da foto (sem ocupar espaço próprio) */
+body #list .pitem > .pi-tags{left:6px!important;right:auto!important;bottom:6px!important;flex-direction:row!important;gap:3px}
+body #list .pitem > .pi-tags .pi-tag{width:26px;height:24px;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+html:root body #list .pitem:not(.prret) .pi-txt{justify-content:flex-start;text-align:left;align-items:center}
+html:root body #list .pitem:not(.prret) .pi-nome{text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+html:root body #list .pitem:not(.prret) .pi-sub,html:root body #list .pitem:not(.prret) .pi-sub2>*{margin:0!important}
+html:root body #list .pitem:not(.prret) .pi-nome{display:block!important}
+html:root body #list .pitem:not(.prret) .pi-sub,html:root body #list .pitem:not(.prret) .pi-sub2>*{padding-left:0;margin-left:0!important;text-indent:0}
+html:root body #list .pitem:not(.prret) .pi-sub .pi-qt{padding-left:9px}
+html:root body #list .pitem:not(.prret) .pi-txt{justify-content:flex-start!important;text-align:left!important;place-content:center flex-start!important}
+html:root body #list .pitem:not(.prret) .pi-lead,html:root body #list .pitem:not(.prret) .pi-lead .ico-lado,html:root body #list .pitem:not(.prret) .pi-lead .ico-lado.sil{width:108px!important;height:104px!important}
+html:root body #list .pitem:not(.prret) .pi-lead .ico-img,html:root body #list .pitem:not(.prret) .pi-lead .ico-lado.sil .ico-img{width:108px!important;height:104px!important}
+html:root body #list .pitem:not(.prret) .pi-badge{padding:7px 10px!important;font-size:.92em}
+html:root body #list .pitem:not(.prret) .pi-txt{flex-direction:row!important;align-items:center!important}
