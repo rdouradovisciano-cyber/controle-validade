@@ -19,7 +19,7 @@ const rot = () => pg.evaluate(() => [...document.querySelectorAll("#ntFiltro .qt
 const sel = () => pg.evaluate(() => [...document.querySelectorAll("#ntFiltro .qtf.on")].map(b => b.innerText.trim()));
 ok("4 balões: Todos · 10 · 30 · 50", JSON.stringify(await rot()) === JSON.stringify(["Todos", "10", "30", "+50"]), JSON.stringify(await rot()));
 ok("«Todos» começa marcado e mostra os 10 itens", JSON.stringify(await sel()) === '["Todos"]' && (await ids()).length === 10);
-const qv = () => pg.evaluate(() => [...document.querySelectorAll("#list article.pitem")].map(a => Number((a.innerText.match(/Qtd (\d+)/) || [])[1])).sort((a, b) => a - b));
+const qv = () => pg.evaluate(() => [...document.querySelectorAll("#list article.pitem")].map(a => Number((a.querySelector(".pi-qt b") || {}).innerText)).sort((a, b) => a - b));
 await pg.tap('[data-qtfil="1"]'); await pg.waitForTimeout(300);
 let v = await qv(); ok("balão 10 mostra só até 10 (inclui o 10)", JSON.stringify(v) === "[3,5,8,10]", JSON.stringify(v));
 await pg.tap('[data-qtfil="2"]'); await pg.waitForTimeout(300);

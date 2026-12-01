@@ -12,14 +12,15 @@ const ctx = await br.newContext({ viewport: { width: 340, height: 780 }, hasTouc
 await ctx.addInitScript(([ps]) => { if (localStorage.getItem("s")) return; localStorage.setItem("s", "1"); localStorage.setItem("validamais-dica-deslizar", "1"); localStorage.setItem("validamais-dica-scrub", "1"); localStorage.setItem("validamais-operador", JSON.stringify("Ronaldo Silva")); localStorage.setItem("validamais-perfil", "Perecíveis"); localStorage.setItem("validamais-produtos-v1", JSON.stringify(ps)); localStorage.setItem("validamais-notas", JSON.stringify({ p0: { t: "Câmara", por: "A", em: 1, l: [{ t: "Câmara", por: "A", em: 1 }] }, p1: { t: "Câmara", por: "A", em: 1, l: [{ t: "Câmara", por: "A", em: 1 }] } })); }, [ps]);
 const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", e => errs.push(e.message));
 await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(4000);
+const abreMais = () => pg.evaluate(() => { const c = document.querySelector(".pitem.open .nt-ic"); if (c && !c.classList.contains("mais")) document.querySelector(".pitem.open [data-ntmore]").click(); });
 await pg.evaluate(() => document.querySelector("#list .pitem .pi-main").click()); await pg.waitForTimeout(500);
 const g = await pg.evaluate(() => { const n = document.querySelector(".pitem.open .pi-nome"), q = n.parentElement.querySelector(".pi-sub, .pi-meta, small, p") ; const r = n.getBoundingClientRect(); const next = n.nextElementSibling ? n.nextElementSibling.getBoundingClientRect() : null; return { nomeBottom: Math.round(r.bottom), nextTop: next ? Math.round(next.top) : null, h: Math.round(r.height), sh: n.scrollHeight, lines: Math.round(r.height / parseFloat(getComputedStyle(n).lineHeight)) }; });
 ok("nome longo aparece inteiro e não passa por cima do texto de baixo", g.h >= g.sh - 1 && (g.nextTop === null || g.nomeBottom <= g.nextTop + 1), JSON.stringify(g));
 await pg.screenshot({ path: SHOT + "/d649_nome.png" });
-await pg.tap(".pitem.open [data-ntmais]"); await pg.waitForTimeout(400);
+await abreMais(); await pg.waitForTimeout(150); await pg.tap(".pitem.open [data-ntmais]"); await pg.waitForTimeout(400);
 await pg.tap(".pitem.open .nt-novo"); await pg.waitForTimeout(200);
 await pg.keyboard.type("Gôndola 7"); await pg.waitForTimeout(100);
-await pg.evaluate(() => document.querySelector("[data-ntfil]").click());   // redesenho no meio da digitação (como uma atualização vinda de outro aparelho)
+await pg.evaluate(() => document.getElementById("search").dispatchEvent(new Event("input")));   // redesenho no meio da digitação (como uma atualização vinda de outro aparelho)
 await pg.waitForTimeout(400);
 const st = await pg.evaluate(() => { const i = document.querySelector(".pitem.open .nt-novo"); return { v: i && i.value, f: document.activeElement === i }; });
 ok("atualização remota não apaga o texto nem tira o foco", st.v === "Gôndola 7" && st.f, JSON.stringify(st));
@@ -29,7 +30,7 @@ const n = await pg.evaluate(() => JSON.parse(localStorage.getItem("validamais-no
 ok("toque em OK grava a etiqueta", n.p0 && n.p0.l && n.p0.l[0] && n.p0.l.some(x => x.t === "Gôndola 7"), JSON.stringify(n.p0));
 ok("campo fecha depois de gravar", !(await pg.$(".pitem.open .nt-novo")));
 if (!(await pg.$(".pitem.open"))) { await pg.evaluate(() => document.querySelector("#list .pitem .pi-main").click()); await pg.waitForTimeout(400); }
-await pg.tap(".pitem.open [data-ntmais]"); await pg.waitForTimeout(300); await pg.tap(".pitem.open .nt-novo"); await pg.keyboard.type("Bancada 2"); await pg.keyboard.press("Enter"); await pg.waitForTimeout(600);
+await abreMais(); await pg.waitForTimeout(150); await pg.tap(".pitem.open [data-ntmais]"); await pg.waitForTimeout(300); await pg.tap(".pitem.open .nt-novo"); await pg.keyboard.type("Bancada 2"); await pg.keyboard.press("Enter"); await pg.waitForTimeout(600);
 const n2 = await pg.evaluate(() => JSON.parse(localStorage.getItem("validamais-notas") || "{}"));
 ok("Enter também grava", n2.p0 && n2.p0.l.some(x => x.t === "Bancada 2"), JSON.stringify(n2.p0 && n2.p0.l.map(x => x.t)));
 ok("sem erros de JS", errs.length === 0, errs.join(" | "));

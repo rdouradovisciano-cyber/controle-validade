@@ -19,9 +19,10 @@ const tags = id => pg.evaluate(id => [...document.querySelectorAll(`.pitem[data-
 let t2 = await tags("p2");
 ok("nota antiga (sem lista) aparece como etiqueta cinza «Etiqueta manual» sem nome", t2.length === 1 && /tp-et/.test(t2[0].cls) && t2[0].meta === "", JSON.stringify(t2));
 // adicionar 2 notas no mesmo produto
+const abreMais = () => pg.evaluate(() => { const c = document.querySelector(".pitem.open .nt-ic"); if (c && !c.classList.contains("mais")) document.querySelector(".pitem.open [data-ntmore]").click(); });
 const abre = id => pg.click(`.pitem[data-id="${id}"] .pi-main`).then(() => pg.waitForTimeout(250));
 await abre("p0");
-await pg.click(".pitem.open [data-ntmais]"); await pg.waitForTimeout(200); await pg.fill(".pitem.open .nt-novo", "Gôndola 3"); await pg.keyboard.press("Enter"); await pg.waitForTimeout(400);
+await abreMais(); await pg.waitForTimeout(150); await pg.click(".pitem.open [data-ntmais]"); await pg.waitForTimeout(200); await pg.fill(".pitem.open .nt-novo", "Gôndola 3"); await pg.keyboard.press("Enter"); await pg.waitForTimeout(400);
 ok("campo fica vazio para adicionar a próxima", await pg.evaluate(() => { const i = document.querySelector(".pitem.open .nt-novo"); return !i || i.value === ""; }));
 if (!(await pg.$(".pitem.open"))) await abre("p0");
 await pg.click('.pitem.open [data-ntf="Câmara"]'); await pg.waitForTimeout(400);
@@ -46,7 +47,7 @@ ok("etiqueta passa a vermelha", /tp-pm/.test(await pg.evaluate(() => document.qu
 await pg.fill(".pitem.open [data-ntedt]", "Gôndola 4"); await pg.click(".pitem.open [data-ntok]"); await pg.waitForTimeout(300);
 n = await notas(); ok("texto editado e cor mantida", n.p0.l[0].t === "Gôndola 4" && n.p0.l[0].c === "pm" && n.p0.t === "Gôndola 4 · Câmara", JSON.stringify(n.p0));
 if (!(await pg.$(".pitem.open"))) await abre("p0");
-ok("área limpa: sem campo de texto aberto até tocar em ＋", !(await pg.$(".pitem.open .nt-novo")) && !!(await pg.$(".pitem.open [data-ntmais]")) && (await pg.$$(".pitem.open .nt-i")).length === 7);
+ok("área limpa: sem campo de texto aberto até tocar em ＋", !(await pg.$(".pitem.open .nt-novo")) && !!(await pg.$(".pitem.open [data-ntmais]")) && (await pg.$$(".pitem.open .nt-i")).length === 8);
 await pg.screenshot({ path: SHOT + "/n630_aberto.png" });
 await pg.click('.pitem.open .nt-lista .pi-tagx'); await pg.waitForTimeout(400);
 n = await notas(); ok("× tira só aquela nota", n.p0.l.length === 1 && n.p0.l[0].t === "Câmara", JSON.stringify(n.p0.l));
@@ -54,7 +55,7 @@ await pg.click('.pitem.open [data-ntf="Câmara"]'); await pg.waitForTimeout(400)
 n = await notas(); ok("tocar de novo no ícone desmarca", !n.p0.l.length && !n.p0.t, JSON.stringify(n.p0));
 // repetida não duplica; limite de 5
 await abre("p1");
-for (const x of ["A1", "A2", "A2", "A3", "A4", "A5", "A6"]) { if (!(await pg.$(".pitem.open .nt-novo"))) { await pg.click(".pitem.open [data-ntmais]"); await pg.waitForTimeout(150); } await pg.fill(".pitem.open .nt-novo", x); await pg.keyboard.press("Enter"); await pg.waitForTimeout(250); if (!(await pg.$(".pitem.open"))) await abre("p1"); }
+for (const x of ["A1", "A2", "A2", "A3", "A4", "A5", "A6"]) { if (!(await pg.$(".pitem.open .nt-novo"))) { await abreMais(); await pg.waitForTimeout(150); await pg.click(".pitem.open [data-ntmais]"); await pg.waitForTimeout(150); } await pg.fill(".pitem.open .nt-novo", x); await pg.keyboard.press("Enter"); await pg.waitForTimeout(250); if (!(await pg.$(".pitem.open"))) await abre("p1"); }
 n = await notas(); ok("repetida não duplica e o limite é 5 notas", n.p1.l.length === 5 && !n.p1.l.some(x => x.t === "A6"), JSON.stringify(n.p1.l.map(x => x.t)));
 ok("aviso do limite apareceu", await pg.evaluate(() => /No máximo 5/.test(document.getElementById("toast").innerText)));
 // promoção continua como explosão na foto e fora das etiquetas

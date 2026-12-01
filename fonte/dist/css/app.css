@@ -2801,3 +2801,29 @@ html[data-tema=light] #list .pitem .pi-sub b{color:#8a5a00}
 #ntFiltro .qtf-novo{flex:1.5 1 0;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:700}
 #ntFiltro .qtf-novo .ic{width:14px;height:14px}
 .ntfbar{margin:0 0 6px}
+
+/* v680 (4) cartões neutros: o fundo não muda de cor; a urgência fica na faixa lateral e no balão de dias */
+html .pitem.prv,html .pitem.prh,html .pitem.pra,html .pitem.pry,html .pitem.prok{background:#fff;border-color:var(--ln)}
+html[data-tema=dark] .pitem.prv,html[data-tema=dark] .pitem.prh,html[data-tema=dark] .pitem.pra,html[data-tema=dark] .pitem.pry,html[data-tema=dark] .pitem.prok{background:#0f1311;border-color:rgba(255,255,255,.08)}
+html .pitem.prv,html .pitem.prh,html .pitem.pra,html .pitem.pry{border-left-color:var(--tc)}
+/* (5) quantidade num selo: número grande + «un» */
+#list .pitem .pi-sub .pi-qt{display:inline-flex;align-items:baseline;gap:3px;padding:1px 9px 2px;border-radius:9px;background:rgba(229,185,43,.16);border:1px solid rgba(229,185,43,.45)}
+#list .pitem .pi-sub .pi-qt b{font-size:1.3em;font-weight:900;line-height:1.1;color:#ffd75e}
+#list .pitem .pi-sub .pi-qt i{font-style:normal;font-size:.8em;font-weight:800;opacity:.8;color:#ffd75e}
+html[data-tema=light] #list .pitem .pi-sub .pi-qt b,html[data-tema=light] #list .pitem .pi-sub .pi-qt i{color:#8a5a00}
+#list .pitem .pi-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* (7) abas menores */
+.tabbar button{min-height:34px!important;font-size:14px}
+.tabbar{padding-bottom:8px!important}
+/* (9) cinco ícones + «Mais» */
+.nt-ic:not(.mais) .nt-x{display:none}
+.nt-ic .nt-more i{font-size:20px;font-weight:900}
+/* (10) Retirar neutro (a confirmação com o motivo já existe) */
+.pitem .actions .primary[data-ret]{background:transparent;color:#ff8f8f;border:1.5px solid rgba(255,120,120,.55);box-shadow:none;font-weight:800}
+html[data-tema=light] .pitem .actions .primary[data-ret]{color:#b42318;border-color:rgba(180,35,24,.5)}
+/* v681: no tema «vidro» o fundo do cartão também fica neutro (a cor da urgência fica na barrinha lateral e no balão) */
+html body.vidro :is(#list,#plLista):not([data-visao=grade]) .pitem:is(.prv,.prh,.pra,.pry,.prok,.pd1,.pd2,.pd3,.open){background:rgba(255,255,255,.045)!important}
+html:not([data-tema=dark]) body.vidro :is(#list,#plLista):not([data-visao=grade]) .pitem:is(.prv,.prh,.pra,.pry,.prok,.pd1,.pd2,.pd3,.open){background:rgba(0,0,0,.035)!important}
+html body.vidro :is(#list,#plLista):not([data-visao=grade]) .pitem.open{background:rgba(255,255,255,.075)!important}
+html:not([data-tema=dark]) body.vidro :is(#list,#plLista):not([data-visao=grade]) .pitem.open{background:rgba(0,0,0,.06)!important}
+html body.vidro :is(#list,#plLista):not([data-visao=grade]) .pitem:is(.prv,.prh,.pra,.pry,.pd1,.pd2,.pd3){box-shadow:inset 5px 0 0 var(--tc)!important}

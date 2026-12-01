@@ -1,5 +1,15 @@
 [
  {
+  "t": "2026-11-30T21:45:00-03:00",
+  "itens": [
+   "Cartões com fundo neutro: a urgência fica na faixa lateral e no balão de dias",
+   "Quantidade em selo: número grande com «un»",
+   "Abas Validades/Pesáveis mais baixas",
+   "Cartão aberto: 5 ícones de etiqueta + «Mais» (Conferir e Outra); abre sozinho quando já há etiqueta nele",
+   "Retirar em contorno vermelho (sem preenchimento); continua perguntando o motivo antes de retirar"
+  ]
+ },
+ {
   "t": "2026-11-30T21:15:00-03:00",
   "itens": [
    "Segurança: o perfil Admin agora só funciona no aparelho do Renato (nome do operador «Renato»), mesmo que alguém saiba a senha"
