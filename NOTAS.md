@@ -338,3 +338,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v686: etiquetas rápidas do cartão de produto (`.nt-i`, NT_FAV) mostram só o ícone, sem o nome embaixo; cada uma fica sempre com a cor do seu tipo (produto na área, câmera, etiqueta, promoção, rebaixa, conferir), e o estado ativo ganha borda/sombra mais forte.
 - v687: ícones das etiquetas rápidas um pouco maiores (22px, botão 46px) para facilitar identificação.
 - v688: removida a linha de texto `.nt-nm` (nomes/dica) acima/abaixo da faixa de ícones rápidos no cartão aberto; ficaram só os ícones.
+- v684: revertido o fundo neutro dos cartões (voltou o degradê por urgência; o resto do v680 fica: selo de quantidade, abas, 5 ícones+Mais, Retirar contorno); filtro 24px; `#hojeTop` escondido por CSS (calAbrir/calendário continuam no código, sem acesso).
