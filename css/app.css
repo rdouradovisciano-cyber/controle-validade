@@ -2793,3 +2793,13 @@ html[data-tema=light] .pitem .actions .primary[data-ret]{color:#b42318;border-co
 
 /* v693: sem notificação de validade — some do menu */
 #mnNotif{display:none!important}
+
+/* v695: acabamento — etiquetas-ícone dentro do cartão (canto inferior direito, mesmo padrão) e filtro realmente baixo */
+body :is(#list) .pitem{position:relative}
+body #list .pitem > .pi-tags{position:absolute!important;right:12px;bottom:10px;margin:0!important;z-index:3;display:flex;flex-direction:row-reverse;gap:4px}
+body #list .pitem > .pi-tags .pi-tag{width:28px;height:26px;border-radius:8px;border:1px solid var(--tb);background:var(--tf)}
+body #list .pitem > .pi-tags .pi-tag i{font-size:15px}
+#ntFiltro .qtf{height:26px!important;min-height:26px!important;line-height:1!important;font-size:12px!important;padding:0 2px!important;border-radius:9px!important}
+#ntFiltro .qtf-ln{gap:5px!important}
+#ntFiltro .qtf-novo{font-size:12px!important}
+.ntfbar{margin:0 0 8px!important}

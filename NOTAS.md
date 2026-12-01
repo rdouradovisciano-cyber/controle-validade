@@ -342,3 +342,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v690: ícones de etiqueta sem texto (span oculto); identificação = toast com o nome ao tocar + lista das marcadas por nome (`.pi-tags`/linha abaixo) + title/aria-label.
 - v692: `.pi-tags` da lista fechada = só ícones (30x28), `data-tagnome` + toast ao tocar; cartão aberto mantém nomes (`.nt-lista`).
 - v693: notificações de validade removidas: `notifVerifica` retorna false, `notifPerObrig` sai direto, NTK sempre `on:false` (+ limpa periodicSync e cache vm-cfg), `verificaVenc` do sw.js retorna, menu `#mnNotif` oculto, sirene (vibrate 250/120…) e `setAppBadge` removidos (só clearAppBadge). Notificações de plantas (Renato) intactas.
+- v695: `.pi-tags` da lista vira absolute (canto inferior direito do .pitem); filtro com min-height:26px!important (havia min-height global de botão que mantinha ~40px).
