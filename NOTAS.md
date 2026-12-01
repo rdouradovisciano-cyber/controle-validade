@@ -1,7 +1,7 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 30/11/2026 · versão 688.
+> Última atualização: 01/12/2026 · versão 696.
 
 ## O que é
 App PWA de controle de validade de loja. JavaScript puro + Firebase Firestore, publicado no GitHub Pages
@@ -343,3 +343,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v692: `.pi-tags` da lista fechada = só ícones (30x28), `data-tagnome` + toast ao tocar; cartão aberto mantém nomes (`.nt-lista`).
 - v693: notificações de validade removidas: `notifVerifica` retorna false, `notifPerObrig` sai direto, NTK sempre `on:false` (+ limpa periodicSync e cache vm-cfg), `verificaVenc` do sw.js retorna, menu `#mnNotif` oculto, sirene (vibrate 250/120…) e `setAppBadge` removidos (só clearAppBadge). Notificações de plantas (Renato) intactas.
 - v695: `.pi-tags` da lista vira absolute (canto inferior direito do .pitem); filtro com min-height:26px!important (havia min-height global de botão que mantinha ~40px).
+- v696: «Saúde do app» — a seção «FLV sem código interno (todos)» agora aparece em qualquer setor e lista TODOS os produtos do FLV sem código de doação, inclusive os que já têm EAN/balança (EAN copiável); `todos: true` mostra a lista inteira, sem corte de 10 itens.
