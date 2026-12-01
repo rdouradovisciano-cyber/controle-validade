@@ -352,3 +352,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v706: filtro de quantidade removido (`ntFiltroPinta` sempre esconde a barra e zera `qtSel`); o código das faixas fica no app.js sem uso. «Últimos lançados» = `#novoBtn` (link). tests qtd654 ficam obsoletos.
 - v707: `#mnVis` (Mudar layout) escondido no menu ⋮ (hidden + CSS); a tela visAbrir() continua no código sem acesso.
 - v708: `gruposOn()` sempre false e `#mnGrupos` escondido (Perecíveis sempre lista inteira; FLV segue agrupado como antes).
+- v709: `#mnErro` (Feedback) escondido no menu ⋮; a tela continua no código sem acesso.

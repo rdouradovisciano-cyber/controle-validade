@@ -2846,3 +2846,6 @@ html:root body #list .pitem:not(.prret) .pi-txt{flex-direction:row!important;ali
 
 /* v708: «Agrupar por urgência» some do menu ⋮ */
 #mnGrupos{display:none!important}
+
+/* v709: «Feedback» some do menu ⋮ */
+#mnErro{display:none!important}
