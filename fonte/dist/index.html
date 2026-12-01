@@ -11,10 +11,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=697">
+<link rel="stylesheet" href="css/app.css?v=698">
 <title>Valida+ | Controle de validade</title>
-<script src="js/tema.js?v=697"></script>
-<!-- const APP_VERSION = "2026.12.01-697" -->
+<script src="js/tema.js?v=698"></script>
+<!-- const APP_VERSION = "2026.12.01-698" -->
 </head>
 <body data-tab="Loja">
 <div id="splash" role="status" aria-live="polite"><img src="apple-touch-icon.png" alt=""><b>Valida+</b><span class="sp-bar"><i></i></span></div>
@@ -93,8 +93,8 @@
 <div class="dpick"><div id="dPickBar"><button type="button" id="dVoltar">← Voltar à lista</button><b>Escolher produto</b></div>
 <section class="panel"><div class="toolbar"><button class="primary big" id="dScan">▦ Bipar itens</button><button class="secondary big" id="dEan">⌨️ Digitar EAN</button></div>
 </section>
-<section class="panel"><div id="dFindBox"><div id="dFind"><input id="dBusca" type="search" placeholder="Buscar produto ou código de doação" autocomplete="off" enterkeyhint="search"><div id="dSug" class="rows sug"></div></div></div>
-<details style="margin-top:6px"><summary>Código de doação deste produto</summary><div class="stepper"><input id="dCod" maxlength="12" placeholder="Ex.: B1"><button type="button" class="secondary" id="dCodSave" style="padding:0 14px">Salvar código</button></div></details></section>
+<section class="panel"><div id="dFindBox"><div id="dFind"><input id="dBusca" type="search" placeholder="Buscar produto ou código interno" autocomplete="off" enterkeyhint="search"><div id="dSug" class="rows sug"></div></div></div>
+<details style="margin-top:6px"><summary>Código interno deste produto</summary><div class="stepper"><input id="dCod" maxlength="12" placeholder="Ex.: B1"><button type="button" class="secondary" id="dCodSave" style="padding:0 14px">Salvar código</button></div></details></section>
 </div>
 <section class="panel dlistp" id="dListaBox"><div id="dLista"></div><div class="toolbar" style="margin-top:6px"><button class="secondary" id="dLimpar">Limpar</button><button class="primary big" id="dFinalizar">Finalizar doação</button></div>
 <small class="note">A lista fica salva neste aparelho até você finalizar. Ao finalizar, o romaneio é guardado no histórico.</small><button type="button" id="dEditOk" hidden aria-hidden="true" tabindex="-1"></button>
@@ -209,12 +209,12 @@
 <div id="nrModal" class="modal hidden" style="z-index:35"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="nrTitle">
 <div class="sheethead"><h2 id="nrTitle">Produto não cadastrado</h2><button class="secondary" id="nrClose" aria-label="Fechar"><svg class="ic ti only" aria-hidden="true"><use href="#i-fechar"/></svg></button></div>
 <p class="note" id="nrCod"></p>
-<label for="nrNome">Nome do produto *</label><input id="nrNome" maxlength="120" autocomplete="off" placeholder="Ex.: Mamão papaya"><div id="nrDonBox" class="hidden"><label for="nrDon">Código de doação (opcional)</label><input id="nrDon" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Ex.: B1 ou 4912" style="text-transform:uppercase"></div>
+<label for="nrNome">Nome do produto *</label><input id="nrNome" maxlength="120" autocomplete="off" placeholder="Ex.: Mamão papaya"><div id="nrDonBox" class="hidden"><label for="nrDon">Código interno (opcional)</label><input id="nrDon" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Ex.: B1 ou 4912" style="text-transform:uppercase"></div>
 <div class="toolbar" style="margin-top:14px"><button class="primary big" id="nrSave">Cadastrar e continuar</button><button class="secondary big" id="nrCancel">Cancelar</button></div>
 <small class="note">O cadastro fica salvo para todos os usuários.</small></section></div>
 <div id="qtModal" class="modal hidden" style="z-index:36"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="qtNome">
 <div class="sheethead"><h2 id="qtNome">Produto</h2><button class="secondary" id="qtClose" aria-label="Fechar"><svg class="ic ti only" aria-hidden="true"><use href="#i-fechar"/></svg></button></div>
-<p class="note" id="qtInfo"></p><label for="qtCod">Código de doação</label><input id="qtCod" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Sem código: digite para cadastrar" style="font-size:20px;font-weight:800;letter-spacing:.5px;text-transform:uppercase">
+<p class="note" id="qtInfo"></p><label for="qtCod">Código interno</label><input id="qtCod" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Sem código: digite para cadastrar" style="font-size:20px;font-weight:800;letter-spacing:.5px;text-transform:uppercase">
 <label for="qtQtd">Quantas unidades?</label>
 <div class="stepper"><button type="button" class="secondary" id="qtMenos" aria-label="Diminuir">−</button><input id="qtQtd" type="text" readonly inputmode="none" data-np data-np-int data-np-submit="#qtOk" data-np-label="Adicionar" value="1"><button type="button" class="secondary" id="qtMais" aria-label="Aumentar">＋</button></div>
 <div class="toolbar" style="margin-top:14px"><button class="primary big" id="qtOk">Adicionar</button><button class="secondary big" id="qtCancel">Cancelar</button></div></section></div>
@@ -231,7 +231,7 @@
 <div class="toolbar"><button class="secondary hidden" id="torchBtn"><svg class="ic ti" aria-hidden="true"><use href="#i-lanterna"/></svg>Lanterna</button><button class="primary hidden" id="retryScan">Tentar novamente</button><button class="secondary" id="scanManual">Digitar código</button></div></div>
 <form id="productForm"><input type="hidden" id="docId"><p class="note hidden" id="loteInfo"></p><button type="button" class="secondary hidden" id="loteEdit" style="width:100%;margin-bottom:6px">Editar dados do produto</button><div class="formgrid">
 <div class="wide hide-lote"><label for="barcode">Código de barras</label><input id="barcode" inputmode="numeric" placeholder="Bipe ou digite o código" maxlength="32"></div>
-<div class="wide hidden hide-lote" id="semCodigo"><small class="note">Sem código de barras: informe os códigos internos do produto.</small><div class="formgrid"><div><label for="cBalanca">Código de balança (etiquetas)</label><input id="cBalanca" inputmode="numeric" maxlength="12"></div><div><label for="cDoacao">Código de doação</label><input id="cDoacao" inputmode="numeric" maxlength="12"></div></div></div>
+<div class="wide hidden hide-lote" id="semCodigo"><small class="note">Sem código de barras: informe os códigos internos do produto.</small><div class="formgrid"><div><label for="cBalanca">Código de balança (etiquetas)</label><input id="cBalanca" inputmode="numeric" maxlength="12"></div><div><label for="cDoacao">Código interno</label><input id="cDoacao" inputmode="numeric" maxlength="12"></div></div></div>
 <div class="wide hide-lote"><label for="name">Nome do produto *</label><div class="stepper"><input id="name" required maxlength="120" placeholder="Ex.: Leite integral 1 L" autocomplete="off"><button type="button" class="secondary" id="micBtn" aria-label="Ditar nome"><svg class="ic ti only" aria-hidden="true"><use href="#i-mic"/></svg></button></div></div>
 <div class="wide hidden" id="fotoEd"><label>Foto do produto</label><div class="pi-foto" id="fotoEdBox" data-ed="1"></div><input type="file" accept="image/*" capture="environment" hidden id="fotoEdCam" data-fin=""><input type="file" accept="image/*" hidden id="fotoEdGal" data-fin=""></div>
 <div class="wide hidden hide-lote" id="fotoNovo"><label>Foto do produto <small class="muted">(opcional)</small></label><div class="pi-foto" id="fnBox"></div><input type="file" accept="image/*" capture="environment" hidden id="fnCam"><input type="file" accept="image/*" hidden id="fnGal"></div>
@@ -241,16 +241,16 @@
 </div>
 </div><div class="toolbar" style="margin-top:14px"><button class="primary" type="submit">Salvar produto</button><button class="primary" type="button" id="saveNext">Salvar e bipar próximo</button><button class="secondary" type="button" id="cancelForm">Cancelar</button></div></form>
 </section></div>
-<script src="js/config.js?v=697"></script>
+<script src="js/config.js?v=698"></script>
 <script src="vendor.js"></script>
-<script src="js/version.js?v=697"></script>
-<script src="js/login.js?v=697"></script>
-<script src="js/app.js?v=697"></script>
-<script src="js/nav.js?v=697"></script>
-<script src="js/operador.js?v=697"></script>
-<script src="js/teclado.js?v=697"></script>
-<script src="js/menu.js?v=697"></script>
-<script src="js/status.js?v=697"></script>
-<script src="js/inventario.js?v=697"></script>
-<script src="js/doacao-busca.js?v=697"></script>
+<script src="js/version.js?v=698"></script>
+<script src="js/login.js?v=698"></script>
+<script src="js/app.js?v=698"></script>
+<script src="js/nav.js?v=698"></script>
+<script src="js/operador.js?v=698"></script>
+<script src="js/teclado.js?v=698"></script>
+<script src="js/menu.js?v=698"></script>
+<script src="js/status.js?v=698"></script>
+<script src="js/inventario.js?v=698"></script>
+<script src="js/doacao-busca.js?v=698"></script>
 </body></html>

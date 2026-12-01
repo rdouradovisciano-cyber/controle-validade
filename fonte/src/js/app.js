@@ -939,7 +939,7 @@ const GRAM_RE = /\d+(?:[.,]\d+)?\s*(?:g|gr|grs|kg|mg|ml|l|lt|litros?|un|und|unid
 const POR_KG_RE = /(^|[^a-zà-ú])(kg|quilo|quilos|fracionad[oa]s?|granel|pes[aá]vel)(?![a-zà-ú])/i;   // vendido por peso: não precisa de gramagem
 const nomeSemGramagem = n => !GRAM_RE.test(String(n || "")) && !POR_KG_RE.test(String(n || "")) && !nomeOk(n);
 // v632: código repetido — bloqueia e avisa na hora (ao bipar, digitar ou salvar)
-const COD_CAMPOS = [["barcode", "EAN", "barcode"], ["codigo_balanca", "PLU", "cBalanca"], ["codigo_doacao", "Código de doação", "cDoacao"]];
+const COD_CAMPOS = [["barcode", "EAN", "barcode"], ["codigo_balanca", "PLU", "cBalanca"], ["codigo_doacao", "Código interno", "cDoacao"]];
 function codDono(f, v, nome, id, dados) {
   v = String(v || "").trim(); if (v.length < 4 || (f === "barcode" && isScale(v)) || !String(nome || "").trim()) return null;
   const orig = id ? (products.find(x => x.id === id) || {}) : {};
@@ -1230,7 +1230,7 @@ function exportRows() {
       o.n = o.n || p.name || ""; o.b = o.b || p.codigo_balanca || ""; o.d = o.d || p.codigo_doacao || ""; o.e = o.e || p.barcode || ""; o.c = o.c || p.category || ""; m.set(k, o); });
     if (!m.size) { toast("Nenhum produto cadastrado."); return null; }
     return [...m.values()].sort((a, b) => a.n.localeCompare(b.n, "pt-BR", { sensitivity: "base" }))
-      .map(o => ({ "Nome": o.n, "Código de balança": String(o.b), "Código de doação": String(o.d), "EAN": o.e, "Categoria": o.c }));
+      .map(o => ({ "Nome": o.n, "Código de balança": String(o.b), "Código interno": String(o.d), "EAN": o.e, "Categoria": o.c }));
   }
   if (s === "soon" || s === "expired") r = r.filter(p => status(p) === s);
   if (s === "category") { if (!c) { toast("Escolha a categoria para exportar."); return null; } r = r.filter(p => p.category === c); }
@@ -1259,7 +1259,7 @@ function makePdf(rows) {
     pdf.setFontSize(16); pdf.text("Produtos cadastrados", 14, 16);
     pdf.setFontSize(9); pdf.text(`${LOJA} · Gerado em ${new Date().toLocaleString("pt-BR")} · ${rows.length} produto(s)`, 14, 22);
     V.autoTable(pdf, { startY: 27, styles: { fontSize: 8 }, headStyles: { fillColor: [22, 101, 52] },
-      head: [["Nome", "Balança", "Doação", "EAN", "Categoria"]], body: rows.map(r => [r["Nome"], r["Código de balança"], r["Código de doação"], r["EAN"], r["Categoria"]]),
+      head: [["Nome", "Balança", "Cód. interno", "EAN", "Categoria"]], body: rows.map(r => [r["Nome"], r["Código de balança"], r["Código interno"], r["EAN"], r["Categoria"]]),
       didDrawPage: () => { pdf.setFontSize(8); pdf.text(`Página ${pdf.internal.getCurrentPageInfo().pageNumber}`, 196, 290, { align: "right" }); } });
     return pdf.output("blob");
   }
@@ -1428,8 +1428,8 @@ function pintaSetor() {   // botões do setor (agora dentro do menu ⋮) conform
   const ch = $("setorChip"); if (ch) ch.querySelectorAll("[data-s]").forEach(b => { b.hidden = false; b.classList.toggle("on", b.dataset.s === SETOR); b.setAttribute("aria-pressed", b.dataset.s === SETOR); b.onclick = () => { trocaSetor(b.dataset.s); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } }; });
   const outros = ["FLV", PER].filter(x => x !== SETOR), nome = x => x;
   [["mnSetor", "mnSetorT", outros[0]], ["mnSetor2", "mnSetor2T", outros[1]]].forEach(([b, t, alvo]) => { if ($(b)) { $(t).textContent = "Ir para " + nome(alvo); $(b).onclick = () => { trocaSetor(alvo); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } }; } }); }
-function rotulosSetor() {   // Perecíveis: «código de doação» vira «código interno»
-  [["label[for=cDoacao]", "Código interno", "Código de doação"], ["label[for=cDon]", "Código interno", "Código de doação"]].forEach(([q, per, flv]) => { const e = document.querySelector(q); if (!e) return; const t = SETOR === PER ? per : flv; const n = [...e.childNodes].find(c => c.nodeType === 3); if (n) n.textContent = t; else e.textContent = t; }); }
+function rotulosSetor() {   // Perecíveis: «código interno» vira «código interno»
+  [["label[for=cDoacao]", "Código interno", "Código interno"], ["label[for=cDon]", "Código interno", "Código interno"]].forEach(([q, per, flv]) => { const e = document.querySelector(q); if (!e) return; const t = SETOR === PER ? per : flv; const n = [...e.childNodes].find(c => c.nodeType === 3); if (n) n.textContent = t; else e.textContent = t; }); }
 pintaSetor();
 { const cf = $("categoryFilter"); store.set(LC, CATSET); if (cf.value !== CATSET) { cf.value = CATSET; render(); } }   // v622: se o 1º desenho já usou o setor, não repinta a lista
 { const sf = $("statusFilter"), stt = document.querySelectorAll("#tabLoja .stats .stat");
@@ -1469,7 +1469,7 @@ function saveCode(p, field, raw) {                 // grava o código em todos o
 // ---------- cadastro rápido ao bipar produto não cadastrado (vale para qualquer usuário) ----------
 let nrResolve = null, qtResolve = null; const adopted = new Set();
 let qtProd = null, qtCode = "", qtOrig = "";
-function askQty(nome, prod, code) {                  // devolve { q, cod } (quantidade e código de doação), ou null se cancelar
+function askQty(nome, prod, code) {                  // devolve { q, cod } (quantidade e código interno), ou null se cancelar
   return new Promise(res => {
     if (qtResolve) return res(null);
     qtResolve = res; qtProd = prod || null; qtCode = code || ""; qtOrig = (prod && prod.codigo_doacao) || "";
@@ -1504,7 +1504,7 @@ $("nrSave").onclick = () => { const nome = $("nrNome").value.replace(/\s+/g, " "
   if (!nome) { toast("Digite o nome do produto."); return $("nrNome").focus(); }
   const don = $("nrDon").value.replace(/\s+/g, "").toUpperCase();
   if (don) {
-    if (!/^[A-Z0-9]{1,12}$/.test(don)) { toast("Código de doação: só letras e números (até 12)."); return $("nrDon").focus(); }
+    if (!/^[A-Z0-9]{1,12}$/.test(don)) { toast("Código interno: só letras e números (até 12)."); return $("nrDon").focus(); }
     const dup = products.find(x => String(x.codigo_doacao || "").toUpperCase() === don && norm(x.name || "") !== norm(nome));
     if (dup) { toast(`Esse código já pertence a «${dup.name}».`); return $("nrDon").focus(); } }
   nrDone({ nome, don }); };
@@ -1530,7 +1530,7 @@ function eanFind(v) {
   if (isScale(v)) { const it = Number(parseScale(v).item); return products.find(p => p.codigo_balanca && Number(p.codigo_balanca) === it); }
   return achaEan(v);
 }
-function eanPreview() {                              // assim que o código é digitado, mostra o produto e o código de doação
+function eanPreview() {                              // assim que o código é digitado, mostra o produto e o código interno
   const v = $("eanCode").value.replace(/\D/g, ""), box = $("eanPrev");
   if (v.length < 6) { box.classList.add("hidden"); return; }
   const p = eanFind(v); box.classList.remove("hidden"); box.classList.toggle("none", !p);
@@ -1575,11 +1575,11 @@ function tab(t) {
   if (t === "Pesaveis" && typeof renderPesaveis === "function") renderPesaveis();
   // v487: ao abrir Pesáveis a busca NÃO recebe foco (o teclado só abre quando a pessoa toca na busca)
 }
-function dCodTxt(i) {   // kg: código de doação · un: código de barras (ou, sem ele, o de doação); nunca o de balança
+function dCodTxt(i) {   // kg: código interno · un: código de barras (ou, sem ele, o de doação); nunca o de balança
   const pr = products.find(x => norm(x.name || "") === norm(i.nome)) || {};
   return i.unidade === "un"
-    ? ((pr.barcode || i.bar) ? "Cód. barras: " + esc(pr.barcode || i.bar) : pr.codigo_doacao ? "Cód. doação: " + esc(pr.codigo_doacao) : "")
-    : ((pr.codigo_doacao || i.cod) ? "Cód. doação: " + esc(pr.codigo_doacao || i.cod) : "");
+    ? ((pr.barcode || i.bar) ? "Cód. barras: " + esc(pr.barcode || i.bar) : pr.codigo_doacao ? "Cód. interno: " + esc(pr.codigo_doacao) : "")
+    : ((pr.codigo_doacao || i.cod) ? "Cód. interno: " + esc(pr.codigo_doacao || i.cod) : "");
 }
 const burnTxt = (t, off) => [...String(t)].map((c, k) => c === " " ? " " : `<span class="bc" style="animation-delay:${off + k * 38}ms">${esc(c)}</span>`).join("");
 function renderDon() {
@@ -2028,8 +2028,8 @@ $("romBody").addEventListener("click", async e => { if (!romEdit) return; const 
     Object.assign(curRom, campos); toast("Doação atualizada."); romEditEnd(); if (!db) reloadLocalHist(); renderTop(); } });
 
 // ---------- revisão de códigos: marca "revisar" (guardada neste aparelho) e aviso de código repetido ----------
-const RVK = "validamais-revisar", TNOME = { ean: "EAN", plu: "Balança", doa: "Doação" };
-const tNome = (t, per) => t === "doa" ? (per === true ? "Código interno" : per === false ? "Doação" : "Código interno/doação") : TNOME[t];   // em Perecíveis não existe código de doação: é o «código interno»
+const RVK = "validamais-revisar", TNOME = { ean: "EAN", plu: "Balança", doa: "Código interno" };
+const tNome = (t, per) => t === "doa" ? (per === true ? "Código interno" : per === false ? "Código interno" : "Código interno") : TNOME[t];   // em Perecíveis não existe código interno: é o «código interno»
 const revOn = n => !!store.get(RVK, {})[norm(n || "")];
 function revSet(n, on) { const m = store.get(RVK, {}), k = norm(n || ""); if (!k) return; if (on) m[k] = Date.now(); else delete m[k]; store.set(RVK, m); }
 function codMapa() {   // "tipo:código" -> nomes (sem repetir) que usam esse código
@@ -2075,7 +2075,7 @@ function cadPaint() {
   lixoBtn(); $("cCount").textContent = all.length + (q ? " · " + g.length + " achados" : "");
   const ini = x => { const c = x.name.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : "#"; };
   let ult = "", letras = [];
-  const row = x => `<div class="cadrow${x.rev ? " rv" : ""}"><div class="ci"><b>${esc(x.name)}</b><small>EAN ${x.barcode ? esc(x.barcode) : "—"} · PLU ${x.plu ? pluH(x.plu) : "—"} · ${SETOR === PER ? "Interno" : "Doação"} ${x.don ? esc(x.don) : "—"}</small>${PERFIL === "Admin" ? `<small class="porx">👤 ${esc(x.l.map(l => l.por).find(Boolean) || "autor não registrado")} · ${dayOf(x.l[0])}</small>` : ""}${x.dup.length ? `<small class="duptxt">⚠ ${esc(dupTxt(x.dup))}</small><button type="button" class="dpres" data-cres="${esc(x.k)}">Resolver código repetido</button>` : ""}</div><button type="button" class="crev${x.rev ? " on" : ""}" data-crev="${esc(x.k)}" aria-label="${x.rev ? "Tirar a marca de revisar" : "Marcar para revisar"}: ${esc(x.name)}" aria-pressed="${x.rev ? "true" : "false"}">🚩</button><button class="secondary" data-ced="${esc(x.k)}">Editar</button><button class="cdel" data-cdel="${esc(x.k)}" aria-label="Excluir ${esc(x.name)}">✕</button></div>`;
+  const row = x => `<div class="cadrow${x.rev ? " rv" : ""}"><div class="ci"><b>${esc(x.name)}</b><small>EAN ${x.barcode ? esc(x.barcode) : "—"} · PLU ${x.plu ? pluH(x.plu) : "—"} · Interno ${x.don ? esc(x.don) : "—"}</small>${PERFIL === "Admin" ? `<small class="porx">👤 ${esc(x.l.map(l => l.por).find(Boolean) || "autor não registrado")} · ${dayOf(x.l[0])}</small>` : ""}${x.dup.length ? `<small class="duptxt">⚠ ${esc(dupTxt(x.dup))}</small><button type="button" class="dpres" data-cres="${esc(x.k)}">Resolver código repetido</button>` : ""}</div><button type="button" class="crev${x.rev ? " on" : ""}" data-crev="${esc(x.k)}" aria-label="${x.rev ? "Tirar a marca de revisar" : "Marcar para revisar"}: ${esc(x.name)}" aria-pressed="${x.rev ? "true" : "false"}">🚩</button><button class="secondary" data-ced="${esc(x.k)}">Editar</button><button class="cdel" data-cdel="${esc(x.k)}" aria-label="Excluir ${esc(x.name)}">✕</button></div>`;
   $("cLista").innerHTML = g.length ? g.map(x => { const l = ini(x); let h = ""; if (l !== ult) { ult = l; letras.push(l); h = `<div class="cadlt" id="cl-${l === "#" ? "num" : l}">${l}</div>`; } return h + row(x); }).join("") : '<p class="empty">Nenhum produto encontrado.</p>';
   const rail = $("cIdx"); rail.hidden = g.length < 12 || letras.length < 2; $("cLista").classList.toggle("cadidx", !rail.hidden);
   rail.innerHTML = rail.hidden ? "" : letras.map(l => `<button type="button" tabindex="-1" data-l="${l}">${l}</button>`).join("");
@@ -2182,7 +2182,7 @@ $("cSalvar").onclick = async () => {
   if (ean.length === 13 && !isScale(ean) && !eanOk(ean)) { cadEanAviso(); if (!(await askConfirm({ icon: "⚠️", title: "Código de barras inválido", text: ean, sub: "Algum número está errado (erro de digitação). Confira ou bipe o produto.", ok: "Salvar mesmo assim", cancel: "Corrigir" }))) return $("cEan").focus(); }
   if (ean && (d = outros.find(x => x.barcode === ean))) return toast(`Esse código de barras já pertence a «${d.name}».`);
   if (plu && (d = outros.find(x => x.codigo_balanca && Number(x.codigo_balanca) === Number(plu)))) return toast(`Esse código de balança já pertence a «${d.name}».`);
-  if (don && (d = outros.find(x => String(x.codigo_doacao || "").toUpperCase() === don))) return toast(`Esse código de doação já pertence a «${d.name}».`);
+  if (don && (d = outros.find(x => String(x.codigo_doacao || "").toUpperCase() === don))) return toast(`Esse código interno já pertence a «${d.name}».`);
   if (!ean && !mine.length && outros.some(x => norm(x.name || "") === norm(name) && !x.barcode)) return toast("Já existe um produto com esse nome.");
   if (!cadEdit && simOk !== norm(name)) { const sl = cadSimList(); if (sl.length) { simOk = norm(name); cadSimPaint(); return toast("Já existe «" + sl[0] + "». Toque no nome para usar, ou em Cadastrar de novo para criar mesmo assim."); } }
   const f = { name, barcode: ean, codigo_balanca: plu, codigo_doacao: don }, fail = e => { console.error(e); toast("Erro ao salvar na nuvem (confira as regras do Firebase)."); };
@@ -2264,7 +2264,7 @@ function dupResolver(x) {
   const d = dups[0], campo = CAMPO[d.t], chave = codChave(d.t, d.c), nomes = new Set([x.name, ...d.outros].map(norm));
   const itens = cadGroups().filter(g => nomes.has(norm(g.name)) && g.l.some(r => codChave(d.t, r[campo]) === chave));
   if (itens.length < 2) { toast("Esse código não está mais repetido."); return; }
-  const linha = g => `<div class="dprow" data-g="${esc(g.k)}"><b>${esc(g.name)}</b><small>EAN ${g.barcode ? (d.t === "ean" ? `<mark>${esc(g.barcode)}</mark>` : esc(g.barcode)) : "—"} · PLU ${g.plu ? (d.t === "plu" ? `<mark>${pluH(g.plu)}</mark>` : pluH(g.plu)) : "—"} · Doação ${g.don ? (d.t === "doa" ? `<mark>${esc(g.don)}</mark>` : esc(g.don)) : "—"}</small>
+  const linha = g => `<div class="dprow" data-g="${esc(g.k)}"><b>${esc(g.name)}</b><small>EAN ${g.barcode ? (d.t === "ean" ? `<mark>${esc(g.barcode)}</mark>` : esc(g.barcode)) : "—"} · PLU ${g.plu ? (d.t === "plu" ? `<mark>${pluH(g.plu)}</mark>` : pluH(g.plu)) : "—"} · Interno ${g.don ? (d.t === "doa" ? `<mark>${esc(g.don)}</mark>` : esc(g.don)) : "—"}</small>
     <div class="dpbtns"><button type="button" class="primary" data-keep="${esc(g.k)}">Manter este e excluir os outros</button><button type="button" class="secondary" data-edit="${esc(g.k)}">Editar</button><button type="button" class="secondary" data-del="${esc(g.k)}">Excluir</button></div></div>`;
   const bg = document.createElement("div"); bg.className = "modal"; bg.id = "dupModal";
   bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Código repetido"><div class="sheethead"><h2>${tNome(d.t, SETOR === PER)} ${esc(d.c)} repetido</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
@@ -2475,10 +2475,10 @@ function saudeCalc() {
   const lk = (n, set, ean) => `<button type="button" class="shn" data-sn="${esc(n)}" data-ss="${esc(set)}">${esc(n)}</button>`;
   const semCod = grupos.filter(x => !x.barcode && !x.plu && !x.don);
   sec.push({ t: "Cadastros sem nenhum código", d: "Toque no nome para abrir o cadastro e preencher EAN, balança ou código interno.", n: semCod.length, it: semCod.map(x => lk(x.name, atual)) });
-  // FLV sem código interno (código de doação): TODOS os produtos do FLV, em qualquer setor, inclusive os que já têm EAN/balança; mostra a lista inteira
+  // FLV sem código interno (código interno): TODOS os produtos do FLV, em qualquer setor, inclusive os que já têm EAN/balança; mostra a lista inteira
   { const fl = new Map(); rawAllAtivos().forEach(p => { if (setSet(p) !== "FLV" || p.retirado) return; const k = norm(p.name), o = fl.get(k) || { n: p.name, don: false, ean: "", plu: "" }; if (String(p.codigo_doacao || "").trim()) o.don = true; if (!o.ean && p.barcode) o.ean = String(p.barcode).trim(); if (!o.plu && p.codigo_balanca) o.plu = String(p.codigo_balanca).trim(); fl.set(k, o); });
     const sc = [...fl.values()].filter(o => !o.don).sort((a, b) => a.n.localeCompare(b.n, "pt-BR"));
-    sec.push({ t: "FLV sem código interno (todos)", d: "Todos os produtos do FLV que ainda não têm o código interno (doação), inclusive os que já têm EAN ou código de balança. A lista completa aparece abaixo; toque no nome para abrir o cadastro e preencher.", n: sc.length, todos: true, it: [`<button type="button" class="shact pri" data-lint="1">Conferir pela lista do sistema</button>${store.get(LINT_LOG, null) ? ` <button type="button" class="shact" data-lint="log">Ver relatório da lista</button>` : ""}`].concat(sc.map(o => `<div class="shrow">${lk(o.n, "FLV")}<small>${o.ean ? ` · <button type="button" class="shcod" data-copia="${esc(o.ean)}" title="Toque para copiar">EAN ${esc(o.ean)} <i>⧉</i></button>` : ""}${o.plu ? " · balança " + esc(o.plu) : ""}${!o.ean && !o.plu ? " · sem EAN" : ""}</small></div>`)) }); }
+    sec.push({ t: "FLV sem código interno (todos)", d: "Todos os produtos do FLV que ainda não têm o código interno, inclusive os que já têm EAN ou código de balança. A lista completa aparece abaixo; toque no nome para abrir o cadastro e preencher.", n: sc.length, todos: true, it: [`<button type="button" class="shact pri" data-lint="1">Conferir pela lista do sistema</button>${store.get(LINT_LOG, null) ? ` <button type="button" class="shact" data-lint="log">Ver relatório da lista</button>` : ""}`].concat(sc.map(o => `<div class="shrow">${lk(o.n, "FLV")}<small>${o.ean ? ` · <button type="button" class="shcod" data-copia="${esc(o.ean)}" title="Toque para copiar">EAN ${esc(o.ean)} <i>⧉</i></button>` : ""}${o.plu ? " · balança " + esc(o.plu) : ""}${!o.ean && !o.plu ? " · sem EAN" : ""}</small></div>`)) }); }
   // códigos repetidos (todos os setores)
   const m = new Map(), lots = rawAllAtivos();
   lots.forEach(p => { const set = setSet(p); [["ean", p.barcode], ["plu", p.codigo_balanca], ["doa", p.codigo_doacao]].forEach(([t, c]) => { const k = codChave(t, c); if (!k) return; const o = m.get(k) || { t, c: String(c).trim(), e: new Map() }; o.e.set(norm(p.name), o.e.get(norm(p.name)) || { n: p.name, set }); m.set(k, o); }); });
