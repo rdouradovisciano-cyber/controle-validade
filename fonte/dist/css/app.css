@@ -2651,8 +2651,8 @@ html[data-tema=dark] .tp-ar{--tf:#10332f;--tb:#2a6b65;--tt:#bdf0ea}
 
 /* v645: área de etiquetas do cartão aberto — só ícones, discreta e limpa */
 .pitem.open .nt-ic{display:flex;gap:8px;margin:2px 0 6px}
-.nt-i{flex:1 1 0;max-width:48px;height:44px;padding:0;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--tf,rgba(255,255,255,.05));border:1px solid var(--tb,rgba(255,255,255,.16));color:var(--tt,inherit);transition:background .15s,border-color .15s,transform .1s,box-shadow .15s}
-.nt-i i{font-style:normal;font-size:20px;line-height:1;filter:none;opacity:1}
+.nt-i{flex:1 1 0;max-width:52px;height:46px;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--tf,rgba(255,255,255,.05));border:1.5px solid var(--tb,rgba(255,255,255,.16));color:var(--tt,inherit);transition:background .15s,border-color .15s,transform .1s,box-shadow .15s}
+.nt-i i{font-style:normal;font-size:22px;line-height:1;filter:none;opacity:1}
 .nt-i span{display:none}
 .nt-i:active{transform:scale(.94)}
 .nt-i.on{border:2px solid var(--tl,#e5b92b);box-shadow:0 0 0 3px color-mix(in srgb,var(--tl,#e5b92b) 22%,transparent)}
