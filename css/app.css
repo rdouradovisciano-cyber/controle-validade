@@ -3004,3 +3004,18 @@ html:root body #cForm #cMais:not([open])+.toolbar>button{pointer-events:auto}
 html:root body #cForm #cMais[open]+.toolbar{margin-top:10px!important}
 html:root body #tabCadastros #cForm+.panel{margin-top:22px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important}
 html:root body #tabCadastros #cForm+.panel>.h2{display:flex;align-items:center;gap:8px;font-size:13px!important;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)!important;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:8px;margin-bottom:10px}
+
+/* v741: tela de abertura com anel de progresso e porcentagem real */
+#splash{gap:12px}
+#splash .sp-ring{--p:0;position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f3d87a calc(var(--p)*1%),rgba(255,255,255,.1) 0);animation:spPulse 2s ease-in-out infinite}
+#splash .sp-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#0f1520}
+#splash .sp-ring::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(243,216,122,.25);animation:spOnda 2s ease-out infinite}
+#splash .sp-ring img{position:relative;z-index:1;width:92px;height:92px;border-radius:22px;animation:spFlutua 2.4s ease-in-out infinite}
+#splash em{font-style:normal;font-size:2.2rem;font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#f3d87a;line-height:1}
+#splash .sp-bar{width:180px;height:5px}
+#splash .sp-bar i{width:0;animation:none;transition:width .12s linear;background:linear-gradient(90deg,#e8c13a,#fff1a8)}
+#splash small{min-height:1.2em}
+@keyframes spPulse{0%,100%{filter:drop-shadow(0 0 6px rgba(243,216,122,.25))}50%{filter:drop-shadow(0 0 18px rgba(243,216,122,.6))}}
+@keyframes spOnda{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+@keyframes spFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){#splash .sp-ring,#splash .sp-ring::after,#splash .sp-ring img{animation:none}}

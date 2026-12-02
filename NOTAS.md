@@ -369,3 +369,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v737: #cSalvar 32px.
 - v738: #cForm destacado; #cSalvar sobe p/ linha do #cMais (margin-top:-40px, só fechado).
 - v740: SW: ?v= cache-first, demais stale-while-revalidate, página/version.json rede com limite 1,5 s; splash 40 ms/2,5 s máx/220 ms.
+- v741: splash com progresso real (#spPct/#spRing), sai só com dados+lista+fotos+imagens da 1ª tela; teto 7 s.

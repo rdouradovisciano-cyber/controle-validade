@@ -1367,12 +1367,20 @@ if (cloud && V.initializeApp) {
   } catch (e) { console.error(e); db = null; setSync("falha ao iniciar o Firebase"); }
 } else { setTimeout(() => notifVerifica(), 1500); separaLixo(store.get(LK, []).map(({ foto, ...r }) => r)); persist(); setSync("modo local neste aparelho (configure o Firebase para sincronizar)"); render(); }
 // v519: tela de abertura: só some quando a lista e as fotos estiverem prontas (no máximo ~5 s)
-(function splashAbertura() { const sp = document.getElementById("splash"); if (!sp) return; const t0 = Date.now(); let fechado = false;
-  const fim = () => { if (fechado) return; fechado = true; clearInterval(tm); sp.classList.add("sai"); setTimeout(() => sp.remove(), 220); };
-  // v622: espera a lista já desenhada com as fotos locais; o recorte da silhueta entra depois, sem apagar a imagem nem reconstruir a lista
-  const tm = setInterval(() => { const ms = Date.now() - t0, fotosOk = !db || FIDB.lido || fotosPronto, listaOk = $("list")._h !== null;
-    if ((!carregando && listaOk && fotosOk && ms > 60) || ms > 2500) fim(); }, 40);   /* v740: confere a cada 40 ms e no máximo 2,5 s de tela de abertura */
-  sp.onclick = fim; })();
+(function splashAbertura() { const sp = document.getElementById("splash"); if (!sp) return; const t0 = Date.now(); let fechado = false, d = 0, fimEm = 0;
+  const fim = () => { if (fechado) return; fechado = true; clearInterval(tm); sp.classList.add("sai"); setTimeout(() => sp.remove(), 320); };
+  const pct = $("spPct"), fill = $("spFill"), ring = $("spRing"), msg = $("spMsg");
+  // v741: a tela de abertura só sai com TUDO pronto (dados, lista e fotos da 1ª tela), mostrando o progresso real de 0 a 100%
+  const imgsOk = () => { const im = [...document.querySelectorAll("#list .pitem img")].slice(0, 8); return im.every(i => i.complete && (i.naturalWidth > 0 || !i.currentSrc)); };
+  const tm = setInterval(() => { const ms = Date.now() - t0, fotosOk = !db || FIDB.lido || fotosPronto, listaOk = $("list")._h !== null, dadosOk = !carregando, im = listaOk && imgsOk();
+    let alvo = 12 + (dadosOk ? 28 : 0) + (listaOk ? 20 : 0) + (fotosOk ? 20 : 0) + (im ? 20 : 0);
+    const pronto = dadosOk && listaOk && fotosOk && im && ms > 300;
+    if (pronto || ms > 7000) alvo = 100;
+    d = Math.min(alvo, d + Math.max(0.6, (alvo - d) * 0.12));   // sobe suave até o alvo
+    const v = Math.round(d); pct.textContent = v + "%"; fill.style.width = v + "%"; ring.style.setProperty("--p", v);
+    msg.textContent = v >= 100 ? "Pronto!" : !dadosOk ? "Carregando produtos…" : !listaOk ? "Montando a lista…" : !fotosOk ? "Carregando fotos…" : !im ? "Quase lá…" : "Finalizando…";
+    if (v >= 100) { if (!fimEm) fimEm = Date.now(); if (Date.now() - fimEm > 260) fim(); } }, 40);
+  sp.onclick = () => { if (Date.now() - t0 > 4000) fim(); }; })();
 
 // ---------- aparelho, contadores (visitas/online) e histórico de leituras ----------
 const myId = store.get("validamais-device", null) || (() => { const i = uid().slice(0, 8); store.set("validamais-device", i); return i; })();
