@@ -4302,7 +4302,7 @@ window.addEventListener("scroll", () => { if (window.scrollX > 0) window.scrollT
   ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => alca.addEventListener(n, solta));
   alca.addEventListener("contextmenu", e => e.preventDefault());
   const posOrig = pos; pos = () => { posOrig(); if (!seg) posAlca(); };
-  window.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); setInterval(upd, 1200); setTimeout(upd, 800);
+  window.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); setTimeout(upd, 800);
 })();
 /* v726: tocar na aba já ativa volta ao topo (no lugar da seta de subir) */
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".tabbar button.active"); if (b) { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (x) { window.scrollTo(0, 0); } } }, true);
@@ -4328,20 +4328,34 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   const nz = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   let pend = false, mo = null;
   const cabe = el => { try { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width <= el.clientWidth - 0.5; } catch (e) { return el.scrollWidth <= el.clientWidth; } };   // mede o texto de verdade (sem folga de arredondamento)
+  const memo = new Map();   // «nome|largura» → resultado: nomes repetidos não medem de novo
+  const cv = document.createElement("canvas").getContext("2d");
+  // mede com canvas (sem forçar layout da página inteira): só precisa da fonte e da largura do elemento
+  const livre = el => { const p = el.parentNode; if (!p || p.id === "pesLista") return el.clientWidth; let u = 0, n = 0; for (const c of p.children) if (c !== el) { u += c.offsetWidth; n++; } const pc = getComputedStyle(p), g = parseFloat(pc.columnGap) || 0; let ps = 0; for (const q of ["::before", "::after"]) { const b = getComputedStyle(p, q); if (b.content !== "none" && b.display !== "none" && b.position !== "absolute") ps += (parseFloat(b.width) || 0) + (parseFloat(b.marginLeft) || 0) + (parseFloat(b.marginRight) || 0) + g; } return p.clientWidth - (parseFloat(pc.paddingLeft) || 0) - (parseFloat(pc.paddingRight) || 0) - u - g * n - ps; };   // largura que sobra ao nome (o próprio texto encolhe o elemento, então não dá pra usar a dele)
+  function fit(full, W, fam, wgt, ls, fs0) {
+    const mede = (t, fs) => { cv.font = `${wgt} ${fs}px ${fam}`; return cv.measureText(t).width + ls * t.length; };
+    const cab = (t, fs) => mede(t, fs) <= W - 3;
+    const w = full.split(" "), ord = w.map((x, i) => [x, i]).filter(([x]) => ABR[nz(x.replace(/[^\p{L}]/gu, ""))]).sort((a, b) => b[0].length - a[0].length);
+    for (const fs of [fs0, 15.5, 14.5]) if (cab(full, fs)) return { fs: fs === fs0 ? 0 : fs, t: full };
+    for (const fs of [14.5, 13.5, 12.5]) { const ww = w.slice();
+      for (const it of ord) { ww[it[1]] = ABR[nz(it[0].replace(/[^\p{L}]/gu, ""))]; const t = ww.join(" "); if (cab(t, fs)) return { fs, t }; } }
+    const ww = w.slice(); ord.forEach(([x, i]) => { ww[i] = ABR[nz(x.replace(/[^\p{L}]/gu, ""))]; }); return { fs: 12.5, t: ww.join(" ") };
+  }
   function ajusta() { pend = false;
-    document.querySelectorAll(SEL).forEach(el => { if (el.children.length) return;
-      const full = el.dataset.full || (el.dataset.full = el.textContent); if (el.textContent !== full) el.textContent = full; el.style.removeProperty("font-size");
-      if (cabe(el)) return;
-      // 1) letra um pouco menor; 2) abreviações (as palavras mais longas primeiro) com letra menor ainda; 3) só então corta com …
-      const w = full.split(" "), ord = w.map((x, i) => [x, i]).filter(([x]) => ABR[nz(x.replace(/[^\p{L}]/gu, ""))]).sort((a, b) => b[0].length - a[0].length);
-      for (const fs of [15.5, 14.5]) { el.style.setProperty("font-size", fs + "px", "important"); if (cabe(el)) { el.title = full; return; } }
-      for (const fs of [14.5, 13.5, 12.5]) { el.style.setProperty("font-size", fs + "px", "important"); const ww = w.slice();
-        for (const [x, i] of ord) { ww[i] = ABR[nz(x.replace(/[^\p{L}]/gu, ""))]; el.textContent = ww.join(" "); if (cabe(el)) { el.title = full; return; } }
-        el.textContent = full; }
-      const ww = w.slice(); ord.forEach(([x, i]) => { ww[i] = ABR[nz(x.replace(/[^\p{L}]/gu, ""))]; }); el.textContent = ww.join(" "); el.title = full; });
+    const els = [...document.querySelectorAll(SEL)].filter(el => !el.children.length);
+    if (!els.length) return;
+    // 1ª passada só lê (largura e fonte), 2ª só escreve — sem alternar leitura/escrita
+    const info = []; for (const el of els) { const full = el.dataset.full || (el.dataset.full = el.textContent), w = Math.round(livre(el)); if (el.dataset.ok === w + "|" + full) continue; info.push({ el, full, w }); }
+    if (!info.length) return;
+    const gr = {}; for (const x of info) { const g = x.el.closest("#pesLista") ? "p" : "l"; if (!gr[g]) { const c = getComputedStyle(x.el); gr[g] = { fam: c.fontFamily, wgt: c.fontWeight, ls: parseFloat(c.letterSpacing) || 0, fs0: parseFloat(c.fontSize) || 17 }; } x.g = g; }
+    info.forEach(({ el, full, w, g }) => { if (w <= 0) return; const key = full + "|" + w + "|" + g; let r = memo.get(key);
+      if (!r) { const c = gr[g]; r = fit(full, w, c.fam, c.wgt, c.ls, c.fs0); if (memo.size > 800) memo.clear(); memo.set(key, r); }
+      if (el.textContent !== r.t) el.textContent = r.t;
+      if (!r.fs) el.style.removeProperty("font-size"); else el.style.setProperty("font-size", r.fs + "px", "important");
+      if (r.t !== full) el.title = full; el.dataset.ok = w + "|" + full; });
     if (mo) mo.takeRecords(); }
   const agenda = () => { if (!pend) { pend = true; requestAnimationFrame(ajusta); } };
   mo = new MutationObserver(agenda);
   for (const id of ["list", "pesLista"]) { const e = document.getElementById(id); if (e) mo.observe(e, { childList: true, subtree: true, characterData: false }); }
-  window.addEventListener("resize", agenda); if (document.fonts && document.fonts.ready) document.fonts.ready.then(agenda); agenda();
+  window.addEventListener("resize", agenda); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { memo.clear(); document.querySelectorAll(SEL).forEach(e => delete e.dataset.ok); agenda(); }); agenda();
 })();

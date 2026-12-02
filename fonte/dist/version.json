@@ -1,1 +1,1 @@
-{"versao":"2026.12.02-756","nota":"• Foto da galeria/internet (Renato): agora o fundo é removido AUTOMATICAMENTE por IA no próprio aparelho — escolha a imagem, espere uns segundos e confira. Se não ficar bom, «Contornar com o dedo». Na 1ª vez baixa o modelo (~15 MB) e guarda"}
+{"versao":"2026.12.02-757","nota":"• App bem mais leve: corrigido o travamento que deixava o toque, a abertura e a atualização lentos (o ajuste dos nomes em uma linha remedia a lista inteira a cada toque; agora mede só o que mudou, sem recalcular a tela)"}
