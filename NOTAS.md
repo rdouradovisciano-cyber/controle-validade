@@ -363,3 +363,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v726: topo compacto, abas menores, esconde #verComoFaixa/#toTop/#scrub; aba ativa → topo.
 - v727: #search fixed no topo; abas 28px.
 - v729: leitor: useBarCodeDetectorIfSupported, fps 24, 1080p; overlay #reader::before/::after; flash .lido.
+- v731: Pesáveis redesenhado em CSS (grid .pes-main; busca fixed; toolbar no topo).

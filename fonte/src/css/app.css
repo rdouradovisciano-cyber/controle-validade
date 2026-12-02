@@ -2939,3 +2939,48 @@ html:root body .panel{margin-top:0!important;padding-top:8px!important}
 @media (prefers-reduced-motion:reduce){#reader::before{animation:none}}
 /* leitor aberto (ou qualquer janela): some a barra de abas e o botão redondo, para não cobrir os botões da janela */
 html:root body:has(#modal:not(.hidden)) .fabwrap,html:root body:has(#modal:not(.hidden)) .tabbar{display:none!important}
+
+/* v731: PESÁVEIS — redesenho radical: busca fixa no topo, atalhos em pílulas, linhas limpas (foto · nome · interno · PLU grande), grupos discretos */
+html:root body #tabPesaveis:not(.hidden){display:flex;flex-direction:column}
+html:root body #tabPesaveis .toolbar{order:-1;display:flex;gap:8px;margin:0 0 6px!important;padding:0}
+html:root body #tabPesaveis .toolbar button{flex:1;min-height:36px!important;height:36px;font-size:13px!important;border-radius:18px!important;padding:0 10px!important;white-space:nowrap}
+html:root body #tabPesaveis .panel{order:0;padding:4px 10px 0!important;background:none!important;border:0!important;box-shadow:none!important}
+html:root body #pesBusca{height:36px!important;font-size:14px!important}
+html:root body .pesbar .pesfield{position:fixed!important;top:calc(5px + env(safe-area-inset-top));left:10px;right:52px;height:36px;min-height:36px;z-index:34;border-radius:18px!important;background:rgba(22,17,36,.96)!important;box-shadow:0 2px 10px rgba(0,0,0,.4);padding:0 6px 0 12px!important;display:flex;align-items:center}
+html:root body .pesbar .pessug{position:fixed!important;top:calc(46px + env(safe-area-inset-top));left:10px;right:10px;z-index:33}
+html:root body .pesinfo{display:block;margin:2px 4px 6px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.55}
+/* grupos */
+html:root body #pesLista .pgh,html:root body #pesLista .pgtop{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin:14px 0 2px!important;padding:0 4px 6px!important;min-height:0!important;height:auto!important;display:flex;align-items:center;gap:8px;font-size:12px!important;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)!important;border-bottom:1px solid rgba(255,255,255,.12)!important}
+html:root body #pesLista .pgh>span,html:root body #pesLista .pgtop>span{flex:1;color:inherit!important}
+html:root body #pesLista .pgtop>span{color:#ffb454!important}
+html:root body #pesLista .pgh>i,html:root body #pesLista .pgtop>i{font-style:normal;background:rgba(255,255,255,.1)!important;color:#fff!important;border-radius:10px;padding:1px 8px;font-size:11px;min-width:0;height:auto;box-shadow:none}
+html:root body #pesLista .pgh .pgc{flex:none}
+/* linhas */
+html:root body #pesLista .pesrow{display:flex;flex-wrap:wrap;align-items:center;background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.07)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:8px 4px!important;min-height:0!important}
+html:root body #pesLista .pesrow::before,html:root body #pesLista .pesrow::after{display:none!important}
+html:root body #pesLista .pes-main{flex:1 1 100%;display:grid!important;grid-template-columns:48px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-items:center;min-width:0}
+html:root body #pesLista .pes-lead{grid-area:1/1/3/2;width:48px;height:48px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;margin:0!important}
+html:root body #pesLista .pes-lead :is(.ico,.ico-tile,.ico-lado,.ico-img,img){width:48px!important;height:48px!important;border-radius:12px;object-fit:cover;margin:0!important}
+html:root body #pesLista .pesn,html:root body #pesLista .pescods{display:contents!important}
+html:root body #pesLista .pesl{grid-area:1/2;min-width:0;display:block}
+html:root body #pesLista .pesnome{display:block!important;font-size:15px!important;font-weight:700!important;color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;text-transform:none}
+html:root body #pesLista .pesc{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;border-radius:0!important;visibility:visible!important}
+html:root body #pesLista .pesc.plu,html:root body #pesLista .pesc.cod{grid-area:1/3/3/4;display:flex!important;flex-direction:column;align-items:flex-end;justify-content:center;gap:0}
+html:root body #pesLista .pesc.plu i,html:root body #pesLista .pesc.cod i{font-size:9px!important;letter-spacing:.14em;color:rgba(255,255,255,.5)}
+html:root body #pesLista .pesc.plu b,html:root body #pesLista .pesc.cod b{font-size:26px!important;line-height:1.05;font-weight:900!important;color:#f3d87a!important;font-variant-numeric:tabular-nums}
+html:root body #pesLista .pesc.cod b{font-size:14px!important}
+html:root body #pesLista .pesc.itn{grid-area:2/2;display:flex!important;align-items:baseline;gap:6px;justify-content:flex-start!important}
+html:root body #pesLista .pesc.itn i{font-size:9px!important;letter-spacing:.12em;color:rgba(255,255,255,.5)}
+html:root body #pesLista .pesc.itn b{font-size:14px!important;font-weight:800!important;color:#8fe0ec!important}
+html:root body #pesLista .pesc.itn.vz{display:none!important}
+/* ações do item aberto */
+html:root body #pesLista .pesact{flex:1 1 100%;display:none;gap:8px;padding:10px 0 2px}
+html:root body #pesLista .pesrow.open .pesact{display:flex!important;flex-wrap:wrap}
+html:root body #pesLista .pesact .pesb{flex:1 1 auto;min-height:38px;border-radius:12px}
+html:root body .pesbar .pesfield #pesBusca{height:36px!important;min-height:0!important;border:0!important;box-shadow:none!important;background-color:transparent!important;background-position:2px 50%!important;padding:0 64px 0 28px!important;width:100%}
+html:root body .pesbar .pesfield .pes-lupa{display:none!important}
+html:root body .pesbar .pesfield .pesbtn{min-height:30px!important;height:30px;width:30px;padding:0!important}
+html:root body #pesLista .pgh>*,html:root body #pesLista .pgtop>*{height:auto!important;min-height:0!important;margin:0!important}
+html:root body #pesLista .pgh .pgc{width:10px!important;height:10px!important}
+html:root body #pesLista .pgh,html:root body #pesLista .pgtop{height:38px!important;max-height:38px;padding:0 4px!important;margin:8px 0 0!important;box-sizing:border-box;overflow:hidden}
+html:root body .pesbar,html:root body .pesbar .pesinfo{background:none!important;border:0!important;box-shadow:none!important;padding-top:0!important}

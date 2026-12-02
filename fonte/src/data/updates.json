@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-02T01:10:00-03:00",
+  "itens": [
+   "Pesáveis redesenhado: busca fixa no topo, atalhos «Bipar etiqueta» e «Cadastrar» em pílulas no alto, lista limpa (foto, nome, interno e PLU grande à direita) e grupos discretos"
+  ]
+ },
+ {
   "t": "2026-12-02T00:55:00-03:00",
   "itens": [
    "Leitor de código de barras mais rápido (usa o leitor nativo do celular quando existe, mais quadros por segundo e imagem em alta resolução)",
