@@ -2911,3 +2911,18 @@ html:root body .fabwrap{bottom:calc(14px + env(safe-area-inset-bottom))!importan
 html:root body .fabwrap #fab.fabscan{width:58px!important;height:58px!important}
 html:root body .fabwrap #fab .bipico{width:36px!important;height:27px!important}
 #verComoFaixa,#toTop,#scrub,#scrubBolha{display:none!important}
+
+/* v727: busca fixa no topo (sem espaço vazio) e abas bem menores, em cápsula, ícone+texto na mesma linha */
+html:root body .panel{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:root body #search{position:fixed!important;top:calc(5px + env(safe-area-inset-top));left:10px;right:52px;width:auto!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 14px!important;font-size:14px!important;z-index:34;border-radius:18px!important;background:rgba(22,17,36,.96)!important;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+html:root body{padding-top:calc(48px + env(safe-area-inset-top))!important;padding-bottom:70px!important}
+html:root body #moreBtn{top:calc(6px + env(safe-area-inset-top))!important;height:34px!important;min-height:34px!important}
+html:root body .top .tabbar{padding:5px 14px calc(4px + env(safe-area-inset-bottom))!important;gap:4px;background:rgba(14,10,24,.96)!important}
+html:root body .top .tabbar button{min-height:28px!important;height:28px;padding:0 10px!important;font-size:11.5px!important;flex-direction:row!important;gap:5px;border-radius:14px!important}
+html:root body .top .tabbar button .ic{width:14px!important;height:14px!important}
+html:root body .top .tabbar button#tbPesaveis{margin-left:60px}
+html:root body .fabwrap{bottom:calc(8px + env(safe-area-inset-bottom))!important}
+html:root body .fabwrap #fab.fabscan{width:52px!important;height:52px!important}
+html:root body .fabwrap #fab .bipico{width:32px!important;height:24px!important}
+html:root body{padding-top:calc(40px + env(safe-area-inset-top))!important}
+html:root body .panel{margin-top:0!important;padding-top:8px!important}

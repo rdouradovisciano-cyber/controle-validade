@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-02T00:40:00-03:00",
+  "itens": [
+   "Busca fixada no topo da tela (sem espaço vazio)",
+   "Abas bem menores, em cápsula com ícone e texto na mesma linha"
+  ]
+ },
+ {
   "t": "2026-12-02T00:30:00-03:00",
   "itens": [
    "Menos espaço vazio no topo e abas menores",
