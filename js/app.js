@@ -4220,3 +4220,11 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 /* v734: seta «Voltar» no topo da tela Cadastros (aberta pelo menu ⋮) */
 { const b = document.createElement("button"); b.type = "button"; b.id = "cadVoltar"; b.setAttribute("aria-label", "Voltar"); b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voltar</span>';
   b.onclick = () => { try { document.getElementById("navLoja").click(); window.scrollTo(0, 0); } catch (e) { console.error(e); } }; document.body.appendChild(b); }
+/* v747: a busca (fixa no topo) some ao rolar para baixo e volta ao rolar para cima */
+(function buscaAuto() { let ult = window.scrollY, acum = 0; const R = document.documentElement;
+  window.addEventListener("scroll", () => { const y = window.scrollY, d = y - ult; ult = y;
+    if (y <= 12) { R.classList.remove("busca-oculta"); acum = 0; return; }
+    if ((d > 0) !== (acum > 0)) acum = 0; acum += d;
+    const foco = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if (acum > 14 && !foco) R.classList.add("busca-oculta"); else if (acum < -8) R.classList.remove("busca-oculta"); }, { passive: true });
+})();

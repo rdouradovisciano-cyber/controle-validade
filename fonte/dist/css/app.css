@@ -3037,3 +3037,7 @@ html:root body #scrub.ativo{opacity:1}
 #scrubAlca.drag::after{opacity:1;width:14px}
 #scrub.on~#scrubAlca{display:block}
 html:root body #scrubBolha{right:42px}
+
+/* v747: busca some ao rolar para baixo e volta ao rolar para cima */
+html:root body #search,html:root body .pesbar .pesfield{transition:transform .22s ease,opacity .22s ease}
+html.busca-oculta:root body #search,html.busca-oculta:root body .pesbar .pesfield{transform:translateY(-70px)!important;opacity:0;pointer-events:none}
