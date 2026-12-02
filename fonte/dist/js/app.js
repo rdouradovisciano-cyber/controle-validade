@@ -561,9 +561,9 @@ setInterval(() => {   // os «há 5 min» andam sozinhos e o «NOVO» some depoi
 }, 30000);
 function toast(msg, action, fn) {
   const t = $("toast"); t.textContent = msg + " "; t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop");
-  if (action) { const b = document.createElement("button"); b.textContent = action; b.onclick = () => { fn(); t.classList.add("hidden"); }; t.append(b); }
+  if (action) { const b = document.createElement("button"); b.textContent = action === "Desfazer" ? "↶ Desfazer" : action; if (action === "Desfazer") b.className = "tdesf"; b.onclick = () => { t.classList.add("hidden"); fn(); }; t.append(b); }   /* v748: esconde antes, para o aviso de confirmação do fn() aparecer */
   t.classList.remove("hidden"); clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.add("hidden"), action ? 6000 : Math.max(2500, Math.min(7000, 1800 + String(msg).length * 55)));   // some sozinho; texto longo fica mais tempo; com «Desfazer», 6 s
+  toastTimer = setTimeout(() => t.classList.add("hidden"), action ? 7000 : Math.max(2500, Math.min(7000, 1800 + String(msg).length * 55)));   // some sozinho; texto longo fica mais tempo; com «Desfazer», 6 s
 }
 const LIXO_MS = 3 * 864e5;   // lixeira: cadastros excluídos ficam 3 dias e depois somem de vez
 const persist = () => { if (!db) store.set(LK, products.concat(lixeira, outros)); };
@@ -1043,7 +1043,7 @@ async function retirar(id, sai, semPerguntar) {
   { const mot = sai ? (semPerguntar ? "Outro" : (window.vmMotivo || "Outro")) : ""; logAtv(sai ? "retirou" : "devolveu", `${p.name} · vence ${fmt(p.expiry)}${mot ? " · " + mot : ""}`, sai ? { motivo: mot, qtd: Number(p.quantity) || 0, prod: String(p.name || "").slice(0, 80), cat: p.category || "", dl: daysLeft(p.expiry) ?? 99 } : null); }
   const em = Date.now(), por = myName(), campos = sai ? { retirado: true, retEm: em, retPor: por } : { retirado: false };
   const salvarLocal = () => { if (sai) retLoc[id] = { em, por }; else delete retLoc[id]; store.set(RLK, retLoc); Object.assign(p, campos); render(); };
-  const fim = (nuvem, motivo) => toast((sai ? "✓ " + p.name + " retirado da loja" : p.name + " voltou para a loja") + (nuvem ? "." : " (só neste aparelho: a nuvem recusou" + (motivo ? " — " + motivo : "") + ")."), "Desfazer", () => retirar(id, !sai, true));
+  const fim = (nuvem, motivo) => toast((sai ? "✓ " + p.name + " retirado da loja" : p.name + " voltou para a loja") + (nuvem ? "." : " (só neste aparelho: a nuvem recusou" + (motivo ? " — " + motivo : "") + ")."), sai ? "Desfazer" : undefined, sai ? () => retirar(id, false, true) : undefined);   /* v748: ao desfazer, o aviso «voltou para a loja» não oferece «Desfazer» de novo */
   if (db && !(!sai && retLoc[id])) {
     try { await V.updateDoc(V.doc(db, "products", id), { ...campos, updatedAt: V.serverTimestamp() }); if (!sai) { delete retLoc[id]; store.set(RLK, retLoc); } fim(true); }
     catch (e) { console.error(e); salvarLocal(); fim(false, e && (e.code || e.message)); }

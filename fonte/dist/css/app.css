@@ -3041,3 +3041,10 @@ html:root body #scrubBolha{right:42px}
 /* v747: busca some ao rolar para baixo e volta ao rolar para cima */
 html:root body #search,html:root body .pesbar .pesfield{transition:transform .22s ease,opacity .22s ease}
 html.busca-oculta:root body #search,html.busca-oculta:root body .pesbar .pesfield{transform:translateY(-70px)!important;opacity:0;pointer-events:none}
+
+/* v748: «Desfazer» em destaque — botão dourado cheio, maior, com leve pulsar */
+html:root body .toast button.tdesf{background:linear-gradient(180deg,#f7e08c,#e8c13a)!important;color:#241b00!important;border:0!important;min-height:36px!important;padding:6px 18px!important;margin-left:10px;border-radius:99px!important;font-size:15px!important;font-weight:900!important;letter-spacing:.01em;box-shadow:0 0 0 0 rgba(243,216,122,.7),0 3px 10px rgba(0,0,0,.4);animation:tdesfPulsa 1.4s ease-out infinite}
+@keyframes tdesfPulsa{0%{box-shadow:0 0 0 0 rgba(243,216,122,.65),0 3px 10px rgba(0,0,0,.4)}80%,100%{box-shadow:0 0 0 12px rgba(243,216,122,0),0 3px 10px rgba(0,0,0,.4)}}
+@media (prefers-reduced-motion:reduce){html:root body .toast button.tdesf{animation:none}}
+html:root body .toast:has(.tdesf){padding:8px 10px 8px 18px!important;font-size:14.5px;font-weight:700}
+html:root body .toast button.tdesf{white-space:nowrap;flex:none}
