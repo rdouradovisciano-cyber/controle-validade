@@ -1,1 +1,1 @@
-{"versao":"2026.12.02-741","nota":"• Tela de abertura nova: anel animado com porcentagem de 0 a 100%; o app só abre quando dados, lista e fotos da primeira tela estão carregados"}
+{"versao":"2026.12.02-742","nota":"• A tela de abertura só aparece quando o app é aberto; ao apenas atualizar a página o app continua aberto, sem repetir a animação"}

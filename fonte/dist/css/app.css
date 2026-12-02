@@ -3019,3 +3019,6 @@ html:root body #tabCadastros #cForm+.panel>.h2{display:flex;align-items:center;g
 @keyframes spOnda{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
 @keyframes spFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){#splash .sp-ring,#splash .sp-ring::after,#splash .sp-ring img{animation:none}}
+
+/* v742: ao só atualizar a página (mesma sessão) não repete a tela de abertura */
+html.sem-splash #splash{display:none!important}
