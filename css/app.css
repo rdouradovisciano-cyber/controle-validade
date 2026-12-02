@@ -3035,3 +3035,7 @@ html:root body #scrub.ativo{opacity:1}
 #scrubZona{display:none;position:fixed;right:0;top:calc(var(--top-h,60px) + env(safe-area-inset-top) + 12px);bottom:calc(90px + env(safe-area-inset-bottom));width:22px;z-index:39;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #scrub.on~#scrubZona{display:block}
 html:root body #scrubBolha{right:34px}
+
+/* v745: alça discreta na borda direita indica onde segurar para a rolagem rápida */
+#scrubZona::after{content:"";position:absolute;right:3px;top:50%;width:4px;height:46px;margin-top:-23px;border-radius:4px;background:rgba(243,216,122,.45);transition:opacity .15s,height .15s}
+#scrub.ativo~#scrubZona::after{opacity:0}

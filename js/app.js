@@ -4176,7 +4176,7 @@ if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $("iosHint").c
 window.addEventListener("scroll", () => { if (window.scrollX > 0) window.scrollTo(0, window.scrollY); }, { passive: true });
 // v633: barra de rolagem rápida na lateral — arraste o dedo para percorrer a lista toda (mais de ~25 itens)
 (function scrubBarra() {
-  const IT = "#list article.pitem, #list article.product", MIN = 25;
+  const IT = "#list article.pitem, #list article.product", MIN = 10;
   const $ = id => document.getElementById(id), esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const bar = document.createElement("div"); bar.id = "scrub"; bar.setAttribute("aria-hidden", "true");
   bar.innerHTML = '<i class="scrub-th"></i>'; const bolha = document.createElement("div"); bolha.id = "scrubBolha"; bolha.setAttribute("aria-hidden", "true");

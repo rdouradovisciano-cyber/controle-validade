@@ -373,3 +373,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v742: splash só 1x por sessão (sessionStorage vm-aberto → html.sem-splash).
 - v743: pull-to-refresh próprio (#ptr) sem location.reload; overscroll-behavior-y:contain em html+body.
 - v744: scrub escondido; #scrubZona (22px, toque longo 400 ms) ativa #scrub.ativo; dica automática desligada.
+- v745: alça visível (#scrubZona::after); MIN 10.
