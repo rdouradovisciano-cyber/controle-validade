@@ -2882,3 +2882,8 @@ html:root body #list .pitem.pnovo:not(.prret) .pi-nome{padding-right:58px}
 /* v718d: NOVO ao lado da quantidade (linha de chips); nome com largura total */
 html:root body #list .pitem:not(.prret) .pi-sub .pi-novo{position:static!important;margin:0 0 0 6px!important}
 html:root body #list .pitem.pnovo:not(.prret) .pi-nome{padding-right:0!important}
+
+/* v722: abas do topo mais leves — inativa sem fundo/borda, só a ativa com destaque dourado */
+html:root body .top .tabbar button:not(.active):not(.siren){background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:rgba(255,255,255,.62)!important;font-weight:600}
+html:root body .top .tabbar button:not(.active) .ic{color:rgba(255,255,255,.55)!important}
+html:root body .top .tabbar button.active{font-weight:800}
