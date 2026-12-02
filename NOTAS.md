@@ -357,3 +357,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v712: `.pi-tags` padronizadas (28×26, fundo neutro, linha própria).
 - v713: #moreBtn 34px, alinhado às abas.
 - v717: desfeito o layout B (v714–716); volta ao cartão da v713.
+- v718: nome em 1 linha (`.pi-nt` com ellipsis; NOVO fixo).

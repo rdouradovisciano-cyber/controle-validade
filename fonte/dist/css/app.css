@@ -2861,3 +2861,24 @@ html:root body #list .pitem .pi-txt .pi-tags .pi-tag i{font-size:15px!important;
 
 /* v713: ⋮ na mesma base/altura das abas (34px, topo 8px) */
 html:root body #moreBtn{top:calc(env(safe-area-inset-top) + 8px)!important;height:34px!important;min-height:34px!important;min-width:38px!important;line-height:1!important;padding:0!important;display:flex;align-items:center;justify-content:center}
+
+/* v718: nome do produto sempre em UMA linha (corta com …); NOVO e alerta ficam fixos ao lado */
+html:root body #list .pitem:not(.prret) .pi-nome{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:5px;min-width:0;max-width:100%;white-space:nowrap}
+html:root body #list .pitem:not(.prret) .pi-nome .pi-nt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:root body #list .pitem:not(.prret) .pi-nome>:not(.pi-nt){flex:none}
+html:root body #list .pitem:not(.prret) .pi-txt{min-width:0}
+/* v718b: nome ocupa a largura toda (selo desce para o canto inferior direito) */
+html:root body #list .pitem:not(.prret) .pi-main{position:relative}
+html:root body #list .pitem:not(.prret) .pi-badge{position:absolute!important;right:12px;bottom:12px;top:auto!important;margin:0!important}
+html:root body #list .pitem:not(.prret) .pi-txt{padding-right:12px!important}
+html:root body #list .pitem:not(.prret) .pi-nome{overflow:hidden;font-size:16px!important;-webkit-line-clamp:unset!important;-webkit-box-orient:horizontal!important}
+html:root body #list .pitem:not(.prret) .pi-nome::before{flex:none;margin-right:0!important}
+html:root body #list .pitem:not(.prret) .pi-nome .pi-nt{color:#fff}
+/* v718c: NOVO vai para o canto superior direito; nome com fonte cheia */
+html:root body #list .pitem:not(.prret) .pi-nome .pi-nt{font:inherit!important;font-size:17px!important;font-weight:800!important;color:#fff!important;letter-spacing:0;margin-left:0}
+html:root body #list .pitem:not(.prret) .pi-nome{gap:6px;font-size:17px!important}
+html:root body #list .pitem:not(.prret) .pi-nome .pi-novo{position:absolute;top:10px;right:12px;margin:0!important}
+html:root body #list .pitem.pnovo:not(.prret) .pi-nome{padding-right:58px}
+/* v718d: NOVO ao lado da quantidade (linha de chips); nome com largura total */
+html:root body #list .pitem:not(.prret) .pi-sub .pi-novo{position:static!important;margin:0 0 0 6px!important}
+html:root body #list .pitem.pnovo:not(.prret) .pi-nome{padding-right:0!important}

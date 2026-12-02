@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-02T00:00:00-03:00",
+  "itens": [
+   "Nome do produto sempre em uma linha só (nomes longos são cortados com …), cartões com altura padrão",
+   "«NOVO» passou para a linha da quantidade, liberando espaço para o nome"
+  ]
+ },
+ {
   "t": "2026-12-01T23:50:00-03:00",
   "itens": [
    "Cartões voltaram ao layout anterior (foto à esquerda, etiquetas padronizadas)"
