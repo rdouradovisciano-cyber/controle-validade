@@ -4228,3 +4228,31 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
     const foco = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
     if (acum > 14 && !foco) R.classList.add("busca-oculta"); else if (acum < -8) R.classList.remove("busca-oculta"); }, { passive: true });
 })();
+/* v750: nome do produto sempre inteiro em UMA linha — se não couber, abrevia as palavras mais longas (Queijo → QJ, Mussarela → Muss. …); só em último caso corta com … */
+(function nomesAbreviados() {
+  const ABR = { queijo: "QJ", mussarela: "Muss.", muçarela: "Muss.", mucarela: "Muss.", parmesao: "Parm.", gorgonzola: "Gorg.", provolone: "Prov.", catupiry: "Catu.", requeijao: "Req.", manteiga: "Mant.", margarina: "Marg.",
+    presunto: "Pres.", cozido: "Coz.", defumado: "Def.", fatiado: "Fat.", fatiada: "Fat.", linguica: "Ling.", calabresa: "Cal.", mortadela: "Mort.", salame: "Sal.", peito: "Pt.", iogurte: "Iog.", natural: "Nat.", tradicional: "Trad.",
+    integral: "Int.", desnatado: "Desn.", desnatada: "Desn.", lactose: "Lact.", embalagem: "Emb.", resfriado: "Resf.", resfriada: "Resf.", congelado: "Cong.", congelada: "Cong.", bandeja: "Band.", pacote: "Pct.", unidade: "Un.",
+    tempero: "Temp.", sabor: "Sab.", especial: "Esp.", premium: "Prem.", extra: "Ext.", artesanal: "Art.", importado: "Imp.", importada: "Imp.", pasteurizado: "Past.", pasteurizada: "Past.", semidesnatado: "Semi.", cremoso: "Crem.", cremosa: "Crem.",
+    morango: "Mor.", chocolate: "Choc.", baunilha: "Baun.", coco: "Coco", grego: "Greg.", bebida: "Beb.", lactea: "Lác.", empanado: "Emp.", hamburguer: "Hamb.", salsicha: "Sals.", bacon: "Bacon", peru: "Peru", frango: "Fgo." };
+  const SEL = "#list .pi-nt, #pesLista .pesnome";
+  const nz = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  let pend = false, mo = null;
+  const cabe = el => { try { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width <= el.clientWidth - 0.5; } catch (e) { return el.scrollWidth <= el.clientWidth; } };   // mede o texto de verdade (sem folga de arredondamento)
+  function ajusta() { pend = false;
+    document.querySelectorAll(SEL).forEach(el => { if (el.children.length) return;
+      const full = el.dataset.full || (el.dataset.full = el.textContent); if (el.textContent !== full) el.textContent = full; el.style.removeProperty("font-size");
+      if (cabe(el)) return;
+      // 1) letra um pouco menor; 2) abreviações (as palavras mais longas primeiro) com letra menor ainda; 3) só então corta com …
+      const w = full.split(" "), ord = w.map((x, i) => [x, i]).filter(([x]) => ABR[nz(x.replace(/[^\p{L}]/gu, ""))]).sort((a, b) => b[0].length - a[0].length);
+      for (const fs of [15.5, 14.5]) { el.style.setProperty("font-size", fs + "px", "important"); if (cabe(el)) { el.title = full; return; } }
+      for (const fs of [14.5, 13.5, 12.5]) { el.style.setProperty("font-size", fs + "px", "important"); const ww = w.slice();
+        for (const [x, i] of ord) { ww[i] = ABR[nz(x.replace(/[^\p{L}]/gu, ""))]; el.textContent = ww.join(" "); if (cabe(el)) { el.title = full; return; } }
+        el.textContent = full; }
+      const ww = w.slice(); ord.forEach(([x, i]) => { ww[i] = ABR[nz(x.replace(/[^\p{L}]/gu, ""))]; }); el.textContent = ww.join(" "); el.title = full; });
+    if (mo) mo.takeRecords(); }
+  const agenda = () => { if (!pend) { pend = true; requestAnimationFrame(ajusta); } };
+  mo = new MutationObserver(agenda);
+  for (const id of ["list", "pesLista"]) { const e = document.getElementById(id); if (e) mo.observe(e, { childList: true, subtree: true, characterData: false }); }
+  window.addEventListener("resize", agenda); if (document.fonts && document.fonts.ready) document.fonts.ready.then(agenda); agenda();
+})();

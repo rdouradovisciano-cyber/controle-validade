@@ -377,3 +377,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v746: #scrubAlca (72px, acompanha scrollY, arrasto direto) no lugar do toque longo.
 - v747: html.busca-oculta (scroll) esconde #search/.pesfield.
 - v748: retirar(): aviso 'voltou' sem Desfazer; botão .tdesf dourado.
+- v750: nomesAbreviados() (ABR) ajusta .pi-nt/.pesnome por MutationObserver; data-full guarda o original.
