@@ -15,7 +15,7 @@ const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", e => errs.pu
 await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(4000);
 await pg.waitForSelector("#moreBtn", { timeout: 20000 });
 const cab = await pg.evaluate(() => ({ logo: getComputedStyle(document.querySelector("h1"), "::before").display, tabTop: Math.round(document.querySelector(".tabbar").getBoundingClientRect().top), mais: !!document.getElementById("moreBtn").getBoundingClientRect().width }));
-ok("sem o ícone Valida+ e abas no topo", cab.logo === "none" && cab.tabTop < 30 && cab.mais, JSON.stringify(cab));
+ok("sem o ícone Valida+ e abas embaixo (v723)", cab.logo === "none" && cab.tabTop > 600 && cab.mais, JSON.stringify(cab));
 await pg.screenshot({ path: SHOT + "/v700_admin.png" });
 await pg.tap("#moreBtn"); await pg.tap("#mnSaude"); await pg.waitForTimeout(500);
 const lin = () => pg.evaluate(() => [...document.querySelectorAll("#saudeModal .shrow")].map(r => r.innerText.replace(/\s+/g, " ")).filter(x => /Banana prata|Mamão papaya/.test(x)));

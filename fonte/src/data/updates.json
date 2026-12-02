@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-02T00:15:00-03:00",
+  "itens": [
+   "Abas Validades/Pesáveis agora ficam na parte de baixo da tela, com o leitor redondo no meio",
+   "Botão ⋮ fixo no canto superior direito"
+  ]
+ },
+ {
   "t": "2026-12-02T00:05:00-03:00",
   "itens": [
    "Abas do topo mais leves: só a aba ativa fica em destaque dourado"

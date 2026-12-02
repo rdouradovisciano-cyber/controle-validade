@@ -359,3 +359,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v717: desfeito o layout B (v714–716); volta ao cartão da v713.
 - v718: nome em 1 linha (`.pi-nt` com ellipsis; NOVO fixo).
 - v722: abas inativas transparentes.
+- v723: .tabbar fixa embaixo; .fabwrap centralizado; .top sem backdrop-filter (senão prende o fixed).
