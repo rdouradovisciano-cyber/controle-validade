@@ -374,3 +374,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v743: pull-to-refresh próprio (#ptr) sem location.reload; overscroll-behavior-y:contain em html+body.
 - v744: scrub escondido; #scrubZona (22px, toque longo 400 ms) ativa #scrub.ativo; dica automática desligada.
 - v745: alça visível (#scrubZona::after); MIN 10.
+- v746: #scrubAlca (72px, acompanha scrollY, arrasto direto) no lugar do toque longo.

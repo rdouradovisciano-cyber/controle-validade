@@ -4186,7 +4186,7 @@ window.addEventListener("scroll", () => { if (window.scrollX > 0) window.scrollT
   const nomeNo = y => { const els = [...document.querySelectorAll(IT)]; if (!els.length) return ""; const topo = (($("top") || document.querySelector(".top") || {}).offsetHeight || 108) + 10; let f = els.find(e => e.getBoundingClientRect().top >= topo - 12) || els[els.length - 1];
     const n = f.querySelector(".pi-nome, h3, .pname, b"); const tx = n ? ((n.firstChild && n.firstChild.nodeType === 3 ? n.firstChild.textContent : n.textContent) || "") : ""; return tx.replace(/\s+/g, " ").trim().slice(0, 40); };
   const grupoNo = () => { const topo = 140; const gs = [...document.querySelectorAll("#list .pgh")].filter(g => g.getBoundingClientRect().top <= topo); const g = gs[gs.length - 1]; return g ? g.textContent.replace(/\s+/g, " ").trim().slice(0, 28) : ""; };
-  const pos = () => { const r = bar.getBoundingClientRect(), t = r.height - th.offsetHeight; th.style.transform = `translateY(${Math.round(Math.min(1, Math.max(0, window.scrollY / maxScroll())) * Math.max(0, t))}px)`; };
+  let pos = () => { const r = bar.getBoundingClientRect(), t = r.height - th.offsetHeight; th.style.transform = `translateY(${Math.round(Math.min(1, Math.max(0, window.scrollY / maxScroll())) * Math.max(0, t))}px)`; };
   const mostra = () => { const lista = $("list"), n = document.querySelectorAll(IT).length, ver = !!lista && lista.offsetParent !== null && n >= MIN && !document.body.classList.contains("dfocus") && !document.querySelector(".askbg, .modal:not(.hidden)");
     bar.classList.toggle("on", ver); document.documentElement.classList.toggle("scrubOn", ver); if (!ver) bolha.classList.remove("on"); return ver; };
   const upd = () => { if (ocupado) return; ocupado = true; requestAnimationFrame(() => { ocupado = false; if (mostra()) pos(); }); };
@@ -4198,16 +4198,21 @@ window.addEventListener("scroll", () => { if (window.scrollX > 0) window.scrollT
   bar.addEventListener("pointermove", ev => { if (arrasta) { ev.preventDefault(); vai(ev); } });
   const fim = () => { arrasta = false; ultimo = null; bar.classList.remove("drag"); bolha.classList.remove("on"); };
   bar.addEventListener("pointerup", fim); bar.addEventListener("pointercancel", fim); bar.addEventListener("lostpointercapture", fim);
-  // v744: rolagem rápida ESCONDIDA — segure o dedo ~0,4 s na borda direita da lista e arraste; ao soltar, some. Toque curto/rolagem normal não ativam.
-  const zona = document.createElement("div"); zona.id = "scrubZona"; zona.setAttribute("aria-hidden", "true"); document.body.appendChild(zona);
-  let tH = 0, x0 = 0, y0 = 0, pid = null, ativo = false, tSome = 0;
-  const some = () => { clearTimeout(tSome); tSome = setTimeout(() => { bar.classList.remove("ativo", "drag"); bolha.classList.remove("on"); }, 500); };
-  const cancela = () => { clearTimeout(tH); tH = 0; if (ativo) { ativo = false; ultimo = null; some(); } };
-  zona.addEventListener("pointerdown", ev => { cancela(); x0 = ev.clientX; y0 = ev.clientY; pid = ev.pointerId; try { zona.setPointerCapture(ev.pointerId); } catch (e) {}
-    tH = setTimeout(() => { tH = 0; ativo = true; clearTimeout(tSome); bar.classList.add("ativo", "drag"); try { navigator.vibrate && navigator.vibrate(18); } catch (e) {} vai({ clientY: y0 }); }, 400); });
-  zona.addEventListener("pointermove", ev => { if (ativo) { ev.preventDefault(); vai(ev); } else if (tH && Math.abs(ev.clientY - y0) > 12) { clearTimeout(tH); tH = 0; } });
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => zona.addEventListener(n, cancela));
-  zona.addEventListener("contextmenu", e => e.preventDefault());
+  // v746: alça grande e visível na borda direita, sempre na posição em que a lista está; só ela é tocável (o resto da borda não faz nada)
+  const alca = document.createElement("div"); alca.id = "scrubAlca"; alca.setAttribute("aria-hidden", "true"); document.body.appendChild(alca);
+  const AH = 72; let off = 0, seg = false, tSome = 0;
+  const trilho = () => bar.getBoundingClientRect();
+  const posAlca = () => { const r = trilho(), t = Math.max(0, r.height - AH), f = Math.min(1, Math.max(0, window.scrollY / maxScroll())); alca.style.top = Math.round(r.top + f * t) + "px"; };
+  const vaiAlca = ev => { const r = trilho(), t = Math.max(1, r.height - AH), f = Math.min(1, Math.max(0, (ev.clientY - off - r.top) / t));
+    window.scrollTo({ top: f * maxScroll(), behavior: "instant" }); posAlca();
+    const nm = nomeNo(), gp = grupoNo(); bolha.innerHTML = (gp ? `<small>${esc(gp)}</small>` : "") + `<b>${esc(nm)}</b>`; const at = parseFloat(alca.style.top) || r.top; bolha.style.top = Math.min(window.innerHeight - 70, Math.max(r.top, at + AH / 2 - 28)) + "px"; bolha.classList.add("on");
+    if (nm !== ultimo) { ultimo = nm; try { navigator.vibrate && navigator.vibrate(4); } catch (e) {} } };
+  const solta = () => { if (!seg) return; seg = false; ultimo = null; alca.classList.remove("drag"); clearTimeout(tSome); tSome = setTimeout(() => bolha.classList.remove("on"), 400); };
+  alca.addEventListener("pointerdown", ev => { seg = true; off = ev.clientY - alca.getBoundingClientRect().top; alca.classList.add("drag"); try { alca.setPointerCapture(ev.pointerId); } catch (e) {} ev.preventDefault(); vaiAlca(ev); });
+  alca.addEventListener("pointermove", ev => { if (seg) { ev.preventDefault(); vaiAlca(ev); } });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => alca.addEventListener(n, solta));
+  alca.addEventListener("contextmenu", e => e.preventDefault());
+  const posOrig = pos; pos = () => { posOrig(); if (!seg) posAlca(); };
   window.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); setInterval(upd, 1200); setTimeout(upd, 800);
 })();
 /* v726: tocar na aba já ativa volta ao topo (no lugar da seta de subir) */
