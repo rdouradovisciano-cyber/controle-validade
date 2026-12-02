@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-02T01:40:00-03:00",
+  "itens": [
+   "Cadastros: botão «Cadastrar» menor"
+  ]
+ },
+ {
   "t": "2026-12-02T01:30:00-03:00",
   "itens": [
    "Cadastros (pelo menu ⋮): seta «Voltar» no topo e sem o aviso de produtos vencendo"

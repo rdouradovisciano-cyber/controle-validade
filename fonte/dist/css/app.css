@@ -2989,3 +2989,7 @@ html:root body .pesbar,html:root body .pesbar .pesinfo{background:none!important
 #cadVoltar{display:none}
 html:root body[data-tab="Cadastros"] #cadVoltar{display:inline-flex;align-items:center;gap:6px;position:fixed;top:calc(5px + env(safe-area-inset-top));left:10px;z-index:35;height:36px;min-height:36px;padding:0 16px 0 12px;border-radius:18px;background:rgba(22,17,36,.96);color:#f3d87a;border:1px solid rgba(243,216,122,.4);font-size:14px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 html:root body:not([data-tab="Loja"]) #todayBanner,html:root body:not([data-tab="Loja"]) #topAlert{display:none!important}
+
+/* v736: Cadastros — botão «Cadastrar» menor */
+html:root body #tabCadastros #cSalvar,html:root body #tabCadastros #cCancela{min-height:38px!important;height:38px;font-size:14px!important;padding:0 22px!important;border-radius:19px!important;box-shadow:0 3px 10px rgba(0,0,0,.35)!important;flex:0 0 auto;width:auto!important}
+html:root body #tabCadastros #cForm .toolbar{justify-content:flex-end;margin-top:8px!important}

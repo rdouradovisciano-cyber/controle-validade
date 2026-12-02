@@ -365,3 +365,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v729: leitor: useBarCodeDetectorIfSupported, fps 24, 1080p; overlay #reader::before/::after; flash .lido.
 - v731: Pesáveis redesenhado em CSS (grid .pes-main; busca fixed; toolbar no topo).
 - v734: #cadVoltar (só em data-tab=Cadastros); #todayBanner/#topAlert só na Loja.
+- v736: #cSalvar 38px.
