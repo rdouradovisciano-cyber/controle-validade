@@ -4175,3 +4175,5 @@ window.addEventListener("scroll", () => { if (window.scrollX > 0) window.scrollT
   bar.addEventListener("pointerup", fim); bar.addEventListener("pointercancel", fim); bar.addEventListener("lostpointercapture", fim);
   window.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); setInterval(upd, 1200); setTimeout(upd, 800);
 })();
+/* v726: tocar na aba já ativa volta ao topo (no lugar da seta de subir) */
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".tabbar button.active"); if (b) { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (x) { window.scrollTo(0, 0); } } }, true);

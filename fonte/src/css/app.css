@@ -2899,3 +2899,15 @@ html:root body .fabwrap #fab.fabscan{width:64px!important;height:64px!important;
 html:root body{padding-bottom:110px}
 html:root body{padding-top:calc(52px + env(safe-area-inset-top))}
 html:root body #moreBtn{position:fixed!important;top:calc(8px + env(safe-area-inset-top))!important;right:10px!important;z-index:35}
+
+/* v726: menos espaço no topo; abas menores; sem aviso «Modo normal», sem seta de subir e sem barra de rolagem rápida (toques involuntários) */
+html:root body{padding-top:calc(34px + env(safe-area-inset-top))!important;padding-bottom:92px!important}
+html:root body #moreBtn{top:calc(4px + env(safe-area-inset-top))!important;height:30px!important;min-height:30px!important;min-width:34px!important;font-size:20px!important}
+html:root body .top .tabbar{padding:8px 12px calc(6px + env(safe-area-inset-bottom))!important;gap:6px}
+html:root body .top .tabbar button{min-height:38px!important;font-size:12px!important;gap:1px;border-radius:12px!important}
+html:root body .top .tabbar button .ic{width:18px!important;height:18px!important}
+html:root body .top .tabbar button#tbPesaveis{margin-left:72px}
+html:root body .fabwrap{bottom:calc(14px + env(safe-area-inset-bottom))!important}
+html:root body .fabwrap #fab.fabscan{width:58px!important;height:58px!important}
+html:root body .fabwrap #fab .bipico{width:36px!important;height:27px!important}
+#verComoFaixa,#toTop,#scrub,#scrubBolha{display:none!important}

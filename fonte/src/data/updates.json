@@ -1,5 +1,13 @@
 [
  {
+  "t": "2026-12-02T00:30:00-03:00",
+  "itens": [
+   "Menos espaço vazio no topo e abas menores",
+   "Removido o aviso «Modo normal · voltar» (para sair do modo normal use o menu ⋮)",
+   "Removidas a seta de subir e a barra de rolagem rápida (tocavam sem querer); para voltar ao topo, toque na aba ativa"
+  ]
+ },
+ {
   "t": "2026-12-02T00:15:00-03:00",
   "itens": [
    "Abas Validades/Pesáveis agora ficam na parte de baixo da tela, com o leitor redondo no meio",

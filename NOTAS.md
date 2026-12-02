@@ -360,3 +360,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v718: nome em 1 linha (`.pi-nt` com ellipsis; NOVO fixo).
 - v722: abas inativas transparentes.
 - v723: .tabbar fixa embaixo; .fabwrap centralizado; .top sem backdrop-filter (senão prende o fixed).
+- v726: topo compacto, abas menores, esconde #verComoFaixa/#toTop/#scrub; aba ativa → topo.
