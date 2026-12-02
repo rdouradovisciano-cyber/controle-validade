@@ -362,3 +362,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v723: .tabbar fixa embaixo; .fabwrap centralizado; .top sem backdrop-filter (senão prende o fixed).
 - v726: topo compacto, abas menores, esconde #verComoFaixa/#toTop/#scrub; aba ativa → topo.
 - v727: #search fixed no topo; abas 28px.
+- v729: leitor: useBarCodeDetectorIfSupported, fps 24, 1080p; overlay #reader::before/::after; flash .lido.

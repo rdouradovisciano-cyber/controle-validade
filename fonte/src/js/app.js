@@ -1143,6 +1143,7 @@ const eanOk = d => { let t = 0; for (let i = 0; i < 12; i++) t += Number(d[i]) *
 const limpaCodigo = c => { c = String(c == null ? "" : c).trim(); return /^[013-9]\d{17,19}$/.test(c) && eanOk(c.slice(0, 13)) ? c.slice(0, 13) : c; };
 async function onCode(code) {
   code = limpaCodigo(code);
+  try { const r = $("reader"); r.classList.add("lido"); setTimeout(() => r.classList.remove("lido"), 450); } catch {}   /* v729: pisca verde ao ler */
   if (scanMode === "doacao") return donationScan(code);
   if (scanMode === "etiqueta") return labelScan(code);
   if (scanMode === "cadastro") return cadScan(code);
@@ -1200,16 +1201,17 @@ async function openScan(mode = "loja") {
   if (scanMode !== "form") resetForm(); show({ doacao: "Bipar itens da doação", etiqueta: "Bipar para etiqueta", cadastro: "Bipar para o cadastro", form: "Bipar o produto" }[scanMode] || "Ler código de barras", true);
   $("scanManual").textContent = scanMode === "loja" ? "Digitar código" : scanMode === "form" ? "Voltar ao formulário" : "Cancelar";
   ["retryScan", "torchBtn"].forEach(i => $(i).classList.add("hidden"));
-  $("scanMsg").textContent = "Aponte a câmera traseira para o código de barras. Se não ler, digite o código abaixo."; $("manualCode").value = ""; $("nmBusca").value = ""; nmBusca();
+  $("scanMsg").textContent = "Centralize o código de barras na moldura. Se não ler, digite o código abaixo."; $("manualCode").value = ""; $("nmBusca").value = ""; nmBusca();
   await stopScanner();
   const F = V.Html5QrcodeSupportedFormats, s = new V.Html5Qrcode("reader", { verbose: false,
-    formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF] });
+    formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF],
+    experimentalFeatures: { useBarCodeDetectorIfSupported: true } });   /* v729: usa o leitor nativo do aparelho (bem mais rápido) quando existe */
   scanner = s;
   try {
     await s.start({ facingMode: "environment" }, {
-      fps: scanMode === "doacao" ? 8 : 10,
+      fps: scanMode === "doacao" ? 15 : 24,   /* v729: mais quadros por segundo */
       qrbox: (w, h) => ({ width: Math.floor(w * .85), height: Math.floor(Math.min(w, h) * .4) }),
-      videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 }, advanced: [{ focusMode: "continuous" }] }
+      videoConstraints: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 }, advanced: [{ focusMode: "continuous" }] }
     }, onCode, () => {});
     if (scanner !== s) { scanBusy = scanBusy.then(() => liberaCamera(s)).catch(() => {}); return; }  // modal fechado durante a abertura
     try { const t = s.getRunningTrackCameraCapabilities().torchFeature();
