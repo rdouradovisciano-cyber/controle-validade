@@ -3048,3 +3048,10 @@ html:root body .toast button.tdesf{background:linear-gradient(180deg,#f7e08c,#e8
 @media (prefers-reduced-motion:reduce){html:root body .toast button.tdesf{animation:none}}
 html:root body .toast:has(.tdesf){padding:8px 10px 8px 18px!important;font-size:14.5px;font-weight:700}
 html:root body .toast button.tdesf{white-space:nowrap;flex:none}
+
+/* v754: leitor no mesmo formato das abas (retângulo arredondado, mesma altura e mesma base), centralizado entre elas */
+html:root body .top .tabbar button{min-height:34px!important;height:34px!important;border-radius:10px!important}
+html:root body .top .tabbar button#tbPesaveis{margin-left:68px}
+html:root body .fabwrap{bottom:calc(4px + env(safe-area-inset-bottom))!important}
+html:root body .fabwrap #fab.fabscan{width:56px!important;height:34px!important;min-height:34px!important;border-radius:10px!important;padding:0!important;border:1.5px solid #f3d87a!important;box-shadow:none!important}
+html:root body .fabwrap #fab .bipico{width:26px!important;height:18px!important}
