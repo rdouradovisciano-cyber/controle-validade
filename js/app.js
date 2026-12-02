@@ -4003,7 +4003,7 @@ function efeitoTV(el) { return new Promise(res => {
       <p>Arraste o cartão do produto para a <b>direita</b> e solte para <b>tirar o item da loja</b>.<br>Foi sem querer? Toque em <b>Desfazer</b> logo depois.</p><button type="button" class="primary big dica-ok">Entendi</button></div>`;
     const fecha = () => ov.remove(); ov.onclick = e => { if (e.target === ov || e.target.closest(".dica-ok")) fecha(); }; document.body.appendChild(ov); try { ov.querySelector(".dica-ok").focus({ preventScroll: true }); } catch (e) {} }, 700); })();
 // v637: apresentação única da barra de rolagem rápida (aparece sozinha na 1ª vez que a barra existe neste aparelho)
-(function dicaScrub() { const K = "validamais-dica-scrub"; let n = 0;
+(function dicaScrub() { const K = "validamais-dica-scrub"; let n = 0; return;   /* v744: a rolagem rápida agora é escondida (toque longo na borda), sem dica automática */
   const visto = () => { try { return localStorage.getItem(K) === "1"; } catch (e) { return false; } }, marca = () => { try { localStorage.setItem(K, "1"); } catch (e) {} };
   if (visto()) return;
   const tm = setInterval(() => { if (visto() || ++n > 300) { clearInterval(tm); return; }
@@ -4198,6 +4198,16 @@ window.addEventListener("scroll", () => { if (window.scrollX > 0) window.scrollT
   bar.addEventListener("pointermove", ev => { if (arrasta) { ev.preventDefault(); vai(ev); } });
   const fim = () => { arrasta = false; ultimo = null; bar.classList.remove("drag"); bolha.classList.remove("on"); };
   bar.addEventListener("pointerup", fim); bar.addEventListener("pointercancel", fim); bar.addEventListener("lostpointercapture", fim);
+  // v744: rolagem rápida ESCONDIDA — segure o dedo ~0,4 s na borda direita da lista e arraste; ao soltar, some. Toque curto/rolagem normal não ativam.
+  const zona = document.createElement("div"); zona.id = "scrubZona"; zona.setAttribute("aria-hidden", "true"); document.body.appendChild(zona);
+  let tH = 0, x0 = 0, y0 = 0, pid = null, ativo = false, tSome = 0;
+  const some = () => { clearTimeout(tSome); tSome = setTimeout(() => { bar.classList.remove("ativo", "drag"); bolha.classList.remove("on"); }, 500); };
+  const cancela = () => { clearTimeout(tH); tH = 0; if (ativo) { ativo = false; ultimo = null; some(); } };
+  zona.addEventListener("pointerdown", ev => { cancela(); x0 = ev.clientX; y0 = ev.clientY; pid = ev.pointerId; try { zona.setPointerCapture(ev.pointerId); } catch (e) {}
+    tH = setTimeout(() => { tH = 0; ativo = true; clearTimeout(tSome); bar.classList.add("ativo", "drag"); try { navigator.vibrate && navigator.vibrate(18); } catch (e) {} vai({ clientY: y0 }); }, 400); });
+  zona.addEventListener("pointermove", ev => { if (ativo) { ev.preventDefault(); vai(ev); } else if (tH && Math.abs(ev.clientY - y0) > 12) { clearTimeout(tH); tH = 0; } });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => zona.addEventListener(n, cancela));
+  zona.addEventListener("contextmenu", e => e.preventDefault());
   window.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); setInterval(upd, 1200); setTimeout(upd, 800);
 })();
 /* v726: tocar na aba já ativa volta ao topo (no lugar da seta de subir) */

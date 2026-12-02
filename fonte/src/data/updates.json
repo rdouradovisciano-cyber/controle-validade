@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-02T10:00:00-03:00",
+  "itens": [
+   "Rolagem rápida escondida: segure o dedo por meio segundo na borda direita da lista e arraste para correr pelos produtos (aparece o nome e o grupo); ao soltar, some. Toque curto não faz nada"
+  ]
+ },
+ {
   "t": "2026-12-02T09:50:00-03:00",
   "itens": [
    "Puxar o dedo para baixo não recarrega mais a página nem escurece a tela: atualiza por trás, com um aviso pequeno no topo («Puxe para atualizar» → «Atualizado ✓»)"

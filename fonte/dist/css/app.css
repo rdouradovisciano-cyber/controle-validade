@@ -2910,7 +2910,7 @@ html:root body .top .tabbar button#tbPesaveis{margin-left:72px}
 html:root body .fabwrap{bottom:calc(14px + env(safe-area-inset-bottom))!important}
 html:root body .fabwrap #fab.fabscan{width:58px!important;height:58px!important}
 html:root body .fabwrap #fab .bipico{width:36px!important;height:27px!important}
-#verComoFaixa,#toTop,#scrub,#scrubBolha{display:none!important}
+#verComoFaixa,#toTop{display:none!important}
 
 /* v727: busca fixa no topo (sem espaço vazio) e abas bem menores, em cápsula, ícone+texto na mesma linha */
 html:root body .panel{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -3028,3 +3028,10 @@ html,html:root body{overscroll-behavior-y:contain!important}
 #ptr{position:fixed;left:50%;top:calc(46px + env(safe-area-inset-top));transform:translate(-50%,0);opacity:0;z-index:60;pointer-events:none;padding:8px 16px;border-radius:18px;background:rgba(22,17,36,.96);color:#f3d87a;border:1px solid rgba(243,216,122,.4);font:700 13px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:opacity .15s,transform .15s;white-space:nowrap}
 #ptr.rodando::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;vertical-align:-1px;border:2px solid rgba(243,216,122,.35);border-top-color:#f3d87a;border-radius:50%;animation:ptrg .8s linear infinite}
 @keyframes ptrg{to{transform:rotate(360deg)}}
+
+/* v744: rolagem rápida escondida — aparece só durante o toque longo na borda direita */
+html:root body #scrub{pointer-events:none!important;opacity:0;transition:opacity .15s}
+html:root body #scrub.ativo{opacity:1}
+#scrubZona{display:none;position:fixed;right:0;top:calc(var(--top-h,60px) + env(safe-area-inset-top) + 12px);bottom:calc(90px + env(safe-area-inset-bottom));width:22px;z-index:39;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#scrub.on~#scrubZona{display:block}
+html:root body #scrubBolha{right:34px}
