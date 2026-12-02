@@ -2861,15 +2861,3 @@ html:root body #list .pitem .pi-txt .pi-tags .pi-tag i{font-size:15px!important;
 
 /* v713: ⋮ na mesma base/altura das abas (34px, topo 8px) */
 html:root body #moreBtn{top:calc(env(safe-area-inset-top) + 8px)!important;height:34px!important;min-height:34px!important;min-width:38px!important;line-height:1!important;padding:0!important;display:flex;align-items:center;justify-content:center}
-
-/* v714: layout B — texto à esquerda sobre degradê escuro, foto grande à direita (esmaecida no lado do texto), selo de urgência sobre a foto */
-html:root body #list .pitem:not(.prret) .pi-main{position:relative;padding:12px 12px 12px 14px!important;min-height:112px;gap:0!important}
-html:root body #list .pitem:not(.prret) .pi-txt{order:1;flex:1 1 0!important;align-content:flex-start!important;align-items:flex-start!important;padding-right:6px!important}
-html:root body #list .pitem:not(.prret) .pi-lead{order:2;width:128px!important;height:112px!important;margin:-12px -12px -12px 0!important;align-self:stretch!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
-html:root body #list .pitem:not(.prret) .pi-lead .ico-lado,html:root body #list .pitem:not(.prret) .pi-lead .ico-lado.sil{width:128px!important;height:100%!important;min-height:112px}
-html:root body #list .pitem:not(.prret) .pi-lead .ico-img,html:root body #list .pitem:not(.prret) .pi-lead .ico-lado.sil .ico-img{width:128px!important;height:100%!important;min-height:112px;object-fit:cover!important;padding:0!important}
-html:root body #list .pitem:not(.prret) .pi-badge{order:3;position:absolute!important;right:10px;top:10px;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.45)}
-html:root body #list .pitem:not(.prret) .pi-lead,html:root body #list .pitem:not(.prret) .pi-lead .ico-lado,html:root body #list .pitem:not(.prret) .pi-lead .ico-img{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important}
-html:root body #list .pitem:not(.prret) .pi-lead{margin:-14px -14px -14px 0!important;height:auto!important}
-html:root body #list .pitem:not(.prret) .pi-lead{margin:-12px -12px -12px 0!important}
-html:root body #list .pitem:not(.prret){overflow:hidden!important}
