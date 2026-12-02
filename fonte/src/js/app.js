@@ -4179,3 +4179,6 @@ window.addEventListener("scroll", () => { if (window.scrollX > 0) window.scrollT
 })();
 /* v726: tocar na aba já ativa volta ao topo (no lugar da seta de subir) */
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".tabbar button.active"); if (b) { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (x) { window.scrollTo(0, 0); } } }, true);
+/* v734: seta «Voltar» no topo da tela Cadastros (aberta pelo menu ⋮) */
+{ const b = document.createElement("button"); b.type = "button"; b.id = "cadVoltar"; b.setAttribute("aria-label", "Voltar"); b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voltar</span>';
+  b.onclick = () => { try { document.getElementById("navLoja").click(); window.scrollTo(0, 0); } catch (e) { console.error(e); } }; document.body.appendChild(b); }
