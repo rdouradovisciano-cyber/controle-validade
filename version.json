@@ -1,1 +1,1 @@
-{"versao":"2026.12.02-742","nota":"• A tela de abertura só aparece quando o app é aberto; ao apenas atualizar a página o app continua aberto, sem repetir a animação"}
+{"versao":"2026.12.02-743","nota":"• Puxar o dedo para baixo não recarrega mais a página nem escurece a tela: atualiza por trás, com um aviso pequeno no topo («Puxe para atualizar» → «Atualizado ✓»)"}

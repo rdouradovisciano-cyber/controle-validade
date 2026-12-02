@@ -4138,6 +4138,20 @@ $("rodOn").onclick = () => $("onChip").click();
       mb.onclick = () => { try { if (VER_COMO) localStorage.removeItem(VER_K); else localStorage.setItem(VER_K, SETOR === PER ? PER : "FLV"); } catch (e) {} location.reload(); }; }
     if (VER_COMO) { const f = document.createElement("button"); f.type = "button"; f.id = "verComoFaixa"; f.textContent = "👁 Modo normal · voltar"; f.setAttribute("aria-label", "Modo normal (" + VER_COMO + "). Toque para voltar ao Admin");
       f.onclick = () => { try { localStorage.removeItem(VER_K); } catch (e) {} location.reload(); }; document.body.appendChild(f); } }
+  // v743: puxar o dedo para baixo NÃO recarrega mais a página (o que apagava a tela e mostrava silhuetas): atualiza por trás, com um aviso pequeno no topo
+  { const el = document.createElement("div"); el.id = "ptr"; el.setAttribute("aria-live", "polite"); document.body.appendChild(el);
+    let y0 = 0, pull = 0, on = false, busy = false;
+    const modalAberto = () => { const m = document.getElementById("modal"); return m && !m.classList.contains("hidden"); };
+    const mostra = (t, p) => { el.textContent = t; el.style.opacity = p > 0 ? Math.min(1, p / 50) : 0; el.style.transform = "translate(-50%," + Math.round(p * 0.6) + "px)"; };
+    document.addEventListener("touchstart", e => { on = false; pull = 0; if (busy || e.touches.length !== 1 || window.scrollY > 0 || modalAberto() || e.target.closest("input,textarea,select,.topdo,#reader")) return; y0 = e.touches[0].clientY; on = true; }, { passive: true });
+    document.addEventListener("touchmove", e => { if (!on) return; const dy = e.touches[0].clientY - y0; if (dy <= 0 || window.scrollY > 0) { if (pull) mostra("", 0); pull = 0; return; } pull = Math.min(dy * 0.5, 80); mostra(pull >= 56 ? "Solte para atualizar" : "Puxe para atualizar", pull); }, { passive: true });
+    document.addEventListener("touchend", async () => { if (!on) return; on = false; const ok = pull >= 56; pull = 0;
+      if (!ok) { mostra("", 0); return; }
+      busy = true; el.classList.add("rodando"); mostra("Atualizando…", 56);
+      try { render(); await check(false); } catch (x) {}
+      await new Promise(r => setTimeout(r, 700)); mostra("Atualizado ✓", 56); el.classList.remove("rodando");
+      await new Promise(r => setTimeout(r, 700)); mostra("", 0); busy = false; }, { passive: true });
+    document.addEventListener("touchcancel", () => { on = false; pull = 0; mostra("", 0); }, { passive: true }); }
   window.addEventListener("load", () => setTimeout(check, 1500));
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
   { let vt = 0, vtm = 0;   // 10 toques seguidos na versão (rodapé) abrem a troca de perfil; toques espaçados > 2 s recomeçam a contagem

@@ -371,3 +371,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v740: SW: ?v= cache-first, demais stale-while-revalidate, página/version.json rede com limite 1,5 s; splash 40 ms/2,5 s máx/220 ms.
 - v741: splash com progresso real (#spPct/#spRing), sai só com dados+lista+fotos+imagens da 1ª tela; teto 7 s.
 - v742: splash só 1x por sessão (sessionStorage vm-aberto → html.sem-splash).
+- v743: pull-to-refresh próprio (#ptr) sem location.reload; overscroll-behavior-y:contain em html+body.

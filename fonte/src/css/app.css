@@ -3022,3 +3022,9 @@ html:root body #tabCadastros #cForm+.panel>.h2{display:flex;align-items:center;g
 
 /* v742: ao só atualizar a página (mesma sessão) não repete a tela de abertura */
 html.sem-splash #splash{display:none!important}
+
+/* v743: puxar para atualizar sem recarregar a página */
+html,html:root body{overscroll-behavior-y:contain!important}
+#ptr{position:fixed;left:50%;top:calc(46px + env(safe-area-inset-top));transform:translate(-50%,0);opacity:0;z-index:60;pointer-events:none;padding:8px 16px;border-radius:18px;background:rgba(22,17,36,.96);color:#f3d87a;border:1px solid rgba(243,216,122,.4);font:700 13px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:opacity .15s,transform .15s;white-space:nowrap}
+#ptr.rodando::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;vertical-align:-1px;border:2px solid rgba(243,216,122,.35);border-top-color:#f3d87a;border-radius:50%;animation:ptrg .8s linear infinite}
+@keyframes ptrg{to{transform:rotate(360deg)}}
