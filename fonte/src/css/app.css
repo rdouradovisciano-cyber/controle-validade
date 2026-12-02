@@ -2994,3 +2994,13 @@ html:root body:not([data-tab="Loja"]) #todayBanner,html:root body:not([data-tab=
 html:root body #tabCadastros #cSalvar,html:root body #tabCadastros #cCancela{min-height:38px!important;height:38px;font-size:14px!important;padding:0 22px!important;border-radius:19px!important;box-shadow:0 3px 10px rgba(0,0,0,.35)!important;flex:0 0 auto;width:auto!important}
 html:root body #tabCadastros #cForm .toolbar{justify-content:flex-end;margin-top:8px!important}
 html:root body #tabCadastros #cSalvar,html:root body #tabCadastros #cCancela{min-height:32px!important;height:32px!important;font-size:13px!important;padding:0 16px!important;border-radius:16px!important;font-weight:800}
+
+/* v738: Cadastros — «Novo cadastro» como cartão de destaque (faixa dourada) com o botão na linha de «Mais códigos»; «Produtos cadastrados» como lista simples abaixo */
+html:root body #cForm{position:relative;border:1px solid rgba(243,216,122,.35)!important;border-left:4px solid #f3d87a!important;background:linear-gradient(180deg,rgba(243,216,122,.10),rgba(255,255,255,.03) 45%)!important;border-radius:18px!important;padding-bottom:12px!important}
+html:root body #cForm #cTitulo::before{content:"＋";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#f3d87a;color:#1b1630;font-size:15px;font-weight:900;line-height:1}
+html:root body #cForm #cMais:not([open]){margin-bottom:0}
+html:root body #cForm #cMais:not([open])+.toolbar{margin-top:-40px!important;position:relative;z-index:2;pointer-events:none;justify-content:flex-end}
+html:root body #cForm #cMais:not([open])+.toolbar>button{pointer-events:auto}
+html:root body #cForm #cMais[open]+.toolbar{margin-top:10px!important}
+html:root body #tabCadastros #cForm+.panel{margin-top:22px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important}
+html:root body #tabCadastros #cForm+.panel>.h2{display:flex;align-items:center;gap:8px;font-size:13px!important;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)!important;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:8px;margin-bottom:10px}
