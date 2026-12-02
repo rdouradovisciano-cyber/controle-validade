@@ -451,14 +451,55 @@ function fotoReduz(file) {   // miniatura: lado maior 360 px, JPEG (~10–25 KB)
       const cx = c.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(im, 0, 0, c.width, c.height); let q = 0.65, d = c.toDataURL("image/jpeg", q); while (d.length > 90000 && q > 0.3) { q -= 0.1; d = c.toDataURL("image/jpeg", q); } ok(d); };
     im.onerror = () => { URL.revokeObjectURL(u); no(new Error("img")); }; im.src = u; });
 }
+// v755: «Contornar o produto» — o operador passa o dedo em volta do produto; o que fica fora vira branco e a foto é cortada em volta. Depois o recorte automático (silhueta) faz o resto.
+// Devolve o arquivo (original ou já contornado) ou null se cancelou.
+function fotoContorna(file) { return new Promise(res => {
+  const im = new Image(), u = URL.createObjectURL(file);
+  im.onerror = () => { URL.revokeObjectURL(u); res(file); };
+  im.onload = () => {
+    const ov = document.createElement("div"); ov.id = "ctn"; ov.innerHTML = '<div class="ctn-t"><b>Contorne o produto</b><small>Passe o dedo em volta do produto, sem deixar de fora nenhuma parte. O fundo será removido.</small></div><canvas id="ctnC"></canvas><div class="ctn-b"><button type="button" class="secondary" data-c="x">✕ Cancelar</button><button type="button" class="secondary" data-c="r" disabled>↺ Refazer</button><button type="button" class="secondary" data-c="p">Pular</button><button type="button" class="ctn-ok" data-c="ok" disabled>✓ Usar contorno</button></div>';
+    document.body.appendChild(ov); document.documentElement.classList.add("ctn-on");
+    const cv = ov.querySelector("#ctnC"), cx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const k = Math.min((window.innerWidth - 20) / im.width, (window.innerHeight * 0.6) / im.height), W = Math.round(im.width * k), H = Math.round(im.height * k);
+    cv.style.width = W + "px"; cv.style.height = H + "px"; cv.width = W * dpr; cv.height = H * dpr;
+    let pts = [], fechado = false, des = false;
+    const caminho = () => { cx.beginPath(); pts.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); if (fechado) cx.closePath(); };
+    const pinta = () => { cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); cx.drawImage(im, 0, 0, W, H);
+      if (pts.length > 1) { if (fechado) { cx.save(); cx.beginPath(); cx.rect(0, 0, W, H); pts.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fillStyle = "rgba(255,255,255,.82)"; cx.fill("evenodd"); cx.restore(); }
+        caminho(); cx.lineWidth = 3; cx.lineJoin = "round"; cx.lineCap = "round"; cx.strokeStyle = "#e8a800"; cx.setLineDash(fechado ? [] : [7, 5]); cx.stroke(); cx.setLineDash([]); } };
+    pinta();
+    const pos = e => { const r = cv.getBoundingClientRect(); return [Math.min(W, Math.max(0, e.clientX - r.left)), Math.min(H, Math.max(0, e.clientY - r.top))]; };
+    const btn = c => ov.querySelector('[data-c="' + c + '"]');
+    cv.addEventListener("pointerdown", e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} pts = [pos(e)]; fechado = false; des = true; btn("ok").disabled = true; btn("r").disabled = true; pinta(); });
+    cv.addEventListener("pointermove", e => { if (!des) return; const q = pos(e), l = pts[pts.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) >= 3) { pts.push(q); pinta(); } });
+    const fim = () => { if (!des) return; des = false;
+      let a = 0; for (let i = 0; i < pts.length; i++) { const q = pts[i], n = pts[(i + 1) % pts.length]; a += q[0] * n[1] - n[0] * q[1]; } a = Math.abs(a / 2);
+      if (pts.length < 12 || a < W * H * 0.03) { pts = []; fechado = false; pinta(); toast("Contorne o produto inteiro, dando a volta nele."); return; }
+      fechado = true; pinta(); btn("ok").disabled = false; btn("r").disabled = false; };
+    cv.addEventListener("pointerup", fim); cv.addEventListener("pointercancel", fim);
+    const sai = v => { document.documentElement.classList.remove("ctn-on"); ov.remove(); URL.revokeObjectURL(u); res(v); };
+    ov.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-c]"); if (!c || c.disabled) return; const a = c.dataset.c;
+      if (a === "x") return sai(null); if (a === "p") return sai(file); if (a === "r") { pts = []; fechado = false; btn("ok").disabled = true; btn("r").disabled = true; return pinta(); }
+      // a === "ok": recorta no tamanho original (no máximo 1400 px), tudo fora do contorno em branco
+      const s = Math.min(1, 1400 / Math.max(im.width, im.height)), sx = im.width / W;
+      const xs = pts.map(q => q[0] * sx * s), ys = pts.map(q => q[1] * sx * s), m = 0.03 * Math.max(im.width, im.height) * s;
+      const x0 = Math.max(0, Math.min(...xs) - m), y0 = Math.max(0, Math.min(...ys) - m), x1 = Math.min(im.width * s, Math.max(...xs) + m), y1 = Math.min(im.height * s, Math.max(...ys) + m);
+      const o = document.createElement("canvas"); o.width = Math.max(8, Math.round(x1 - x0)); o.height = Math.max(8, Math.round(y1 - y0)); const ox = o.getContext("2d");
+      ox.fillStyle = "#fff"; ox.fillRect(0, 0, o.width, o.height); ox.save(); ox.translate(-x0, -y0); ox.beginPath(); pts.forEach((q, i) => i ? ox.lineTo(q[0] * sx * s, q[1] * sx * s) : ox.moveTo(q[0] * sx * s, q[1] * sx * s)); ox.closePath(); ox.clip(); ox.drawImage(im, 0, 0, im.width * s, im.height * s); ox.restore();
+      o.toBlob(b => sai(b || file), "image/jpeg", 0.92); });
+  }; im.src = u; }); }
+const fotoContornaOpc = async (file, ehGaleria) => (ehRenato() && ehGaleria) ? fotoContorna(file) : file;   // só o Renato, só imagens da galeria
+
 async function fotoSalva(id, file) {
   const p = products.find(x => x.id === id); if (!p || !file) return; const k = fotoK(p.name);
+  { const g = fotoGaleria; fotoGaleria = false; file = await fotoContornaOpc(file, g); if (!file) return; }
   try { const d = await fotoReduz(file); fotoCache[k] = d;
     if (db) await V.setDoc(V.doc(db, "sh_cfg", k), { d, n: p.name.slice(0, 120), por: myName().slice(0, 40), em: Date.now() }); else { const m = store.get(FTK, {}); m[k] = d; store.set(FTK, m); }
     fotoPaint(id); toast("Foto salva para todos os lotes deste produto."); }
   catch (e) { console.warn(e); delete fotoCache[k]; fotoPaint(id); toast("Não consegui salvar a foto."); }
 }
 async function fotoGravaNome(name, file) {   // grava a foto pelo nome (usado no cadastro, antes de existir o id)
+  file = await fotoContornaOpc(file, true); if (!file) return false;
   const k = fotoK(name); try { const d = await fotoReduz(file); fotoCache[k] = d;
     if (db) await V.setDoc(V.doc(db, "sh_cfg", k), { d, n: name.slice(0, 120), por: myName().slice(0, 40), em: Date.now() }); else { const m = store.get(FTK, {}); m[k] = d; store.set(FTK, m); } return true; }
   catch (e) { console.warn(e); delete fotoCache[k]; return false; }
@@ -646,7 +687,8 @@ const fotoIn = cam => { const k = cam ? "validamais-fotoGCam" : "validamais-foto
   i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; if (cam) i.setAttribute("capture", "environment"); i.id = k; i.hidden = true;
   i.addEventListener("change", () => { const f = i.files && i.files[0], id = i.dataset.fin; if (f && id) fotoSalva(id, f); i.value = ""; fotoEsp = 0; if (renderPend) { renderPend = false; setTimeout(() => { try { render(); } catch (e) {} }, 400); } });
   document.body.appendChild(i); return i; };
-function fotoEscolhe(id, cam) { const i = fotoIn(cam); i.dataset.fin = id; fotoEsp = Date.now(); fotoEspFim(180000); i.click(); }
+let fotoGaleria = false;   // v755: true quando a imagem veio da galeria (ex.: salva da internet) — aí o Renato pode contornar o produto
+function fotoEscolhe(id, cam) { fotoGaleria = !cam; const i = fotoIn(cam); i.dataset.fin = id; fotoEsp = Date.now(); fotoEspFim(180000); i.click(); }
 const ntDigitando = () => { if (fotoEsp) return true; const f = document.activeElement; return !!(f && f.matches && f.matches(".pitem.open .nt-novo, .pitem.open [data-ntedt], .pitem.open .int-in")); };
 document.addEventListener("pointerdown", e => { const f = document.activeElement; if (f && f.matches && f.matches(".nt-novo,[data-ntedt],.int-in") && e.target !== f && !(e.target.closest && e.target.closest("[data-intok],[data-ntok]"))) f.blur(); }, true);   // v671: tocar em OK não fecha o teclado antes do clique (a lista era redesenhada e o OK sumia)
 document.addEventListener("mousedown", e => { if (e.target.closest && e.target.closest("[data-intok],[data-ntok]")) e.preventDefault(); }, true);

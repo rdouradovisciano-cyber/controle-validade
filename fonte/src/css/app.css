@@ -3055,3 +3055,14 @@ html:root body .top .tabbar button#tbPesaveis{margin-left:68px}
 html:root body .fabwrap{bottom:calc(4px + env(safe-area-inset-bottom))!important}
 html:root body .fabwrap #fab.fabscan{width:56px!important;height:34px!important;min-height:34px!important;border-radius:10px!important;padding:0!important;border:1.5px solid #f3d87a!important;box-shadow:none!important}
 html:root body .fabwrap #fab .bipico{width:26px!important;height:18px!important}
+
+/* v755: tela «Contorne o produto» */
+#ctn{position:fixed;inset:0;z-index:300;background:#0b0816;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+#ctn .ctn-t{text-align:center;color:#fff;display:flex;flex-direction:column;gap:3px;max-width:340px}
+#ctn .ctn-t b{font-size:18px;color:#f3d87a}#ctn .ctn-t small{font-size:12.5px;opacity:.8;line-height:1.35}
+#ctn canvas{touch-action:none;border-radius:12px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.6);max-width:100%}
+#ctn .ctn-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#ctn .ctn-b button{min-height:42px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:700}
+#ctn .ctn-b .ctn-ok{background:linear-gradient(180deg,#f7e08c,#e8c13a);color:#241b00;border:0;font-weight:900}
+#ctn .ctn-b button:disabled{opacity:.4}
+html.ctn-on body{overflow:hidden}
