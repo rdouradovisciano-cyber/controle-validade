@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-02T08:20:00-03:00",
+  "itens": [
+   "Cadastros: botão «Cadastrar» ainda menor (32 px)"
+  ]
+ },
+ {
   "t": "2026-12-02T01:40:00-03:00",
   "itens": [
    "Cadastros: botão «Cadastrar» menor"

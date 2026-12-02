@@ -2993,3 +2993,4 @@ html:root body:not([data-tab="Loja"]) #todayBanner,html:root body:not([data-tab=
 /* v736: Cadastros — botão «Cadastrar» menor */
 html:root body #tabCadastros #cSalvar,html:root body #tabCadastros #cCancela{min-height:38px!important;height:38px;font-size:14px!important;padding:0 22px!important;border-radius:19px!important;box-shadow:0 3px 10px rgba(0,0,0,.35)!important;flex:0 0 auto;width:auto!important}
 html:root body #tabCadastros #cForm .toolbar{justify-content:flex-end;margin-top:8px!important}
+html:root body #tabCadastros #cSalvar,html:root body #tabCadastros #cCancela{min-height:32px!important;height:32px!important;font-size:13px!important;padding:0 16px!important;border-radius:16px!important;font-weight:800}
