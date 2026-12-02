@@ -3066,3 +3066,10 @@ html:root body .fabwrap #fab .bipico{width:26px!important;height:18px!important}
 #ctn .ctn-b .ctn-ok{background:linear-gradient(180deg,#f7e08c,#e8c13a);color:#241b00;border:0;font-weight:900}
 #ctn .ctn-b button:disabled{opacity:.4}
 html.ctn-on body{overflow:hidden}
+
+/* v756: tela da IA — foto com faixa de luz enquanto remove o fundo */
+#ctn .ctn-ld{position:relative;display:grid;place-items:center;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.6);max-width:100%}
+#ctn .ctn-img{display:block;max-width:100%;border-radius:12px;background:#fff}
+#ctn .ctn-res{background:#fff}
+#ctn .ctn-ld:has(#ctnMsg)::after,#ctn:has(#ctnMsg) .ctn-ld::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(243,216,122,.45) 50%,transparent 70%);background-size:250% 100%;animation:ctnVarre 1.2s linear infinite}
+@keyframes ctnVarre{from{background-position:150% 0}to{background-position:-100% 0}}

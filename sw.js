@@ -29,9 +29,9 @@ self.addEventListener("fetch", e => {
     return;
   }
   e.respondWith(caches.match(req).then(hit => {
-    const rede = fetch(req).then(r => guarda(req, r));
-    if (hit) { if (!u.search.includes("v=")) rede.catch(() => {}); return hit; }   // com ?v=: versão fixa, não precisa atualizar
-    return rede.catch(() => hit || Response.error());
+    const fixo = u.search.includes("v=") || u.pathname.includes("/ml/");   // versão fixa (?v=) e a IA (pasta ml/): nunca precisam ser baixadas de novo
+    if (hit) { if (!fixo) fetch(req).then(r => guarda(req, r)).catch(() => {}); return hit; }
+    return fetch(req).then(r => guarda(req, r)).catch(() => Response.error());
   }));
 });
 

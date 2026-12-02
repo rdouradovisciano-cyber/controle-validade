@@ -451,14 +451,61 @@ function fotoReduz(file) {   // miniatura: lado maior 360 px, JPEG (~10–25 KB)
       const cx = c.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(im, 0, 0, c.width, c.height); let q = 0.65, d = c.toDataURL("image/jpeg", q); while (d.length > 90000 && q > 0.3) { q -= 0.1; d = c.toDataURL("image/jpeg", q); } ok(d); };
     im.onerror = () => { URL.revokeObjectURL(u); no(new Error("img")); }; im.src = u; });
 }
-// v755: «Contornar o produto» — o operador passa o dedo em volta do produto; o que fica fora vira branco e a foto é cortada em volta. Depois o recorte automático (silhueta) faz o resto.
-// Devolve o arquivo (original ou já contornado) ou null se cancelou.
+// v756: REMOVER FUNDO AUTOMÁTICO por IA, no próprio aparelho (modelo U²-Net pequeno, ~4,5 MB, baixado uma vez e guardado). Se não ficar bom: «Contornar com o dedo» (v755).
+let mlSess = null;
+async function mlCarrega(msg) {
+  if (mlSess) return mlSess;
+  if (!window.ort) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "ml/ort.wasm.min.js"; sc.onload = ok; sc.onerror = () => no(new Error("ort")); document.head.appendChild(sc); });
+  ort.env.wasm.wasmPaths = "ml/"; ort.env.wasm.numThreads = 1; ort.env.logLevel = "error";
+  msg("Preparando a IA… (na 1ª vez baixa ~15 MB e guarda no aparelho)");
+  const r = await fetch("ml/u2netp.onnx"); if (!r.ok) throw new Error("modelo"); const buf = await r.arrayBuffer();
+  mlSess = await ort.InferenceSession.create(buf, { executionProviders: ["wasm"] }); return mlSess; }
+// devolve um Blob JPEG com o produto sobre fundo branco, cortado em volta; ou null se a IA não achou um produto claro
+async function mlRemoveFundo(im, msg) {
+  const sess = await mlCarrega(msg); msg("Removendo o fundo…"); await new Promise(r => setTimeout(r, 30));
+  const S = 320, c = document.createElement("canvas"); c.width = c.height = S; const cx = c.getContext("2d", { willReadFrequently: true }); cx.drawImage(im, 0, 0, S, S);
+  const px = cx.getImageData(0, 0, S, S).data, N = S * S, arr = new Float32Array(3 * N); let mx = 1; for (let i = 0; i < N; i++) { const q = i * 4; mx = Math.max(mx, px[q], px[q + 1], px[q + 2]); }
+  const M = [0.485, 0.456, 0.406], D = [0.229, 0.224, 0.225];
+  for (let i = 0; i < N; i++) for (let ch = 0; ch < 3; ch++) arr[ch * N + i] = (px[i * 4 + ch] / mx - M[ch]) / D[ch];
+  const out = await sess.run({ [sess.inputNames[0]]: new ort.Tensor("float32", arr, [1, 3, S, S]) }), pr = out[sess.outputNames[0]].data;
+  let lo = Infinity, hi = -Infinity; for (let i = 0; i < N; i++) { lo = Math.min(lo, pr[i]); hi = Math.max(hi, pr[i]); } const rg = Math.max(1e-6, hi - lo);
+  const mc = document.createElement("canvas"); mc.width = mc.height = S; const mcx = mc.getContext("2d"), md = mcx.createImageData(S, S);
+  for (let i = 0; i < N; i++) { const a = Math.round(255 * (pr[i] - lo) / rg); md.data[i * 4] = md.data[i * 4 + 1] = md.data[i * 4 + 2] = 255; md.data[i * 4 + 3] = a; } mcx.putImageData(md, 0, 0);
+  const k = Math.min(1, 1400 / Math.max(im.width, im.height)), W = Math.round(im.width * k), H = Math.round(im.height * k);
+  const oc = document.createElement("canvas"); oc.width = W; oc.height = H; const ox = oc.getContext("2d", { willReadFrequently: true }); ox.drawImage(im, 0, 0, W, H);
+  const mk = document.createElement("canvas"); mk.width = W; mk.height = H; const mkx = mk.getContext("2d", { willReadFrequently: true }); mkx.imageSmoothingQuality = "high"; mkx.drawImage(mc, 0, 0, W, H);
+  const id = ox.getImageData(0, 0, W, H), m = mkx.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = 0, y1 = 0, n = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = (y * W + x) * 4; let a = m[q + 3] / 255; a = a <= .3 ? 0 : a >= .7 ? 1 : (a - .3) / .4; a = a * a * (3 - 2 * a);
+    if (a > .5) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    id.data[q] = id.data[q] * a + 255 * (1 - a); id.data[q + 1] = id.data[q + 1] * a + 255 * (1 - a); id.data[q + 2] = id.data[q + 2] * a + 255 * (1 - a); id.data[q + 3] = 255; }
+  if (n < W * H * 0.04 || n > W * H * 0.97) return null;   // nada achado, ou a foto toda é «produto»
+  ox.putImageData(id, 0, 0); const mg = Math.round(0.04 * Math.max(x1 - x0, y1 - y0)), sx = Math.max(0, x0 - mg), sy = Math.max(0, y0 - mg), sw = Math.min(W, x1 + mg) - sx, sh = Math.min(H, y1 + mg) - sy;
+  const fc = document.createElement("canvas"); fc.width = sw; fc.height = sh; const fx = fc.getContext("2d"); fx.fillStyle = "#fff"; fx.fillRect(0, 0, sw, sh); fx.drawImage(oc, sx, sy, sw, sh, 0, 0, sw, sh);
+  return new Promise(res => fc.toBlob(b => res(b), "image/jpeg", 0.92)); }
 function fotoContorna(file) { return new Promise(res => {
   const im = new Image(), u = URL.createObjectURL(file);
   im.onerror = () => { URL.revokeObjectURL(u); res(file); };
   im.onload = () => {
-    const ov = document.createElement("div"); ov.id = "ctn"; ov.innerHTML = '<div class="ctn-t"><b>Contorne o produto</b><small>Passe o dedo em volta do produto, sem deixar de fora nenhuma parte. O fundo será removido.</small></div><canvas id="ctnC"></canvas><div class="ctn-b"><button type="button" class="secondary" data-c="x">✕ Cancelar</button><button type="button" class="secondary" data-c="r" disabled>↺ Refazer</button><button type="button" class="secondary" data-c="p">Pular</button><button type="button" class="ctn-ok" data-c="ok" disabled>✓ Usar contorno</button></div>';
-    document.body.appendChild(ov); document.documentElement.classList.add("ctn-on");
+    const ov = document.createElement("div"); ov.id = "ctn"; document.body.appendChild(ov); document.documentElement.classList.add("ctn-on");
+    const sai = v => { document.documentElement.classList.remove("ctn-on"); ov.remove(); URL.revokeObjectURL(u); res(v); };
+    const Wd = Math.round(Math.min(window.innerWidth - 20, im.width * (window.innerHeight * 0.55) / im.height)), prev = `<img class="ctn-img" src="${u}" alt="" style="width:${Wd}px">`;
+    const btn = c => ov.querySelector('[data-c="' + c + '"]');
+    let vivo = true;
+    // ---- passo 1: IA automática ----
+    ov.innerHTML = '<div class="ctn-t"><b>Removendo o fundo…</b><small id="ctnMsg">Iniciando…</small></div><div class="ctn-ld">' + prev + '</div><div class="ctn-b"><button type="button" class="secondary" data-c="x">✕ Cancelar</button><button type="button" class="secondary" data-c="m">✎ Contornar com o dedo</button></div>';
+    const msg = t => { const e = ov.querySelector("#ctnMsg"); if (e) e.textContent = t; };
+    ov.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-c]"); if (!c || c.disabled) return; const a = c.dataset.c;
+      if (a === "x") { vivo = false; return sai(null); } if (a === "p") return sai(file); if (a === "m") { vivo = false; return lasso(); }
+      if (a === "ia") return sai(resultado); });
+    let resultado = null;
+    mlRemoveFundo(im, msg).then(b => { if (!vivo) return;
+      if (!b) { toast("A IA não achou o produto com clareza. Contorne com o dedo."); vivo = false; return lasso(); }
+      resultado = b; const ru = URL.createObjectURL(b);
+      ov.innerHTML = '<div class="ctn-t"><b>Fundo removido</b><small>Confira se o produto ficou inteiro. Se faltou ou sobrou algo, contorne com o dedo.</small></div><div class="ctn-ld"><img class="ctn-img ctn-res" src="' + ru + '" alt="" style="max-width:' + (window.innerWidth - 20) + 'px;max-height:' + Math.round(window.innerHeight * 0.55) + 'px"></div><div class="ctn-b"><button type="button" class="secondary" data-c="x">✕ Cancelar</button><button type="button" class="secondary" data-c="m">✎ Contornar com o dedo</button><button type="button" class="secondary" data-c="p">Pular</button><button type="button" class="ctn-ok" data-c="ia">✓ Usar</button></div>'; })
+      .catch(err => { if (!vivo) return; console.warn(err); toast("Sem a IA agora (precisa baixar o modelo uma vez). Contorne com o dedo."); vivo = false; lasso(); });
+    // ---- passo 2 (reserva): contorno com o dedo ----
+    function lasso() {
+    ov.innerHTML = '<div class="ctn-t"><b>Contorne o produto</b><small>Passe o dedo em volta do produto, sem deixar de fora nenhuma parte. O fundo será removido.</small></div><canvas id="ctnC"></canvas><div class="ctn-b"><button type="button" class="secondary" data-c="x">✕ Cancelar</button><button type="button" class="secondary" data-c="r" disabled>↺ Refazer</button><button type="button" class="secondary" data-c="p">Pular</button><button type="button" class="ctn-ok" data-c="ok" disabled>✓ Usar contorno</button></div>';
     const cv = ov.querySelector("#ctnC"), cx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
     const k = Math.min((window.innerWidth - 20) / im.width, (window.innerHeight * 0.6) / im.height), W = Math.round(im.width * k), H = Math.round(im.height * k);
     cv.style.width = W + "px"; cv.style.height = H + "px"; cv.width = W * dpr; cv.height = H * dpr;
@@ -469,7 +516,6 @@ function fotoContorna(file) { return new Promise(res => {
         caminho(); cx.lineWidth = 3; cx.lineJoin = "round"; cx.lineCap = "round"; cx.strokeStyle = "#e8a800"; cx.setLineDash(fechado ? [] : [7, 5]); cx.stroke(); cx.setLineDash([]); } };
     pinta();
     const pos = e => { const r = cv.getBoundingClientRect(); return [Math.min(W, Math.max(0, e.clientX - r.left)), Math.min(H, Math.max(0, e.clientY - r.top))]; };
-    const btn = c => ov.querySelector('[data-c="' + c + '"]');
     cv.addEventListener("pointerdown", e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} pts = [pos(e)]; fechado = false; des = true; btn("ok").disabled = true; btn("r").disabled = true; pinta(); });
     cv.addEventListener("pointermove", e => { if (!des) return; const q = pos(e), l = pts[pts.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) >= 3) { pts.push(q); pinta(); } });
     const fim = () => { if (!des) return; des = false;
@@ -477,8 +523,7 @@ function fotoContorna(file) { return new Promise(res => {
       if (pts.length < 12 || a < W * H * 0.03) { pts = []; fechado = false; pinta(); toast("Contorne o produto inteiro, dando a volta nele."); return; }
       fechado = true; pinta(); btn("ok").disabled = false; btn("r").disabled = false; };
     cv.addEventListener("pointerup", fim); cv.addEventListener("pointercancel", fim);
-    const sai = v => { document.documentElement.classList.remove("ctn-on"); ov.remove(); URL.revokeObjectURL(u); res(v); };
-    ov.addEventListener("click", e => { const c = e.target.closest && e.target.closest("[data-c]"); if (!c || c.disabled) return; const a = c.dataset.c;
+    ov.onclick = e => { const c = e.target.closest && e.target.closest("[data-c]"); if (!c || c.disabled) return; const a = c.dataset.c;
       if (a === "x") return sai(null); if (a === "p") return sai(file); if (a === "r") { pts = []; fechado = false; btn("ok").disabled = true; btn("r").disabled = true; return pinta(); }
       // a === "ok": recorta no tamanho original (no máximo 1400 px), tudo fora do contorno em branco
       const s = Math.min(1, 1400 / Math.max(im.width, im.height)), sx = im.width / W;
@@ -486,8 +531,10 @@ function fotoContorna(file) { return new Promise(res => {
       const x0 = Math.max(0, Math.min(...xs) - m), y0 = Math.max(0, Math.min(...ys) - m), x1 = Math.min(im.width * s, Math.max(...xs) + m), y1 = Math.min(im.height * s, Math.max(...ys) + m);
       const o = document.createElement("canvas"); o.width = Math.max(8, Math.round(x1 - x0)); o.height = Math.max(8, Math.round(y1 - y0)); const ox = o.getContext("2d");
       ox.fillStyle = "#fff"; ox.fillRect(0, 0, o.width, o.height); ox.save(); ox.translate(-x0, -y0); ox.beginPath(); pts.forEach((q, i) => i ? ox.lineTo(q[0] * sx * s, q[1] * sx * s) : ox.moveTo(q[0] * sx * s, q[1] * sx * s)); ox.closePath(); ox.clip(); ox.drawImage(im, 0, 0, im.width * s, im.height * s); ox.restore();
-      o.toBlob(b => sai(b || file), "image/jpeg", 0.92); });
+      o.toBlob(b => sai(b || file), "image/jpeg", 0.92); };
+    }
   }; im.src = u; }); }
+
 const fotoContornaOpc = async (file, ehGaleria) => (ehRenato() && ehGaleria) ? fotoContorna(file) : file;   // só o Renato, só imagens da galeria
 
 async function fotoSalva(id, file) {
