@@ -11,17 +11,28 @@ self.addEventListener("activate", e => {
   );
 });
 
+/* v740: abertura rápida. Arquivos com ?v=NNN nunca mudam (cache primeiro); vendor/imagens/fontes: cache e atualiza por trás;
+   página e version.json: rede primeiro, mas com limite de 1,5 s (depois usa o cache) — antes TODO arquivo era revalidado na rede a cada abertura. */
+const guarda = (req, res) => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); } return res; };
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || !req.url.startsWith(self.location.origin)) return; // Firebase etc. passam direto
-  e.respondWith(
-    fetch(req, { cache: "no-cache" })
-      .then(res => {
-        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); }
-        return res;
-      })
-      .catch(() => caches.match(req).then(r => r || (req.mode === "navigate" ? caches.match("./index.html") : undefined)))
-  );
+  const u = new URL(req.url);
+  const pagina = req.mode === "navigate" || /\/(index\.html|version\.json|manifest\.webmanifest)?$/.test(u.pathname);
+  if (pagina) {
+    e.respondWith(new Promise(ok => {
+      let feito = false; const usa = r => { if (!feito && r) { feito = true; ok(r); } };
+      const t = setTimeout(() => caches.match(req).then(r => usa(r || null)), 1500);
+      fetch(req, { cache: "no-cache" }).then(r => { clearTimeout(t); guarda(req, r); if (!feito) { feito = true; ok(r); } })
+        .catch(() => caches.match(req).then(r => usa(r || (req.mode === "navigate" ? null : undefined))).then(() => { if (!feito) caches.match("./index.html").then(r => ok(r || Response.error())); }));
+    }));
+    return;
+  }
+  e.respondWith(caches.match(req).then(hit => {
+    const rede = fetch(req).then(r => guarda(req, r));
+    if (hit) { if (!u.search.includes("v=")) rede.catch(() => {}); return hit; }   // com ?v=: versão fixa, não precisa atualizar
+    return rede.catch(() => hit || Response.error());
+  }));
 });
 
 /* ---- Avisos de vencimento com o app fechado (Chrome/Android, app instalado: periodic background sync) ---- */

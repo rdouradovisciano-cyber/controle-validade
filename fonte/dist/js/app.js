@@ -1368,10 +1368,10 @@ if (cloud && V.initializeApp) {
 } else { setTimeout(() => notifVerifica(), 1500); separaLixo(store.get(LK, []).map(({ foto, ...r }) => r)); persist(); setSync("modo local neste aparelho (configure o Firebase para sincronizar)"); render(); }
 // v519: tela de abertura: só some quando a lista e as fotos estiverem prontas (no máximo ~5 s)
 (function splashAbertura() { const sp = document.getElementById("splash"); if (!sp) return; const t0 = Date.now(); let fechado = false;
-  const fim = () => { if (fechado) return; fechado = true; clearInterval(tm); sp.classList.add("sai"); setTimeout(() => sp.remove(), 400); };
+  const fim = () => { if (fechado) return; fechado = true; clearInterval(tm); sp.classList.add("sai"); setTimeout(() => sp.remove(), 220); };
   // v622: espera a lista já desenhada com as fotos locais; o recorte da silhueta entra depois, sem apagar a imagem nem reconstruir a lista
   const tm = setInterval(() => { const ms = Date.now() - t0, fotosOk = !db || FIDB.lido || fotosPronto, listaOk = $("list")._h !== null;
-    if ((!carregando && listaOk && fotosOk && ms > 120) || ms > 5000) fim(); }, 100);
+    if ((!carregando && listaOk && fotosOk && ms > 60) || ms > 2500) fim(); }, 40);   /* v740: confere a cada 40 ms e no máximo 2,5 s de tela de abertura */
   sp.onclick = fim; })();
 
 // ---------- aparelho, contadores (visitas/online) e histórico de leituras ----------
