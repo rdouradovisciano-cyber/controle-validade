@@ -3179,3 +3179,13 @@ html:root body #list .pitem:not(.prret) .pi-sub2{min-height:24px!important}
 html:root body #list .pitem:not(.prret) .pi-badge{height:30px!important;bottom:9px!important}
 html:root body #list .pitem:not(.prret) .pi-lead{transform:none}
 html:root body #list .pitem{content-visibility:auto;contain-intrinsic-size:auto 120px}
+
+/* v778: data de validade no cartão (canto direito da 1ª linha), seta de voltar no formulário, número da quantidade tocável */
+html:root body #list .pitem .pi-toprow .pi-dt{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:23px;padding:0 7px;border-radius:7px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22);color:#fff;font:800 12.5px/1 system-ui,sans-serif;white-space:nowrap;flex:none}
+html:root body #list .pitem .pi-toprow .pi-dt i{font-style:normal;font-size:11px}
+html:root body #list .pitem .pi-qt{cursor:pointer}
+html:root body #backModal{flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;font-size:24px;font-weight:900;line-height:1;margin-right:10px;display:inline-flex;align-items:center;justify-content:center}
+html:root body .sheethead{display:flex;align-items:center}
+html:root body .sheethead h2{flex:1;min-width:0}
+html:root body #saveLote{grid-column:1/-1}
+html:root body #list .pitem:not(.prret) .pi-toprow .pi-tags{flex:0 1 auto!important;width:auto!important;max-width:calc(100% - 82px);overflow:hidden}

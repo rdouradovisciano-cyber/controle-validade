@@ -1,5 +1,14 @@
 [
  {
+  "t": "2026-12-03T13:10:00-03:00",
+  "itens": [
+   "Data de validade volta a aparecer em todo cartão (canto superior direito)",
+   "Seta ← de voltar no formulário (cadastro/novo lote)",
+   "Tocar no número da quantidade abre a edição já na quantidade, para trocar e atualizar o lote",
+   "Novo botão «＋ Salvar e adicionar outro lote»: salva o lote atual e já abre o próximo do mesmo produto"
+  ]
+ },
+ {
   "t": "2026-12-03T10:00:00-03:00",
   "itens": [
    "Diagnóstico de velocidade: segure o número da versão por 1 segundo para ver os tempos reais do seu aparelho (primeira tela, travadas, toques lentos) e copiar"

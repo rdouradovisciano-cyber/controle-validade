@@ -225,7 +225,7 @@
 <div class="toolbar" style="margin-top:14px"><button class="primary big" id="pkOk">Adicionar</button><button class="secondary big" id="pkCancel">Cancelar</button></div></section></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <div id="modal" class="modal hidden"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-<div class="sheethead"><h2 id="modalTitle">Cadastrar produto</h2><button id="closeModal" class="secondary" aria-label="Fechar"><svg class="ic ti only" aria-hidden="true"><use href="#i-fechar"/></svg></button></div>
+<div class="sheethead"><button type="button" id="backModal" class="secondary" aria-label="Voltar">←</button><h2 id="modalTitle">Cadastrar produto</h2><button id="closeModal" class="secondary" aria-label="Fechar"><svg class="ic ti only" aria-hidden="true"><use href="#i-fechar"/></svg></button></div>
 <div id="scannerArea" class="hidden"><div id="reader"></div><p id="scanMsg" class="note"></p><div class="wrow" id="manualRow" style="margin:6px 0 10px"><input id="manualCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" enterkeyhint="go" autocomplete="off" placeholder="Digite o código de barras"><button type="button" class="primary" id="manualGo" style="min-width:76px">OK</button></div>
 <div id="nmBox"><input id="nmBusca" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ou procure pelo nome" aria-label="Procurar produto pelo nome"><div id="nmRes" class="hidden"></div></div>
 <div class="toolbar"><button class="secondary hidden" id="torchBtn"><svg class="ic ti" aria-hidden="true"><use href="#i-lanterna"/></svg>Lanterna</button><button class="primary hidden" id="retryScan">Tentar novamente</button><button class="secondary" id="scanManual">Digitar código</button></div></div>
@@ -239,7 +239,7 @@
 <div class="wide"><label for="quantity">Quantidade *</label><div class="stepper"><button type="button" class="secondary" id="qMinus" aria-label="Diminuir">−</button><input id="quantity" type="text" readonly inputmode="none" data-np data-np-label="OK" value="1"><button type="button" class="secondary" id="qPlus" aria-label="Aumentar">＋</button></div></div>
 <div class="wide"><label for="expiry" id="expLabel">Data de validade *</label><input id="expiry" type="date" required>
 </div>
-</div><div class="toolbar" style="margin-top:14px"><button class="primary" type="submit">Salvar produto</button><button class="primary" type="button" id="saveNext">Salvar e bipar próximo</button><button class="secondary" type="button" id="cancelForm">Cancelar</button></div></form>
+</div><div class="toolbar" style="margin-top:14px"><button class="primary" type="submit">Salvar produto</button><button class="primary" type="button" id="saveLote">＋ Salvar e adicionar outro lote</button><button class="primary" type="button" id="saveNext">Salvar e bipar próximo</button><button class="secondary" type="button" id="cancelForm">Cancelar</button></div></form>
 </section></div>
 <script src="js/config.js"></script>
 <script src="vendor.js"></script>
