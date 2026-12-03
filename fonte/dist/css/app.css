@@ -3166,3 +3166,16 @@ html:root body #list .pitem:not(.prret) .pi-badge[data-venc]{background:#d90429!
 html:root body #list .pitem:not(.open){content-visibility:auto;contain-intrinsic-size:auto 150px}
 html:root body #list .pitem .ico-img,html:root body #list .pitem .ico-lado.sil .ico-img{filter:none!important}
 html:root body #list .pitem:not(.prret) .pi-lead{contain:layout paint}
+
+/* v776: cartão compacto — cabem 5–6 produtos por tela */
+html:root body #list .pitem:not(.prret) .pi-main{min-height:120px!important;padding-top:8px!important;padding-bottom:8px!important}
+html:root body #list .pitem:not(.prret) .pi-txt{gap:2px!important}
+html:root body #list .pitem:not(.prret) .pi-toprow{min-height:23px!important}
+html:root body #list .pitem .pi-txt .pi-toprow .pi-tag,html:root body #list .pitem .pi-txt .pi-toprow .pi-promo{flex:0 0 23px!important;width:23px!important;height:23px!important;border-radius:7px!important}
+html:root body #list .pitem .pi-txt .pi-toprow .pi-tag i{font-size:13px!important}
+html:root body #list .pitem .pi-txt .pi-toprow .pi-promo i{font-size:13px!important}
+html:root body #list .pitem:not(.prret) .pi-sub{min-height:26px!important}
+html:root body #list .pitem:not(.prret) .pi-sub2{min-height:24px!important}
+html:root body #list .pitem:not(.prret) .pi-badge{height:30px!important;bottom:9px!important}
+html:root body #list .pitem:not(.prret) .pi-lead{transform:none}
+html:root body #list .pitem{content-visibility:auto;contain-intrinsic-size:auto 120px}

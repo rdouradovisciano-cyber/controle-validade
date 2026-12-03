@@ -400,3 +400,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v773: #novoBtn volta a texto; #novoBar esconde .novotx (só Voltar).
 - v774: paleta de urgência distinta (prv/prh/pd1/pd2/pd3/pry/prok).
 - v775: desempenho — content-visibility nos cartões, fila serial de recortes (silEnfileira), extraCache em livre(), scroll→agenda. PENDENTES do usuário: 3 (dividir código), 5 (diagnóstico), 6 (cartão compacto), 10 (nome da etiqueta ao tocar).
+- v776: cartão compacto 120px. PENDENTES: 3 (dividir código), 5 (diagnóstico).

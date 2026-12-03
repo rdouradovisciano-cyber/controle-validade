@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-03T09:40:00-03:00",
+  "itens": [
+   "Cartão compacto (120 px em vez de 150): cabem 5 a 6 produtos por tela; tocar no quadradinho da etiqueta mostra o nome"
+  ]
+ },
+ {
   "t": "2026-12-03T09:10:00-03:00",
   "itens": [
    "Desempenho: cartões fora da tela não são desenhados, recortes das fotos feitos um por vez (sem travar), imagens sem filtros pesados e medição dos nomes mais barata"
