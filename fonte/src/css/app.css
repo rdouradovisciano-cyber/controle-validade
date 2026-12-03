@@ -3138,10 +3138,6 @@ html:root body #list .pitem:not(.prret) .pi-sub2{max-width:calc(100% - 104px)}
 html:root body .pi-cint{font-size:12px!important;gap:3px!important;padding:0 6px 0 3px!important;margin-right:0!important;letter-spacing:0!important}
 html:root body .pi-cint i{font-size:8.5px!important;padding:1px 3px!important}
 
-/* v767: «Últimos lançados» vira um quadradinho (ícone + contagem), no mesmo estilo das etiquetas */
-html:root body #novoBtn{position:relative;display:inline-flex!important;align-items:center;justify-content:center;width:38px!important;height:38px!important;min-height:0!important;padding:0!important;border-radius:10px!important;border:1.5px solid rgba(243,216,122,.55)!important;background:rgba(243,216,122,.12)!important;color:#f3d87a!important;text-decoration:none!important;font-size:0!important;overflow:visible}
-html:root body #novoBtn .ic{width:19px!important;height:19px!important;margin:0!important}
-html:root body #novoBtn i{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e5b92b;color:#241b00;font:900 11px/18px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 
 /* v768: «PROMO» vira um quadradinho vermelho (%) junto das etiquetas, em cima */
 html:root body #list .pitem:not(.prret) .pi-lead.promo::before,html:root body #list .pitem:not(.prret) .pi-lead.promo::after{display:none!important;content:none!important}
@@ -3152,3 +3148,6 @@ html:root body #list .pitem .pi-txt .pi-toprow .pi-promo i{font:900 15px/1 syste
 html:root body #list .pitem:not(.prret) .pi-sub .pi-lotes{display:inline-flex!important;align-items:center;background:#f2c200!important;color:#2a1f00!important;border-radius:99px!important;padding:2px 9px!important;font-size:13px;font-weight:900;flex:none;height:24px;box-shadow:none}
 html:root body #list .pitem:not(.prret) .pi-sub .pi-lotes b{color:#2a1f00!important;font-weight:900}
 #reader:empty{min-height:40dvh}
+
+/* v773: «Últimos lançados» volta a ser o link de antes; dentro do filtro aparece só o «Voltar» */
+html:root body #novoBar .novotx{display:none!important}
