@@ -1312,6 +1312,13 @@ function nmEscolhe(g) {
 $("nmBusca").oninput = nmBusca;
 $("nmRes").onclick = e => { const b = e.target.closest("button[data-i]"); if (!b) return; const g = nmLista[Number(b.dataset.i)]; if (!g) return; $("nmBusca").value = ""; nmBusca(); $("nmBusca").blur(); nmEscolhe(g); };
 $("manualCode").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); manualCodeGo(); } };
+// v772: câmera «aquecida» no instante em que o dedo toca o botão do leitor (antes do clique terminar) — o leitor abre quase na hora
+let camWarm = null, camWarmTm = 0;
+function warmCam() { try { if (scanner || camWarm || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return; camWarm = "x";
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false })
+    .then(st => { if (camWarm === "x") { camWarm = st; camWarmTm = setTimeout(soltaWarm, 5000); } else st.getTracks().forEach(k => k.stop()); }).catch(() => { camWarm = null; }); } catch (e) { camWarm = null; } }
+function soltaWarm() { clearTimeout(camWarmTm); const st = camWarm; camWarm = null; try { if (st && st.getTracks) st.getTracks().forEach(k => { try { k.stop(); } catch {} }); } catch {} }
+document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#fab, #dBarScan, #cBipar, #rAdd, #eScan, #pesBipar")) warmCam(); }, true);
 async function openScan(mode = "loja") {
   scanMode = ["doacao", "etiqueta", "cadastro", "form"].includes(mode) ? mode : "loja";
   if (scanMode !== "form") resetForm(); show({ doacao: "Bipar itens da doação", etiqueta: "Bipar para etiqueta", cadastro: "Bipar para o cadastro", form: "Bipar o produto" }[scanMode] || "Ler código de barras", true);
@@ -1327,14 +1334,14 @@ async function openScan(mode = "loja") {
     await s.start({ facingMode: "environment" }, {
       fps: scanMode === "doacao" ? 15 : 24,   /* v729: mais quadros por segundo */
       qrbox: (w, h) => ({ width: Math.floor(w * .85), height: Math.floor(Math.min(w, h) * .4) }),
-      videoConstraints: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 }, advanced: [{ focusMode: "continuous" }] }
-    }, onCode, () => {});
+      videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 }, advanced: [{ focusMode: "continuous" }] }
+    }, onCode, () => {}); soltaWarm();
     if (scanner !== s) { scanBusy = scanBusy.then(() => liberaCamera(s)).catch(() => {}); return; }  // modal fechado durante a abertura
     try { const t = s.getRunningTrackCameraCapabilities().torchFeature();
       if (t.isSupported()) { let on = false; $("torchBtn").classList.remove("hidden");
         $("torchBtn").onclick = async () => { on = !on; try { await t.apply(on); } catch { on = !on; } }; } } catch {}
   } catch (e) {
-    console.error(e); scanner = null;
+    console.error(e); scanner = null; soltaWarm();
     $("scanMsg").textContent = "Não foi possível abrir a câmera. Permita o acesso à câmera nas configurações do navegador (cadeado ao lado do endereço) e tente novamente, ou digite o código.";
     $("retryScan").classList.remove("hidden");
   }

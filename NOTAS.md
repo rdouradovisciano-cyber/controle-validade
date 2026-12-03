@@ -396,3 +396,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v769: botão Editar nos retirados só para Admin+Renato.
 - v770: .pi-sub .pi-lotes selo amarelo; giroflex() marca data-gir nos 3 primeiros vencidos.
 - v771: ntOrdem — ordem fixa das etiquetas (favoritas na ordem NT_FAV, depois alfabética).
+- v772: warmCam() no pointerdown dos botões do leitor; vídeo 1280x720; soltaWarm após start.

@@ -3151,3 +3151,4 @@ html:root body #list .pitem .pi-txt .pi-toprow .pi-promo i{font:900 15px/1 syste
 /* v770: lote volta ao selo amarelo (1/2) */
 html:root body #list .pitem:not(.prret) .pi-sub .pi-lotes{display:inline-flex!important;align-items:center;background:#f2c200!important;color:#2a1f00!important;border-radius:99px!important;padding:2px 9px!important;font-size:13px;font-weight:900;flex:none;height:24px;box-shadow:none}
 html:root body #list .pitem:not(.prret) .pi-sub .pi-lotes b{color:#2a1f00!important;font-weight:900}
+#reader:empty{min-height:40dvh}

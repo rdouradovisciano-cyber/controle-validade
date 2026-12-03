@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-03T08:10:00-03:00",
+  "itens": [
+   "Leitor de código de barras abre mais rápido: a câmera começa a ligar no instante em que o dedo toca o botão, e a imagem usa 1280×720 (liga e lê mais depressa)"
+  ]
+ },
+ {
   "t": "2026-12-03T07:50:00-03:00",
   "itens": [
    "Etiquetas no cartão em ordem fixa: o % da promoção primeiro, depois as favoritas na ordem da lista e as demais em ordem alfabética — cada uma sempre no mesmo lugar, sem embaralhar"
