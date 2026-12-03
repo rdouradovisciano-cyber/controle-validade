@@ -405,3 +405,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v778: .pi-dt data no cartão; #backModal seta; toque em .pi-qt abre edit(); #saveLote. PENDENTE: 'não consigo ver a etiqueta' (perguntar), 3 dividir código.
 - v779: toprow full-width no topo do pi-main com nomes das etiquetas; PROMO volta ao canto da foto (.pi-promo removido).
 - v781: revertido v780 (selos chamativos PROMO/REBAIXA) a pedido do usuário.
+- v782: promo = estrela amarela (chave promo-selo2, padrão 0); etiqueta Rebaixa = post-it amarelo.

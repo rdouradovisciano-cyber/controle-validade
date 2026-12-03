@@ -2778,7 +2778,7 @@ function vidroOn() { return store.get("validamais-vidro", 1) !== 0; }
 function vidroAplica() { document.body.classList.toggle("vidro", vidroOn()); }
 vidroAplica();
 // v603: selinho «PROMO» no canto da foto (padrão); a estrela continua disponível em Mudar layout
-function promoSeloOn() { return store.get("validamais-promo-selo", 1) !== 0; }
+function promoSeloOn() { return store.get("validamais-promo-selo2", 0) === 1; }
 function promoAplica() { document.body.classList.toggle("promoselo", promoSeloOn()); }
 promoAplica();
 function visAbrir() {
@@ -2801,7 +2801,7 @@ function visAbrir() {
   q("#vsV").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; store.set(VSK, b.dataset.v); vsVis(); render(); };
   q("#vsIco").onchange = e => { store.set(ICK, e.target.checked); render(); };
   q("#vsVidro").onchange = e => { store.set("validamais-vidro", e.target.checked ? 1 : 0); vidroAplica(); };
-  q("#vsPromo").onchange = e => { store.set("validamais-promo-selo", e.target.checked ? 1 : 0); promoAplica(); };
+  q("#vsPromo").onchange = e => { store.set("validamais-promo-selo2", e.target.checked ? 1 : 0); promoAplica(); };
   q("#vsSalva").onclick = async () => {
     const cfg = visNorm(v);
     if (admin && db) { try { await V.setDoc(V.doc(db, "sh_cfg", "visual"), { ...cfg, em: Date.now() }); localStorage.removeItem(VK); visCloud = cfg; toast("Salvo para todos os aparelhos."); }

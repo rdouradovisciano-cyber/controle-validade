@@ -3201,3 +3201,8 @@ html:root body #list .pitem .pi-toprow .pi-tag{max-width:140px}
 html:root body #list .pitem:not(.prret) .pi-main{min-height:0!important;padding-top:7px!important;padding-bottom:8px!important}
 html:root body #list .pitem:not(.prret) .pi-main>.pi-lead{height:90px!important;min-height:0!important;margin-top:0!important}
 html:root body #list .pitem:not(.prret) .pi-main>.pi-lead .ico,html:root body #list .pitem:not(.prret) .pi-main>.pi-lead .ico-lado{height:90px!important;max-height:90px!important}
+
+/* v782: promoção volta à estrela amarela com «PROMOÇÃO» (padrão da v602); «Rebaixa feita» vira bilhete amarelo (post-it) */
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:linear-gradient(135deg,#fff58a,#ffe84d)!important;border:0!important;border-radius:3px 3px 10px 3px!important;transform:rotate(-2.5deg);box-shadow:0 3px 7px rgba(0,0,0,.5),inset -7px -7px 0 -3px rgba(0,0,0,.12)!important;height:28px!important;padding:0 10px 0 7px!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{color:#3a2f00!important;text-shadow:none!important;font:900 13px/1 system-ui,sans-serif!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i{filter:none}
