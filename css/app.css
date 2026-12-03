@@ -3142,3 +3142,8 @@ html:root body .pi-cint i{font-size:8.5px!important;padding:1px 3px!important}
 html:root body #novoBtn{position:relative;display:inline-flex!important;align-items:center;justify-content:center;width:38px!important;height:38px!important;min-height:0!important;padding:0!important;border-radius:10px!important;border:1.5px solid rgba(243,216,122,.55)!important;background:rgba(243,216,122,.12)!important;color:#f3d87a!important;text-decoration:none!important;font-size:0!important;overflow:visible}
 html:root body #novoBtn .ic{width:19px!important;height:19px!important;margin:0!important}
 html:root body #novoBtn i{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e5b92b;color:#241b00;font:900 11px/18px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+
+/* v768: «PROMO» vira um quadradinho vermelho (%) junto das etiquetas, em cima */
+html:root body #list .pitem:not(.prret) .pi-lead.promo::before,html:root body #list .pitem:not(.prret) .pi-lead.promo::after{display:none!important;content:none!important}
+html:root body #list .pitem .pi-txt .pi-toprow .pi-promo{flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:#e11d24!important;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.4);color:#fff}
+html:root body #list .pitem .pi-txt .pi-toprow .pi-promo i{font:900 15px/1 system-ui,sans-serif;font-style:normal;color:#fff}

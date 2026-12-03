@@ -392,3 +392,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v765: padrão de cartão — balão 108x34 fixo, giroflex em vencidos (data-venc), INT na linha da qtd, NOVO na linha 3, vence só aberto.
 - v766: cartão 4 linhas: .pi-toprow (tags coloridas), nome, .pi-sub (qtd+lote+NOVO), .pi-sub2 (INT+op); balão 98x34.
 - v767: #novoBtn quadradinho (ícone + contagem).
+- v768: PROMO vira quadradinho vermelho (.pi-promo) no toprow; selo antigo escondido.
