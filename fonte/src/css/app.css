@@ -3090,11 +3090,3 @@ html:root body[data-setor="FLV"] .app{padding-top:6px}
 /* v759: FLV sem a aba Validades — duas abas (Doação | leitor | Etiquetas), mesmo padrão dos Perecíveis */
 html:root body[data-setor="FLV"] .top .tabbar button#tbLoja{display:none!important}
 html:root body[data-setor="FLV"] .top .tabbar button#tbEtiquetas{margin-left:68px}
-
-/* v760: foto do produto sobre quadro preto arredondado (esconde as bordas brancas/irregulares do recorte) */
-html:root body .pitem .ico-lado.sil{background:#06080c!important;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-html:root body .pitem .ico-lado.sil .ico-img{padding:5px;box-sizing:border-box;filter:none!important}
-html:root body #list[data-visao=grade] .pi-main .ico-lado.sil{padding:0!important}
-html:root body #list[data-visao=grade] .pi-main .ico-lado.sil .ico-img{height:100%!important}
-html:root body.vidro :is(#list,#plLista) .pitem .ico-lado.sil,html:root body #list .pitem:not(.prret) .pi-lead .ico-lado.sil{background:#06080c!important;border-radius:16px!important;overflow:hidden}
-html:root body #list .pitem:not(.prret) .pi-lead .ico-lado.sil .ico-img{padding:6px!important;box-sizing:border-box}
