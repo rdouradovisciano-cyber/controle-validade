@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-03T01:10:00-03:00",
+  "itens": [
+   "Fotos dos produtos agora ficam sobre um quadro preto arredondado (esconde as bordas brancas/irregulares do recorte)",
+   "Nomes: conferência automática se algum ficar cortado"
+  ]
+ },
+ {
   "t": "2026-12-03T00:40:00-03:00",
   "itens": [
    "FLV: removida a aba Validades — agora só Doação e Etiquetas, com o leitor no meio (mesmo padrão dos Perecíveis)"

@@ -384,3 +384,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v757: PERFORMANCE — nomesAbreviados() media com getBoundingClientRect por item (layout forçado, ~30 s com 175 itens a 4x CPU). Agora: canvas measureText, leitura em lote, memo por nome|largura, só itens novos (data-ok); largura livre = pai - irmãos - padding. Removido setInterval(upd,1200) do scrub.
 - v758: setor FLV — abas/botões alinhados (leitor no vão, dDock acima da tabbar, #dBar no formato das abas, body min-height).
 - v759: FLV sem aba Validades; 2 abas + leitor central.
+- v760: foto sobre quadro preto (#06080c, radius 16) nos cartões; nomesAbreviados com checagem de fonte + reajuste se cortar.

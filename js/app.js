@@ -4328,6 +4328,7 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   const nz = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   let pend = false, mo = null;
   const cabe = el => { try { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width <= el.clientWidth - 0.5; } catch (e) { return el.scrollWidth <= el.clientWidth; } };   // mede o texto de verdade (sem folga de arredondamento)
+  const fontesOk = new Set();
   const memo = new Map();   // «nome|largura» → resultado: nomes repetidos não medem de novo
   const cv = document.createElement("canvas").getContext("2d");
   // mede com canvas (sem forçar layout da página inteira): só precisa da fonte e da largura do elemento
@@ -4348,12 +4349,16 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
     const info = []; for (const el of els) { const full = el.dataset.full || (el.dataset.full = el.textContent), w = Math.round(livre(el)); if (el.dataset.ok === w + "|" + full) continue; info.push({ el, full, w }); }
     if (!info.length) return;
     const gr = {}; for (const x of info) { const g = x.el.closest("#pesLista") ? "p" : "l"; if (!gr[g]) { const c = getComputedStyle(x.el); gr[g] = { fam: c.fontFamily, wgt: c.fontWeight, ls: parseFloat(c.letterSpacing) || 0, fs0: parseFloat(c.fontSize) || 17 }; } x.g = g; }
-    info.forEach(({ el, full, w, g }) => { if (w <= 0) return; const key = full + "|" + w + "|" + g; let r = memo.get(key);
-      if (!r) { const c = gr[g]; r = fit(full, w, c.fam, c.wgt, c.ls, c.fs0); if (memo.size > 800) memo.clear(); memo.set(key, r); }
+    // o canvas mede com a fonte de reserva se a Inter ainda não carregou: espera carregar e mede de novo
+    for (const g in gr) { const f = gr[g].wgt + " " + gr[g].fs0 + "px " + gr[g].fam; if (!fontesOk.has(f) && document.fonts && !document.fonts.check(f)) { fontesOk.add(f); document.fonts.load(f).then(() => { memo.clear(); document.querySelectorAll(SEL).forEach(e => delete e.dataset.ok); agenda(); }, () => {}); return; } fontesOk.add(f); }
+    info.forEach(({ el, full, w, g }) => { if (w <= 0) return; const mg = Number(el.dataset.mg) || 0, key = full + "|" + (w - mg) + "|" + g; let r = memo.get(key);
+      if (!r) { const c = gr[g]; r = fit(full, w - mg, c.fam, c.wgt, c.ls, c.fs0); if (memo.size > 800) memo.clear(); memo.set(key, r); }
       if (el.textContent !== r.t) el.textContent = r.t;
       if (!r.fs) el.style.removeProperty("font-size"); else el.style.setProperty("font-size", r.fs + "px", "important");
       if (r.t !== full) el.title = full; el.dataset.ok = w + "|" + full; });
-    if (mo) mo.takeRecords(); }
+    if (mo) mo.takeRecords();
+    // conferência: se a medição por canvas errou (fonte ainda carregando), o texto fica cortado → refaz com folga maior
+    requestAnimationFrame(() => { let again = false; for (const { el } of info) { if (!el.isConnected || el.scrollWidth <= el.clientWidth + 1) continue; const m = Number(el.dataset.mg) || 0; if (m >= 36) continue; el.dataset.mg = m + 12; delete el.dataset.ok; again = true; } if (again) agenda(); }); }
   const agenda = () => { if (!pend) { pend = true; requestAnimationFrame(ajusta); } };
   mo = new MutationObserver(agenda);
   for (const id of ["list", "pesLista"]) { const e = document.getElementById(id); if (e) mo.observe(e, { childList: true, subtree: true, characterData: false }); }
