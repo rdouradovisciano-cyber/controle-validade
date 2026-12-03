@@ -3151,3 +3151,13 @@ html:root body #list .pitem:not(.prret) .pi-sub .pi-lotes b{color:#2a1f00!import
 
 /* v773: «Últimos lançados» volta a ser o link de antes; dentro do filtro aparece só o «Voltar» */
 html:root body #novoBar .novotx{display:none!important}
+
+/* v774: paleta bem distinta por urgência — vencido vermelho · hoje magenta · amanhã laranja · 2 dias âmbar · 3 dias limão · 4–7 ciano · resto verde */
+html:root body .pitem.prv{--tc:#d90429;--tx:#fff}
+html:root body .pitem.prh{--tc:#c026d3;--tx:#fff}
+html:root body .pitem.pd1{--tc:#ff6a00;--tx:#1a0b00}
+html:root body .pitem.pd2{--tc:#ffb300;--tx:#1a1200}
+html:root body .pitem.pd3{--tc:#a6e22e;--tx:#14210a}
+html:root body .pitem.pry{--tc:#22c3e6;--tx:#06222b}
+html:root body .pitem.prok{--tc:#1f9d55;--tx:#fff}
+html:root body #list .pitem:not(.prret) .pi-badge[data-venc]{background:#d90429!important}
