@@ -3108,8 +3108,8 @@ html:root body #list .pitem:not(.prret) .pi-badge>*{font-size:13px!important;fon
 html:root body #list .pitem:not(.prret) .pi-badge span{font-size:12px!important}
 html:root body #list .pitem:not(.prret) .pi-badge[data-venc]{background:#c4161c!important;color:#fff!important;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 14px rgba(255,40,40,.7)!important}
 html:root body #list .pitem:not(.prret) .pi-badge[data-venc]>*{color:#fff!important}
-html:root body #list .pitem:not(.prret) .pi-badge[data-venc]::before{content:"";position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 62%,rgba(255,170,140,.55) 74%,rgba(255,255,255,0) 86% 100%);animation:giro 1.1s linear infinite;z-index:0}
-html:root body #list .pitem:not(.prret) .pi-badge[data-venc]{animation:giroPulso 1.1s ease-in-out infinite}
+html:root body #list .pitem:not(.prret) .pi-badge[data-venc][data-gir]::before{content:"";position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 62%,rgba(255,170,140,.55) 74%,rgba(255,255,255,0) 86% 100%);animation:giro 1.1s linear infinite;z-index:0}
+html:root body #list .pitem:not(.prret) .pi-badge[data-venc][data-gir]{animation:giroPulso 1.1s ease-in-out infinite}
 @keyframes giro{to{transform:rotate(360deg)}}
 @keyframes giroPulso{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 6px rgba(255,40,40,.4)}50%{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 18px rgba(255,40,40,.95)}}
 @media (prefers-reduced-motion:reduce){html:root body #list .pitem:not(.prret) .pi-badge[data-venc],html:root body #list .pitem:not(.prret) .pi-badge[data-venc]::before{animation:none}}
@@ -3147,3 +3147,7 @@ html:root body #novoBtn i{position:absolute;top:-7px;right:-7px;min-width:18px;h
 html:root body #list .pitem:not(.prret) .pi-lead.promo::before,html:root body #list .pitem:not(.prret) .pi-lead.promo::after{display:none!important;content:none!important}
 html:root body #list .pitem .pi-txt .pi-toprow .pi-promo{flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:#e11d24!important;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.4);color:#fff}
 html:root body #list .pitem .pi-txt .pi-toprow .pi-promo i{font:900 15px/1 system-ui,sans-serif;font-style:normal;color:#fff}
+
+/* v770: lote volta ao selo amarelo (1/2) */
+html:root body #list .pitem:not(.prret) .pi-sub .pi-lotes{display:inline-flex!important;align-items:center;background:#f2c200!important;color:#2a1f00!important;border-radius:99px!important;padding:2px 9px!important;font-size:13px;font-weight:900;flex:none;height:24px;box-shadow:none}
+html:root body #list .pitem:not(.prret) .pi-sub .pi-lotes b{color:#2a1f00!important;font-weight:900}

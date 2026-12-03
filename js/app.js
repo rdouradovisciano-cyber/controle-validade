@@ -4389,3 +4389,7 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   for (const id of ["list", "pesLista"]) { const e = document.getElementById(id); if (e) mo.observe(e, { childList: true, subtree: true, characterData: false }); }
   window.addEventListener("resize", agenda); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { memo.clear(); document.querySelectorAll(SEL).forEach(e => delete e.dataset.ok); agenda(); }); agenda();
 })();
+// v770: giroflex só nos 3 primeiros vencidos da lista (economiza bateria e não distrai)
+(function giroflex() { const l = document.getElementById("list"); if (!l) return; let pend = false, mo;
+  const marca = () => { pend = false; mo.disconnect(); try { l.querySelectorAll(".pi-badge[data-venc]").forEach((b, i) => { if (i < 3) { if (!b.hasAttribute("data-gir")) b.setAttribute("data-gir", "1"); } else b.removeAttribute("data-gir"); }); } catch (e) {} mo.observe(l, { childList: true, subtree: true }); };
+  mo = new MutationObserver(() => { if (!pend) { pend = true; requestAnimationFrame(marca); } }); mo.observe(l, { childList: true, subtree: true }); marca(); })();
