@@ -390,3 +390,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v763: selo INT <código> no cartão (.pi-cintw/.pi-cint) quando há codigo_doacao.
 - v764: cartão limpo — .pi-op só se por != Ronaldo; .plb oculto.
 - v765: padrão de cartão — balão 108x34 fixo, giroflex em vencidos (data-venc), INT na linha da qtd, NOVO na linha 3, vence só aberto.
+- v766: cartão 4 linhas: .pi-toprow (tags coloridas), nome, .pi-sub (qtd+lote+NOVO), .pi-sub2 (INT+op); balão 98x34.

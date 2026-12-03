@@ -1,1 +1,1 @@
-{"versao":"2026.12.03-765","nota":"• Padrão nos cartões: todos os balões (VENCIDO, HOJE, AMANHÃ, dias) com o mesmo tamanho; vencidos com giroflex ativo\n• Linhas fixas: nome · quantidade + INT · NOVO/lote/etiquetas; todos os cartões com a mesma altura. A data de vencimento só aparece no cartão aberto"}
+{"versao":"2026.12.03-766","nota":"• Cartão em 4 linhas fixas: etiquetas coloridas em cima (cada tipo de uma cor) · nome · quantidade + lote + NOVO · código interno embaixo; balão no canto, todos do mesmo tamanho"}

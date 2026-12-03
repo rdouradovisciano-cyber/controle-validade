@@ -3119,3 +3119,21 @@ html:root body #list .pitem:not(.prret) .pi-sub{display:flex!important;flex:0 0 
 html:root body #list .pitem:not(.prret) .pi-sub2{display:flex!important;flex:0 0 100%;flex-wrap:nowrap;align-items:center;gap:6px;min-height:34px;max-width:calc(100% - 118px)}
 html:root body #list .pitem:not(.prret) .pi-sub{white-space:nowrap}
 html:root body #list .pitem:not(.prret) .pi-sub2 .pi-novo{position:static!important;flex:none;margin:0!important}
+
+/* v766: cartão em 4 linhas fixas — etiquetas coloridas em cima · nome · quantidade + lote + NOVO · código interno embaixo */
+html:root body #list .pitem:not(.prret) .pi-txt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start;gap:3px!important;flex-wrap:nowrap!important}
+html:root body #list .pitem:not(.prret) .pi-toprow{display:flex;align-items:center;gap:5px;min-height:26px;width:100%;flex:none}
+html:root body #list .pitem:not(.prret) .pi-toprow .pi-tags{display:flex!important;gap:5px;flex-wrap:nowrap;margin:0!important;position:static!important}
+html:root body #list .pitem .pi-txt .pi-toprow .pi-tag{flex:0 0 26px!important;width:26px!important;height:26px!important;border-radius:8px!important;border:0!important;background:var(--tl,#6b6b7a)!important;box-shadow:0 1px 4px rgba(0,0,0,.4)!important;display:inline-flex;align-items:center;justify-content:center;padding:0!important}
+html:root body #list .pitem .pi-txt .pi-toprow .pi-tag i{font-size:15px!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+html:root body #list .pitem:not(.prret) .pi-nome{flex:none;width:100%}
+html:root body #list .pitem:not(.prret) .pi-sub{display:flex!important;flex:none!important;width:100%;min-height:30px;align-items:center;gap:6px;white-space:nowrap;overflow:visible}
+html:root body #list .pitem:not(.prret) .pi-sub2{display:flex!important;flex:none!important;width:100%;max-width:calc(100% - 118px);min-height:28px;align-items:center;gap:6px}
+html:root body #list .pitem:not(.prret) .pi-sub2 .pi-novo{position:static!important}
+html:root body #list .pitem:not(.prret) .pi-sub .pi-novo{position:static!important;flex:none;margin:0!important}
+html:root body #list .pitem:not(.prret) .pi-main{min-height:150px;padding-bottom:12px}
+html:root body #list .pitem:not(.prret) .pi-badge{width:98px!important;min-width:98px!important;max-width:98px!important}
+html:root body #list .pitem:not(.prret) .pi-badge>*{font-size:12.5px!important}
+html:root body #list .pitem:not(.prret) .pi-sub2{max-width:calc(100% - 104px)}
+html:root body .pi-cint{font-size:12px!important;gap:3px!important;padding:0 6px 0 3px!important;margin-right:0!important;letter-spacing:0!important}
+html:root body .pi-cint i{font-size:8.5px!important;padding:1px 3px!important}
