@@ -3101,3 +3101,21 @@ html:root body #list .pitem .pi-cintw{background:none!important;border:0!importa
 /* v764: cartão mais limpo — lote só «1/2» (sem bolinhas); quem lançou só aparece quando não é o Ronaldo */
 html:root body .pi-lotes .plb{display:none!important}
 html:root body .pi-lotes{padding:2px 8px!important}
+
+/* v765: PADRÃO — balões todos do mesmo tamanho; vencido com giroflex (mesmo tamanho); linhas do cartão sempre nas mesmas posições */
+html:root body #list .pitem:not(.prret) .pi-badge{width:108px!important;min-width:108px!important;max-width:108px!important;height:34px!important;box-sizing:border-box!important;padding:0 6px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;border-radius:99px!important;white-space:nowrap;overflow:hidden;position:absolute!important;right:12px;bottom:12px;top:auto!important;margin:0!important;line-height:1;transform:none!important;animation:none}
+html:root body #list .pitem:not(.prret) .pi-badge>*{font-size:13px!important;font-weight:900!important;line-height:1!important;position:relative;z-index:1}
+html:root body #list .pitem:not(.prret) .pi-badge span{font-size:12px!important}
+html:root body #list .pitem:not(.prret) .pi-badge[data-venc]{background:#c4161c!important;color:#fff!important;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 14px rgba(255,40,40,.7)!important}
+html:root body #list .pitem:not(.prret) .pi-badge[data-venc]>*{color:#fff!important}
+html:root body #list .pitem:not(.prret) .pi-badge[data-venc]::before{content:"";position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 62%,rgba(255,170,140,.55) 74%,rgba(255,255,255,0) 86% 100%);animation:giro 1.1s linear infinite;z-index:0}
+html:root body #list .pitem:not(.prret) .pi-badge[data-venc]{animation:giroPulso 1.1s ease-in-out infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+@keyframes giroPulso{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 6px rgba(255,40,40,.4)}50%{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 18px rgba(255,40,40,.95)}}
+@media (prefers-reduced-motion:reduce){html:root body #list .pitem:not(.prret) .pi-badge[data-venc],html:root body #list .pitem:not(.prret) .pi-badge[data-venc]::before{animation:none}}
+/* linhas: nome | quantidade + INT | lote + etiquetas (sempre reservada) */
+html:root body #list .pitem:not(.prret) .pi-main{min-height:116px;padding-bottom:12px}
+html:root body #list .pitem:not(.prret) .pi-sub{display:flex!important;flex:0 0 100%;flex-wrap:nowrap;align-items:center;gap:6px;min-height:30px;overflow:hidden}
+html:root body #list .pitem:not(.prret) .pi-sub2{display:flex!important;flex:0 0 100%;flex-wrap:nowrap;align-items:center;gap:6px;min-height:34px;max-width:calc(100% - 118px)}
+html:root body #list .pitem:not(.prret) .pi-sub{white-space:nowrap}
+html:root body #list .pitem:not(.prret) .pi-sub2 .pi-novo{position:static!important;flex:none;margin:0!important}

@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-03T03:20:00-03:00",
+  "itens": [
+   "Padrão nos cartões: todos os balões (VENCIDO, HOJE, AMANHÃ, dias) com o mesmo tamanho; vencidos com giroflex ativo",
+   "Linhas fixas: nome · quantidade + INT · NOVO/lote/etiquetas; todos os cartões com a mesma altura. A data de vencimento só aparece no cartão aberto"
+  ]
+ },
+ {
   "t": "2026-12-03T03:00:00-03:00",
   "itens": [
    "Cartão mais limpo: o nome de quem lançou só aparece quando não é o Ronaldo, e o lote mostra só «1/2» (sem as bolinhas)"

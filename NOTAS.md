@@ -389,3 +389,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v762: contorno definitivo — mlRemoveFundo(im,msg,alfa=true) devolve PNG com alfa suave; fotoReduz preserva PNG; silRecorta1 devolve src+'#a' p/ PNG transparente; botão Refazer contorno (IA) regrava a foto (fallback silLimpa).
 - v763: selo INT <código> no cartão (.pi-cintw/.pi-cint) quando há codigo_doacao.
 - v764: cartão limpo — .pi-op só se por != Ronaldo; .plb oculto.
+- v765: padrão de cartão — balão 108x34 fixo, giroflex em vencidos (data-venc), INT na linha da qtd, NOVO na linha 3, vence só aberto.
