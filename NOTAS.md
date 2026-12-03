@@ -403,3 +403,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v776: cartão compacto 120px. PENDENTES: 3 (dividir código), 5 (diagnóstico).
 - v777: diagnóstico (segurar #verTop/#appVer 0,9 s). PENDENTE: 3 (dividir código).
 - v778: .pi-dt data no cartão; #backModal seta; toque em .pi-qt abre edit(); #saveLote. PENDENTE: 'não consigo ver a etiqueta' (perguntar), 3 dividir código.
+- v779: toprow full-width no topo do pi-main com nomes das etiquetas; PROMO volta ao canto da foto (.pi-promo removido).

@@ -3140,7 +3140,6 @@ html:root body .pi-cint i{font-size:8.5px!important;padding:1px 3px!important}
 
 
 /* v768: «PROMO» vira um quadradinho vermelho (%) junto das etiquetas, em cima */
-html:root body #list .pitem:not(.prret) .pi-lead.promo::before,html:root body #list .pitem:not(.prret) .pi-lead.promo::after{display:none!important;content:none!important}
 html:root body #list .pitem .pi-txt .pi-toprow .pi-promo{flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:#e11d24!important;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.4);color:#fff}
 html:root body #list .pitem .pi-txt .pi-toprow .pi-promo i{font:900 15px/1 system-ui,sans-serif;font-style:normal;color:#fff}
 
@@ -3165,7 +3164,6 @@ html:root body #list .pitem:not(.prret) .pi-badge[data-venc]{background:#d90429!
 /* v775: desempenho — cartões fora da tela não são desenhados (content-visibility), sem filtros caros nas imagens da lista */
 html:root body #list .pitem:not(.open){content-visibility:auto;contain-intrinsic-size:auto 150px}
 html:root body #list .pitem .ico-img,html:root body #list .pitem .ico-lado.sil .ico-img{filter:none!important}
-html:root body #list .pitem:not(.prret) .pi-lead{contain:layout paint}
 
 /* v776: cartão compacto — cabem 5–6 produtos por tela */
 html:root body #list .pitem:not(.prret) .pi-main{min-height:120px!important;padding-top:8px!important;padding-bottom:8px!important}
@@ -3189,3 +3187,17 @@ html:root body .sheethead{display:flex;align-items:center}
 html:root body .sheethead h2{flex:1;min-width:0}
 html:root body #saveLote{grid-column:1/-1}
 html:root body #list .pitem:not(.prret) .pi-toprow .pi-tags{flex:0 1 auto!important;width:auto!important;max-width:calc(100% - 82px);overflow:hidden}
+
+/* v779: etiquetas com nome (faixa no alto do cartão, largura toda); PROMO volta ao canto da foto */
+html:root body #list .pitem:not(.prret) .pi-main{display:flex!important;flex-wrap:wrap!important;align-content:flex-start;min-height:128px!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow{flex:0 0 100%!important;width:100%;order:-1;display:flex;align-items:center;gap:5px;min-height:26px!important;margin:0 0 4px;padding-right:0;overflow:hidden}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow .pi-tags{display:flex!important;gap:5px;flex:1 1 auto!important;min-width:0;max-width:none!important;flex-wrap:nowrap;overflow:hidden}
+html:root body #list .pitem .pi-toprow .pi-tag{flex:0 1 auto!important;width:auto!important;min-width:26px;max-width:112px;height:26px!important;padding:0 7px 0 5px!important;gap:4px;border-radius:8px!important;display:inline-flex;align-items:center;overflow:hidden}
+html:root body #list .pitem .pi-toprow .pi-tag b{display:block!important;font:800 11.5px/1 system-ui,sans-serif;color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-shadow:0 1px 1px rgba(0,0,0,.45)}
+html:root body #list .pitem .pi-toprow .pi-tag i{flex:none;font-size:13px!important}
+html:root body #list .pitem .pi-toprow .pi-tags:has(.pi-tag:nth-child(3)) .pi-tag i{display:none!important}
+html:root body #list .pitem .pi-toprow .pi-tags:has(.pi-tag:nth-child(3)) .pi-tag{padding:0 8px!important}
+html:root body #list .pitem .pi-toprow .pi-tag{max-width:140px}
+html:root body #list .pitem:not(.prret) .pi-main{min-height:0!important;padding-top:7px!important;padding-bottom:8px!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-lead{height:90px!important;min-height:0!important;margin-top:0!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-lead .ico,html:root body #list .pitem:not(.prret) .pi-main>.pi-lead .ico-lado{height:90px!important;max-height:90px!important}
