@@ -3073,3 +3073,18 @@ html.ctn-on body{overflow:hidden}
 #ctn .ctn-res{background:#fff}
 #ctn .ctn-ld:has(#ctnMsg)::after,#ctn:has(#ctnMsg) .ctn-ld::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(243,216,122,.45) 50%,transparent 70%);background-size:250% 100%;animation:ctnVarre 1.2s linear infinite}
 @keyframes ctnVarre{from{background-position:150% 0}to{background-position:-100% 0}}
+
+/* v758: setor FLV — abas e botões no lugar certo (leitor no vão entre as abas; atalhos da Doação acima das abas; Buscar/Bipar no mesmo formato das abas) */
+html:root body[data-setor="FLV"] .top .tabbar button#tbLoja{margin-left:68px}
+html:root body[data-setor="FLV"] .fabwrap{left:calc(12px + 2 * (100vw - 108px) / 3 + 22px)!important;transform:none!important}
+html:root body #dDock{bottom:calc(44px + env(safe-area-inset-bottom))!important;padding-bottom:10px!important;z-index:21}
+html:root body[data-tab="Doacao"] .app{padding-bottom:calc(var(--nb-h,150px) + 60px + env(safe-area-inset-bottom))}
+html:root body #dBar{flex-direction:row!important;gap:8px;margin-bottom:10px}
+html:root body #dBar button{width:auto!important;height:34px!important;min-height:34px!important;min-width:56px;border-radius:10px!important;flex-direction:row!important;gap:6px!important;padding:0 12px!important;box-shadow:0 4px 12px rgba(0,0,0,.4)!important}
+html:root body #dBar button#dBarScan{border:1.5px solid #f3d87a!important;width:56px!important;padding:0!important}
+html:root body #dBar #dBarScan .bipico{width:26px!important;height:18px!important}
+html:root body #dBar button#dAddItem span{font-size:16px}
+html:root body #dBar button#dAddItem small{font-size:13px!important;margin:0!important;font-weight:700}
+html:root body #dBar button#dAddItem .ic{width:16px;height:16px}
+html:root body{min-height:100vh;min-height:100dvh;box-sizing:border-box}
+html:root body[data-setor="FLV"] .app{padding-top:6px}

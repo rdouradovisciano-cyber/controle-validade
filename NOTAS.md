@@ -382,3 +382,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v755: fotoContorna() (lasso em canvas) chamado por fotoSalva/fotoGravaNome só p/ ehRenato() e imagem da galeria; fotoGaleria definido em fotoEscolhe.
 - v756: IA de recorte local (ml/: ort.wasm.min.js, ort-wasm-simd.wasm, u2netp.onnx; mlRemoveFundo); lasso passa a ser reserva. SW: pasta ml/ cache-first e sem refetch de arquivos fixos.
 - v757: PERFORMANCE — nomesAbreviados() media com getBoundingClientRect por item (layout forçado, ~30 s com 175 itens a 4x CPU). Agora: canvas measureText, leitura em lote, memo por nome|largura, só itens novos (data-ok); largura livre = pai - irmãos - padding. Removido setInterval(upd,1200) do scrub.
+- v758: setor FLV — abas/botões alinhados (leitor no vão, dDock acima da tabbar, #dBar no formato das abas, body min-height).
