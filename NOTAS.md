@@ -388,3 +388,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v761: revertido quadro preto; botão «Corrigir contorno» (silLimpa: descasca claro da borda, tira pontos/pedaços soltos, suaviza; Desfazer).
 - v762: contorno definitivo — mlRemoveFundo(im,msg,alfa=true) devolve PNG com alfa suave; fotoReduz preserva PNG; silRecorta1 devolve src+'#a' p/ PNG transparente; botão Refazer contorno (IA) regrava a foto (fallback silLimpa).
 - v763: selo INT <código> no cartão (.pi-cintw/.pi-cint) quando há codigo_doacao.
+- v764: cartão limpo — .pi-op só se por != Ronaldo; .plb oculto.
