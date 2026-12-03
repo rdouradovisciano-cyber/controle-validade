@@ -3161,3 +3161,8 @@ html:root body .pitem.pd3{--tc:#a6e22e;--tx:#14210a}
 html:root body .pitem.pry{--tc:#22c3e6;--tx:#06222b}
 html:root body .pitem.prok{--tc:#1f9d55;--tx:#fff}
 html:root body #list .pitem:not(.prret) .pi-badge[data-venc]{background:#d90429!important}
+
+/* v775: desempenho — cartões fora da tela não são desenhados (content-visibility), sem filtros caros nas imagens da lista */
+html:root body #list .pitem:not(.open){content-visibility:auto;contain-intrinsic-size:auto 150px}
+html:root body #list .pitem .ico-img,html:root body #list .pitem .ico-lado.sil .ico-img{filter:none!important}
+html:root body #list .pitem:not(.prret) .pi-lead{contain:layout paint}

@@ -371,11 +371,14 @@ const silEspera = d => !!d && (!SIL.pronto || silPend.has(d));
 // só repinta quando a fila de recortes acaba (uma vez), senão a tela pisca a cada foto
 // v566: telas que não repintam sozinhas (escolha «Cebola — qual?», janelas): troca no lugar as fotos que estavam esperando o recorte
 function silPatch() { document.querySelectorAll(".silw").forEach(el => { const im = el.querySelector("img"); if (!im) return; const d = im.getAttribute("src"); if (!d || silPend.has(d)) return; const v = silCache.get(d); el.classList.remove("silw"); if (v) { im.src = v; el.classList.add("sil"); } }); }
+// v775: recortes das fotos um por vez, cedendo a vez à tela entre eles (antes todos de uma vez travavam a abertura/toque)
+let silSerie = Promise.resolve();
+function silEnfileira(fn) { const r = silSerie.then(() => new Promise(ok => (window.requestIdleCallback ? requestIdleCallback(() => ok(), { timeout: 400 }) : setTimeout(ok, 40)))).then(fn); silSerie = r.catch(() => {}); return r; }
 function silPronto(d, forca) { if (!d) return d; if (silCache.has(d)) return silCache.get(d) || d; if (!SIL.pronto) return d;
   const k = silKey(d); if (SIL.mem.has(k) && !forca) { const v = SIL.mem.get(k); silCache.set(d, v); return v || d; }
   silCache.set(d, false); silPend.add(d); silFilaN++;
   // v622: quando o recorte termina, troca só o src da imagem — reconstruir a lista fazia a foto sumir e voltar
-  silRecorta(d).then(v => { silCache.set(d, v); silGrava(d, v); silPend.delete(d); silFilaN--; if (silFilaN <= 0) { clearTimeout(silTm); silTm = setTimeout(() => { if (silFilaN > 0) return; try { silPatch(); } catch (e) {} try { saudeRepinta && saudeRepinta(); } catch (e) {} }, 120); } }); return d; }
+  silEnfileira(() => silRecorta(d)).then(v => { silCache.set(d, v); silGrava(d, v); silPend.delete(d); silFilaN--; if (silFilaN <= 0) { clearTimeout(silTm); silTm = setTimeout(() => { if (silFilaN > 0) return; try { silPatch(); } catch (e) {} try { saudeRepinta && saudeRepinta(); } catch (e) {} }, 120); } }); return d; }
 
 // v761: «Corrigir contorno» — limpa os pixels soltos/claros que sobraram na borda do recorte (cada toque limpa um pouco mais; dá para desfazer)
 function silLimpa(src) { return new Promise(res => { const im = new Image(); im.onload = () => { try {
@@ -4366,7 +4369,11 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   const memo = new Map();   // «nome|largura» → resultado: nomes repetidos não medem de novo
   const cv = document.createElement("canvas").getContext("2d");
   // mede com canvas (sem forçar layout da página inteira): só precisa da fonte e da largura do elemento
-  const livre = el => { const p = el.parentNode; if (!p || p.id === "pesLista") return el.clientWidth; let u = 0, n = 0; for (const c of p.children) if (c !== el) { u += c.offsetWidth; n++; } const pc = getComputedStyle(p), g = parseFloat(pc.columnGap) || 0; let ps = 0; for (const q of ["::before", "::after"]) { const b = getComputedStyle(p, q); if (b.content !== "none" && b.display !== "none" && b.position !== "absolute") ps += (parseFloat(b.width) || 0) + (parseFloat(b.marginLeft) || 0) + (parseFloat(b.marginRight) || 0) + g; } return p.clientWidth - (parseFloat(pc.paddingLeft) || 0) - (parseFloat(pc.paddingRight) || 0) - u - g * n - ps; };   // largura que sobra ao nome (o próprio texto encolhe o elemento, então não dá pra usar a dele)
+  const extraCache = new Map();   // espaçamentos fixos do pai (padding, gap, ícones) — iguais para todos os cartões: calcula 1 vez
+  const livre = el => { const p = el.parentNode; if (!p || p.id === "pesLista") return el.clientWidth; let u = 0, n = 0; for (const c of p.children) if (c !== el) { u += c.offsetWidth; n++; }
+    const key = p.className; let x = extraCache.get(key);
+    if (!x) { const pc = getComputedStyle(p), g = parseFloat(pc.columnGap) || 0; let ps = 0; for (const q of ["::before", "::after"]) { const b = getComputedStyle(p, q); if (b.content !== "none" && b.display !== "none" && b.position !== "absolute") ps += (parseFloat(b.width) || 0) + (parseFloat(b.marginLeft) || 0) + (parseFloat(b.marginRight) || 0) + g; } x = { g, ps, pad: (parseFloat(pc.paddingLeft) || 0) + (parseFloat(pc.paddingRight) || 0) }; extraCache.set(key, x); }
+    return p.clientWidth - x.pad - u - x.g * n - x.ps; };
   function fit(full, W, fam, wgt, ls, fs0) {
     const mede = (t, fs) => { cv.font = `${wgt} ${fs}px ${fam}`; return cv.measureText(t).width + ls * t.length; };
     const cab = (t, fs) => mede(t, fs) <= W - 3;
@@ -4396,7 +4403,7 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   const agenda = () => { if (!pend) { pend = true; requestAnimationFrame(ajusta); } };
   mo = new MutationObserver(agenda);
   for (const id of ["list", "pesLista"]) { const e = document.getElementById(id); if (e) mo.observe(e, { childList: true, subtree: true, characterData: false }); }
-  window.addEventListener("resize", agenda); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { memo.clear(); document.querySelectorAll(SEL).forEach(e => delete e.dataset.ok); agenda(); }); agenda();
+  window.addEventListener("resize", agenda); window.addEventListener("scroll", agenda, { passive: true }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { memo.clear(); extraCache.clear(); document.querySelectorAll(SEL).forEach(e => delete e.dataset.ok); agenda(); }); agenda();
 })();
 // v770: giroflex só nos 3 primeiros vencidos da lista (economiza bateria e não distrai)
 (function giroflex() { const l = document.getElementById("list"); if (!l) return; let pend = false, mo;
