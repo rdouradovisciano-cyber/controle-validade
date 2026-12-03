@@ -3137,3 +3137,8 @@ html:root body #list .pitem:not(.prret) .pi-badge>*{font-size:12.5px!important}
 html:root body #list .pitem:not(.prret) .pi-sub2{max-width:calc(100% - 104px)}
 html:root body .pi-cint{font-size:12px!important;gap:3px!important;padding:0 6px 0 3px!important;margin-right:0!important;letter-spacing:0!important}
 html:root body .pi-cint i{font-size:8.5px!important;padding:1px 3px!important}
+
+/* v767: «Últimos lançados» vira um quadradinho (ícone + contagem), no mesmo estilo das etiquetas */
+html:root body #novoBtn{position:relative;display:inline-flex!important;align-items:center;justify-content:center;width:38px!important;height:38px!important;min-height:0!important;padding:0!important;border-radius:10px!important;border:1.5px solid rgba(243,216,122,.55)!important;background:rgba(243,216,122,.12)!important;color:#f3d87a!important;text-decoration:none!important;font-size:0!important;overflow:visible}
+html:root body #novoBtn .ic{width:19px!important;height:19px!important;margin:0!important}
+html:root body #novoBtn i{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e5b92b;color:#241b00;font:900 11px/18px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.5)}
