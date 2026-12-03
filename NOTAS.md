@@ -393,3 +393,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v766: cartão 4 linhas: .pi-toprow (tags coloridas), nome, .pi-sub (qtd+lote+NOVO), .pi-sub2 (INT+op); balão 98x34.
 - v767: #novoBtn quadradinho (ícone + contagem).
 - v768: PROMO vira quadradinho vermelho (.pi-promo) no toprow; selo antigo escondido.
+- v769: botão Editar nos retirados só para Admin+Renato.
