@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-03T02:40:00-03:00",
+  "itens": [
+   "Cartão do produto mostra o código interno (selo «INT 88») logo abaixo da quantidade"
+  ]
+ },
+ {
   "t": "2026-12-03T02:10:00-03:00",
   "itens": [
    "Contorno definitivo das fotos: a IA agora gera o recorte com transparência de verdade e borda suave (sem pixels brancos/serrilhados, também em produto branco)",

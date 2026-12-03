@@ -3090,3 +3090,10 @@ html:root body[data-setor="FLV"] .app{padding-top:6px}
 /* v759: FLV sem a aba Validades — duas abas (Doação | leitor | Etiquetas), mesmo padrão dos Perecíveis */
 html:root body[data-setor="FLV"] .top .tabbar button#tbLoja{display:none!important}
 html:root body[data-setor="FLV"] .top .tabbar button#tbEtiquetas{margin-left:68px}
+
+/* v763: código interno no cartão */
+html:root body .pi-cint{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px 0 4px;border-radius:7px;background:rgba(243,216,122,.14);border:1px solid rgba(243,216,122,.35);color:#f3e2a0;font-size:12.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;margin-right:6px;flex:none}
+html:root body .pi-cint i{font-style:normal;font-size:9.5px;font-weight:900;background:#f3d87a;color:#241b00;border-radius:4px;padding:1px 4px;letter-spacing:.04em}
+html:root body #list .pi-sub2:has(.pi-cint){display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 0;width:100%;max-width:calc(100% - 96px)}
+html:root body #list .pitem .pi-cintw{flex:0 0 100%!important;display:block;margin:3px 0 0!important;max-width:calc(100% - 96px)}
+html:root body #list .pitem .pi-cintw{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
