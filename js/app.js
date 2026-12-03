@@ -4409,3 +4409,22 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 (function giroflex() { const l = document.getElementById("list"); if (!l) return; let pend = false, mo;
   const marca = () => { pend = false; mo.disconnect(); try { l.querySelectorAll(".pi-badge[data-venc]").forEach((b, i) => { if (i < 3) { if (!b.hasAttribute("data-gir")) b.setAttribute("data-gir", "1"); } else b.removeAttribute("data-gir"); }); } catch (e) {} mo.observe(l, { childList: true, subtree: true }); };
   mo = new MutationObserver(() => { if (!pend) { pend = true; requestAnimationFrame(marca); } }); mo.observe(l, { childList: true, subtree: true }); marca(); })();
+// v777: diagnóstico de velocidade — segure o número da versão por ~1 s: mostra tempos reais deste aparelho (abertura, travadas, toques lentos)
+(function diagnostico() { const D = { lt: [], ev: [], ini: Math.round(performance.now()) };
+  try { new PerformanceObserver(l => l.getEntries().forEach(e => { D.lt.push(Math.round(e.duration)); if (D.lt.length > 200) D.lt.shift(); })).observe({ type: "longtask", buffered: true }); } catch (e) {}
+  try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.interactionId) { D.ev.push(Math.round(e.duration)); if (D.ev.length > 200) D.ev.shift(); } })).observe({ type: "event", durationThreshold: 16, buffered: true }); } catch (e) {}
+  const med = a => a.length ? a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)] : 0, mx = a => a.length ? Math.max(...a) : 0;
+  function mostra() { document.getElementById("diagBox")?.remove();
+    const nav = performance.getEntriesByType("navigation")[0] || {}, fcp = (performance.getEntriesByName("first-contentful-paint")[0] || {}).startTime || 0;
+    const linhas = [["Versão", (document.getElementById("verTop") || {}).textContent || "?"], ["Primeira tela (ms)", Math.round(fcp)], ["Página pronta (ms)", Math.round(nav.domContentLoadedEventEnd || 0)], ["Produtos na lista", document.querySelectorAll("#list .pitem").length],
+      ["Travadas >50 ms (qtd)", D.lt.length], ["Pior travada (ms)", mx(D.lt)], ["Toques medidos", D.ev.length], ["Toque típico (ms)", med(D.ev)], ["Pior toque (ms)", mx(D.ev)], ["Memória (MB)", performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : "n/d"]];
+    const box = document.createElement("div"); box.id = "diagBox"; box.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:18px";
+    const txt = linhas.map(l => l.join(": ")).join("\n");
+    box.innerHTML = `<div style="background:#14121f;color:#fff;border:1px solid #f3d87a;border-radius:16px;padding:16px;width:100%;max-width:340px;font:600 15px/1.5 system-ui,sans-serif"><b style="font-size:17px;color:#f3d87a">⏱ Diagnóstico de velocidade</b><div style="margin:10px 0">${linhas.map(l => `<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.1);padding:3px 0"><span>${l[0]}</span><b>${l[1]}</b></div>`).join("")}</div><div style="font-size:12px;opacity:.7;margin-bottom:10px">Toque típico abaixo de 100 ms e pior travada abaixo de 300 ms é o ideal.</div><div style="display:flex;gap:8px"><button type="button" data-c style="flex:1;min-height:44px;border-radius:12px;border:1px solid #f3d87a;background:#241b00;color:#f3d87a;font-weight:800">Copiar</button><button type="button" data-x style="flex:1;min-height:44px;border-radius:12px;border:0;background:#f3d87a;color:#241b00;font-weight:900">Fechar</button></div></div>`;
+    box.onclick = e => { if (e.target.closest("[data-x]") || e.target === box) box.remove(); else if (e.target.closest("[data-c]")) { try { navigator.clipboard.writeText(txt); e.target.textContent = "Copiado ✓"; } catch (x) {} } };
+    document.body.appendChild(box); }
+  let tm = 0; const v = () => document.getElementById("verTop");
+  document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#verTop, #appVer")) { clearTimeout(tm); tm = setTimeout(() => { tm = -1; mostra(); }, 900); } }, true);
+  ["pointerup", "pointercancel", "pointermove"].forEach(n => document.addEventListener(n, () => { if (tm > 0) { clearTimeout(tm); tm = 0; } }, true));
+  document.addEventListener("click", e => { if (tm === -1 && e.target.closest && e.target.closest("#verTop, #appVer")) { e.stopImmediatePropagation(); e.preventDefault(); tm = 0; } }, true);
+})();
