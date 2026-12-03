@@ -395,3 +395,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v768: PROMO vira quadradinho vermelho (.pi-promo) no toprow; selo antigo escondido.
 - v769: botão Editar nos retirados só para Admin+Renato.
 - v770: .pi-sub .pi-lotes selo amarelo; giroflex() marca data-gir nos 3 primeiros vencidos.
+- v771: ntOrdem — ordem fixa das etiquetas (favoritas na ordem NT_FAV, depois alfabética).
