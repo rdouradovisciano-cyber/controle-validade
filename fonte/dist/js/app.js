@@ -233,7 +233,7 @@ function fotoHtml(k, ed) { const d = fotoVal(k); if (d === undefined) return "";
   const bt = (a, t) => `<button type="button" class="secondary pf-btn" ${a}="1">${t}</button>`, net = ren ? bt("data-fnet", ico("bus") + "Buscar na internet") : "";
   if (!d) return bt("data-fadd", ico("cam") + "Tirar foto") + bt("data-fgal", ico("img") + "Escolher imagem") + net;   // sem foto: botões no cartão
   if (!ed && !ren) return "";                                                                     // v472: com foto, o cartão aberto não repete a imagem (ela já está no quadrado e abre em tela cheia ao toque)
-  return (ed ? img : "") + (adm || ren ? bt("data-fadd", ico("cam") + "Trocar") + bt("data-fgal", ico("img") + "Outra imagem") + bt("data-fcorr", "✨ Corrigir contorno") : "") + net + (adm ? bt("data-fdel", ico("lixo") + "Apagar") : ""); }
+  return (ed ? img : "") + (adm || ren ? bt("data-fadd", ico("cam") + "Trocar") + bt("data-fgal", ico("img") + "Outra imagem") + bt("data-fcorr", "✨ Refazer contorno (IA)") : "") + net + (adm ? bt("data-fdel", ico("lixo") + "Apagar") : ""); }
 function fotoPaint(id) { fotoVer++; const p = products.find(x => x.id === id); if (!p) return; document.querySelectorAll(`.pi-foto[data-id="${CSS.escape(id)}"]`).forEach(el => { el.innerHTML = fotoHtml(fotoK(p.name), el.dataset.ed === "1"); }); }
 function fotoCarrega(id) {
   const p = products.find(x => x.id === id); if (!p) return; const k = fotoK(p.name);
@@ -306,7 +306,7 @@ function silRecorta1(src, TT) { const apertado = TT < 24; return new Promise(res
   const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h), px = d.data, N = w * h; const xzm = silXadrez(px, w, h);   // xzm: pixels de xadrez (fundo certo)
   const bord = []; for (let i = 0; i < w; i++) { bord.push(i, (h - 1) * w + i); } for (let j = 0; j < h; j++) { bord.push(j * w, j * w + w - 1); }
   let r = 0, g = 0, b = 0, tr = 0; bord.forEach(i => { const o = i * 4; r += px[o]; g += px[o + 1]; b += px[o + 2]; if (px[o + 3] < 200) tr++; }); const nb = bord.length; r /= nb; g /= nb; b /= nb;
-  if (tr > nb * .05) return res(false);   // já tem transparência
+  if (tr > nb * .05) return res(/^data:image\/png/.test(src) ? src + "#a" : false);   // já tem transparência (recorte da IA): usa como está
   if ((r + g + b) / 3 < 218) return res(false);   // fundo não é claro: não arrisca
   const dist = o => Math.max(Math.abs(px[o] - r), Math.abs(px[o + 1] - g), Math.abs(px[o + 2] - b));
   let vz = 0; bord.forEach(i => { if (dist(i * 4) > 30) vz++; }); if (vz > nb * .45) return res(false);   // borda cheia de produto: sem fundo para tirar
@@ -387,11 +387,17 @@ function silLimpa(src) { return new Promise(res => { const im = new Image(); im.
   for (let i = 0; i < N; i++) { if (!op(i) || px[i * 4 + 3] < 255) continue; if (borda(i)) px[i * 4 + 3] = 170; }   // borda suave
   x.putImageData(d, 0, 0); res(c.toDataURL("image/png")); } catch (e) { res(null); } }; im.onerror = () => res(null); im.src = src; }); }
 async function fotoCorrige(id) {
-  const p = products.find(x => x.id === id); if (!p) return; const d = fotoDe(p), cur = d && silCache.get(d);
-  if (!cur) { toast("Esta foto ainda não tem recorte para corrigir."); return; }
+  const p = products.find(x => x.id === id); if (!p) return; const d = fotoDe(p); if (!d) { toast("Este produto ainda não tem foto."); return; }
+  const antes = d.replace(/#a$/, "");
+  // 1) IA: refaz o recorte do zero na foto guardada, com borda suave de verdade (resolve produto branco em fundo branco) e grava para todos os aparelhos
+  try { const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = antes; });
+    const b = await mlRemoveFundo(im, t => toast(t), true);
+    if (b) { fotoGaleria = false; await fotoSalva(id, b); toast("Contorno refeito pela IA.", "Desfazer", async () => { try { const r = await (await fetch(antes)).blob(); fotoGaleria = false; await fotoSalva(id, r); } catch (e) {} }); return; } } catch (e) { console.warn("ia-contorno", e); }
+  // 2) sem IA (sem rede para baixar o modelo, ou não achou o produto): limpeza simples dos pixels da borda
+  const cur = silCache.get(d); if (!cur) { toast("Não consegui corrigir esta foto."); return; }
   toast("Corrigindo o contorno…"); const nv = await silLimpa(cur); if (!nv) { toast("Não consegui corrigir esta foto."); return; }
   const troca = v => { silCache.set(d, v); silGrava(d, v); document.querySelectorAll("img.ico-img, img.pf-img").forEach(im => { if (im.getAttribute("src") === (v === nv ? cur : nv)) im.src = v; }); try { render(); } catch (e) {} };
-  troca(nv); toast("Contorno corrigido. Toque de novo para limpar mais.", "Desfazer", () => troca(cur)); }
+  troca(nv); toast("Contorno limpo. Toque de novo para limpar mais.", "Desfazer", () => troca(cur)); }
 const fotosConhecidas = () => !db || FIDB.lido || fotosPronto;   // v608: antes das fotos do aparelho serem lidas, não sabemos se o produto tem foto
 const icoLado = p => fotoDe(p) || !iconesOn() || !p || p.category !== PER ? "" : !fotosConhecidas() ? `<span class="ico-tile ico-carr" aria-hidden="true"></span>` : `<span class="ico-tile ico-vazio" aria-hidden="true">${ico("cam", "ic")}</span>`;   // v458: emoji do produto num quadrado do mesmo tamanho da foto
 // v473: a nota vira um balão amarelo no canto da foto do produto (sem foto/quadrado, o ícone continua ao lado do nome)
@@ -466,7 +472,8 @@ function fotosTodas() {
 function fotoReduz(file) {   // miniatura: lado maior 360 px, JPEG (~10–25 KB)
   return new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(file);
     im.onload = () => { URL.revokeObjectURL(u); const f = Math.min(1, 360 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * f); c.height = Math.round(im.height * f);
-      const cx = c.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(im, 0, 0, c.width, c.height); let q = 0.65, d = c.toDataURL("image/jpeg", q); while (d.length > 90000 && q > 0.3) { q -= 0.1; d = c.toDataURL("image/jpeg", q); } ok(d); };
+      const cx = c.getContext("2d"); if (file.type === "image/png") { cx.drawImage(im, 0, 0, c.width, c.height); let d = c.toDataURL("image/png"), k = 1; while (d.length > 240000 && k > .5) { k -= .15; c.width = Math.round(im.width * f * k); c.height = Math.round(im.height * f * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); d = c.toDataURL("image/png"); } return ok(d); }   // v762: PNG com transparência (recorte da IA) fica como está
+      cx.fillStyle = "#fff"; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(im, 0, 0, c.width, c.height); let q = 0.65, d = c.toDataURL("image/jpeg", q); while (d.length > 90000 && q > 0.3) { q -= 0.1; d = c.toDataURL("image/jpeg", q); } ok(d); };
     im.onerror = () => { URL.revokeObjectURL(u); no(new Error("img")); }; im.src = u; });
 }
 // v756: REMOVER FUNDO AUTOMÁTICO por IA, no próprio aparelho (modelo U²-Net pequeno, ~4,5 MB, baixado uma vez e guardado). Se não ficar bom: «Contornar com o dedo» (v755).
@@ -479,7 +486,7 @@ async function mlCarrega(msg) {
   const r = await fetch("ml/u2netp.onnx"); if (!r.ok) throw new Error("modelo"); const buf = await r.arrayBuffer();
   mlSess = await ort.InferenceSession.create(buf, { executionProviders: ["wasm"] }); return mlSess; }
 // devolve um Blob JPEG com o produto sobre fundo branco, cortado em volta; ou null se a IA não achou um produto claro
-async function mlRemoveFundo(im, msg) {
+async function mlRemoveFundo(im, msg, alfa) {   // alfa: devolve PNG com transparência de verdade (borda suave da IA, sem recorte por cor)
   const sess = await mlCarrega(msg); msg("Removendo o fundo…"); await new Promise(r => setTimeout(r, 30));
   const S = 320, c = document.createElement("canvas"); c.width = c.height = S; const cx = c.getContext("2d", { willReadFrequently: true }); cx.drawImage(im, 0, 0, S, S);
   const px = cx.getImageData(0, 0, S, S).data, N = S * S, arr = new Float32Array(3 * N); let mx = 1; for (let i = 0; i < N; i++) { const q = i * 4; mx = Math.max(mx, px[q], px[q + 1], px[q + 2]); }
@@ -493,13 +500,13 @@ async function mlRemoveFundo(im, msg) {
   const oc = document.createElement("canvas"); oc.width = W; oc.height = H; const ox = oc.getContext("2d", { willReadFrequently: true }); ox.drawImage(im, 0, 0, W, H);
   const mk = document.createElement("canvas"); mk.width = W; mk.height = H; const mkx = mk.getContext("2d", { willReadFrequently: true }); mkx.imageSmoothingQuality = "high"; mkx.drawImage(mc, 0, 0, W, H);
   const id = ox.getImageData(0, 0, W, H), m = mkx.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = 0, y1 = 0, n = 0;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = (y * W + x) * 4; let a = m[q + 3] / 255; a = a <= .3 ? 0 : a >= .7 ? 1 : (a - .3) / .4; a = a * a * (3 - 2 * a);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = (y * W + x) * 4; let a = m[q + 3] / 255; const t0 = alfa ? .45 : .3, t1 = alfa ? .85 : .7; a = a <= t0 ? 0 : a >= t1 ? 1 : (a - t0) / (t1 - t0); a = a * a * (3 - 2 * a);
     if (a > .5) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    id.data[q] = id.data[q] * a + 255 * (1 - a); id.data[q + 1] = id.data[q + 1] * a + 255 * (1 - a); id.data[q + 2] = id.data[q + 2] * a + 255 * (1 - a); id.data[q + 3] = 255; }
+    if (alfa) { id.data[q + 3] = Math.round(255 * a); continue; } id.data[q] = id.data[q] * a + 255 * (1 - a); id.data[q + 1] = id.data[q + 1] * a + 255 * (1 - a); id.data[q + 2] = id.data[q + 2] * a + 255 * (1 - a); id.data[q + 3] = 255; }
   if (n < W * H * 0.04 || n > W * H * 0.97) return null;   // nada achado, ou a foto toda é «produto»
   ox.putImageData(id, 0, 0); const mg = Math.round(0.04 * Math.max(x1 - x0, y1 - y0)), sx = Math.max(0, x0 - mg), sy = Math.max(0, y0 - mg), sw = Math.min(W, x1 + mg) - sx, sh = Math.min(H, y1 + mg) - sy;
-  const fc = document.createElement("canvas"); fc.width = sw; fc.height = sh; const fx = fc.getContext("2d"); fx.fillStyle = "#fff"; fx.fillRect(0, 0, sw, sh); fx.drawImage(oc, sx, sy, sw, sh, 0, 0, sw, sh);
-  return new Promise(res => fc.toBlob(b => res(b), "image/jpeg", 0.92)); }
+  const fc = document.createElement("canvas"); fc.width = sw; fc.height = sh; const fx = fc.getContext("2d"); if (!alfa) { fx.fillStyle = "#fff"; fx.fillRect(0, 0, sw, sh); } fx.drawImage(oc, sx, sy, sw, sh, 0, 0, sw, sh);
+  return new Promise(res => fc.toBlob(b => res(b), alfa ? "image/png" : "image/jpeg", 0.92)); }
 function fotoContorna(file) { return new Promise(res => {
   const im = new Image(), u = URL.createObjectURL(file);
   im.onerror = () => { URL.revokeObjectURL(u); res(file); };
@@ -516,7 +523,7 @@ function fotoContorna(file) { return new Promise(res => {
       if (a === "x") { vivo = false; return sai(null); } if (a === "p") return sai(file); if (a === "m") { vivo = false; return lasso(); }
       if (a === "ia") return sai(resultado); });
     let resultado = null;
-    mlRemoveFundo(im, msg).then(b => { if (!vivo) return;
+    mlRemoveFundo(im, msg, true).then(b => { if (!vivo) return;
       if (!b) { toast("A IA não achou o produto com clareza. Contorne com o dedo."); vivo = false; return lasso(); }
       resultado = b; const ru = URL.createObjectURL(b);
       ov.innerHTML = '<div class="ctn-t"><b>Fundo removido</b><small>Confira se o produto ficou inteiro. Se faltou ou sobrou algo, contorne com o dedo.</small></div><div class="ctn-ld"><img class="ctn-img ctn-res" src="' + ru + '" alt="" style="max-width:' + (window.innerWidth - 20) + 'px;max-height:' + Math.round(window.innerHeight * 0.55) + 'px"></div><div class="ctn-b"><button type="button" class="secondary" data-c="x">✕ Cancelar</button><button type="button" class="secondary" data-c="m">✎ Contornar com o dedo</button><button type="button" class="secondary" data-c="p">Pular</button><button type="button" class="ctn-ok" data-c="ia">✓ Usar</button></div>'; })

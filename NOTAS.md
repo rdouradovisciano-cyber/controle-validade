@@ -386,3 +386,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v759: FLV sem aba Validades; 2 abas + leitor central.
 - v760: foto sobre quadro preto (#06080c, radius 16) nos cartões; nomesAbreviados com checagem de fonte + reajuste se cortar.
 - v761: revertido quadro preto; botão «Corrigir contorno» (silLimpa: descasca claro da borda, tira pontos/pedaços soltos, suaviza; Desfazer).
+- v762: contorno definitivo — mlRemoveFundo(im,msg,alfa=true) devolve PNG com alfa suave; fotoReduz preserva PNG; silRecorta1 devolve src+'#a' p/ PNG transparente; botão Refazer contorno (IA) regrava a foto (fallback silLimpa).
