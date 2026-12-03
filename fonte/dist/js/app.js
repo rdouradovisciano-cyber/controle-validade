@@ -406,7 +406,7 @@ async function fotoCorrige(id) {
 const fotosConhecidas = () => !db || FIDB.lido || fotosPronto;   // v608: antes das fotos do aparelho serem lidas, não sabemos se o produto tem foto
 const icoLado = p => fotoDe(p) || !iconesOn() || !p || p.category !== PER ? "" : !fotosConhecidas() ? `<span class="ico-tile ico-carr" aria-hidden="true"></span>` : `<span class="ico-tile ico-vazio" aria-hidden="true">${ico("cam", "ic")}</span>`;   // v458: emoji do produto num quadrado do mesmo tamanho da foto
 // v473: a nota vira um balão amarelo no canto da foto do produto (sem foto/quadrado, o ícone continua ao lado do nome)
-const leadNota = p => { const l = fotoLado(p) || icoLado(p); if (!l) return ""; const n = notaDe(p.id), pm = n && /ja na promocao/.test(norm(n.t)); return `<span class="pi-lead${pm ? " promo" : ""}">${l}</span>`; };
+const leadNota = p => { const l = fotoLado(p) || icoLado(p); if (!l) return ""; const ns = notasDe(p.id), pm = ns.some(x => /ja na promocao/.test(norm(x.t))), rb = ns.some(x => /rebaixa feita/.test(norm(x.t))); return `<span class="pi-lead${pm ? " promo" : ""}${rb ? " rebx" : ""}">${l}</span>`; };
 const fotoLado = p => { const d = fotoDe(p); if (!d) return ""; const s = silPronto(d); return `<span class="ico ico-foto ico-lado${s !== d ? " sil" : ""}${s === d && silEspera(d) ? " silw" : ""}" data-id="${esc(p.id)}"><img class="ico-img" src="${s}" alt="" decoding="async"></span>`; };   // lista de Validades: foto na lateral
 // v622: quando muda só a foto (chegou do aparelho/nuvem ou terminou o recorte), troca a imagem no lugar — nunca reconstrói a lista inteira
 function fotosPatchLista() {
