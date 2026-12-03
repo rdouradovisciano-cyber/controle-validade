@@ -3075,8 +3075,6 @@ html.ctn-on body{overflow:hidden}
 @keyframes ctnVarre{from{background-position:150% 0}to{background-position:-100% 0}}
 
 /* v758: setor FLV — abas e botões no lugar certo (leitor no vão entre as abas; atalhos da Doação acima das abas; Buscar/Bipar no mesmo formato das abas) */
-html:root body[data-setor="FLV"] .top .tabbar button#tbLoja{margin-left:68px}
-html:root body[data-setor="FLV"] .fabwrap{left:calc(12px + 2 * (100vw - 108px) / 3 + 22px)!important;transform:none!important}
 html:root body #dDock{bottom:calc(44px + env(safe-area-inset-bottom))!important;padding-bottom:10px!important;z-index:21}
 html:root body[data-tab="Doacao"] .app{padding-bottom:calc(var(--nb-h,150px) + 60px + env(safe-area-inset-bottom))}
 html:root body #dBar{flex-direction:row!important;gap:8px;margin-bottom:10px}
@@ -3088,3 +3086,7 @@ html:root body #dBar button#dAddItem small{font-size:13px!important;margin:0!imp
 html:root body #dBar button#dAddItem .ic{width:16px;height:16px}
 html:root body{min-height:100vh;min-height:100dvh;box-sizing:border-box}
 html:root body[data-setor="FLV"] .app{padding-top:6px}
+
+/* v759: FLV sem a aba Validades — duas abas (Doação | leitor | Etiquetas), mesmo padrão dos Perecíveis */
+html:root body[data-setor="FLV"] .top .tabbar button#tbLoja{display:none!important}
+html:root body[data-setor="FLV"] .top .tabbar button#tbEtiquetas{margin-left:68px}
