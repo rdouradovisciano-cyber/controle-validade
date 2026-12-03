@@ -3201,12 +3201,3 @@ html:root body #list .pitem .pi-toprow .pi-tag{max-width:140px}
 html:root body #list .pitem:not(.prret) .pi-main{min-height:0!important;padding-top:7px!important;padding-bottom:8px!important}
 html:root body #list .pitem:not(.prret) .pi-main>.pi-lead{height:90px!important;min-height:0!important;margin-top:0!important}
 html:root body #list .pitem:not(.prret) .pi-main>.pi-lead .ico,html:root body #list .pitem:not(.prret) .pi-main>.pi-lead .ico-lado{height:90px!important;max-height:90px!important}
-
-/* v780: selos chamativos — PROMO (vermelho, canto superior direito da foto) e REBAIXA (verde, canto inferior esquerdo); piscam 3 vezes ao aparecer */
-html:root body #list .pi-lead.promo::before,html:root body #list .pi-lead.rebx::before{display:none!important}
-html:root body #list .pitem .pi-lead.promo::after,html:root body #list .pitem .pi-lead.rebx::after{content:"PROMO";position:absolute;left:auto;top:-5px;right:10px;transform:rotate(8deg);z-index:6;padding:4px 8px;border-radius:7px;background:#e11d24;color:#fff;font:900 12px/1 system-ui,sans-serif;letter-spacing:.6px;white-space:nowrap;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.55);animation:seloPisca 1.6s ease-in-out 3;pointer-events:none}
-html:root body #list .pitem .pi-lead.rebx:not(.promo)::after{content:"REBAIXA";background:#13a34a;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.55)}
-html:root body #list .pitem .pi-lead.promo.rebx::after{content:"PROMO"}
-html:root body #list .pitem .pi-lead.promo.rebx::before{display:block!important;content:"REBAIXA";position:absolute;left:6px;right:auto;top:auto;bottom:-3px;width:auto;max-width:none;aspect-ratio:auto;transform:rotate(-8deg);z-index:6;padding:4px 8px;border-radius:7px;background:#13a34a;color:#fff;font:900 12px/1 system-ui,sans-serif;letter-spacing:.6px;white-space:nowrap;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.55);filter:none;opacity:1;animation:seloPisca 1.6s ease-in-out 3}
-@keyframes seloPisca{0%,100%{filter:brightness(1);scale:1}50%{filter:brightness(1.35);scale:1.12}}
-html:root body #list .pitem .pi-lead.rebx{position:relative;overflow:visible}
