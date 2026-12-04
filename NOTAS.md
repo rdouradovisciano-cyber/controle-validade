@@ -418,3 +418,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v795: etiqueta «Conferir» mostra exclamação vermelha na frente da foto.
 - v796: etiquetas sempre na mesma linha; com 4+ a «Rebaixa feita» encurta.
 - v797: etiquetas com lugar fixo (Rebaixa, Área, Câmara, Manual, Conferir), espaço reservado mesmo sem a etiqueta.
+- v798: atalhos de etiqueta no cartão aberto do mais usado ao menos usado; «Conferir» sempre à mostra.
