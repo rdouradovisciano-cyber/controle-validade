@@ -3206,8 +3206,3 @@ html:root body #list .pitem:not(.prret) .pi-main>.pi-lead .ico,html:root body #l
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:linear-gradient(135deg,#fff58a,#ffe84d)!important;border:0!important;border-radius:3px 3px 10px 3px!important;transform:rotate(-2.5deg);box-shadow:0 3px 7px rgba(0,0,0,.5),inset -7px -7px 0 -3px rgba(0,0,0,.12)!important;height:28px!important;padding:0 10px 0 7px!important}
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{color:#3a2f00!important;text-shadow:none!important;font:900 13px/1 system-ui,sans-serif!important}
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i{filter:none}
-/* v783: nome na 1ª linha (com a data), etiquetas na linha do nome; sem ícone de relógio/alerta; INT só com o cartão aberto */
-html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow .pi-nome{flex:1 1 auto!important;width:auto!important;min-width:0;max-width:none;margin:0;font-size:17px!important}
-html:root body #list .pitem:not(.prret) .pi-nome::before,html:root body #list .pitem:not(.prret) .pi-nome::after{content:none!important;display:none!important}
-html:root body #list .pitem:not(.prret) .pi-txt>.pi-tagrow{display:flex;flex:none;width:100%;min-height:26px!important;margin:0 0 2px;padding:0;overflow:hidden;align-items:center}
-html:root body #list .pitem:not(.prret) .pi-txt>.pi-tagrow .pi-tags{display:flex!important;flex:0 1 auto!important;width:auto!important;max-width:100%!important;min-width:0;gap:5px!important;flex-wrap:nowrap;margin:0!important;overflow:hidden}
