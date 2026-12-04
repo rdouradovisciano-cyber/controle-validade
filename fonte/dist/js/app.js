@@ -203,6 +203,20 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-qtfil]"); if (!b) return; const i = Number(b.dataset.qtfil); qtSel = i < 1 || qtSel === i ? -1 : i; render(); });
 function notaEdita(id, t, novoT, cor) { const l = notasDe(id).map(x => norm(x.t) === norm(t) ? { ...x, t: (novoT || x.t).trim().slice(0, 60), ...(cor ? { c: cor } : {}) } : x); notaGrava(id, l); }
 // v771: ordem fixa das etiquetas (sempre o mesmo lugar para cada uma): as favoritas na ordem da lista, depois as outras por nome
+// v803: busca tolerante — acentos/maiúsculas ignorados, várias palavras, PLU / código interno / código de barras (parte do número) e 1–2 letras erradas
+const levB = (a, b, mx) => { if (Math.abs(a.length - b.length) > mx) return mx + 1; let p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const c = [i]; let mn = i; for (let j = 1; j <= b.length; j++) { const v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); c[j] = v; if (v < mn) mn = v; } if (mn > mx) return mx + 1; p = c; } return p[b.length]; };
+const buscaNN = new Map();
+function buscaScore(p, q) {
+  const nm = norm(p.name || ""); let h = buscaNN.get(nm); if (!h) { h = nm.split(/[^a-z0-9]+/).filter(Boolean); buscaNN.set(nm, h); if (buscaNN.size > 4000) buscaNN.clear(); }
+  const cods = [p.barcode, p.codigo_balanca, p.codigo_doacao].map(x => String(x == null ? "" : x).toLowerCase()).filter(Boolean), toks = norm(q).split(/\s+/).filter(Boolean); if (!toks.length) return 0;
+  let tot = 0;
+  for (const t of toks) { let sc = 0;
+    if (/^\d+$/.test(t)) { for (const c of cods) { if (c === t) sc = Math.max(sc, 100); else if (c.endsWith(t) || c.startsWith(t)) sc = Math.max(sc, 60); else if (t.length >= 3 && c.includes(t)) sc = Math.max(sc, 40); } }
+    else if (cods.some(c => c === t)) sc = 100;
+    if (!sc) { for (const w of h) { if (w === t) sc = Math.max(sc, 90); else if (w.startsWith(t)) sc = Math.max(sc, 80); else if (t.length >= 3 && w.includes(t)) sc = Math.max(sc, 50); } }
+    if (!sc && t.length >= 4 && !/^\d+$/.test(t)) { const mx = t.length <= 6 ? 1 : 2; for (const w of h) { if (w.length < 3) continue; if (levB(w, t, mx) <= mx || (w.length > t.length && levB(w.slice(0, t.length), t, mx) <= mx)) { sc = Math.max(sc, 30); break; } } }
+    if (!sc) return 0; tot += sc; }
+  return tot / toks.length; }
 let ntPOrd = null, ntPT = 0;   // v798: ordem dos atalhos no cartão aberto: do mais usado ao menos usado; «Conferir» sempre à mostra
 const ntPicker = () => { const agora = Date.now(); if (ntPOrd && agora - ntPT < 1500) return ntPOrd; let top = []; try { top = notasTop(60).map(norm); } catch (e) {}
   const pos = t => { const i = top.indexOf(norm(t)); return i < 0 ? 999 : i; }, o = NT_FAV.map((t, i) => [t, i]).sort((x, y) => pos(x[0]) - pos(y[0]) || x[1] - y[1]).map(x => x[0]);
@@ -825,9 +839,9 @@ function render() {
   const agr = cat !== PER || gruposOn();   // Perecíveis: por padrão a lista inteira, só com a cor; o agrupamento por urgência é opção no menu ⋮
   { const mg = $("mnGrupos"); if (mg) { mg.classList.toggle("hidden", CATSET !== PER); $("mnGruposT").textContent = gruposOn() ? "Mostrar lista inteira (só cores)" : "Agrupar por urgência"; } }
   const recOn = agr && !!cat && !q && qtSel < 0 && !tierF && !nvF && !st && !acaoF && !retView;   // v463: só recolhe quando os títulos de grupo aparecem   // «Últimos lançados» ligado (buscando ou vendo retirados, o filtro fica de lado)
-  const rows = retView ? products.filter(p => p.retirado).sort((a, b) => (Number(b.retEm) || 0) - (Number(a.retEm) || 0)) : products.filter(p => q ? (!p.retirado && ((p.name || "").toLowerCase().includes(q) || (p.barcode || "").includes(q) || String(p.codigo_balanca || "") === q || String(p.codigo_doacao || "").toLowerCase() === q))   // v670: busca não traz retirados; buscando: procura em TODOS os setores, com ou sem validade
+  const rows = retView ? products.filter(p => p.retirado).sort((a, b) => (Number(b.retEm) || 0) - (Number(a.retEm) || 0)) : products.filter(p => q ? (!p.retirado && (p._bs = buscaScore(p, q)) > 0)   // v670: busca não traz retirados; buscando: procura em TODOS os setores, com ou sem validade
       : (!p.retirado && (!cat || p.category === cat) && !((cat === "FLV" || cat === PER) && daysLeft(p.expiry) === null) && (!st || status(p) === st) && (!tierF || prioDe(p) === tierF) && (!acaoF || (daysLeft(p.expiry) ?? 9) <= 0) && (!nvF || lancMs(p) > 0) && ntOk(p)))
-    .sort((a, b) => nvF ? lancMs(b) - lancMs(a) : cat ? (a.expiry || "9999").localeCompare(b.expiry || "9999")
+    .sort((a, b) => q && !retView ? (b._bs - a._bs) || (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }) : nvF ? lancMs(b) - lancMs(a) : cat ? (a.expiry || "9999").localeCompare(b.expiry || "9999")
       : (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }) || (a.expiry || "9999").localeCompare(b.expiry || "9999"))
     .slice(0, nvF ? NOVO_N : 9e9);
   let lastG = ""; const gcnt = {}; rows.forEach(p => { const k = retView ? "x" : (prioDe(p) || "ok"); gcnt[k] = (gcnt[k] || 0) + 1; });

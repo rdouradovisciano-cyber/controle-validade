@@ -1,1 +1,1 @@
-{"versao":"2026.12.04-802","nota":"• Removidos os avisos do topo («Enviando alteração…», «Conexão voltou»)"}
+{"versao":"2026.12.04-803","nota":"• Busca melhor: acha por PLU, código interno e código de barras (inclusive parte do número), aceita 1–2 letras erradas e ordena pelo mais parecido"}
