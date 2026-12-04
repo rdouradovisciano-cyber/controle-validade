@@ -1,5 +1,13 @@
 [
  {
+  "t": "2026-12-03T23:00:00-03:00",
+  "itens": [
+   "Cartão: nome do produto na 1ª linha e etiquetas na linha logo abaixo",
+   "Removido o ícone de relógio/alerta de dentro do cartão",
+   "Código interno só aparece ao tocar no cartão"
+  ]
+ },
+ {
   "t": "2026-12-03T19:20:00-03:00",
   "itens": [
    "Promoção volta à estrela amarela com «PROMOÇÃO» atrás da foto (como na v602)",
