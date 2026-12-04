@@ -1475,7 +1475,7 @@ function offBar() {
   let b = $("offBar"); if (!b) { b = document.createElement("div"); b.id = "offBar"; b.setAttribute("role", "status"); document.body.appendChild(b); }
   const off = !navigator.onLine, n = pendN;
   if (off) foiOff = true;
-  b.textContent = off ? "📴 Sem internet. O app continua funcionando" + (n ? ` · ${n} alteração${n > 1 ? "ões" : ""} aguardando envio` : "") : n ? `⏳ Enviando ${n} alteração${n > 1 ? "ões" : ""}…` : "";
+  b.textContent = off ? "" : n ? `⏳ Enviando ${n} alteração${n > 1 ? "ões" : ""}…` : "";
   b.classList.toggle("on", !!b.textContent);
   if (!off && !n && foiOff) { foiOff = false; toast("✓ Conexão voltou. Tudo enviado."); }
 }
