@@ -420,3 +420,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v797: etiquetas com lugar fixo (Rebaixa, Área, Câmara, Manual, Conferir), espaço reservado mesmo sem a etiqueta.
 - v798: atalhos de etiqueta no cartão aberto do mais usado ao menos usado; «Conferir» sempre à mostra.
 - v799: removida a faixa «Sem internet».
+- v800: botão «Voltar ao início» na busca (limpa pesquisa e filtros).

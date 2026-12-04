@@ -784,7 +784,7 @@ function render() {
       cf.value = [...cf.options].some(o => o.value === cur) ? cur : CATSET; cf.dataset.sig = sig; }
     catInicial = false;   // v622: só a 1ª pintagem é forçada no setor; depois, respeita o escolhido pela pessoa
     cf.classList.toggle("hidden", !oth.length); document.querySelector("#tabLoja .filters").classList.toggle("hidden", !oth.length); $("verTodos").classList.toggle("hidden", !!oth.length); }
-  const q = $("search").value.trim().toLowerCase(), cat = $("categoryFilter").value, st = $("statusFilter").value; ntFiltroPinta(cat);
+  const q = $("search").value.trim().toLowerCase(), cat = $("categoryFilter").value, st = $("statusFilter").value; ntFiltroPinta(cat); { const bv = $("buscaVolta"); if (bv) bv.classList.toggle("hidden", !(q || cat || st)); }
   const base = products.filter(p => !p.retirado && (!cat || p.category === cat)), ex = base.filter(p => status(p) === "expired").length, so = base.filter(p => status(p) === "soon").length;
   const ainda = carregando && !products.length;   // Firebase ainda não respondeu: não mostra "0"
   $("countAll").textContent = ainda ? "–" : products.length;
@@ -4435,3 +4435,8 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
   ["pointerup", "pointercancel", "pointermove"].forEach(n => document.addEventListener(n, () => { if (tm > 0) { clearTimeout(tm); tm = 0; } }, true));
   document.addEventListener("click", e => { if (tm === -1 && e.target.closest && e.target.closest("#verTop, #appVer")) { e.stopImmediatePropagation(); e.preventDefault(); tm = 0; } }, true);
 })();
+
+// v800: «Voltar ao início» — limpa a busca e os filtros de uma vez, sem precisar apagar o texto
+(() => { const bv = document.getElementById("buscaVolta"); if (!bv) return;
+  bv.addEventListener("click", () => { const si = document.getElementById("search"); si.value = ""; ["categoryFilter", "statusFilter"].forEach(i => { const e = document.getElementById(i); if (e) e.value = ""; }); si.dispatchEvent(new Event("input", { bubbles: true })); si.blur(); window.scrollTo({ top: 0 }); });
+  document.getElementById("search").addEventListener("input", () => { bv.classList.toggle("hidden", !(document.getElementById("search").value.trim() || document.getElementById("categoryFilter").value || document.getElementById("statusFilter").value)); }); })();
