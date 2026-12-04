@@ -198,7 +198,7 @@ function ntFiltroPinta(cat) {
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-qtfil]"); if (!b) return; const i = Number(b.dataset.qtfil); qtSel = i < 1 || qtSel === i ? -1 : i; render(); });
 function notaEdita(id, t, novoT, cor) { const l = notasDe(id).map(x => norm(x.t) === norm(t) ? { ...x, t: (novoT || x.t).trim().slice(0, 60), ...(cor ? { c: cor } : {}) } : x); notaGrava(id, l); }
 // v771: ordem fixa das etiquetas (sempre o mesmo lugar para cada uma): as favoritas na ordem da lista, depois as outras por nome
-const ntOrdem = (a, b) => { const f = NT_FAV.map(norm), ia = f.indexOf(norm(a.t)), ib = f.indexOf(norm(b.t)), ka = ia < 0 ? 99 : ia, kb = ib < 0 ? 99 : ib; return ka - kb || norm(a.t).localeCompare(norm(b.t)); };
+const ntOrdem = (a, b) => { const f = ["Rebaixa feita", ...NT_FAV.filter(x => x !== "Rebaixa feita")].map(norm), ia = f.indexOf(norm(a.t)), ib = f.indexOf(norm(b.t)), ka = ia < 0 ? 99 : ia, kb = ib < 0 ? 99 : ib; return ka - kb || norm(a.t).localeCompare(norm(b.t)); };
 const ntTag = (x, ex) => { const k = ntTipo(x.t), c = NT_CORES.some(z => z[0] === x.c) ? x.c : k.c; return `<span class="pi-tag tp-${c}"${ex ? "" : ` data-tagnome="${esc(x.t)}" title="${esc(x.t)}" aria-label="${esc(x.t)}"`}><i aria-hidden="true">${k.i}</i><b${ex ? ` data-nted="${esc(x.t)}" title="Toque para editar ou mudar a cor"` : ""}>${esc(x.t)}</b>${ex ? `<button type="button" class="pi-tagx" data-ntdel="${esc(x.t)}" aria-label="Tirar a nota ${esc(x.t)}">×</button>` : ""}</span>`; };
 // ícone por tipo de produto (só Perecíveis; dá para desligar em 🎨 Cores e prazos)
 const ICK = "validamais-icones", iconesOn = () => store.get(ICK, true) !== false;
