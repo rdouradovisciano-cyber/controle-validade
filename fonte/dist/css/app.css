@@ -3206,3 +3206,9 @@ html:root body #list .pitem:not(.prret) .pi-main>.pi-lead .ico,html:root body #l
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:linear-gradient(135deg,#fff58a,#ffe84d)!important;border:0!important;border-radius:3px 3px 10px 3px!important;transform:rotate(-2.5deg);box-shadow:0 3px 7px rgba(0,0,0,.5),inset -7px -7px 0 -3px rgba(0,0,0,.12)!important;height:28px!important;padding:0 10px 0 7px!important}
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{color:#3a2f00!important;text-shadow:none!important;font:900 13px/1 system-ui,sans-serif!important}
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i{filter:none}
+/* v785: sem relógio/alerta no nome; só «Rebaixa» mantém o nome na etiqueta, as demais só o emoji */
+html:root body #list .pitem:not(.prret) .pi-nome::before,html:root body #list .pitem:not(.prret) .pi-nome::after{content:none!important;display:none!important}
+html:root body #list .pitem .pi-toprow .pi-tag:not([data-tagnome^="Rebaixa" i]){flex:0 0 26px!important;width:26px!important;min-width:26px;max-width:26px;padding:0!important;justify-content:center}
+html:root body #list .pitem .pi-toprow .pi-tag:not([data-tagnome^="Rebaixa" i]) b{display:none!important}
+html:root body #list .pitem .pi-toprow .pi-tags:has(.pi-tag:nth-child(3)) .pi-tag:not([data-tagnome^="Rebaixa" i]) i{display:inline!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i{display:inline!important}

@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-03T23:20:00-03:00",
+  "itens": [
+   "Removido o ícone de relógio/alerta do nome no cartão",
+   "Só «Rebaixa» mostra o nome na etiqueta; as outras etiquetas ficam só com o emoji"
+  ]
+ },
+ {
   "t": "2026-12-03T23:10:00-03:00",
   "itens": [
    "Cartão volta ao layout anterior (etiquetas em cima, nome abaixo, ícone de alerta e código interno visíveis)"

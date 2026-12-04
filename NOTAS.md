@@ -407,3 +407,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v781: revertido v780 (selos chamativos PROMO/REBAIXA) a pedido do usuário.
 - v782: promo = estrela amarela (chave promo-selo2, padrão 0); etiqueta Rebaixa = post-it amarelo.
 - v784: desfaz v783 (volta ao layout anterior do cartão).
+- v785: sem relógio/alerta no nome; só «Rebaixa» com nome na etiqueta, demais só emoji.
