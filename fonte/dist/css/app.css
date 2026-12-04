@@ -3212,3 +3212,6 @@ html:root body #list .pitem .pi-toprow .pi-tag:not([data-tagnome^="Rebaixa" i]){
 html:root body #list .pitem .pi-toprow .pi-tag:not([data-tagnome^="Rebaixa" i]) b{display:none!important}
 html:root body #list .pitem .pi-toprow .pi-tags:has(.pi-tag:nth-child(3)) .pi-tag:not([data-tagnome^="Rebaixa" i]) i{display:inline!important}
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i{display:inline!important}
+/* v786: «Rebaixa feita» em branco com texto vermelho e contorno escuro (contraste em qualquer cor de cartão) */
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:#fff!important;border:2px solid #111!important;box-shadow:0 3px 8px rgba(0,0,0,.6)!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{color:#c4001d!important}
