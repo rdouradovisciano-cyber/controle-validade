@@ -3237,3 +3237,6 @@ html:root body #list .pitem .pi-lotes .plb{display:inline-flex!important;gap:3px
 html:root body #list .pitem .pi-lotes .plb i{display:block;width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);opacity:1}
 html:root body #list .pitem .pi-lotes .plb i.on{background:#fff}
 html:root body #list .pitem .pi-sub .pi-novo{background:#1f9d55!important;color:#fff!important;border:0!important}
+/* v793: «Rebaixa feita» sem fundo, em balão tracejado */
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:none!important;background-image:none!important;border:2px dashed #ff7a85!important;border-radius:12px!important;transform:none!important;box-shadow:none!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{color:#ffd0d4!important;text-shadow:none!important}

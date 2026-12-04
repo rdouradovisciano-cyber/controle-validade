@@ -413,3 +413,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v790: nome de quem lançou volta ao cartão (todos), fino e discreto, na linha da quantidade.
 - v791: código interno discreto, mesmo formato do nome de quem lançou.
 - v792: cartão sem amarelo: quantidade branca, lote em tracinhos, NOVO verde.
+- v793: «Rebaixa feita» em balão tracejado, sem fundo.
