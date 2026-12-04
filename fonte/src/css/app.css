@@ -3215,19 +3215,5 @@ html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i{disp
 /* v786: «Rebaixa feita» em branco com texto vermelho e contorno escuro (contraste em qualquer cor de cartão) */
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:#fff!important;border:2px solid #111!important;box-shadow:0 3px 8px rgba(0,0,0,.6)!important}
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{color:#c4001d!important}
-/* v787: cartões calmos — fundo escuro liso, cor só na barra esquerda e no prazo; sem giroflex/animações */
-html:root body #list article.pitem.pitem.pitem:not(.prret){background:#07070c!important;background-image:none!important;border:0!important;border-left:6px solid var(--tc,#888)!important;box-shadow:none!important;border-radius:14px!important;animation:none!important}
-html:root body #list article.pitem:not(.prret)::before,html:root body #list article.pitem:not(.prret)::after{background:none!important;animation:none!important;box-shadow:none!important}
-html:root body #list .pitem:not(.prret) .pi-main,html:root body #list .pitem:not(.prret) .pi-txt{background:none!important;background-image:none!important}
-html:root body #list .pitem:not(.prret) .pi-badge,html:root body #list .pitem:not(.prret) .pi-badge[data-gir]{animation:none!important;box-shadow:none!important}
-html:root body #list .pitem:not(.prret) .pi-badge::before,html:root body #list .pitem:not(.prret) .pi-badge::after{display:none!important;animation:none!important}
-html:root body #list .pitem:not(.prret) .pi-nome::before{animation:none!important}
-html:root body #list .pitem .pi-sub .pi-qt{background:none!important;border:0!important;padding:0 4px 0 0!important}
-html:root body #list .pitem .pi-sub .pi-qt b,html:root body #list .pitem .pi-sub .pi-qt i{color:#e8e8ee!important}
-html:root body #list .pitem .pi-sub .pi-novo{background:none!important;color:#b9b9c6!important;border:1px solid rgba(255,255,255,.25)!important}
-html:root body #list .pitem .pi-cint{background:none!important;border:0!important;color:#a9a9b8!important}
-html:root body #list .pitem .pi-cint i{background:none!important;color:#8d8d9c!important}
-html:root body #list .pitem .pi-lotes{background:none!important;border:0!important}
-html:root body #list .pitem .pi-toprow .pi-dt{background:none!important;border:0!important;color:#a9a9b8!important;font-weight:700!important;padding:0 2px!important}
-html:root body #list .pitem .pi-toprow .pi-dt i{display:none!important}
-html:root body #list .pitem.prv{--tc:#d90429}html:root body #list .pitem.prh{--tc:#c026d3}html:root body #list .pitem.pd1{--tc:#ff6a00}html:root body #list .pitem.pd2{--tc:#ffb300}html:root body #list .pitem.pd3{--tc:#a6e22e}html:root body #list .pitem.pry{--tc:#22c3e6}html:root body #list .pitem.prok{--tc:#1f9d55}
+/* v788: degradê mais suave e transparente (tom da cor reduzido) */
+html:root body #list article.pitem.pitem.pitem:not(.prret){background-image:linear-gradient(90deg,color-mix(in srgb,var(--tc,#888) 30%,transparent),color-mix(in srgb,var(--tc,#888) 7%,transparent) 62%,transparent)!important}
