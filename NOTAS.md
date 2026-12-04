@@ -416,3 +416,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v793: «Rebaixa feita» em balão tracejado, sem fundo.
 - v794: «Rebaixa feita» sempre primeira na sequência de etiquetas do cartão.
 - v795: etiqueta «Conferir» mostra exclamação vermelha na frente da foto.
+- v796: etiquetas sempre na mesma linha; com 4+ a «Rebaixa feita» encurta.

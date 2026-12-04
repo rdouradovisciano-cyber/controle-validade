@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-05T00:05:00-03:00",
+  "itens": [
+   "Etiquetas do cartão sempre na mesma linha; com 4 ou mais, «Rebaixa feita» encurta para «Rebaixa»"
+  ]
+ },
+ {
   "t": "2026-12-04T00:45:00-03:00",
   "itens": [
    "Etiqueta «Conferir» marcada mostra uma exclamação (!) na frente da foto"
