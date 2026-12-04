@@ -409,3 +409,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v784: desfaz v783 (volta ao layout anterior do cartão).
 - v785: sem relógio/alerta no nome; só «Rebaixa» com nome na etiqueta, demais só emoji.
 - v786: etiqueta «Rebaixa feita» branca com texto vermelho e contorno escuro.
+- v787: cartões calmos (fundo escuro liso, cor só na barra esquerda e no prazo), giroflex removido.
