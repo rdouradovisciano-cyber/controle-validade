@@ -3217,3 +3217,11 @@ html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{backgr
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{color:#c4001d!important}
 /* v788: degradê mais suave e transparente (tom da cor reduzido) */
 html:root body #list article.pitem.pitem.pitem:not(.prret){background-image:linear-gradient(90deg,color-mix(in srgb,var(--tc,#888) 30%,transparent),color-mix(in srgb,var(--tc,#888) 7%,transparent) 62%,transparent)!important}
+/* v789: nome de quem lançou — bem discreto (fino, pequeno, quase transparente) */
+html:root body #list .pitem .pi-sub2 .pi-op{display:inline-block!important;margin:0 0 0 auto!important;font:300 10px/1 system-ui,sans-serif!important;opacity:.38!important;color:#fff!important;letter-spacing:.02em;white-space:nowrap;max-width:90px;overflow:hidden;text-overflow:ellipsis}
+html:root body #list .pitem .pi-sub2 .pi-op i{font-weight:300!important;opacity:1}
+html:root body #list .pitem:not(.prret) .pi-sub2 .pi-cintw{flex:none!important;max-width:none!important;margin:0!important}
+html:root body #list .pitem:not(.prret) .pi-sub2 .pi-op{margin:0 0 0 8px!important;max-width:100px}
+html:root body #list .pitem:not(.prret) .pi-sub .pi-op{margin:0 0 0 auto!important;max-width:78px}
+html:root body #list .pitem:not(.prret) .pi-sub .pi-op{font:300 10px/1 system-ui,sans-serif!important;opacity:.38!important;color:#fff!important;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block!important}
+html:root body #list .pitem:not(.prret) .pi-sub .pi-op i{font-weight:300!important;opacity:1}
