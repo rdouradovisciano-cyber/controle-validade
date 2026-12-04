@@ -186,15 +186,20 @@ const NT_CURTO = { "produto na area": "Área", "ja na promocao": "Promo", "rebai
 const QT_FAIXAS = [["Todos", 0], ["10", 10], ["30", 30, 0, 10], ["+50", 50, 1]];
 let qtSel = -1;
 const qtDe = p => { const n = parseFloat(String(p.quantity == null ? "" : p.quantity).replace(",", ".")); return isFinite(n) ? n : 0; };
-const ntOk = p => { if (qtSel < 1) return true; const f = QT_FAIXAS[qtSel]; return f[2] ? qtDe(p) > f[1] : qtDe(p) <= f[1] && qtDe(p) > (f[3] || -1); };   // v676: 10 = até 10 · 30 = de 11 a 30 · +50 = acima de 50   // v673: 10 e 30 = até N; +50 = acima de 50   // v669: balão 10 = até 10 un., 30 = até 30, 50 = até 50
+let etSel = "";   // v801: filtro por etiqueta (norm do nome); vazio = todos
+const ntOk = p => !etSel || notasDe(p.id).some(x => norm(x.t) === etSel);
 function ntFiltroPinta(cat) {
   const bar = document.getElementById("ntFiltro"); if (!bar) return;
-  const base = products.filter(p => !p.retirado && (!cat || p.category === cat)); if (true) {   // v706: filtro de quantidade REMOVIDO (barra sempre escondida; «Últimos lançados» volta a ser o link de antes)
-    bar.classList.add("hidden"); bar.innerHTML = ""; qtSel = -1; { const nb = document.getElementById("novoBtn"); if (nb) nb.dataset.emBarra = ""; } return; }
-  bar.classList.remove("hidden"); { const nb = document.getElementById("novoBtn"); if (nb) nb.dataset.emBarra = "1"; }
-  const sel = qtSel < 1 ? 0 : qtSel, qtd = qtSel > 0 ? base.filter(ntOk).length : 0;
-  bar.innerHTML = `<div class="qtf-ln" role="group" aria-label="Filtrar por quantidade">${QT_FAIXAS.map(([r], i) => `<button type="button" class="qtf${sel === i ? " on" : ""}" data-qtfil="${i}" aria-pressed="${sel === i}"${i ? ` aria-label="${QT_FAIXAS[i][2] ? "Acima de " + QT_FAIXAS[i][1] : QT_FAIXAS[i][3] ? "De " + (QT_FAIXAS[i][3] + 1) + " a " + QT_FAIXAS[i][1] : "Até " + r} unidades"` : ""}>${r}</button>`).join("")}${novoF ? "" : `<button type="button" class="qtf qtf-novo" data-novochip="1" aria-label="Últimos lançados">${ico("his")}Últimos</button>`}</div>` + (qtSel > 0 ? `<div class="qtf-msg" role="status">${qtd} ${qtd === 1 ? "item" : "itens"} ${QT_FAIXAS[qtSel][2] ? "com mais de " + QT_FAIXAS[qtSel][1] : QT_FAIXAS[qtSel][3] ? "com " + (QT_FAIXAS[qtSel][3] + 1) + " a " + QT_FAIXAS[qtSel][1] : "com até " + QT_FAIXAS[qtSel][1]} un.</div>` : "");
+  const base = products.filter(p => !p.retirado && (!cat || p.category === cat)), cnt = {};
+  base.forEach(p => notasDe(p.id).forEach(x => { const k = norm(x.t); cnt[k] = (cnt[k] || 0) + 1; }));
+  const itens = ntPicker().filter(t => cnt[norm(t)] || norm(t) === etSel);
+  { const nb = document.getElementById("novoBtn"); if (nb) nb.dataset.emBarra = ""; }
+  if (!itens.length) { bar.classList.add("hidden"); bar.innerHTML = ""; etSel = ""; return; }
+  bar.classList.remove("hidden");
+  const h = `<div class="qtf-ln etf-ln" role="group" aria-label="Filtrar por etiqueta"><button type="button" class="qtf${etSel ? "" : " on"}" data-etfil="" aria-pressed="${!etSel}">Todos</button>${itens.map(t => { const k = norm(t), tp = ntTipo(t), on = etSel === k; return `<button type="button" class="qtf${on ? " on" : ""}" data-etfil="${esc(k)}" aria-pressed="${on}" aria-label="${esc(t)}"><i aria-hidden="true">${tp.i}</i> ${esc(NT_CURTO[k] || t)} <b>${cnt[k] || 0}</b></button>`; }).join("")}</div>`;
+  if (bar._h !== h) { bar._h = h; bar.innerHTML = h; }
 }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-etfil]"); if (!b) return; const k = b.dataset.etfil; etSel = !k || etSel === k ? "" : k; render(); const on = document.querySelector("#ntFiltro .qtf.on"); if (on && etSel) on.scrollIntoView({ inline: "center", block: "nearest" }); });
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-qtfil]"); if (!b) return; const i = Number(b.dataset.qtfil); qtSel = i < 1 || qtSel === i ? -1 : i; render(); });
 function notaEdita(id, t, novoT, cor) { const l = notasDe(id).map(x => norm(x.t) === norm(t) ? { ...x, t: (novoT || x.t).trim().slice(0, 60), ...(cor ? { c: cor } : {}) } : x); notaGrava(id, l); }
 // v771: ordem fixa das etiquetas (sempre o mesmo lugar para cada uma): as favoritas na ordem da lista, depois as outras por nome
@@ -784,7 +789,7 @@ function render() {
       cf.value = [...cf.options].some(o => o.value === cur) ? cur : CATSET; cf.dataset.sig = sig; }
     catInicial = false;   // v622: só a 1ª pintagem é forçada no setor; depois, respeita o escolhido pela pessoa
     cf.classList.toggle("hidden", !oth.length); document.querySelector("#tabLoja .filters").classList.toggle("hidden", !oth.length); $("verTodos").classList.toggle("hidden", !!oth.length); }
-  const q = $("search").value.trim().toLowerCase(), cat = $("categoryFilter").value, st = $("statusFilter").value; ntFiltroPinta(cat); { const bv = $("buscaVolta"); if (bv) bv.classList.toggle("hidden", !(q || cat || st)); }
+  const q = $("search").value.trim().toLowerCase(), cat = $("categoryFilter").value, st = $("statusFilter").value; ntFiltroPinta(cat); { const bv = $("buscaVolta"); if (bv) bv.classList.toggle("hidden", !(q || st || etSel)); }
   const base = products.filter(p => !p.retirado && (!cat || p.category === cat)), ex = base.filter(p => status(p) === "expired").length, so = base.filter(p => status(p) === "soon").length;
   const ainda = carregando && !products.length;   // Firebase ainda não respondeu: não mostra "0"
   $("countAll").textContent = ainda ? "–" : products.length;
@@ -4438,5 +4443,5 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 
 // v800: «Voltar ao início» — limpa a busca e os filtros de uma vez, sem precisar apagar o texto
 (() => { const bv = document.getElementById("buscaVolta"); if (!bv) return;
-  bv.addEventListener("click", () => { const si = document.getElementById("search"); si.value = ""; ["categoryFilter", "statusFilter"].forEach(i => { const e = document.getElementById(i); if (e) e.value = ""; }); si.dispatchEvent(new Event("input", { bubbles: true })); si.blur(); window.scrollTo({ top: 0 }); });
-  document.getElementById("search").addEventListener("input", () => { bv.classList.toggle("hidden", !(document.getElementById("search").value.trim() || document.getElementById("categoryFilter").value || document.getElementById("statusFilter").value)); }); })();
+  bv.addEventListener("click", () => { const si = document.getElementById("search"); si.value = ""; { const t = document.querySelector("[data-etfil=\"\"].qtf:not(.on)"); if (t) t.click(); } { const e = document.getElementById("statusFilter"); if (e) e.value = ""; } si.dispatchEvent(new Event("input", { bubbles: true })); si.blur(); window.scrollTo({ top: 0 }); });
+  document.getElementById("search").addEventListener("input", () => { bv.classList.toggle("hidden", !(document.getElementById("search").value.trim() || document.getElementById("statusFilter").value)); }); })();

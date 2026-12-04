@@ -3253,3 +3253,11 @@ html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{disp
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i{display:inline!important;font-size:12px!important}
 html:root body #list .pitem .pi-toprow .pi-tag.pi-slot{background:none!important;border:0!important;box-shadow:none!important;visibility:hidden}
 html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow .pi-tags{overflow:hidden!important;flex:1 1 auto!important;min-width:0;justify-content:flex-start!important}
+/* v801: filtro por etiqueta */
+html:root body #ntFiltro.ntfbar{display:block;margin:6px 0 8px}
+html:root body #ntFiltro.ntfbar.hidden{display:none}
+html:root body #ntFiltro .etf-ln{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+html:root body #ntFiltro .etf-ln::-webkit-scrollbar{display:none}
+html:root body #ntFiltro .etf-ln .qtf{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:99px;font-size:13px;font-weight:700}
+html:root body #ntFiltro .etf-ln .qtf b{background:rgba(255,255,255,.9);color:#111;border-radius:99px;padding:0 6px;font-size:11px}
+html:root body #ntFiltro .etf-ln .qtf.on{background:#d90429;border-color:#d90429;color:#fff}

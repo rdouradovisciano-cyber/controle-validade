@@ -421,3 +421,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v798: atalhos de etiqueta no cartão aberto do mais usado ao menos usado; «Conferir» sempre à mostra.
 - v799: removida a faixa «Sem internet».
 - v800: botão «Voltar ao início» na busca (limpa pesquisa e filtros).
+- v801: filtro por etiqueta (botões com contador abaixo da busca); Voltar ao início também limpa o filtro.
