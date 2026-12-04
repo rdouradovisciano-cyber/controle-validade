@@ -3228,3 +3228,12 @@ html:root body #list .pitem:not(.prret) .pi-sub .pi-op i{font-weight:300!importa
 /* v791: código interno no mesmo formato discreto do nome de quem lançou */
 html:root body #list .pitem .pi-cint{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font:300 10px/1 system-ui,sans-serif!important;opacity:.38!important;color:#fff!important;letter-spacing:.02em}
 html:root body #list .pitem .pi-cint i{background:none!important;border:0!important;padding:0 3px 0 0!important;font:300 10px/1 system-ui,sans-serif!important;color:#fff!important;opacity:1}
+/* v792: quantidade em branco, lote em tracinhos, NOVO verde — sem amarelo no cartão */
+html:root body #list .pitem .pi-sub .pi-qt{background:none!important;border:0!important;padding:0 4px 0 0!important}
+html:root body #list .pitem .pi-sub .pi-qt b,html:root body #list .pitem .pi-sub .pi-qt i{color:#fff!important}
+html:root body #list .pitem:not(.prret) .pi-sub .pi-lotes{background:none!important;border:0!important;padding:0 2px!important;color:#fff!important;min-width:0}
+html:root body #list .pitem:not(.prret) .pi-sub .pi-lotes b{display:none!important}
+html:root body #list .pitem .pi-lotes .plb{display:inline-flex!important;gap:3px;align-items:center}
+html:root body #list .pitem .pi-lotes .plb i{display:block;width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);opacity:1}
+html:root body #list .pitem .pi-lotes .plb i.on{background:#fff}
+html:root body #list .pitem .pi-sub .pi-novo{background:#1f9d55!important;color:#fff!important;border:0!important}
