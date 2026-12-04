@@ -3240,3 +3240,6 @@ html:root body #list .pitem .pi-sub .pi-novo{background:#1f9d55!important;color:
 /* v793: «Rebaixa feita» sem fundo, em balão tracejado */
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:none!important;background-image:none!important;border:2px dashed #ff7a85!important;border-radius:12px!important;transform:none!important;box-shadow:none!important}
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{color:#ffd0d4!important;text-shadow:none!important}
+/* v795: «Conferir» → exclamação na frente da foto */
+html:root body #list .pitem .pi-lead{position:relative}
+html:root body #list .pitem .pi-lead .pi-excl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(217,4,41,.92);color:#fff;font:900 28px/40px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.6),0 0 0 2px #fff;pointer-events:none}

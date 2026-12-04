@@ -415,3 +415,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v792: cartão sem amarelo: quantidade branca, lote em tracinhos, NOVO verde.
 - v793: «Rebaixa feita» em balão tracejado, sem fundo.
 - v794: «Rebaixa feita» sempre primeira na sequência de etiquetas do cartão.
+- v795: etiqueta «Conferir» mostra exclamação vermelha na frente da foto.
