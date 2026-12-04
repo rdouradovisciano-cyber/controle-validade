@@ -3243,12 +3243,13 @@ html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{colo
 /* v795: «Conferir» → exclamação na frente da foto */
 html:root body #list .pitem .pi-lead{position:relative}
 html:root body #list .pitem .pi-lead .pi-excl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(217,4,41,.92);color:#fff;font:900 28px/40px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.6),0 0 0 2px #fff;pointer-events:none}
-/* v796: etiquetas sempre na mesma linha (nunca quebram nem cortam); com muitas, a «Rebaixa feita» encolhe */
-html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow .pi-tags{flex-wrap:nowrap!important;overflow:visible!important;flex:1 1 auto!important;min-width:0}
-html:root body #list .pitem .pi-toprow .pi-tag{flex:none!important}
-html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{flex:0 1 auto!important;min-width:0}
-html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{overflow:hidden;text-overflow:clip;min-width:0}
-html:root body #list .pitem .pi-toprow .pi-tags:has(.pi-tag:nth-child(3)) .pi-tag[data-tagnome^="Rebaixa" i]{padding:0 6px!important}
-html:root body #list .pitem .pi-toprow .pi-tags:has(.pi-tag:nth-child(3)) .pi-tag[data-tagnome^="Rebaixa" i] b{font-size:11px!important}
-html:root body #list .pitem .pi-toprow .pi-tags:has(.pi-tag:nth-child(4)) .pi-tag[data-tagnome^="Rebaixa" i] b{font-size:0!important}
-html:root body #list .pitem .pi-toprow .pi-tags:has(.pi-tag:nth-child(4)) .pi-tag[data-tagnome^="Rebaixa" i] b::after{content:"Rebaixa";font-size:11px}
+/* v797: lugares fixos para as etiquetas (espaço reservado mesmo sem a etiqueta) */
+html:root body #list .pitem .pi-toprow .pi-tags{gap:5px!important}
+html:root body #list .pitem .pi-toprow .pi-tag{flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;padding:0!important;justify-content:center}
+html:root body #list .pitem .pi-toprow .pi-tag b{display:none!important}
+html:root body #list .pitem .pi-toprow .pi-tag i{display:inline!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i],html:root body #list .pitem .pi-toprow .pi-tag.s0{flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;padding:0 5px!important;gap:3px;justify-content:flex-start}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{display:block!important;font-size:11px!important;font-weight:900!important;overflow:hidden;white-space:nowrap;text-overflow:clip}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i{display:inline!important;font-size:12px!important}
+html:root body #list .pitem .pi-toprow .pi-tag.pi-slot{background:none!important;border:0!important;box-shadow:none!important;visibility:hidden}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow .pi-tags{overflow:hidden!important;flex:1 1 auto!important;min-width:0;justify-content:flex-start!important}
