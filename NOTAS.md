@@ -411,3 +411,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v786: etiqueta «Rebaixa feita» branca com texto vermelho e contorno escuro.
 - v788: desfaz v787; degradê da cor mais suave/transparente.
 - v790: nome de quem lançou volta ao cartão (todos), fino e discreto, na linha da quantidade.
+- v791: código interno discreto, mesmo formato do nome de quem lançou.

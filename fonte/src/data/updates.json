@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-04T00:05:00-03:00",
+  "itens": [
+   "Código interno no cartão agora é discreto (letra fina e apagada), igual ao nome de quem lançou"
+  ]
+ },
+ {
   "t": "2026-12-03T23:59:00-03:00",
   "itens": [
    "Nome de quem lançou volta ao cartão (para todos), em letra fina e bem discreta"

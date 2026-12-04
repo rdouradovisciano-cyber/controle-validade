@@ -3225,3 +3225,6 @@ html:root body #list .pitem:not(.prret) .pi-sub2 .pi-op{margin:0 0 0 8px!importa
 html:root body #list .pitem:not(.prret) .pi-sub .pi-op{margin:0 0 0 auto!important;max-width:78px}
 html:root body #list .pitem:not(.prret) .pi-sub .pi-op{font:300 10px/1 system-ui,sans-serif!important;opacity:.38!important;color:#fff!important;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block!important}
 html:root body #list .pitem:not(.prret) .pi-sub .pi-op i{font-weight:300!important;opacity:1}
+/* v791: código interno no mesmo formato discreto do nome de quem lançou */
+html:root body #list .pitem .pi-cint{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font:300 10px/1 system-ui,sans-serif!important;opacity:.38!important;color:#fff!important;letter-spacing:.02em}
+html:root body #list .pitem .pi-cint i{background:none!important;border:0!important;padding:0 3px 0 0!important;font:300 10px/1 system-ui,sans-serif!important;color:#fff!important;opacity:1}
