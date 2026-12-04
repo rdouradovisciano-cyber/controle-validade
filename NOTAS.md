@@ -424,3 +424,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v801: filtro por etiqueta (botões com contador abaixo da busca); Voltar ao início também limpa o filtro.
 - v802: removidos avisos do topo (Enviando alteração / Conexão voltou).
 - v803: busca tolerante (PLU, interno, barras parcial, 1-2 letras erradas, ordena por semelhança).
+- v804: todos podem trocar a foto (câmera/galeria/Buscar na internet); cada troca vai ao histórico do usuário (ação «foto»).

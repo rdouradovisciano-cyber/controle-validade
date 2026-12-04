@@ -256,10 +256,10 @@ function ehRenatoReal() { try { return /\brenato\b/.test(norm(JSON.parse(localSt
 function ehRenato() { if (VER_COMO) return false; try { return /\brenato\b/.test(norm(JSON.parse(localStorage.getItem("validamais-operador")) || "")); } catch (e) { return false; } }
 function fotoHtml(k, ed) { const d = fotoVal(k); if (d === undefined) return "";
   const adm = PERFIL === "Admin", ren = ehRenato(), img = d ? `<img class="pf-img" src="${d}" alt="Foto do produto" data-fz="1">` : "";
-  const bt = (a, t) => `<button type="button" class="secondary pf-btn" ${a}="1">${t}</button>`, net = ren ? bt("data-fnet", ico("bus") + "Buscar na internet") : "";
+  const bt = (a, t) => `<button type="button" class="secondary pf-btn" ${a}="1">${t}</button>`, net = bt("data-fnet", ico("bus") + "Buscar na internet");
   if (!d) return bt("data-fadd", ico("cam") + "Tirar foto") + bt("data-fgal", ico("img") + "Escolher imagem") + net;   // sem foto: botões no cartão
   if (!ed && !ren) return "";                                                                     // v472: com foto, o cartão aberto não repete a imagem (ela já está no quadrado e abre em tela cheia ao toque)
-  return (ed ? img : "") + (adm || ren ? bt("data-fadd", ico("cam") + "Trocar") + bt("data-fgal", ico("img") + "Outra imagem") + bt("data-fcorr", "✨ Refazer contorno (IA)") : "") + net + (adm ? bt("data-fdel", ico("lixo") + "Apagar") : ""); }
+  return (ed ? img : "") + (bt("data-fadd", ico("cam") + "Trocar") + bt("data-fgal", ico("img") + "Outra imagem") + (adm || ren ? bt("data-fcorr", "✨ Refazer contorno (IA)") : "")) + net + (adm ? bt("data-fdel", ico("lixo") + "Apagar") : ""); }
 function fotoPaint(id) { fotoVer++; const p = products.find(x => x.id === id); if (!p) return; document.querySelectorAll(`.pi-foto[data-id="${CSS.escape(id)}"]`).forEach(el => { el.innerHTML = fotoHtml(fotoK(p.name), el.dataset.ed === "1"); }); }
 function fotoCarrega(id) {
   const p = products.find(x => x.id === id); if (!p) return; const k = fotoK(p.name);
@@ -421,7 +421,7 @@ async function fotoCorrige(id) {
   // 1) IA: refaz o recorte do zero na foto guardada, com borda suave de verdade (resolve produto branco em fundo branco) e grava para todos os aparelhos
   try { const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = antes; });
     const b = await mlRemoveFundo(im, t => toast(t), true);
-    if (b) { fotoGaleria = false; await fotoSalva(id, b); toast("Contorno refeito pela IA.", "Desfazer", async () => { try { const r = await (await fetch(antes)).blob(); fotoGaleria = false; await fotoSalva(id, r); } catch (e) {} }); return; } } catch (e) { console.warn("ia-contorno", e); }
+    if (b) { fotoGaleria = false; await fotoSalva(id, b, true); toast("Contorno refeito pela IA.", "Desfazer", async () => { try { const r = await (await fetch(antes)).blob(); fotoGaleria = false; await fotoSalva(id, r, true); } catch (e) {} }); return; } } catch (e) { console.warn("ia-contorno", e); }
   // 2) sem IA (sem rede para baixar o modelo, ou não achou o produto): limpeza simples dos pixels da borda
   const cur = silCache.get(d); if (!cur) { toast("Não consegui corrigir esta foto."); return; }
   toast("Corrigindo o contorno…"); const nv = await silLimpa(cur); if (!nv) { toast("Não consegui corrigir esta foto."); return; }
@@ -591,12 +591,12 @@ function fotoContorna(file) { return new Promise(res => {
 
 const fotoContornaOpc = async (file, ehGaleria) => (ehRenato() && ehGaleria) ? fotoContorna(file) : file;   // só o Renato, só imagens da galeria
 
-async function fotoSalva(id, file) {
-  const p = products.find(x => x.id === id); if (!p || !file) return; const k = fotoK(p.name);
-  { const g = fotoGaleria; fotoGaleria = false; file = await fotoContornaOpc(file, g); if (!file) return; }
+async function fotoSalva(id, file, semLog) {
+  const p = products.find(x => x.id === id); if (!p || !file) return; const k = fotoK(p.name), fotoTinha = !!fotoCache[k];
+  let gOrig = fotoGaleria; { const g = fotoGaleria; fotoGaleria = false; file = await fotoContornaOpc(file, g); if (!file) return; }
   try { const d = await fotoReduz(file); fotoCache[k] = d;
     if (db) await V.setDoc(V.doc(db, "sh_cfg", k), { d, n: p.name.slice(0, 120), por: myName().slice(0, 40), em: Date.now() }); else { const m = store.get(FTK, {}); m[k] = d; store.set(FTK, m); }
-    fotoPaint(id); toast("Foto salva para todos os lotes deste produto."); }
+    fotoPaint(id); toast("Foto salva para todos os lotes deste produto."); if (!semLog) logAtv("foto", `${p.name} · ${gOrig ? "imagem da galeria/internet" : "tirada na câmera"}${fotoTinha ? " (trocou a existente)" : " (foto nova)"}`); }
   catch (e) { console.warn(e); delete fotoCache[k]; fotoPaint(id); toast("Não consegui salvar a foto."); }
 }
 async function fotoGravaNome(name, file) {   // grava a foto pelo nome (usado no cadastro, antes de existir o id)
@@ -1436,7 +1436,7 @@ $("categoryFilter").onchange = render; $("statusFilter").onchange = render;
 $("list").addEventListener("change", e => { const n = e.target.closest && e.target.closest("[data-nota]"); if (n) notaAdd(n.dataset.nota, n.value); });
 $("list").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches("[data-nota]")) { e.preventDefault(); e.target.blur(); } else if (e.key === "Enter" && e.target.matches && e.target.matches(".int-in")) { e.preventDefault(); const b = e.target.parentElement.querySelector("[data-intok]"); if (b) b.click(); } });
 function fotoClique(e) { const pf = e.target.closest(".pi-foto"); if (!pf) return false; const id = pf.dataset.id, q = sel => pf.parentElement.querySelector(sel);
-  if (e.target.closest("[data-fz]")) fotoZoom(e.target.closest("[data-fz]").src); else if (e.target.closest("[data-fnet]")) { const pr = products.find(x => x.id === id); if (pr && ehRenato()) { window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(((pr.barcode || "") + " " + (pr.name || "")).trim()), "_blank", "noopener"); toast("Segure a imagem escolhida › Baixar imagem. Depois toque em «Escolher imagem» (ou «Outra imagem»)."); } } else if (e.target.closest("[data-fadd]")) { if (pf.closest("#fotoEd")) { const f = q("[data-fin][capture]"); if (f) f.click(); } else fotoEscolhe(id, true); } else if (e.target.closest("[data-fgal]")) { if (pf.closest("#fotoEd")) { const f = q("[data-fin]:not([capture])"); if (f) f.click(); } else fotoEscolhe(id, false); } else if (e.target.closest("[data-fcorr]")) fotoCorrige(id); else if (e.target.closest("[data-fdel]")) fotoApaga(id); return true; }
+  if (e.target.closest("[data-fz]")) fotoZoom(e.target.closest("[data-fz]").src); else if (e.target.closest("[data-fnet]")) { const pr = products.find(x => x.id === id); if (pr) { window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(((pr.barcode || "") + " " + (pr.name || "")).trim()), "_blank", "noopener"); toast("Segure a imagem escolhida › Baixar imagem. Depois toque em «Escolher imagem» (ou «Outra imagem»)."); } } else if (e.target.closest("[data-fadd]")) { if (pf.closest("#fotoEd")) { const f = q("[data-fin][capture]"); if (f) f.click(); } else fotoEscolhe(id, true); } else if (e.target.closest("[data-fgal]")) { if (pf.closest("#fotoEd")) { const f = q("[data-fin]:not([capture])"); if (f) f.click(); } else fotoEscolhe(id, false); } else if (e.target.closest("[data-fcorr]")) fotoCorrige(id); else if (e.target.closest("[data-fdel]")) fotoApaga(id); return true; }
 const fotoMuda = e => { const f = e.target.closest && e.target.closest("[data-fin]"); if (f && f.files && f.files[0]) { fotoSalva(f.dataset.fin, f.files[0]); f.value = ""; } };
 $("list").addEventListener("change", fotoMuda); $("fotoEd").addEventListener("change", fotoMuda); $("fotoEd").addEventListener("click", fotoClique);
 $("list").onclick = e => { const nl = e.target.closest("[data-novolote]"); if (nl) { e.stopPropagation(); loteNovo(products.find(x => String(x.id) === String(nl.dataset.novolote))); return; } const qc = e.target.closest(".pi-qt"); if (qc) { e.stopPropagation(); const ar = qc.closest(".pitem"); if (ar && !ar.classList.contains("prret")) { edit(ar.dataset.id); setTimeout(() => { try { $("quantity").focus(); $("quantity").select(); } catch (x) {} }, 80); } return; } const lc = e.target.closest(".pi-lotes"); if (lc) { e.stopPropagation(); const ar = lc.closest(".pitem"); if (ar) loteLista(ar.dataset.id); return; }
@@ -3518,8 +3518,8 @@ function erroAbrir() {
     bg.remove(); };
 }
 $("mnErro").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } erroAbrir(); };
-const ATV_ICO = { entrou: "🚪", cadastrou: "➕", editou: "✏️", retirou: "📦", devolveu: "↩️", removeu: "🗑️", "doação": "🎁", etiqueta: "🏷️", acessou: "👁️", importou: "📥", oferta: "🔥", erro: "🐞" };
-const ATV_VERBO = { entrou: "entrou no app", cadastrou: "lançou uma validade", editou: "corrigiu um lançamento", retirou: "retirou da loja", devolveu: "devolveu à loja", removeu: "apagou da lista", "doação": "fez doação", etiqueta: "lançou etiqueta", acessou: "acessou", importou: "importou", oferta: "criou oferta", erro: "reportou um erro" };
+const ATV_ICO = { entrou: "🚪", cadastrou: "➕", editou: "✏️", retirou: "📦", devolveu: "↩️", removeu: "🗑️", "doação": "🎁", etiqueta: "🏷️", acessou: "👁️", importou: "📥", oferta: "🔥", foto: "🖼️", erro: "🐞" };
+const ATV_VERBO = { entrou: "entrou no app", cadastrou: "lançou uma validade", editou: "corrigiu um lançamento", retirou: "retirou da loja", devolveu: "devolveu à loja", removeu: "apagou da lista", "doação": "fez doação", etiqueta: "lançou etiqueta", acessou: "acessou", importou: "importou", oferta: "criou oferta", foto: "mudou a foto de um produto", erro: "reportou um erro" };
 // v521: detalhe claro de cada ação (nome, validade com dias, quantidade, motivo) + foto do item
 function atvItem(r) {
   const m = /^(.*?) · vence (\d{2})\/(\d{2})\/(\d{4})(?: · qtd (\d+))?(?: · (.+))?$/.exec(r.txt || "");

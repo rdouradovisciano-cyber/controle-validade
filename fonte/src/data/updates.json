@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-04T20:10:00-03:00",
+  "itens": [
+   "Todos os usuários podem trocar a foto do produto (câmera, galeria ou «Buscar na internet»)",
+   "Cada troca de foto aparece no histórico do usuário («mudou a foto de um produto»)"
+  ]
+ },
+ {
   "t": "2026-12-04T19:40:00-03:00",
   "itens": [
    "Busca melhor: acha por PLU, código interno e código de barras (inclusive parte do número), aceita 1–2 letras erradas e ordena pelo mais parecido"
