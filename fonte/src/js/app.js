@@ -1480,9 +1480,9 @@ function offBar() {
   let b = $("offBar"); if (!b) { b = document.createElement("div"); b.id = "offBar"; b.setAttribute("role", "status"); document.body.appendChild(b); }
   const off = !navigator.onLine, n = pendN;
   if (off) foiOff = true;
-  b.textContent = off ? "" : n ? `⏳ Enviando ${n} alteração${n > 1 ? "ões" : ""}…` : "";
+  b.textContent = "";   // v802: sem faixa de aviso (sem internet / enviando) no topo
   b.classList.toggle("on", !!b.textContent);
-  if (!off && !n && foiOff) { foiOff = false; toast("✓ Conexão voltou. Tudo enviado."); }
+  if (!off && !n && foiOff) foiOff = false;
 }
 window.addEventListener("offline", offBar); window.addEventListener("online", () => { setTimeout(offBar, 1500); });
 if (cloud && V.initializeApp) {

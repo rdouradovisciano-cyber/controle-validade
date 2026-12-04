@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-04T19:15:00-03:00",
+  "itens": [
+   "Removidos os avisos do topo («Enviando alteração…», «Conexão voltou»)"
+  ]
+ },
+ {
   "t": "2026-12-04T15:00:00-03:00",
   "itens": [
    "Filtro por etiqueta: botões com contador (Rebaixa, Conferir, Área, Câmara…) logo abaixo da busca"

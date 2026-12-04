@@ -422,3 +422,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v799: removida a faixa «Sem internet».
 - v800: botão «Voltar ao início» na busca (limpa pesquisa e filtros).
 - v801: filtro por etiqueta (botões com contador abaixo da busca); Voltar ao início também limpa o filtro.
+- v802: removidos avisos do topo (Enviando alteração / Conexão voltou).
