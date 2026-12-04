@@ -163,10 +163,23 @@ function notaGrava(id, lista) {
   if (db) V.setDoc(V.doc(db, "sh_cfg", "notas"), { n: { [id]: v } }, { merge: true }).catch(e => { console.warn(e); toast("Nota salva só neste aparelho (a nuvem recusou)."); });
   render();
 }
-function notaAdd(id, texto) { const t = String(texto || "").trim().slice(0, 60); if (!t) return; const l = notasDe(id);
+function notaAdd(id, texto, extra) { const t = String(texto || "").trim().slice(0, 60); if (!t) return; const l = notasDe(id);
   if (l.some(x => norm(x.t) === norm(t))) return render();
   if (l.length >= NT_MAX) return toast("No máximo " + NT_MAX + " notas por produto. Toque no × de uma para tirar.");
-  ntNovo = null; notaUso(t); notaGrava(id, l.concat({ t, por: myName().slice(0, 40), em: Date.now() })); }
+  ntNovo = null; notaUso(t); notaGrava(id, l.concat({ t, por: myName().slice(0, 40), em: Date.now(), ...(extra || {}) })); }
+// v805: ao marcar «Já na promoção», pergunta até que dia ela vale; a data aparece em destaque na estrela (azul; vermelha quando já passou)
+function promoAte(id, atual, cb) {
+  const p = products.find(x => x.id === id); if (!p) return; document.getElementById("promoModal") && document.getElementById("promoModal").remove();
+  const bg = document.createElement("div"); bg.className = "modal"; bg.id = "promoModal"; const ymd = d => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 6e4); return z.toISOString().slice(0, 10); }, add = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
+  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Promoção até quando"><div class="sheethead"><h2>Promoção até quando?</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note"><b>${esc(p.name)}</b></p>
+    <div class="toolbar" style="flex-wrap:wrap;gap:8px;margin:8px 0">${[7, 14, 21, 30].map(n => `<button type="button" class="secondary" data-pd="${add(n)}">+${n} dias</button>`).join("")}</div>
+    <input type="date" id="promoData" value="${esc(atual || "")}" min="${add(0)}" aria-label="Data final da promoção" style="width:100%;font-size:18px;padding:10px">
+    <div class="toolbar" style="margin-top:12px;gap:8px"><button type="button" id="promoOk">Salvar</button><button type="button" class="secondary" id="promoSem">Sem data</button></div></section>`;
+  document.body.appendChild(bg);
+  const fim = v => { bg.remove(); cb(v); };
+  bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) return bg.remove(); const b = e.target.closest("[data-pd]"); if (b) { document.getElementById("promoData").value = b.dataset.pd; return; }
+    if (e.target.closest("#promoOk")) { const v = document.getElementById("promoData").value; if (!v) return toast("Escolha a data ou toque em «Sem data»."); return fim(v); } if (e.target.closest("#promoSem")) return fim(""); };
+}
 function notaTira(id, texto) { notaGrava(id, notasDe(id).filter(x => norm(x.t) !== norm(texto))); }
 function notaSalva(id, texto) { const t = String(texto || "").trim(); if (!t) return notaGrava(id, []); notaGrava(id, []); notaAdd(id, t); }   // compat: «Remover» antigo (texto vazio) limpa tudo
 // v624: cada tipo de nota tem cor e ícone próprios (bate o olho e já sabe); o autor e a hora ficam pequenos ao lado
@@ -430,7 +443,7 @@ async function fotoCorrige(id) {
 const fotosConhecidas = () => !db || FIDB.lido || fotosPronto;   // v608: antes das fotos do aparelho serem lidas, não sabemos se o produto tem foto
 const icoLado = p => fotoDe(p) || !iconesOn() || !p || p.category !== PER ? "" : !fotosConhecidas() ? `<span class="ico-tile ico-carr" aria-hidden="true"></span>` : `<span class="ico-tile ico-vazio" aria-hidden="true">${ico("cam", "ic")}</span>`;   // v458: emoji do produto num quadrado do mesmo tamanho da foto
 // v473: a nota vira um balão amarelo no canto da foto do produto (sem foto/quadrado, o ícone continua ao lado do nome)
-const leadNota = p => { const l = fotoLado(p) || icoLado(p); if (!l) return ""; const n = notaDe(p.id), pm = n && /ja na promocao/.test(norm(n.t)); const conf = notasDe(p.id).some(x => norm(x.t) === "conferir"); return `<span class="pi-lead${pm ? " promo" : ""}${conf ? " confere" : ""}">${l}${conf ? '<em class="pi-excl" aria-label="Conferir">!</em>' : ""}</span>`; };
+const leadNota = p => { const l = fotoLado(p) || icoLado(p); if (!l) return ""; const n = notaDe(p.id), pm = n && /ja na promocao/.test(norm(n.t)); const conf = notasDe(p.id).some(x => norm(x.t) === "conferir"), pa = pm ? notasDe(p.id).find(x => /ja na promocao/.test(norm(x.t))) : null, ate = pa && /^\d{4}-\d\d-\d\d$/.test(pa.ate || "") ? pa.ate : "", acabou = ate && daysLeft(ate) !== null && daysLeft(ate) < 0; return `<span class="pi-lead${pm ? " promo" : ""}${conf ? " confere" : ""}">${l}${pm ? `<em class="pi-ate${acabou ? " fim" : ""}${ate ? "" : " sem"}" data-promoate="${esc(p.id)}" role="button" aria-label="Promoção até">${ate ? (acabou ? "ACABOU " : "até ") + esc(fmtCurto(ate)) : "＋ até quando?"}</em>` : ""}${conf ? '<em class="pi-excl" aria-label="Conferir">!</em>' : ""}</span>`; };
 const fotoLado = p => { const d = fotoDe(p); if (!d) return ""; const s = silPronto(d); return `<span class="ico ico-foto ico-lado${s !== d ? " sil" : ""}${s === d && silEspera(d) ? " silw" : ""}" data-id="${esc(p.id)}"><img class="ico-img" src="${s}" alt="" decoding="async"></span>`; };   // lista de Validades: foto na lateral
 // v622: quando muda só a foto (chegou do aparelho/nuvem ou terminou o recorte), troca a imagem no lugar — nunca reconstrói a lista inteira
 function fotosPatchLista() {
@@ -1453,7 +1466,8 @@ $("list").onclick = e => { const nl = e.target.closest("[data-novolote]"); if (n
   const nd = e.target.closest("[data-ntd]"); if (nd) { const t = nd.dataset.ntd, o = ntOcultas(); if (!o.some(x => norm(x) === norm(t))) o.push(t); store.set(NTH, o); const f = store.get(NTF, {}); Object.keys(f).forEach(k => { if (norm(k) === norm(t)) delete f[k]; }); store.set(NTF, f); render(); return; }
   const ptg = e.target.closest(".pi-tag[data-tagnome]"); if (ptg) { toast(ptg.dataset.tagnome); return; }   // v692: etiqueta da lista é só ícone — tocar mostra o nome
   if (e.target.closest("[data-ntr]")) { store.set(NTH, []); render(); return; }
-  if (e.target.closest("[data-nte]")) { ntEdit = !ntEdit; render(); return; } const nf = e.target.closest("[data-ntf]"); if (nf) { const ar = nf.closest(".pitem"); if (ar) { const id = ar.dataset.id; const nmT = nf.dataset.ntf; if (notasDe(id).some(x => norm(x.t) === norm(nmT))) { notaTira(id, nmT); toast(nmT + " · desmarcada"); } else { notaAdd(id, nmT); toast(nmT + " · marcada"); } } return; } /* v690: ícone sem letras — o nome aparece ao tocar */ const gh = e.target.closest(".pgh[data-g]"); if (gh) { const g = gh.dataset.g; const abrindo = gRec.has(g), pt = abrindo && e.target.closest(".pgt[data-id]"); abrindo ? gRec.delete(g) : gRec.add(g);
+  { const pa = e.target.closest("[data-promoate]"); if (pa) { e.stopPropagation(); e.preventDefault(); const pid = pa.dataset.promoate, cur = (notasDe(pid).find(x => /ja na promocao/.test(norm(x.t))) || {}).ate || ""; promoAte(pid, cur, v => { const l = notasDe(pid).map(x => /ja na promocao/.test(norm(x.t)) ? { ...x, ate: v || "" } : x); notaGrava(pid, l); toast(v ? "Promoção até " + fmtCurto(v) : "Promoção sem data"); }); return; } }
+  if (e.target.closest("[data-nte]")) { ntEdit = !ntEdit; render(); return; } const nf = e.target.closest("[data-ntf]"); if (nf) { const ar = nf.closest(".pitem"); if (ar) { const id = ar.dataset.id; const nmT = nf.dataset.ntf; if (notasDe(id).some(x => norm(x.t) === norm(nmT))) { notaTira(id, nmT); toast(nmT + " · desmarcada"); } else if (/ja na promocao/.test(norm(nmT))) { promoAte(id, "", v => { notaAdd(id, nmT, v ? { ate: v } : {}); toast(nmT + " · marcada" + (v ? " até " + fmtCurto(v) : "")); }); } else { notaAdd(id, nmT); toast(nmT + " · marcada"); } } return; } /* v690: ícone sem letras — o nome aparece ao tocar */ const gh = e.target.closest(".pgh[data-g]"); if (gh) { const g = gh.dataset.g; const abrindo = gRec.has(g), pt = abrindo && e.target.closest(".pgt[data-id]"); abrindo ? gRec.delete(g) : gRec.add(g);
     if (abrindo) ["v", "h", "a", "y", "ok"].forEach(k => { if (k !== g) gRec.add(k); });   // v491: abrir um grupo fecha os outros (um de cada vez)
     $("list").querySelectorAll(".pgh[data-g]").forEach(h => { const f = gRec.has(h.dataset.g); h.classList.toggle("rec", f); h.setAttribute("aria-expanded", !f); });
     $("list").dataset.rec = [...gRec].join(" ");
