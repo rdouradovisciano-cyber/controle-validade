@@ -178,9 +178,9 @@ function promoAte(id, atual, cb) {   // v809: calendário do mês inteiro (com s
   const desenha = () => { const m = mes.getMonth(), y = mes.getFullYear(), pri = new Date(y, m, 1, 12).getDay(), nd = new Date(y, m + 1, 0).getDate(); let cel = "";
     for (let k = 0; k < pri; k++) cel += '<span class="pcv"></span>';
     for (let d = 1; d <= nd; d++) { const v = ymd(new Date(y, m, d, 12)), pas = v < hojeV, am = v >= hojeV && v <= amV;
-      cel += `<button type="button" class="pcd${am ? " ok" : ""}${v === hojeV ? " hoje" : ""}${v === atual ? " sel" : ""}" ${pas ? "disabled" : `data-pd="${v}"`} aria-label="${d} de ${MES[m]}"><b>${d}</b></button>`; }
+      cel += `<button type="button" class="pcd${v === hojeV ? " hoje" : ""}${v === atual ? " sel" : ""}" ${pas ? "disabled" : `data-pd="${v}"`} aria-label="${d} de ${MES[m]}"><b>${d}</b></button>`; }
     const antOk = !(y === h0.getFullYear() && m === h0.getMonth());
-    bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Promoção até quando"><div class="sheethead"><h2>Promoção até quando?</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note"><b>${esc(p.name)}</b><br>Em amarelo: 5 dias contando com hoje.</p>
+    bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Promoção até quando"><div class="sheethead"><h2>Promoção até quando?</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note"><b>${esc(p.name)}</b></p>
       <div class="pcal"><div class="pcm"><button type="button" class="secondary" data-mm="-1" ${antOk ? "" : "disabled"} aria-label="Mês anterior">‹</button><b>${MES[m]} ${y}</b><button type="button" class="secondary" data-mm="1" aria-label="Próximo mês">›</button></div><div class="pcw">${DS.map(x => `<span>${x}</span>`).join("")}</div><div class="pcg">${cel}</div></div></section>`; };
   desenha();
   bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) return bg.remove(); const mm = e.target.closest("[data-mm]"); if (mm) { if (mm.disabled) return; mes.setMonth(mes.getMonth() + Number(mm.dataset.mm)); return desenha(); }
