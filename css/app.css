@@ -3277,3 +3277,8 @@ html:root body #promoModal .pcd.hoje{border-color:rgba(255,255,255,.5);color:#ff
 html:root body #promoModal .pcd.ok{background:#ffd23f;border-color:#ffd23f;color:#1a1400}
 html:root body #promoModal .pcd.ok.sel{outline:3px solid #fff}
 html:root body #promoModal .pcd:disabled{cursor:default}
+html:root body #promoModal .pcm{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+html:root body #promoModal .pcm b{font-size:17px}
+html:root body #promoModal .pcm button{width:44px;height:40px;font-size:22px;padding:0}
+html:root body #promoModal .pcd{height:46px}
+html:root body #promoModal .pcd:not(:disabled):not(.ok){color:#fff}

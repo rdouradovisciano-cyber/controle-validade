@@ -168,19 +168,23 @@ function notaAdd(id, texto, extra) { const t = String(texto || "").trim().slice(
   if (l.length >= NT_MAX) return toast("No máximo " + NT_MAX + " notas por produto. Toque no × de uma para tirar.");
   ntNovo = null; notaUso(t); notaGrava(id, l.concat({ t, por: myName().slice(0, 40), em: Date.now(), ...(extra || {}) })); }
 // v805: ao marcar «Já na promoção», pergunta até que dia ela vale; a data aparece em destaque na estrela (azul; vermelha quando já passou)
-function promoAte(id, atual, cb) {   // v808: calendário próprio — só os próximos 5 dias (em amarelo) podem ser escolhidos
+function promoAte(id, atual, cb) {   // v809: calendário do mês inteiro (com setas); 5 dias em amarelo contando hoje; passado bloqueado
   const p = products.find(x => x.id === id); if (!p) return; const old = document.getElementById("promoModal"); if (old) old.remove();
   const ymd = d => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 6e4); return z.toISOString().slice(0, 10); };
-  const h0 = new Date(); h0.setHours(12, 0, 0, 0); const ini = new Date(h0), fim5 = new Date(h0); fim5.setDate(fim5.getDate() + 5);
-  const dom = new Date(h0); dom.setDate(dom.getDate() - dom.getDay()); const ult = new Date(fim5); ult.setDate(ult.getDate() + (6 - ult.getDay()));
-  const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], DS = ["D", "S", "T", "Q", "Q", "S", "S"];
-  let cel = ""; for (const d = new Date(dom); d <= ult; d.setDate(d.getDate() + 1)) { const v = ymd(d), ok = d > ini && d <= fim5, hoje = v === ymd(ini), mm = d.getDate() === 1 || d.getTime() === dom.getTime() ? `<small>${MES[d.getMonth()]}</small>` : "";
-    cel += `<button type="button" class="pcd${ok ? " ok" : ""}${hoje ? " hoje" : ""}${v === atual ? " sel" : ""}" ${ok ? `data-pd="${v}"` : "disabled"} aria-label="${d.getDate()} de ${MES[d.getMonth()]}">${mm}<b>${d.getDate()}</b></button>`; }
-  const bg = document.createElement("div"); bg.className = "modal"; bg.id = "promoModal";
-  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Promoção até quando"><div class="sheethead"><h2>Promoção até quando?</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note"><b>${esc(p.name)}</b><br>Toque num dos 5 dias em amarelo (máximo da promoção).</p>
-    <div class="pcal"><div class="pcw">${DS.map(x => `<span>${x}</span>`).join("")}</div><div class="pcg">${cel}</div></div></section>`;
-  document.body.appendChild(bg);
-  bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) return bg.remove(); const b = e.target.closest("[data-pd]"); if (b) { const v = b.dataset.pd; bg.remove(); cb(v); } };
+  const h0 = new Date(); h0.setHours(12, 0, 0, 0); const hojeV = ymd(h0), amV = ymd(new Date(h0.getTime() + 4 * 864e5));
+  const MES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"], DS = ["D", "S", "T", "Q", "Q", "S", "S"];
+  let mes = new Date(atual ? atual + "T12:00:00" : h0); mes.setDate(1); mes.setHours(12, 0, 0, 0);
+  const bg = document.createElement("div"); bg.className = "modal"; bg.id = "promoModal"; document.body.appendChild(bg);
+  const desenha = () => { const m = mes.getMonth(), y = mes.getFullYear(), pri = new Date(y, m, 1, 12).getDay(), nd = new Date(y, m + 1, 0).getDate(); let cel = "";
+    for (let k = 0; k < pri; k++) cel += '<span class="pcv"></span>';
+    for (let d = 1; d <= nd; d++) { const v = ymd(new Date(y, m, d, 12)), pas = v < hojeV, am = v >= hojeV && v <= amV;
+      cel += `<button type="button" class="pcd${am ? " ok" : ""}${v === hojeV ? " hoje" : ""}${v === atual ? " sel" : ""}" ${pas ? "disabled" : `data-pd="${v}"`} aria-label="${d} de ${MES[m]}"><b>${d}</b></button>`; }
+    const antOk = !(y === h0.getFullYear() && m === h0.getMonth());
+    bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Promoção até quando"><div class="sheethead"><h2>Promoção até quando?</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note"><b>${esc(p.name)}</b><br>Em amarelo: 5 dias contando com hoje.</p>
+      <div class="pcal"><div class="pcm"><button type="button" class="secondary" data-mm="-1" ${antOk ? "" : "disabled"} aria-label="Mês anterior">‹</button><b>${MES[m]} ${y}</b><button type="button" class="secondary" data-mm="1" aria-label="Próximo mês">›</button></div><div class="pcw">${DS.map(x => `<span>${x}</span>`).join("")}</div><div class="pcg">${cel}</div></div></section>`; };
+  desenha();
+  bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) return bg.remove(); const mm = e.target.closest("[data-mm]"); if (mm) { if (mm.disabled) return; mes.setMonth(mes.getMonth() + Number(mm.dataset.mm)); return desenha(); }
+    const b = e.target.closest("[data-pd]"); if (b) { const v = b.dataset.pd; bg.remove(); cb(v); } };
 }
 function notaTira(id, texto) { notaGrava(id, notasDe(id).filter(x => norm(x.t) !== norm(texto))); }
 function notaSalva(id, texto) { const t = String(texto || "").trim(); if (!t) return notaGrava(id, []); notaGrava(id, []); notaAdd(id, t); }   // compat: «Remover» antigo (texto vazio) limpa tudo
