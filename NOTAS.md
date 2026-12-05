@@ -426,4 +426,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v803: busca tolerante (PLU, interno, barras parcial, 1-2 letras erradas, ordena por semelhança).
 - v804: todos podem trocar a foto (câmera/galeria/Buscar na internet); cada troca vai ao histórico do usuário (ação «foto»).
 - v805: «Já na promoção» pergunta até que dia vale (+7/+14/+21/+30 ou data); data azul na estrela, vermelha «ACABOU» quando passa; toque na data para mudar.
-- v806: cartão estilo ticket (coluna de prazo colorida à direita com dias grandes + data; resto neutro; giroflex e botão de data removidos).
+- v807: volta ao layout da v805 (desfaz ticket); «Promoção até quando» abre o calendário direto, sem atalhos +7/+14.
