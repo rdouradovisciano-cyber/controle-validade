@@ -3266,3 +3266,23 @@ html:root body #list .pitem .pi-lead{position:relative}
 html:root body #list .pitem .pi-lead .pi-ate{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:4;white-space:nowrap;font:900 13px/1 system-ui,sans-serif;font-style:normal;color:#fff;background:#1456d9;border:2px solid #fff;border-radius:99px;padding:5px 10px;box-shadow:0 2px 8px rgba(0,0,0,.65);cursor:pointer}
 html:root body #list .pitem .pi-lead .pi-ate.fim{background:#d90429}
 html:root body #list .pitem .pi-lead .pi-ate.sem{background:rgba(20,20,40,.85);border-style:dashed;font-weight:700;font-size:11px}
+/* v806: cartão «ticket» — coluna de prazo colorida na direita (dias grandes + data), resto neutro */
+html:root body #list article.pitem.pitem.pitem:not(.prret){background:#14111f!important;background-image:none!important;border:0!important;border-radius:16px!important;box-shadow:none!important;overflow:hidden!important;position:relative;animation:none!important}
+html:root body #list article.pitem:not(.prret)::before,html:root body #list article.pitem:not(.prret)::after{background:none!important;box-shadow:none!important;animation:none!important}
+html:root body #list article.pitem:not(.prret) .pi-main{background:none!important;padding-right:80px!important}
+html:root body #list article.pitem:not(.prret) .pi-toprow .pi-dt{display:none!important}
+html:root body #list article.pitem:not(.prret) .pi-badge,html:root body #list article.pitem:not(.prret) .pi-badge[data-gir]{position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:76px!important;height:auto!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;background:var(--tc,#888)!important;color:var(--tx,#111)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px;padding:4px!important;text-align:center;line-height:1.05}
+html:root body #list article.pitem:not(.prret) .pi-badge::before,html:root body #list article.pitem:not(.prret) .pi-badge::after{display:none!important;animation:none!important}
+html:root body #list article.pitem:not(.prret) .pi-badge b{font-size:28px!important;font-weight:900!important;line-height:1;color:inherit!important;letter-spacing:0}
+html:root body #list article.pitem:not(.prret) .pi-badge b:not(:only-child){font-size:28px!important}
+html:root body #list article.pitem:not(.prret) .pi-badge span{font-size:11px!important;font-weight:800!important;text-transform:uppercase;color:inherit!important;opacity:.85}
+html:root body #list article.pitem:not(.prret) .pi-badge .pi-bdt{font-style:normal;font-size:11.5px;font-weight:800;margin-top:4px;color:inherit;opacity:.8}
+html:root body #list article.pitem[data-venc] .pi-badge b,html:root body #list article.pitem:not(.prret) .pi-badge[data-venc] b{font-size:15px!important}
+html:root body #list article.pitem.pitem.pitem:not(.prret) .pi-main{position:static!important}
+html:root body #list article.pitem.pitem.pitem:not(.prret) .pi-main>.pi-badge{position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:76px!important;min-width:76px!important;max-width:76px!important;height:auto!important;min-height:0!important;box-shadow:none!important;border-radius:0!important;transform:none!important}
+html:root body #list article.pitem.pitem.pitem:not(.prret) .pi-main>.pi-badge[data-w] b{font-size:14.5px!important;letter-spacing:0}
+html:root body #list article.pitem.pitem.pitem:not(.prret) .pi-main>.pi-badge[data-w] span{font-size:12px!important;font-weight:900!important;opacity:1}
+html:root body #list article.pitem.pitem.pitem:not(.prret){position:relative!important}
+html:root body #list article.pitem.pitem.pitem:not(.prret) .pi-main>.pi-badge{height:100%!important;margin-top:0!important}
+html:root body #list article.pitem.pitem.pitem:not(.prret) .pi-main{padding-right:72px!important}
+html:root body #list article.pitem.pitem.pitem:not(.prret) .pi-main>.pi-badge{width:68px!important;min-width:68px!important;max-width:68px!important}
