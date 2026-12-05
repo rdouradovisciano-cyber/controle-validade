@@ -168,15 +168,19 @@ function notaAdd(id, texto, extra) { const t = String(texto || "").trim().slice(
   if (l.length >= NT_MAX) return toast("No máximo " + NT_MAX + " notas por produto. Toque no × de uma para tirar.");
   ntNovo = null; notaUso(t); notaGrava(id, l.concat({ t, por: myName().slice(0, 40), em: Date.now(), ...(extra || {}) })); }
 // v805: ao marcar «Já na promoção», pergunta até que dia ela vale; a data aparece em destaque na estrela (azul; vermelha quando já passou)
-function promoAte(id, atual, cb) {   // v807: abre o calendário direto (sem atalhos de dias)
-  const p = products.find(x => x.id === id); if (!p) return; const old = document.getElementById("promoData"); if (old) old.remove();
+function promoAte(id, atual, cb) {   // v808: calendário próprio — só os próximos 5 dias (em amarelo) podem ser escolhidos
+  const p = products.find(x => x.id === id); if (!p) return; const old = document.getElementById("promoModal"); if (old) old.remove();
   const ymd = d => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 6e4); return z.toISOString().slice(0, 10); };
-  const inp = document.createElement("input"); inp.type = "date"; inp.id = "promoData"; inp.value = atual || ""; inp.min = ymd(new Date()); inp.setAttribute("aria-label", "Promoção até " + p.name);
-  inp.style.cssText = "position:fixed;left:50%;top:40%;width:1px;height:1px;opacity:0;z-index:99999;font-size:16px";
-  let feito = false; const fim = v => { if (feito) return; feito = true; inp.remove(); cb(v); };
-  inp.addEventListener("change", () => { if (inp.value) fim(inp.value); }); inp.addEventListener("blur", () => setTimeout(() => { if (!feito) inp.remove(); }, 400));
-  document.body.appendChild(inp); inp.focus();
-  try { if (inp.showPicker) inp.showPicker(); else inp.click(); } catch (e) { try { inp.click(); } catch (e2) {} }
+  const h0 = new Date(); h0.setHours(12, 0, 0, 0); const ini = new Date(h0), fim5 = new Date(h0); fim5.setDate(fim5.getDate() + 5);
+  const dom = new Date(h0); dom.setDate(dom.getDate() - dom.getDay()); const ult = new Date(fim5); ult.setDate(ult.getDate() + (6 - ult.getDay()));
+  const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], DS = ["D", "S", "T", "Q", "Q", "S", "S"];
+  let cel = ""; for (const d = new Date(dom); d <= ult; d.setDate(d.getDate() + 1)) { const v = ymd(d), ok = d > ini && d <= fim5, hoje = v === ymd(ini), mm = d.getDate() === 1 || d.getTime() === dom.getTime() ? `<small>${MES[d.getMonth()]}</small>` : "";
+    cel += `<button type="button" class="pcd${ok ? " ok" : ""}${hoje ? " hoje" : ""}${v === atual ? " sel" : ""}" ${ok ? `data-pd="${v}"` : "disabled"} aria-label="${d.getDate()} de ${MES[d.getMonth()]}">${mm}<b>${d.getDate()}</b></button>`; }
+  const bg = document.createElement("div"); bg.className = "modal"; bg.id = "promoModal";
+  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Promoção até quando"><div class="sheethead"><h2>Promoção até quando?</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note"><b>${esc(p.name)}</b><br>Toque num dos 5 dias em amarelo (máximo da promoção).</p>
+    <div class="pcal"><div class="pcw">${DS.map(x => `<span>${x}</span>`).join("")}</div><div class="pcg">${cel}</div></div></section>`;
+  document.body.appendChild(bg);
+  bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) return bg.remove(); const b = e.target.closest("[data-pd]"); if (b) { const v = b.dataset.pd; bg.remove(); cb(v); } };
 }
 function notaTira(id, texto) { notaGrava(id, notasDe(id).filter(x => norm(x.t) !== norm(texto))); }
 function notaSalva(id, texto) { const t = String(texto || "").trim(); if (!t) return notaGrava(id, []); notaGrava(id, []); notaAdd(id, t); }   // compat: «Remover» antigo (texto vazio) limpa tudo

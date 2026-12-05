@@ -3266,3 +3266,14 @@ html:root body #list .pitem .pi-lead{position:relative}
 html:root body #list .pitem .pi-lead .pi-ate{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:4;white-space:nowrap;font:900 13px/1 system-ui,sans-serif;font-style:normal;color:#fff;background:#1456d9;border:2px solid #fff;border-radius:99px;padding:5px 10px;box-shadow:0 2px 8px rgba(0,0,0,.65);cursor:pointer}
 html:root body #list .pitem .pi-lead .pi-ate.fim{background:#d90429}
 html:root body #list .pitem .pi-lead .pi-ate.sem{background:rgba(20,20,40,.85);border-style:dashed;font-weight:700;font-size:11px}
+/* v808: calendário da promoção — 5 dias em amarelo */
+html:root body #promoModal .pcal{margin:10px 0 6px}
+html:root body #promoModal .pcw,html:root body #promoModal .pcg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+html:root body #promoModal .pcw span{text-align:center;font-size:12px;font-weight:800;opacity:.55;padding-bottom:4px}
+html:root body #promoModal .pcd{position:relative;height:56px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font:inherit}
+html:root body #promoModal .pcd b{font-size:19px;font-weight:800}
+html:root body #promoModal .pcd small{font-size:9.5px;font-weight:800;text-transform:uppercase;opacity:.8;position:absolute;top:4px}
+html:root body #promoModal .pcd.hoje{border-color:rgba(255,255,255,.5);color:#fff}
+html:root body #promoModal .pcd.ok{background:#ffd23f;border-color:#ffd23f;color:#1a1400}
+html:root body #promoModal .pcd.ok.sel{outline:3px solid #fff}
+html:root body #promoModal .pcd:disabled{cursor:default}
