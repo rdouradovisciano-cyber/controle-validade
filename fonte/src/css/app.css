@@ -3282,3 +3282,14 @@ html:root body #promoModal .pcm b{font-size:17px}
 html:root body #promoModal .pcm button{width:44px;height:40px;font-size:22px;padding:0}
 html:root body #promoModal .pcd{height:46px}
 html:root body #promoModal .pcd:not(:disabled):not(.ok){color:#fff}
+/* v811: foto numa moldura neutra; promoção como faixa colada embaixo (fora da imagem); «!» no canto */
+html:root body #list .pitem:not(.prret) .pi-lead.promo::before,html:root body #list .pitem:not(.prret) .pi-lead.promo::after,html:root body.promoselo #list .pitem:not(.prret) .pi-lead.promo::before,html:root body.promoselo #list .pitem:not(.prret) .pi-lead.promo::after{display:none!important;content:none!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-lead{background:#17142a!important;border-radius:14px!important;overflow:visible}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-lead.promo{height:112px!important;align-items:flex-start!important;border-radius:14px 14px 14px 14px!important;background:linear-gradient(#17142a 0 90px,transparent 90px)!important;border-radius:14px 14px 0 0!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-lead.promo .ico-lado{border-radius:14px 14px 0 0}
+html:root body #list .pitem .pi-lead .pi-ate{left:0!important;right:0!important;bottom:0!important;transform:none!important;width:auto!important;height:22px;display:flex;align-items:center;justify-content:center;border:0!important;border-radius:0 0 14px 14px!important;background:#e7c93c!important;color:#1a1400!important;font:900 11.5px/1 system-ui,sans-serif!important;padding:0!important;box-shadow:none!important;letter-spacing:.02em}
+html:root body #list .pitem .pi-lead .pi-ate::before{content:"% "}
+html:root body #list .pitem .pi-lead .pi-ate.fim{background:#d90429!important;color:#fff!important}
+html:root body #list .pitem .pi-lead .pi-ate.sem{background:#3a3452!important;color:#e9e6f5!important;font-weight:700!important;font-size:10.5px!important}
+html:root body #list .pitem .pi-lead .pi-ate.sem::before{content:""}
+html:root body #list .pitem .pi-lead .pi-excl{left:auto!important;right:-7px!important;top:-7px!important;transform:none!important;width:24px!important;height:24px!important;font:900 15px/20px system-ui,sans-serif!important;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.6)!important;background:#d90429!important}

@@ -430,3 +430,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v808: calendário próprio da promoção: só os próximos 5 dias (amarelos) podem ser escolhidos.
 - v809: calendário da promoção com o mês inteiro e setas; 5 dias em amarelo contando hoje; passado bloqueado.
 - v810: calendário da promoção sem destaque amarelo.
+- v811: foto em moldura neutra; promoção como faixa amarela embaixo (sem estrela/selo); «!» no canto.
