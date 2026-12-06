@@ -3282,3 +3282,6 @@ html:root body #promoModal .pcm b{font-size:17px}
 html:root body #promoModal .pcm button{width:44px;height:40px;font-size:22px;padding:0}
 html:root body #promoModal .pcd{height:46px}
 html:root body #promoModal .pcd:not(:disabled):not(.ok){color:#fff}
+/* v813: «Rebaixa feita» volta a ser o bilhete amarelo (post-it) */
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:linear-gradient(135deg,#fff58a,#ffe84d)!important;border:0!important;border-radius:3px 3px 10px 3px!important;transform:rotate(-2.5deg)!important;box-shadow:0 3px 7px rgba(0,0,0,.5),inset -7px -7px 0 -3px rgba(0,0,0,.12)!important;height:28px!important;padding:0 8px 0 6px!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{color:#3a2f00!important;font:900 12px/1 system-ui,sans-serif!important}

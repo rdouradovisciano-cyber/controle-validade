@@ -431,3 +431,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v809: calendário da promoção com o mês inteiro e setas; 5 dias em amarelo contando hoje; passado bloqueado.
 - v810: calendário da promoção sem destaque amarelo.
 - v812: desfaz v811 (foto volta ao visual com estrela/selo/data azul).
+- v813: «Rebaixa feita» volta a ser o bilhete amarelo (post-it).
