@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-06T08:20:00-03:00",
+  "itens": [
+   "Nada acima da foto: a foto fica no topo à esquerda; etiquetas e data passam para a primeira linha da coluna da direita"
+  ]
+ },
+ {
   "t": "2026-12-06T08:00:00-03:00",
   "itens": [
    "«Rebaixa feita» agora é um quadradinho amarelo (🏷) do mesmo tamanho das outras etiquetas"

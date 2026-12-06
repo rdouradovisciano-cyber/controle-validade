@@ -3296,3 +3296,15 @@ html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i{disp
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i,html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i *{color:#3a2f00!important;fill:#3a2f00!important;stroke:#3a2f00!important;filter:none!important;opacity:1!important}
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:#4a3b00!important;background-image:none!important;border:1.5px solid #ffe84d!important;box-shadow:none!important}
 html:root body #list article.pitem.pitem.pitem .pi-toprow .pi-tags .pi-tag[data-tagnome^="Rebaixa" i] i{display:inline!important;font-size:13px!important;line-height:1}
+/* v816: nada acima da foto — foto à esquerda no topo; etiquetas + data viram a 1ª linha da coluna da direita */
+html:root body #list .pitem:not(.prret) .pi-main{display:grid!important;grid-template-columns:96px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:10px!important;row-gap:0!important;align-items:start!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-lead{grid-column:1!important;grid-row:1/3!important;align-self:center!important;margin:0!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow{grid-column:2!important;grid-row:1!important;width:auto!important;max-width:none!important;min-width:0!important;position:relative!important;padding:0 84px 0 0!important;margin:0 0 2px!important;min-height:26px}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow .pi-dt{position:absolute!important;right:0!important;top:0!important;margin:0!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-txt{grid-column:2!important;grid-row:2!important;width:auto!important;min-width:0!important;max-width:none!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow .pi-tags{flex-wrap:nowrap!important;max-width:100%!important;gap:3px!important}
+html:root body #list .pitem .pi-main>.pi-toprow .pi-tag,html:root body #list .pitem .pi-main>.pi-toprow .pi-tag[data-tagnome^="Rebaixa" i],html:root body #list .pitem .pi-main>.pi-toprow .pi-tag.s0{flex:0 0 22px!important;width:22px!important;min-width:22px!important;max-width:22px!important;height:22px!important;border-radius:6px!important}
+html:root body #list .pitem .pi-main>.pi-toprow .pi-tag i{font-size:11px!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow{padding-right:76px!important}
+html:root body #list .pitem .pi-main>.pi-toprow .pi-tag,html:root body #list .pitem .pi-main>.pi-toprow .pi-tag[data-tagnome^="Rebaixa" i],html:root body #list .pitem .pi-main>.pi-toprow .pi-tag.s0{flex:0 0 21px!important;width:21px!important;min-width:21px!important;max-width:21px!important;height:21px!important}
+html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow .pi-tags{gap:2px!important}

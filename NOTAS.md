@@ -434,3 +434,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v813: «Rebaixa feita» volta a ser o bilhete amarelo (post-it).
 - v814: sem o texto «PROMOÇÃO» sobre a foto (fica a estrela); etiqueta quadradinha 🔥 no 2º lugar fixo das etiquetas.
 - v815: «Rebaixa feita» vira quadradinho (🏷, contorno amarelo) igual às outras etiquetas.
+- v816: nada acima da foto — foto no topo à esquerda; etiquetas+data na 1ª linha da coluna da direita.
