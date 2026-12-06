@@ -17,6 +17,7 @@ const hoje = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZo
 const versao = `${hoje}-${ver.seq}`;
 
 const updates = JSON.parse(fs.readFileSync(path.join(src, "data/updates.json"), "utf8"));
+const updatesApp = updates.slice(0, 5);   // v819: o app só mostra as 5 últimas novidades — não carrega o histórico inteiro (116 KB) a cada abertura
 const nota = (updates[0] && updates[0].itens && updates[0].itens.length ? updates[0].itens.map(x => "• " + x).join("\n") : "");   // aviso mostra TODOS os itens da novidade, um por linha
 
 fs.rmSync(dist, { recursive: true, force: true });
@@ -25,8 +26,17 @@ fs.rmSync(path.join(dist, "version.json")); // contador interno; o público é o
 fs.rmSync(path.join(dist, "data"), { recursive: true, force: true });
 
 fs.writeFileSync(path.join(dist, "js/version.js"),
-  `/* gerado por tools/build.mjs — não editar */\nwindow.APP_VERSION=${JSON.stringify(versao)};\nwindow.UPDATES=${JSON.stringify(updates)};\n`);
+  `/* gerado por tools/build.mjs — não editar */\nwindow.APP_VERSION=${JSON.stringify(versao)};\nwindow.UPDATES=${JSON.stringify(updatesApp)};\n`);
 fs.writeFileSync(path.join(dist, "version.json"), JSON.stringify({ versao, nota }) + "\n");
+
+// v819: comprime js/*.js e css/*.css (esbuild, se instalado: npm i esbuild em fonte/). Sem ele, copia como está. Não renomeia nomes globais (scripts clássicos compartilham variáveis).
+try {
+  const esb = await import("esbuild"); let antes = 0, depois = 0;
+  for (const [dir, loader] of [["js", "js"], ["css", "css"]]) for (const f of fs.readdirSync(path.join(dist, dir))) {
+    if (!f.endsWith("." + loader)) continue; const fp = path.join(dist, dir, f), t = fs.readFileSync(fp, "utf8");
+    const r = await esb.transform(t, { loader, minify: true, legalComments: "none", charset: "utf8" }); antes += t.length; depois += r.code.length; fs.writeFileSync(fp, r.code); }
+  console.log("minificado:", Math.round(antes / 1024) + " KB →", Math.round(depois / 1024) + " KB");
+} catch (e) { console.log("sem esbuild: arquivos sem comprimir (" + (e.code || e.message) + ")"); }
 
 const htmlF = path.join(dist, "index.html");
 let html = fs.readFileSync(htmlF, "utf8");

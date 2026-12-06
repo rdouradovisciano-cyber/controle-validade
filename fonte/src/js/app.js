@@ -1546,10 +1546,10 @@ if (cloud && V.initializeApp) {
     let alvo = 12 + (dadosOk ? 28 : 0) + (listaOk ? 20 : 0) + (fotosOk ? 20 : 0) + (im ? 20 : 0);
     const pronto = dadosOk && listaOk && fotosOk && im && ms > 300;
     if (pronto || ms > 7000) alvo = 100;
-    d = Math.min(alvo, d + Math.max(0.6, (alvo - d) * 0.12));   // sobe suave até o alvo
+    d = Math.min(alvo, d + Math.max(1.5, (alvo - d) * 0.3));   // v819: sobe mais rápido (antes levava ~1,5 s só de animação mesmo com tudo pronto)
     const v = Math.round(d); pct.textContent = v + "%"; fill.style.width = v + "%"; ring.style.setProperty("--p", v);
     msg.textContent = v >= 100 ? "Pronto!" : !dadosOk ? "Carregando produtos…" : !listaOk ? "Montando a lista…" : !fotosOk ? "Carregando fotos…" : !im ? "Quase lá…" : "Finalizando…";
-    if (v >= 100) { if (!fimEm) fimEm = Date.now(); if (Date.now() - fimEm > 260) fim(); } }, 40);
+    if (v >= 100) { if (!fimEm) fimEm = Date.now(); if (Date.now() - fimEm > 120) fim(); } }, 40);
   sp.onclick = () => { if (Date.now() - t0 > 4000) fim(); }; })();
 
 // ---------- aparelho, contadores (visitas/online) e histórico de leituras ----------

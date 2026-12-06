@@ -437,3 +437,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v816: nada acima da foto — foto no topo à esquerda; etiquetas+data na 1ª linha da coluna da direita.
 - v817: filtros de etiqueta só com quadradinhos (emoji + contador).
 - v818: mesma sequência de etiquetas no filtro, nos cartões e no cartão aberto (Rebaixa, Promoção, Área, Câmara, Etiqueta, Conferir).
+- v819 (2026-12-06): abertura mais rápida — build comprime js/css com esbuild (fonte/package.json; sem ele copia direto), version.js leva só as 5 últimas novidades (116→1 KB), splash anima mais rápido (sai ~0,8 s mais cedo).
