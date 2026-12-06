@@ -215,7 +215,7 @@ function ntFiltroPinta(cat) {
   { const nb = document.getElementById("novoBtn"); if (nb) nb.dataset.emBarra = ""; }
   if (!itens.length) { bar.classList.add("hidden"); bar.innerHTML = ""; etSel = ""; return; }
   bar.classList.remove("hidden");
-  const h = `<div class="qtf-ln etf-ln" role="group" aria-label="Filtrar por etiqueta"><button type="button" class="qtf${etSel ? "" : " on"}" data-etfil="" aria-pressed="${!etSel}">Todos</button>${itens.map(t => { const k = norm(t), tp = ntTipo(t), on = etSel === k; return `<button type="button" class="qtf${on ? " on" : ""}" data-etfil="${esc(k)}" aria-pressed="${on}" aria-label="${esc(t)}"><i aria-hidden="true">${tp.i}</i> ${esc(NT_CURTO[k] || t)} <b>${cnt[k] || 0}</b></button>`; }).join("")}</div>`;
+  const h = `<div class="qtf-ln etf-ln" role="group" aria-label="Filtrar por etiqueta"><button type="button" class="qtf${etSel ? "" : " on"}" data-etfil="" aria-pressed="${!etSel}">Todos</button>${itens.map(t => { const k = norm(t), tp = ntTipo(t), on = etSel === k; return `<button type="button" class="qtf${on ? " on" : ""}" data-etfil="${esc(k)}" aria-pressed="${on}" aria-label="${esc(t)}"><i aria-hidden="true">${tp.i}</i><b>${cnt[k] || 0}</b></button>`; }).join("")}</div>`;
   if (bar._h !== h) { bar._h = h; bar.innerHTML = h; }
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-etfil]"); if (!b) return; const k = b.dataset.etfil; etSel = !k || etSel === k ? "" : k; render(); const on = document.querySelector("#ntFiltro .qtf.on"); if (on && etSel) on.scrollIntoView({ inline: "center", block: "nearest" }); });

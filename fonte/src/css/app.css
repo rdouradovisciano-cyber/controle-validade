@@ -3308,3 +3308,7 @@ html:root body #list .pitem .pi-main>.pi-toprow .pi-tag i{font-size:11px!importa
 html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow{padding-right:76px!important}
 html:root body #list .pitem .pi-main>.pi-toprow .pi-tag,html:root body #list .pitem .pi-main>.pi-toprow .pi-tag[data-tagnome^="Rebaixa" i],html:root body #list .pitem .pi-main>.pi-toprow .pi-tag.s0{flex:0 0 21px!important;width:21px!important;min-width:21px!important;max-width:21px!important;height:21px!important}
 html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow .pi-tags{gap:2px!important}
+/* v817: filtros de etiqueta só com quadradinhos (emoji + contador) */
+html:root body #ntFiltro .etf-ln .qtf{padding:6px 9px;gap:5px;border-radius:10px}
+html:root body #ntFiltro .etf-ln .qtf[data-etfil=""]{padding:6px 12px}
+html:root body #ntFiltro .etf-ln .qtf i{font-style:normal;font-size:16px}
