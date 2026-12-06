@@ -403,9 +403,17 @@ async function silIdbCarrega() {
   try { SIL.db = await new Promise(ok => { try { const r = indexedDB.open("validamais-sil", 1); r.onupgradeneeded = () => r.result.createObjectStore("s"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); r.onblocked = () => ok(null); } catch (e) { ok(null); } });
     if (SIL.db) { const st = SIL.db.transaction("s").objectStore("s"), ks = await idbReq(st.getAllKeys()), vs = await idbReq(st.getAll()); ks.forEach((k, i) => SIL.mem.set(k, vs[i] || false)); }
   } catch (e) { console.warn("sil-cache", e); }
-  SIL.pronto = true; try { fotoIcones(); } catch (e) {} }
+  SIL.pronto = true; try { fotoIcones(); } catch (e) {}
+  setTimeout(() => { try { [...SIL.mem].forEach(([k, v]) => silReduz(k, v)); } catch (e) {} }, 5000); }   // v821: reduz os recortes antigos grandes (uma vez, em segundo plano)
 setTimeout(silIdbCarrega, 0);   // roda em qualquer modo (nuvem ou local)
-function silGrava(d, v) { try { SIL.mem.set(silKey(d), v); if (SIL.db) SIL.db.transaction("s", "readwrite").objectStore("s").put(v || 0, silKey(d)); } catch (e) {} }
+// v821: o recorte guardado no aparelho fica pequeno (até 240 px, WebP): são ~10 KB em vez de ~100 KB por foto — a lista abre e pinta bem mais leve. Recortes antigos grandes são reduzidos aos poucos, em segundo plano.
+function silEncolhe(v) { return new Promise(res => { try { const f = v.endsWith("#a") ? "#a" : "", u = f ? v.slice(0, -2) : v, im = new Image(); im.onerror = () => res(null);
+  im.onload = () => { try { const W = im.naturalWidth, H = im.naturalHeight; if (!W || !H) return res(null); const k = Math.min(1, 240 / Math.max(W, H)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k));
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); let o = c.toDataURL("image/webp", .85); if (!/^data:image\/webp/.test(o)) o = c.toDataURL("image/png"); res(o.length < u.length * .8 ? o + f : null); } catch (e) { res(null); } };
+  im.src = u; } catch (e) { res(null); } }); }
+const SIL_GRANDE = 30000;
+function silReduz(k, v) { if (typeof v !== "string" || v.length < SIL_GRANDE) return; silEnfileira(() => silEncolhe(v)).then(o => { if (!o || SIL.mem.get(k) !== v) return; SIL.mem.set(k, o); try { SIL.db && SIL.db.transaction("s", "readwrite").objectStore("s").put(o, k); } catch (e) {} }).catch(() => {}); }
+function silGrava(d, v) { try { const k = silKey(d); SIL.mem.set(k, v); if (SIL.db) SIL.db.transaction("s", "readwrite").objectStore("s").put(v || 0, k); silReduz(k, v); } catch (e) {} }
 // true enquanto o recorte desta foto ainda não está pronto: a tela esconde a foto (sem quadrado) até ficar pronta
 const silEspera = d => !!d && (!SIL.pronto || silPend.has(d));
 // só repinta quando a fila de recortes acaba (uma vez), senão a tela pisca a cada foto
@@ -814,7 +822,9 @@ document.addEventListener("focusout", () => { setTimeout(() => { if (renderPend 
 let snapTm = 0;
 const snapSig = () => { try { return ["validamais-perfil", "validamais-ver-como", "validamais-setor-adm", "validamais-operador"].map(k => localStorage.getItem(k)).join("|") + "|" + sessionStorage.getItem("validamais-setor"); } catch (e) { return ""; } };
 function snapSalva(h, n, fora) { clearTimeout(snapTm); if (fora || !n || h === SKEL || carregando || !fotosConhecidas()) return;
-  snapTm = setTimeout(() => { try { let t = h.replace(/<(span|div) class="([^"]*)"([^>]*)><img([^>]*?) src="data:[^"]*"/g, '<$1 class="$2 silw"$3><img$4').replace(/ src="data:[^"]*"/g, ""); t = t.split("<article ").slice(0, 31).join("<article "); if (t.length > 400000) return;   // só a 1ª tela (~30 cartões) já basta para a abertura instantânea
+  snapTm = setTimeout(() => { try { const corta = (x, n) => x.replace(new RegExp('<(span|div) class="([^"]*)"([^>]*)><img([^>]*?) src="data:[^"]{' + n + ',}"', "g"), '<$1 class="$2 silw"$3><img$4').replace(new RegExp(' src="data:[^"]{' + n + ',}"', "g"), "");
+      const cartoes = x => x.split("<article ").slice(0, 31).join("<article ");
+      const h1 = cartoes(h); let t = corta(h1, SIL_GRANDE); if (t.length > 600000) t = corta(h1, 1);   // mantém só fotos pequenas (recortes já reduzidos); se pesar demais, vai sem fotos if (t.length > 700000) return;   // só a 1ª tela (~30 cartões) já basta para a abertura instantânea
     localStorage.setItem("vm-snap", JSON.stringify({ sig: snapSig(), d: new Date().toLocaleDateString("sv"), h: t, tot: ($("listTotal") || {}).textContent || "" })); } catch (e) {} }, 2500); }
 function render() {
   if (ntDigitando()) { renderPend = true; return; } renderPend = false;
