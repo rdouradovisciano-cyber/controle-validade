@@ -3289,3 +3289,10 @@ html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{colo
 html:root body #list .pitem:not(.prret) .pi-lead.promo::after,html:root body.promoselo #list .pitem:not(.prret) .pi-lead.promo::after{display:none!important;content:none!important}
 html:root body #list .pitem .pi-toprow .pi-tags{gap:4px!important}
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i],html:root body #list .pitem .pi-toprow .pi-tag.s0{flex:0 0 100px!important;width:100px!important;min-width:100px!important;max-width:100px!important}
+/* v815: «Rebaixa feita» vira quadradinho amarelo (só 🏷), no mesmo tamanho das outras etiquetas */
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i],html:root body #list .pitem .pi-toprow .pi-tag.s0{flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;padding:0!important;justify-content:center!important;border-radius:7px!important;transform:none!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{display:none!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i{display:inline!important;font-size:13px!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i,html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] i *{color:#3a2f00!important;fill:#3a2f00!important;stroke:#3a2f00!important;filter:none!important;opacity:1!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:#4a3b00!important;background-image:none!important;border:1.5px solid #ffe84d!important;box-shadow:none!important}
+html:root body #list article.pitem.pitem.pitem .pi-toprow .pi-tags .pi-tag[data-tagnome^="Rebaixa" i] i{display:inline!important;font-size:13px!important;line-height:1}
