@@ -436,3 +436,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v815: «Rebaixa feita» vira quadradinho (🏷, contorno amarelo) igual às outras etiquetas.
 - v816: nada acima da foto — foto no topo à esquerda; etiquetas+data na 1ª linha da coluna da direita.
 - v817: filtros de etiqueta só com quadradinhos (emoji + contador).
+- v818: mesma sequência de etiquetas no filtro, nos cartões e no cartão aberto (Rebaixa, Promoção, Área, Câmara, Etiqueta, Conferir).
