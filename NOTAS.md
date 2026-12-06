@@ -432,3 +432,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v810: calendário da promoção sem destaque amarelo.
 - v812: desfaz v811 (foto volta ao visual com estrela/selo/data azul).
 - v813: «Rebaixa feita» volta a ser o bilhete amarelo (post-it).
+- v814: sem o texto «PROMOÇÃO» sobre a foto (fica a estrela); etiqueta quadradinha 🔥 no 2º lugar fixo das etiquetas.

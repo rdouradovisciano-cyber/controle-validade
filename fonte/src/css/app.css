@@ -3285,3 +3285,7 @@ html:root body #promoModal .pcd:not(:disabled):not(.ok){color:#fff}
 /* v813: «Rebaixa feita» volta a ser o bilhete amarelo (post-it) */
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i]{background:linear-gradient(135deg,#fff58a,#ffe84d)!important;border:0!important;border-radius:3px 3px 10px 3px!important;transform:rotate(-2.5deg)!important;box-shadow:0 3px 7px rgba(0,0,0,.5),inset -7px -7px 0 -3px rgba(0,0,0,.12)!important;height:28px!important;padding:0 8px 0 6px!important}
 html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i] b{color:#3a2f00!important;font:900 12px/1 system-ui,sans-serif!important}
+/* v814: sem o texto «PROMOÇÃO» sobre a foto (fica a estrela); a promoção é uma etiqueta quadradinha (emoji) nos lugares fixos */
+html:root body #list .pitem:not(.prret) .pi-lead.promo::after,html:root body.promoselo #list .pitem:not(.prret) .pi-lead.promo::after{display:none!important;content:none!important}
+html:root body #list .pitem .pi-toprow .pi-tags{gap:4px!important}
+html:root body #list .pitem .pi-toprow .pi-tag[data-tagnome^="Rebaixa" i],html:root body #list .pitem .pi-toprow .pi-tag.s0{flex:0 0 100px!important;width:100px!important;min-width:100px!important;max-width:100px!important}
