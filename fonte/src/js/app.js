@@ -810,6 +810,12 @@ const ntDigitando = () => { if (fotoEsp) return true; const f = document.activeE
 document.addEventListener("pointerdown", e => { const f = document.activeElement; if (f && f.matches && f.matches(".nt-novo,[data-ntedt],.int-in") && e.target !== f && !(e.target.closest && e.target.closest("[data-intok],[data-ntok]"))) f.blur(); }, true);   // v671: tocar em OK não fecha o teclado antes do clique (a lista era redesenhada e o OK sumia)
 document.addEventListener("mousedown", e => { if (e.target.closest && e.target.closest("[data-intok],[data-ntok]")) e.preventDefault(); }, true);
 document.addEventListener("focusout", () => { setTimeout(() => { if (renderPend && !ntDigitando()) { renderPend = false; try { render(); } catch (e) {} } }, 250); });
+// v819: guarda a lista (sem as fotos) para pintar na abertura seguinte antes dos scripts (ver index.html)
+let snapTm = 0;
+const snapSig = () => { try { return ["validamais-perfil", "validamais-ver-como", "validamais-setor-adm", "validamais-operador"].map(k => localStorage.getItem(k)).join("|") + "|" + sessionStorage.getItem("validamais-setor"); } catch (e) { return ""; } };
+function snapSalva(h, n, fora) { clearTimeout(snapTm); if (fora || !n || h === SKEL || carregando || !fotosConhecidas()) return;
+  snapTm = setTimeout(() => { try { let t = h.replace(/<(span|div) class="([^"]*)"([^>]*)><img([^>]*?) src="data:[^"]*"/g, '<$1 class="$2 silw"$3><img$4').replace(/ src="data:[^"]*"/g, ""); t = t.split("<article ").slice(0, 31).join("<article "); if (t.length > 400000) return;   // só a 1ª tela (~30 cartões) já basta para a abertura instantânea
+    localStorage.setItem("vm-snap", JSON.stringify({ sig: snapSig(), d: new Date().toLocaleDateString("sv"), h: t, tot: ($("listTotal") || {}).textContent || "" })); } catch (e) {} }, 2500); }
 function render() {
   if (ntDigitando()) { renderPend = true; return; } renderPend = false;
   if (!db && !fotosOuvindo) fotosTodas();   // v622: no modo local, carrega as fotos do aparelho ANTES do 1º desenho (antes ficavam para depois e a lista piscava)
@@ -885,8 +891,10 @@ function render() {
   }).join("") : (carregando && !products.length ? SKEL : cat === "FLV" && !q && !st ? EMPTY_FLV : '<p class="muted">Nenhum produto encontrado. Use "Bipar código" ou "Cadastro manual".</p>');
   { const Ls = $("list");
     // v622: o 1º desenho espera as fotos salvas no aparelho; antes disso fica o esqueleto (sem quadrado vazio depois)
-    if (!fotosConhecidas()) { if (Ls._h !== null || Ls.innerHTML !== SKEL) { Ls.innerHTML = SKEL; Ls._h = null; } }
-    else if (Ls._h !== listaHtml) { Ls.innerHTML = listaHtml; Ls._h = listaHtml; } }   // v608: HTML igual ao que já está na tela = não mexe
+    if (!fotosConhecidas()) { if (!Ls.dataset.pre && (Ls._h !== null || Ls.innerHTML !== SKEL)) { Ls.innerHTML = SKEL; Ls._h = null; } }
+    else if (Ls.dataset.pre && listaHtml === SKEL) { /* v819: dados ainda chegando: mantém a lista guardada na tela */ }
+    else if (Ls._h !== listaHtml) { Ls.innerHTML = listaHtml; Ls._h = listaHtml; delete Ls.dataset.pre; } }
+  snapSalva(listaHtml, rows.length, !!(q || st || etSel || tierF || retView || openId || nvF || acaoF || qtSel >= 0 || cat !== CATSET));   // v608: HTML igual ao que já está na tela = não mexe
   $("list").dataset.visao = visaoDe();
   $("list").dataset.rec = recOn ? [...gRec].join(" ") : "";   // com busca/filtro ligado não há títulos de grupo: nada fica escondido
   $("acaoBar").classList.toggle("hidden", !acaoF);
@@ -1521,7 +1529,7 @@ if (cloud && V.initializeApp) {
     const app = V.initializeApp(fb);
     db = V.initializeFirestore(app, { localCache: V.persistentLocalCache({ tabManager: V.persistentMultipleTabManager() }) });
     fidbCarrega();   // v517: fotos do aparelho aparecem antes da nuvem responder
-    carregando = true; $("list").innerHTML = SKEL; $("list")._h = null;   // silhuetas até chegar o primeiro dado (no máximo 6 s, para não ficar preso sem internet)
+    carregando = true; if (!$("list").dataset.pre) { $("list").innerHTML = SKEL; $("list")._h = null; }   // v819: com a lista guardada já pintada, não volta ao esqueleto;   // silhuetas até chegar o primeiro dado (no máximo 6 s, para não ficar preso sem internet)
     setTimeout(() => { if (carregando) { carregando = false; render(); } }, 6000);
     // abertura rápida: mostra na hora a última lista guardada neste aparelho; a nuvem substitui em seguida
     try { const c = JSON.parse(localStorage.getItem(NUVEM_K) || "null"); if (c && Array.isArray(c.l) && c.l.length) { separaLixo(c.l); lixoBtn(); carregando = false; render(); setSync("conectando…"); } } catch (e) {}

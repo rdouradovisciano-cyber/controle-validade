@@ -438,3 +438,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v817: filtros de etiqueta só com quadradinhos (emoji + contador).
 - v818: mesma sequência de etiquetas no filtro, nos cartões e no cartão aberto (Rebaixa, Promoção, Área, Câmara, Etiqueta, Conferir).
 - v819 (2026-12-06): abertura mais rápida — build comprime js/css com esbuild (fonte/package.json; sem ele copia direto), version.js leva só as 5 últimas novidades (116→1 KB), splash anima mais rápido (sai ~0,8 s mais cedo).
+- v820 (2026-12-06): abertura instantânea — a 1ª tela da lista (sem fotos) é guardada em localStorage (vm-snap) e pintada por script inline no index.html antes do app.js (só mesmo dia/perfil/setor); sw.js passa a servir a página do cache e atualizar por trás (version.json segue rede primeiro; banner Atualizar limpa o cache).

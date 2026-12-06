@@ -1,5 +1,5 @@
 /* Valida+ service worker: rede primeiro (sempre pega a versao nova), cache so como reserva offline */
-const CACHE = "valida-v5-numpad";
+const CACHE = "valida-v6-swr";
 
 self.addEventListener("install", () => self.skipWaiting());
 
@@ -18,7 +18,16 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || !req.url.startsWith(self.location.origin)) return; // Firebase etc. passam direto
   const u = new URL(req.url);
-  const pagina = req.mode === "navigate" || /\/(index\.html|version\.json|manifest\.webmanifest)?$/.test(u.pathname);
+  const doc = req.mode === "navigate" || /\/(index\.html)?$/.test(u.pathname);
+  if (doc) {   // v819: a página abre na hora do cache e se atualiza por trás (a nova versão é avisada pelo banner «Atualizar», que limpa o cache); sem cache ainda, vai à rede
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => {
+      const rede = fetch(req, { cache: "no-cache" }).then(r => { guarda(req, r); return r; });
+      if (hit) { rede.catch(() => {}); return hit; }
+      return rede.catch(() => caches.match("./index.html").then(r => r || Response.error()));
+    }));
+    return;
+  }
+  const pagina = /\/(version\.json|manifest\.webmanifest)$/.test(u.pathname);
   if (pagina) {
     e.respondWith(new Promise(ok => {
       let feito = false; const usa = r => { if (!feito && r) { feito = true; ok(r); } };
