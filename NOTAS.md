@@ -446,3 +446,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v825 (2026-12-07): filtro de etiqueta mostra a faixa «Você está vendo: (etiqueta) N» + «Sair do filtro», sticky no topo (.etf-info dentro de #ntFiltro).
 - v826 (2026-12-07): Etiquetas do FLV — ao segurar o item, Admin/Renato vê «Foto do produto» (Tirar foto / Escolher imagem / Buscar na internet) no #lModal; grava pelo nome com fotoGravaNome e registra no histórico.
 - v827 (2026-12-07): em Etiquetas o toast sobe para cima do rodapé (antes cobria Bipar/Doação/Etiquetas) e, sem botão, não captura toque.
+- v828 (2026-12-07): escala 5x2 — folga vira bloco tracejado/vazado na cor da pessoa, trabalho segue cheio; legenda .elg2; chip da lista leva a classe da pessoa também na folga.

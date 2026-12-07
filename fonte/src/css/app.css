@@ -3336,3 +3336,19 @@ html:root body #ntFiltro:has(.etf-info){position:sticky;top:0;z-index:25;padding
 /* v827: em Etiquetas o aviso ficava por cima do rodapé (Bipar / Doação / Etiquetas) e atrapalhava o toque: sobe para cima do rodapé e, sem botão, deixa o toque passar */
 body[data-tab="Etiquetas"] .toast,body[data-tab="Etiquetas"].np-open .toast{bottom:calc(92px + env(safe-area-inset-bottom))!important;right:12px!important}
 .toast:not(:has(button)){pointer-events:none}
+
+/* v828: escala 5x2 — leitura rápida: TRABALHA = bloco cheio na cor da pessoa; FOLGA = bloco vazado, tracejado, na mesma cor */
+html:root body .escv .pl.F,html:root body .escv .pl.FE{background:transparent!important;box-sizing:border-box;border:1.5px dashed currentColor!important;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:9.5px}
+html:root body .escv .pl.F.r{color:#f0bd62!important;border-color:rgba(240,189,98,.75)!important}
+html:root body .escv .pl.F.y{color:#74d6e2!important;border-color:rgba(116,214,226,.75)!important}
+html:root body .escv .pl.FE{color:#9bbcff!important;border-color:rgba(155,188,255,.75)!important}
+html:root body .escv .pl.T{box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,255,255,.18)}
+html:root body .escv .lc.F,html:root body .escv .lc.FE{background:transparent!important;border:1.5px dashed rgba(255,255,255,.28);box-sizing:border-box}
+html:root body .escv .lc.F.r{border-color:rgba(240,189,98,.7)}html:root body .escv .lc.F.y{border-color:rgba(116,214,226,.7)}
+html:root body .escv .lc.F.r{color:#f0bd62!important}html:root body .escv .lc.F.y{color:#74d6e2!important}
+html:root body .escv .lc.F b{color:var(--ink)}
+.escv .elg2{display:flex;gap:16px;justify-content:center;margin:2px 0 8px;font-size:12px;font-weight:700;color:var(--mut)}
+.escv .elg2 span{display:inline-flex;align-items:center;gap:6px}
+.escv .elg2 i{display:inline-block;width:22px;height:13px;border-radius:4px}
+.escv .elg2 .lgt i{background:var(--mut)}
+.escv .elg2 .lgf i{border:1.5px dashed var(--mut);box-sizing:border-box}

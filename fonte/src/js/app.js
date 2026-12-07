@@ -2998,7 +2998,7 @@ function escPaint() {
     const parc = escParcial(sd0, c), tot = P.map(q => { if (parc || fe[q.k]) return `<b class="pl sm ht">–</b>`; const mn = tw[q.k] * c.dia, ok = mn === c.meta; return `<b class="pl sm ht ${ok ? "oky" : "no"}" title="${escH(mn)} na semana">${ok ? "✓" : ""}${escH(mn)}</b>`; }).join("");
     if (!semAntiga) rows += `<tr><td class="ec es en"><i>&nbsp;</i>${P.map(p => `<b class="pl sm nm ${p.k}">${esc(p.n)}</b>`).join("")}</td>${cels}<td class="ec es eh7"><i>&nbsp;</i>${tot}</td></tr>`;
   }
-  const chip = (p, st, key) => `<span class="lc ${st === "T" ? p.k : st === "FE" ? "FE" : "F"}"${adm ? ` data-ek="${key}" data-ep="${p.k}"` : ""}>${escAv(p, 24)}<b>${esc(p.n)}</b>${st === "T" ? "trabalha " + escHm(p.ent) + "–" + escHm(escSai(p, c)) : st === "FE" ? "férias" : st === "-" ? "escala antiga" : "FOLGA"}</span>`;
+  const chip = (p, st, key) => `<span class="lc ${st === "T" ? p.k : st === "FE" ? "FE" : "F " + p.k}"${adm ? ` data-ek="${key}" data-ep="${p.k}"` : ""}>${escAv(p, 24)}<b>${esc(p.n)}</b>${st === "T" ? "trabalha " + escHm(p.ent) + "–" + escHm(escSai(p, c)) : st === "FE" ? "férias" : st === "-" ? "escala antiga" : "FOLGA"}</span>`;
   let lista = ""; { let dd = new Date(y, m, 1 - ini.getDay());
     while (dd <= fim) { const ini7 = new Date(dd), nt = { r: 0, y: 0 }; let linhas = "";
       for (let i = 0; i < 7; i++) { const key = escKey(dd), ss = P.map(p => escSt(p.k, dd, c)), fora = dd.getMonth() !== m, fer = ESC_FER[key], fcl = fer ? " fer" + (fer.t === "f" ? " fac" : "") : "";
@@ -3018,7 +3018,8 @@ function escPaint() {
   v.className = "escv";
   const vista = escVista, abas = `<div class="evs"><button type="button" data-ev="lista" class="${vista === "lista" ? "on" : ""}">📋 Lista</button><button type="button" data-ev="cal" class="${vista === "cal" ? "on" : ""}">🗓️ Calendário</button><button type="button" id="escSh" class="sh" aria-label="Enviar imagem no WhatsApp" title="Enviar">📤</button><button type="button" id="escFs" class="sh" aria-label="Tela cheia" title="Tela cheia">⛶</button></div>`;
   const ferLista = ferMes.length ? `<div class="efer">${ferMes.map(k2 => { const f = ESC_FER[k2], dt = new Date(k2 + "T12:00:00"); return `<span class="${f.t === "f" ? "fac" : ""}"><b>${dt.getDate()}</b> ${esc(f.n)}${f.t === "f" ? " (facultativo)" : ""}</span>`; }).join("")}</div>` : "";   // legenda enxuta: só dia e nome, uma linha
-  const card = vista === "lista" ? `<section class="ecard"><div class="epcs">${cab}</div>${abas}${lista || `<p class="eaviso">${aviso}<br>Antes disso não há escala 5x2.</p>`}</section>` : `<section class="ecard"><div class="epcs">${cab}</div>${abas}
+  const leg = `<div class="elg2" aria-hidden="true"><span class="lgt"><i></i>Trabalha</span><span class="lgf"><i></i>Folga</span></div>`;   // v828: legenda: cheio = trabalha, tracejado = folga
+  const card = vista === "lista" ? `<section class="ecard"><div class="epcs">${cab}</div>${leg}${abas}${lista || `<p class="eaviso">${aviso}<br>Antes disso não há escala 5x2.</p>`}</section>` : `<section class="ecard"><div class="epcs">${cab}</div>${leg}${abas}
     ${rows ? `<table class="etb"><thead><tr><th></th>${ds.map(x => `<th>${x}</th>`).join("")}<th class="ht7">Sem.</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="eaviso">${aviso}<br>Antes disso não há escala 5x2.</p>`}</section>`;
   const [iy, im, id] = c.ini.split("-").map(Number);
   v.innerHTML = `<div class="eh0"><button type="button" id="escX" class="secondary">${PERFIL === "BENASSI" ? "Trocar perfil" : "Fechar"}</button>${adm ? `<button type="button" id="escCfgB" class="secondary">⚙️ Configurar</button>` : ""}<h2>🗓️ Escala 5x2</h2></div>
