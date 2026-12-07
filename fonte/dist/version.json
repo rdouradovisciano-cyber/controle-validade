@@ -1,1 +1,1 @@
-{"versao":"2026.12.06-823","nota":"• Plantas: cada planta pode ter código de barras (digitar ou Bipar no cadastro); a busca de plantas acha pelo código e tem botão para bipar e abrir a ficha"}
+{"versao":"2026.12.07-824","nota":"• Filtro de etiquetas: a lista fica sempre em ordem de validade (mais próximas primeiro), em vez de últimos lançados"}

@@ -442,3 +442,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v821 (2026-12-06): fotos mais leves — recortes guardados (IndexedDB validamais-sil) reduzidos a 240 px WebP (~10 KB, antes ~100 KB); os antigos são reduzidos em segundo plano; a lista pré-pintada (vm-snap) passa a levar as fotos pequenas.
 - v822 (2026-12-06): lembrete/aviso de backup desligado (backup manual segue no menu ⋮; religar descomentando 2 linhas em app.js).
 - v823 (2026-12-06): Plantas com código de barras (campo cb em sh_cfg/plantas.l[]): digitar/Bipar no cadastro (modos de scan planta e plantabusca; ficha escondida durante o bipe), aviso de código repetido, linha na ficha, busca por código e botão de bipar na lista.
+- v824 (2026-12-07): com filtro de etiqueta ativo a lista ordena por validade (ignora a ordem de últimos lançados e o corte do NOVO).
