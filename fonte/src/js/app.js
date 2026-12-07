@@ -1002,7 +1002,7 @@ function stopScanner() {                                  // volta na hora; a c�
   scanBusy = scanBusy.then(() => liberaCamera(s)).catch(() => {});
   return scanBusy;
 }
-function closeModal() { stopScanner(); $("modal").classList.add("hidden"); resetForm(); }
+function closeModal() { stopScanner(); $("modal").classList.add("hidden"); resetForm(); const pm = document.getElementById("plM"); if (pm) pm.style.display = ""; $("modal").classList.remove("plscan"); }   // v823: volta a mostrar a ficha da planta escondida durante o bipe
 function openForm(code = "") { resetForm(); show("Cadastrar produto"); $("barcode").value = code; fillKnown(code); $("name").focus(); }
 function achaEan(code) { return products.find(p => p.barcode === code) || rawAllAtivos().find(p => p.barcode === code && setSet(p) === (SETOR === PER ? PER : "FLV")); }   // inclui os itens escondidos nesta visão (ex.: KÓRIN x FLV)
 function fillKnown(code) {
@@ -1324,6 +1324,7 @@ async function onCode(code) {
   if (scanMode === "doacao") return donationScan(code);
   if (scanMode === "etiqueta") return labelScan(code);
   if (scanMode === "cadastro") return cadScan(code);
+  if (scanMode === "planta" || scanMode === "plantabusca") return plCode(code);   // v823: código de barras das plantas
   sinal((isScale(code) ? products.some(p => p.codigo_balanca && Number(p.codigo_balanca) === Number(String(Number(parseScale(code).item)))) : products.some(p => p.barcode === code)) ? "ok" : "novo");
   if (scanMode === "form") return formCode(code);
   stopScanner(); resetForm(); formBip = true;
@@ -1381,8 +1382,8 @@ function warmCam() { try { if (scanner || camWarm || !navigator.mediaDevices || 
 function soltaWarm() { clearTimeout(camWarmTm); const st = camWarm; camWarm = null; try { if (st && st.getTracks) st.getTracks().forEach(k => { try { k.stop(); } catch {} }); } catch {} }
 document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#fab, #dBarScan, #cBipar, #rAdd, #eScan, #pesBipar")) warmCam(); }, true);
 async function openScan(mode = "loja") {
-  scanMode = ["doacao", "etiqueta", "cadastro", "form"].includes(mode) ? mode : "loja";
-  if (scanMode !== "form") resetForm(); show({ doacao: "Bipar itens da doação", etiqueta: "Bipar para etiqueta", cadastro: "Bipar para o cadastro", form: "Bipar o produto" }[scanMode] || "Ler código de barras", true);
+  scanMode = ["doacao", "etiqueta", "cadastro", "form", "planta", "plantabusca"].includes(mode) ? mode : "loja";
+  if (scanMode !== "form") resetForm(); show({ doacao: "Bipar itens da doação", etiqueta: "Bipar para etiqueta", cadastro: "Bipar para o cadastro", form: "Bipar o produto", planta: "Bipar a planta", plantabusca: "Bipar para achar a planta" }[scanMode] || "Ler código de barras", true);
   $("scanManual").textContent = scanMode === "loja" ? "Digitar código" : scanMode === "form" ? "Voltar ao formulário" : "Cancelar";
   ["retryScan", "torchBtn"].forEach(i => $(i).classList.add("hidden"));
   $("scanMsg").textContent = "Centralize o código de barras na moldura. Se não ler, digite o código abaixo."; $("manualCode").value = ""; $("nmBusca").value = ""; nmBusca();
@@ -3357,7 +3358,7 @@ function plCard(d, p) { const [big, small] = plBadgePar(d), qt = plAguaTxt(plAgu
     <div class="pi-act"><button type="button" class="primary" data-pr="${esc(p.id)}">${ico("gota")}Reguei</button>${d <= 0 ? `<button type="button" class="secondary plum" data-pad="${esc(p.id)}">Ainda úmida</button>` : ""}</div>
   </article>`; }
 function plPaint() { const v = $("plV"); if (!v) return;
-  const q = norm(plBusca), L = plL.filter(p => !q || norm([p.n, p.e, p.loc].join(" ")).includes(q)), g = { atr: [], hj: [], prox: [] };
+  const q = norm(plBusca), L = plL.filter(p => !q || norm([p.n, p.e, p.loc, p.cb].join(" ")).includes(q)), g = { atr: [], hj: [], prox: [] };
   L.forEach(p => { const d = plDias(p); g[d < 0 ? "atr" : d === 0 ? "hj" : "prox"].push([d, p]); });
   Object.values(g).forEach(a => a.sort((x, y) => x[0] - y[0] || plNome(x[1]).localeCompare(plNome(y[1]), "pt-BR")));
   const tot = { atr: 0, hj: 0, prox: 0 }; plL.forEach(p => { const d = plDias(p); tot[d < 0 ? "atr" : d === 0 ? "hj" : "prox"]++; });
@@ -3380,7 +3381,7 @@ function plDetalhe(id) { const p = plL.find(x => x.id === id); if (!p) return;
     <div class="sheethead"><h2>${esc(nm)}</h2><button type="button" class="secondary" id="plMx" aria-label="Fechar">${ico("fechar", "ic ti only")}</button></div>
     ${ft ? `<span class="plimg${fsl ? " sil" : ""}${fsw ? " silw" : ""}"><img class="pldimg" src="${fs}" alt=""></span>` : ""}
     <p class="plst ${plCls(d)}">${plStatus(d)}${adia ? " (adiada: terra úmida)" : ""}</p>
-    <dl class="pldl">${lin("Espécie", p.e)}${lin("Onde fica", p.loc)}${lin("Vasos", (Number(p.q) || 1) > 1 ? String(p.q) : "")}${lin("Tamanho do vaso", PL_VASOS[p.v] || PL_VASOS.M)}${lin("Água por rega", plAguaTxt(ag))}${lin("Rega", plVz(p) ? plVz(p) + (plVz(p) === 1 ? " vez" : " vezes") + " por semana" : "a cada " + pi + " dia" + (pi > 1 ? "s" : "") + (ajust ? " (ajustado pela estação)" : ""))}${lin("Última rega", p.u ? plBr(p.u) + " (" + plHaDias(p.u) + ")" : "ainda não regada")}${lin("Próxima rega", plBr(plIso(plProx(p))))}${lin("Últimas regas", plHist(p).length > 1 ? hist : "")}${lin("Luz", sp ? sp[2] : "")}</dl>
+    <dl class="pldl">${lin("Espécie", p.e)}${lin("Onde fica", p.loc)}${lin("Código de barras", p.cb)}${lin("Vasos", (Number(p.q) || 1) > 1 ? String(p.q) : "")}${lin("Tamanho do vaso", PL_VASOS[p.v] || PL_VASOS.M)}${lin("Água por rega", plAguaTxt(ag))}${lin("Rega", plVz(p) ? plVz(p) + (plVz(p) === 1 ? " vez" : " vezes") + " por semana" : "a cada " + pi + " dia" + (pi > 1 ? "s" : "") + (ajust ? " (ajustado pela estação)" : ""))}${lin("Última rega", p.u ? plBr(p.u) + " (" + plHaDias(p.u) + ")" : "ainda não regada")}${lin("Próxima rega", plBr(plIso(plProx(p))))}${lin("Últimas regas", plHist(p).length > 1 ? hist : "")}${lin("Luz", sp ? sp[2] : "")}</dl>
     <div class="plcuid plcomo"><b>Como regar</b><p>${esc(ag.modo)}</p><p>${esc(ag.teste)}</p><p class="plmut">Quantidade é ponto de partida (1 copo = 200 ml): o certo é regar até a terra ficar úmida, sem encharcar.</p></div>
     <div class="plcuid plregra"><b>Regra da loja: ${esc(plRegra(p)[0])}</b><p>${esc(plRegra(p)[1])}</p></div>
     ${sp ? `<div class="plcuid"><b>Cuidados</b><p>${esc(sp[3])}</p></div>` : ""}
@@ -3399,6 +3400,10 @@ function plDetalhe(id) { const p = plL.find(x => x.id === id); if (!p) return;
   $("plMe").onclick = () => plForm(id);
   $("plMcare").onclick = () => plCuidadosNet([p.e, p.n].filter(Boolean).join(" "));
   $("plMnet").onclick = () => plNetBusca([p.e, p.n].filter(Boolean).join(" ")); }
+// v823: código de barras de cada planta (campo cb). O leitor abre por cima: a ficha fica escondida (não perde nada do que foi digitado) e volta ao ler ou cancelar
+let plCbCb = null;
+function plBipar(modo, cb) { plCbCb = cb; const m = document.getElementById("plM"); if (m) m.style.display = "none"; $("modal").classList.add("plscan"); openScan(modo); }
+function plCode(code) { const cb = plCbCb; stopScanner(); closeModal(); plCbCb = null; sinal("ok"); if (cb) cb(String(code).replace(/\D/g, "")); }
 function plForm(id) { const p = id ? plL.find(x => x.id === id) : null; if (id && !p) return;
   const d = p ? { ...p } : { id: uid().slice(0, 8), n: "", e: "", loc: "", q: 1, v: "M", i: 7, u: "", o: "", f: 0, c: plIso(plHoje()) };   // v615: planta nova começa «sem data de rega» (quem cadastra aos poucos nem sempre regou hoje)
   let pend = null, tocouI = !!p, vaso = PL_VASOS[d.v] ? d.v : "M", vz = plVz(d);
@@ -3412,6 +3417,7 @@ function plForm(id) { const p = id ? plL.find(x => x.id === id) : null; if (id &
     <p class="note plinfo" id="plInfo"></p>
     <label for="plN">Nome ou apelido (opcional)</label><input id="plN" maxlength="40" autocomplete="off" placeholder="Ex.: Samambaia grande" value="${esc(d.n)}">
     <label for="plLc">Onde fica na loja</label><input id="plLc" list="plLoc" maxlength="40" autocomplete="off" placeholder="Ex.: Bancada 2" value="${esc(d.loc)}"><datalist id="plLoc">${locais.map(x => `<option value="${esc(x)}"></option>`).join("")}</datalist>
+    <label for="plCb">Código de barras (opcional)</label><div class="plurow"><input id="plCb" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Bipe ou digite o código" value="${esc(d.cb || "")}"><button type="button" class="secondary" id="plCbip">${ico("cam")}Bipar</button></div><p class="note" id="plCbn"></p>
     <label>Quantidade de vasos</label><div class="stepper"><button type="button" class="secondary" id="plQm" aria-label="Diminuir">−</button><input id="plQ" type="text" readonly inputmode="none" value="${Number(d.q) || 1}"><button type="button" class="secondary" id="plQp" aria-label="Aumentar">＋</button></div>
     <label>Vezes por semana</label><div class="plqk" id="plVz">${[1, 2, 3].map(k => `<button type="button" class="secondary${k === vz ? " on" : ""}" data-vz="${k}">${k}x</button>`).join("")}</div><label>Ou regar a cada (dias)</label><div class="stepper"><button type="button" class="secondary" id="plIm" aria-label="Diminuir">−</button><input id="plI" type="text" readonly inputmode="none" value="${Number(d.i) || 7}"><button type="button" class="secondary" id="plIp" aria-label="Aumentar">＋</button></div><p class="note" id="plIn"></p>
     <label>Tamanho do vaso</label><div class="plqk" id="plVs">${["P", "M", "G"].map(k => `<button type="button" class="secondary${k === vaso ? " on" : ""}" data-vs="${k}">${PL_VASOS[k]}</button>`).join("")}</div><p class="note" id="plAn"></p>
@@ -3436,6 +3442,9 @@ function plForm(id) { const p = id ? plL.find(x => x.id === id) : null; if (id &
   $("plQm").onclick = () => passo("plQ", -1, 1, 999); $("plQp").onclick = () => passo("plQ", 1, 1, 999);
   $("plIm").onclick = () => passo("plI", -1, 1, 60, true); $("plIp").onclick = () => passo("plI", 1, 1, 60, true);
   $("plU").oninput = () => { dica(); ultima(); };
+  const cbAviso = () => { const c = $("plCb").value.replace(/\D/g, ""), o = c && plL.find(x => x.cb === c && x.id !== d.id); $("plCbn").textContent = o ? "Atenção: esse código já está na planta «" + plNome(o) + "»." : ""; };
+  $("plCb").oninput = cbAviso; cbAviso();
+  $("plCbip").onclick = () => plBipar("planta", c => { $("plCb").value = c; cbAviso(); });
   $("plFc").onclick = () => $("plFi1").click(); $("plFg").onclick = () => $("plFi2").click();
   $("plFnet").onclick = () => plNetBusca([$("plE").value.trim(), $("plN").value.trim()].filter(Boolean).join(" "));
   [$("plFi1"), $("plFi2")].forEach(inp => inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return;
@@ -3445,7 +3454,7 @@ function plForm(id) { const p = id ? plL.find(x => x.id === id) : null; if (id &
   $("plMs").onclick = async () => { const e = $("plE").value.trim().slice(0, 40), n = $("plN").value.trim().slice(0, 40);
     if (!e && !n) { toast("Escreva o nome ou a espécie da planta."); return $("plE").focus(); }
     $("plMs").disabled = true;
-    Object.assign(d, { e, n, loc: $("plLc").value.trim().slice(0, 40), q: Number($("plQ").value) || 1, v: vaso, z: vz || 0, i: Number($("plI").value) || 7, u: plData($("plU").value) ? $("plU").value : "", o: $("plO").value.trim().slice(0, 300) });
+    Object.assign(d, { e, n, loc: $("plLc").value.trim().slice(0, 40), q: Number($("plQ").value) || 1, v: vaso, z: vz || 0, i: Number($("plI").value) || 7, u: plData($("plU").value) ? $("plU").value : "", o: $("plO").value.trim().slice(0, 300), cb: $("plCb").value.replace(/\D/g, "").slice(0, 14) });
     if (d.u && !plHist(d).includes(d.u)) d.h = plHist(d).concat(d.u).sort().slice(-12);   // a data digitada entra no histórico de regas
     if (pend) { try { await plFotoGrava(d.id, pend); d.f = 1; } catch (er) { console.warn(er); toast("Salvei a planta, mas não consegui salvar a foto."); } }
     const cur = plL.find(x => x.id === d.id); if (cur) Object.assign(cur, d); else plL.push(d);   // procura de novo: a lista pode ter vindo da nuvem com a janela aberta
@@ -3470,9 +3479,10 @@ function plAbrir() { if (!ehRenato()) return; plInicia(); plFotosInicia(); if (!
         ${PL_REGRAS.map(r => `<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join("")}
         <p>Ela vai colocar um número em cima de cada vaso para facilitar. Quando chegar, toque em 1x, 2x ou 3x no cadastro da planta.</p></details>
       <div id="plAv" class="plav"></div>
-      <input id="plQ0" class="plq" type="search" placeholder="Buscar planta, espécie ou local" autocomplete="off" aria-label="Buscar planta">
+      <div class="plqrow"><input id="plQ0" class="plq" type="search" placeholder="Buscar planta, espécie, local ou código" autocomplete="off" aria-label="Buscar planta"><button type="button" class="secondary plqbip" id="plQbip" aria-label="Bipar o código de uma planta">${ico("cam")}</button></div>
       <div id="plLista"></div>`;
     $("plQ0").oninput = e => { plBusca = e.target.value; plPaint(); };
+    $("plQbip").onclick = () => plBipar("plantabusca", c => { const p = plL.find(x => x.cb === c); if (p) plDetalhe(p.id); else toast("Nenhuma planta com esse código. Cadastre o código na ficha da planta."); });
     v.onclick = e => { const r = e.target.closest("[data-pr]"), a = e.target.closest("[data-pav]"), c = e.target.closest("[data-pid]");
       if (e.target.closest("#plX")) { v.remove(); document.body.classList.remove("plOn"); return; }
       if (e.target.closest("[data-ptodas]")) return plTodasHoje();

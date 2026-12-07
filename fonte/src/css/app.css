@@ -3312,3 +3312,7 @@ html:root body #list .pitem:not(.prret) .pi-main>.pi-toprow .pi-tags{gap:2px!imp
 html:root body #ntFiltro .etf-ln .qtf{padding:6px 9px;gap:5px;border-radius:10px}
 html:root body #ntFiltro .etf-ln .qtf[data-etfil=""]{padding:6px 12px}
 html:root body #ntFiltro .etf-ln .qtf i{font-style:normal;font-size:16px}
+
+/* v823: busca de plantas com botão de bipar */
+.plv .plqrow{display:flex;gap:8px;align-items:center}.plv .plqrow .plq{flex:1;min-width:0}.plv .plqrow .plqbip{flex:none;min-height:50px;min-width:54px;padding:0 14px}
+.modal.plscan{z-index:5200}
