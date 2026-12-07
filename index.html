@@ -11,11 +11,11 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=825">
+<link rel="stylesheet" href="css/app.css?v=826">
 <title>Valida+ | Controle de validade</title>
-<script src="js/tema.js?v=825"></script>
+<script src="js/tema.js?v=826"></script>
 <script>try{if(sessionStorage.getItem("vm-aberto"))document.documentElement.classList.add("sem-splash")}catch(e){}</script>
-<!-- const APP_VERSION = "2026.12.07-825" -->
+<!-- const APP_VERSION = "2026.12.07-826" -->
 </head>
 <body data-tab="Loja">
 <div id="splash" role="status" aria-live="polite"><div class="sp-ring" id="spRing"><img src="apple-touch-icon.png" alt=""></div><b>Valida+</b><em id="spPct">0%</em><span class="sp-bar"><i id="spFill"></i></span><small id="spMsg">Iniciando…</small></div>
@@ -191,7 +191,7 @@ try{var S=JSON.parse(localStorage.getItem("vm-snap")||"null"),G=function(k){retu
 <div class="fabwrap" id="fabWrap"><div class="fabrow fabnew"><button type="button" id="manualOpen" aria-label="Cadastro manual" title="Cadastro manual"><span>＋</span><small>Cadastro</small></button></div><div class="fabrow"><button class="fabscan" id="fab" aria-label="Bipar código de barras" title="Bipar"><svg class="bipico" viewBox="0 0 48 36" aria-hidden="true"><g fill="#f3d87a"><rect x="5" y="5" width="3" height="26" rx="1.2"/><rect x="11" y="5" width="2" height="26" rx="1"/><rect x="16" y="5" width="5" height="26" rx="1.2"/><rect x="24" y="5" width="2" height="26" rx="1"/><rect x="29" y="5" width="4" height="26" rx="1.2"/><rect x="36" y="5" width="2" height="26" rx="1"/><rect x="41" y="5" width="3" height="26" rx="1.2"/></g><g class="lz"><rect x="1" y="16.4" width="46" height="3.2" rx="1.6" fill="#ff3b30"/><rect x="1" y="17.4" width="46" height="1.2" rx=".6" fill="#ffb3ad"/></g></svg></button></div></div>
 
 <div id="lModal" class="modal hidden"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="lmNome"><div class="sheethead"><h2 id="lmNome"></h2><button class="secondary" id="lmClose" aria-label="Fechar"><svg class="ic ti only" aria-hidden="true"><use href="#i-fechar"/></svg></button></div>
-<p class="note" id="lmCod"></p><label>Tamanho da etiqueta</label><div class="utog" id="lmTam"><button type="button" data-t="P">P</button><button type="button" data-t="M">M</button><button type="button" data-t="G">G</button></div>
+<p class="note" id="lmCod"></p><div id="lmFoto" class="lmfoto hidden"></div><label>Tamanho da etiqueta</label><div class="utog" id="lmTam"><button type="button" data-t="P">P</button><button type="button" data-t="M">M</button><button type="button" data-t="G">G</button></div>
 <label>Quantidade</label><div class="stepper"><button type="button" class="secondary" id="lmMenos" aria-label="Diminuir">−</button><input id="lmQtd" type="text" readonly inputmode="none" data-np data-np-int data-np-label="OK" value="1"><button type="button" class="secondary" id="lmMais" aria-label="Aumentar">＋</button></div>
 <div class="toolbar" style="margin-top:14px"><button class="primary big" id="lmOk">Pronto</button></div><button type="button" id="lmDup" class="lmuni">⧉ Duplicar com outro tamanho</button><button type="button" id="lmUni" class="lmuni">Unificar código</button><button type="button" id="lmRev" class="lmuni"></button><button type="button" id="lmDel" class="lmdel"><svg class="ic ti" aria-hidden="true"><use href="#i-lixo"/></svg>Apagar esta etiqueta</button></section></div>
 <div id="opModal" class="modal hidden" style="z-index:100;align-items:center"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="opTitle"><h2 id="opTitle" class="h2" style="font-size:18px">Nome do Operador</h2>
@@ -245,16 +245,16 @@ try{var S=JSON.parse(localStorage.getItem("vm-snap")||"null"),G=function(k){retu
 </div>
 </div><div class="toolbar" style="margin-top:14px"><button class="primary" type="submit">Salvar produto</button><button class="primary" type="button" id="saveLote">＋ Salvar e adicionar outro lote</button><button class="primary" type="button" id="saveNext">Salvar e bipar próximo</button><button class="secondary" type="button" id="cancelForm">Cancelar</button></div></form>
 </section></div>
-<script src="js/config.js?v=825"></script>
+<script src="js/config.js?v=826"></script>
 <script src="vendor.js"></script>
-<script src="js/version.js?v=825"></script>
-<script src="js/login.js?v=825"></script>
-<script src="js/app.js?v=825"></script>
-<script src="js/nav.js?v=825"></script>
-<script src="js/operador.js?v=825"></script>
-<script src="js/teclado.js?v=825"></script>
-<script src="js/menu.js?v=825"></script>
-<script src="js/status.js?v=825"></script>
-<script src="js/inventario.js?v=825"></script>
-<script src="js/doacao-busca.js?v=825"></script>
+<script src="js/version.js?v=826"></script>
+<script src="js/login.js?v=826"></script>
+<script src="js/app.js?v=826"></script>
+<script src="js/nav.js?v=826"></script>
+<script src="js/operador.js?v=826"></script>
+<script src="js/teclado.js?v=826"></script>
+<script src="js/menu.js?v=826"></script>
+<script src="js/status.js?v=826"></script>
+<script src="js/inventario.js?v=826"></script>
+<script src="js/doacao-busca.js?v=826"></script>
 </body></html>

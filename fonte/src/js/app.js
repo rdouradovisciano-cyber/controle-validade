@@ -4076,7 +4076,21 @@ function labelUnify(i) {
 // segurar o item da lista abre tamanho (P/M/G) e quantidade
 let lmI = -1;
 function lmDraw() { const l = labels[lmI]; if (!l) return; const flv = SETOR === "FLV"; document.querySelectorAll("#lmTam button").forEach(b => { b.classList.toggle("sel", b.dataset.t === (l.tam || (flv ? "P" : "M"))); if (b.dataset.t === "P") b.textContent = flv ? "P serrilhado" : "P"; }); $("lmQtd").value = l.qtd; }
-function lmOpen(i) { const l = labels[i]; if (!l) return; lmI = i; $("lmNome").textContent = l.nome; $("lmCod").textContent = (l.code ? (l.kg ? "Código de balança: " : "EAN: ") + l.code : "Sem código") + (dupLabel(l).length ? " · ⚠ " + dupTxt(dupLabel(l)) : ""); $("lmRev").textContent = revOn(l.nome) ? "🚩 Tirar a marca de revisar" : "🚩 Marcar para revisar"; lmDraw(); $("lModal").classList.remove("hidden"); if (navigator.vibrate) navigator.vibrate(40); }
+// v826: Admin coloca/troca a foto do produto direto da lista de etiquetas do FLV (segurar o item): câmera, galeria ou buscar na internet. A foto é guardada pelo nome (vale para todos os lotes e para as Validades)
+const lmFotoOk = () => SETOR === "FLV" && (PERFIL === "Admin" || ehRenato());
+function lmFotoPinta() { const bx = $("lmFoto"); if (!bx) return; const l = labels[lmI]; if (!l || !lmFotoOk()) { bx.classList.add("hidden"); bx.innerHTML = ""; return; }
+  const d = balFoto(l.nome), s = d ? silPronto(d) : "", tem = !!d;
+  bx.innerHTML = `<label>Foto do produto</label><div class="lmfrow"><span class="lmfimg${s && s !== d ? " sil" : ""}">${d ? `<img src="${s}" alt="">` : ico("cam", "ic")}</span><div class="lmfbt"><button type="button" class="secondary" data-lmf="cam">${ico("cam")}${tem ? "Trocar" : "Tirar foto"}</button><button type="button" class="secondary" data-lmf="gal">${ico("img")}${tem ? "Outra imagem" : "Escolher imagem"}</button><button type="button" class="secondary" data-lmf="net">${ico("bus")}Buscar na internet</button></div></div><p class="note" id="lmFmsg"></p>`;
+  bx.classList.remove("hidden"); }
+$("lmFoto").addEventListener("click", e => { const b = e.target.closest("[data-lmf]"); const l = labels[lmI]; if (!b || !l) return; const a = b.dataset.lmf;
+  if (a === "net") { window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(((l.kg ? "" : (l.code || "")) + " " + l.nome).trim()), "_blank", "noopener"); $("lmFmsg").textContent = "Segure a imagem escolhida › Baixar imagem. Depois toque em «" + (balFoto(l.nome) ? "Outra imagem" : "Escolher imagem") + "»."; return; }
+  const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; if (a === "cam") i.setAttribute("capture", "environment");
+  i.onchange = async () => { const f = i.files && i.files[0]; if (!f) return; const nome = l.nome, tinha = !!balFoto(nome); $("lmFmsg").textContent = "Salvando a foto…";
+    const ok = await fotoGravaNome(nome, f); if (!ok) { $("lmFmsg").textContent = "Não consegui salvar a foto."; return; }
+    try { logAtv("foto", `${nome} · ${a === "cam" ? "tirada na câmera" : "imagem da galeria/internet"}${tinha ? " (trocou a existente)" : " (foto nova)"} · pelas etiquetas`); } catch (x) {}
+    fotoVer++; try { fotoIcones(); } catch (x) {} renderLabels(); lmFotoPinta(); const m = $("lmFmsg"); if (m) m.textContent = "Foto salva para todos os lotes deste produto."; };
+  i.click(); });
+function lmOpen(i) { const l = labels[i]; if (!l) return; lmI = i; $("lmNome").textContent = l.nome; $("lmCod").textContent = (l.code ? (l.kg ? "Código de balança: " : "EAN: ") + l.code : "Sem código") + (dupLabel(l).length ? " · ⚠ " + dupTxt(dupLabel(l)) : ""); $("lmRev").textContent = revOn(l.nome) ? "🚩 Tirar a marca de revisar" : "🚩 Marcar para revisar"; lmDraw(); lmFotoPinta(); $("lModal").classList.remove("hidden"); if (navigator.vibrate) navigator.vibrate(40); }
 const lmSave = () => { store.set(EK, labels); renderLabels(); };
 $("lmTam").onclick = e => { const b = e.target.closest("button"); const l = labels[lmI]; if (!b || !l) return; l.tam = b.dataset.t; if (l.key && !l.dup && SETOR !== "FLV") { const m = store.get(TK, {}); m[l.key] = l.tam; store.set(TK, m); } lmSave(); lmDraw(); };
 const lmQ = n => { const l = labels[lmI]; if (!l) return; l.qtd = Math.max(1, Math.round(n) || 1); lmSave(); lmDraw(); };
