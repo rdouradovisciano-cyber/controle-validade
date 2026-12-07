@@ -4271,8 +4271,9 @@ $("rodOn").onclick = () => $("onChip").click();
     document.body.appendChild(b);
   }
   window.vmBackup = fazer; window.vmRestaurar = restaurar;
-  window.addEventListener("load", () => setTimeout(lembrar, 4000));
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(lembrar, 1500); });
+  // v822: lembrete de backup desligado (o backup manual segue no menu ⋮). Para religar: descomentar as 2 linhas abaixo.
+  // window.addEventListener("load", () => setTimeout(lembrar, 4000));
+  // document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(lembrar, 1500); });
 })();
 // ---------- modo mão única ----------
 (function () {
