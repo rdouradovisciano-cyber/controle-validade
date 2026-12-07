@@ -3316,3 +3316,12 @@ html:root body #ntFiltro .etf-ln .qtf i{font-style:normal;font-size:16px}
 /* v823: busca de plantas com botão de bipar */
 .plv .plqrow{display:flex;gap:8px;align-items:center}.plv .plqrow .plq{flex:1;min-width:0}.plv .plqrow .plqbip{flex:none;min-height:50px;min-width:54px;padding:0 14px}
 .modal.plscan{z-index:5200}
+
+/* v825: aviso fixo enquanto há filtro de etiqueta */
+html:root body #ntFiltro .etf-info{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 2px;padding:7px 10px;border-radius:12px;background:color-mix(in srgb,#ffd23f 16%,transparent);border:1px solid color-mix(in srgb,#ffd23f 55%,transparent);font-size:13px;color:inherit}
+html:root body #ntFiltro .etf-info span{min-width:0;line-height:1.25}
+html:root body #ntFiltro .etf-info i{font-style:normal}
+html:root body #ntFiltro .etf-info b{font-weight:800}
+html:root body #ntFiltro .etf-info em{font-style:normal;font-weight:700;opacity:.75;margin-left:2px}
+html:root body #ntFiltro .etf-info button{flex:none;min-height:30px;padding:0 12px;border-radius:99px;font-size:12px;font-weight:800;background:transparent;border:1px solid currentColor;color:inherit}
+html:root body #ntFiltro:has(.etf-info){position:sticky;top:0;z-index:25;padding:4px 0 2px;background:color-mix(in srgb,var(--bg,#0b0d10) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}

@@ -443,3 +443,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v822 (2026-12-06): lembrete/aviso de backup desligado (backup manual segue no menu ⋮; religar descomentando 2 linhas em app.js).
 - v823 (2026-12-06): Plantas com código de barras (campo cb em sh_cfg/plantas.l[]): digitar/Bipar no cadastro (modos de scan planta e plantabusca; ficha escondida durante o bipe), aviso de código repetido, linha na ficha, busca por código e botão de bipar na lista.
 - v824 (2026-12-07): com filtro de etiqueta ativo a lista ordena por validade (ignora a ordem de últimos lançados e o corte do NOVO).
+- v825 (2026-12-07): filtro de etiqueta mostra a faixa «Você está vendo: (etiqueta) N» + «Sair do filtro», sticky no topo (.etf-info dentro de #ntFiltro).
