@@ -3352,3 +3352,8 @@ html:root body .escv .lc.F b{color:var(--ink)}
 .escv .elg2 i{display:inline-block;width:22px;height:13px;border-radius:4px}
 .escv .elg2 .lgt i{background:var(--mut)}
 .escv .elg2 .lgf i{border:1.5px dashed var(--mut);box-sizing:border-box}
+
+/* v830: código da balança ao lado do interno, no mesmo estilo fino e discreto */
+html:root body #list .pitem .pi-cint+.pi-cint{margin-left:10px!important}
+html:root body #list .pitem:not(.prret) .pi-sub2 .pi-cintw{display:flex!important;flex-wrap:wrap;gap:3px 8px;max-width:100%!important}
+html:root body #list .pitem .pi-cint+.pi-cint{margin-left:0!important}
