@@ -31,6 +31,7 @@ fs.writeFileSync(path.join(dist, "version.json"), JSON.stringify({ versao, nota 
 
 // v819: comprime js/*.js e css/*.css (esbuild, se instalado: npm i esbuild em fonte/). Sem ele, copia como está. Não renomeia nomes globais (scripts clássicos compartilham variáveis).
 try {
+  if (process.env.NOMIN) throw new Error("NOMIN: sem comprimir (para testes)");
   const esb = await import("esbuild"); let antes = 0, depois = 0;
   for (const [dir, loader] of [["js", "js"], ["css", "css"]]) for (const f of fs.readdirSync(path.join(dist, dir))) {
     if (!f.endsWith("." + loader)) continue; const fp = path.join(dist, dir, f), t = fs.readFileSync(fp, "utf8");

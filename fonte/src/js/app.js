@@ -2832,6 +2832,28 @@ function saudeAbrir() {
 // nuvem: padrão da loja (só o Admin grava); cada aparelho pode ter o seu (fica local)
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "notas"), sn => { notasNuvem = (sn.exists() && sn.data().n) || {}; const f = document.activeElement; if (!(f && f.matches && f.matches("[data-nota]"))) { render(); try { silPatch(); } catch (e) {} } }, e => console.warn("notas", e)); } catch (e) { console.warn(e); } }   // v577: volta a ouvir as notas da nuvem (a v494 removeu junto com a área Flores) — sem isso a promoção não chegava aos outros aparelhos
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "nomes_ok"), sn => { if (sn.exists() && Array.isArray(sn.data().l)) { nomesOk = new Set(sn.data().l); store.set(NOK_K, [...nomesOk]); try { saudeRepinta && saudeRepinta(); } catch (e) {} } }, e => console.warn("nomes_ok", e)); } catch (e) { console.warn(e); } }
+// v829: configurações do FLV na nuvem (sh_cfg/flv-cfg): o Admin ajusta (balança, doação e etiquetas dos cartões) e vale para todos do FLV na hora.
+// Na 1ª vez, o que o Admin já tem neste aparelho é publicado («copiar as minhas configurações»). Os demais aparelhos do FLV só recebem.
+const FLVCFG = { tara: ["validamais-tara", "o"], precokg: ["validamais-precokg", "m"], dunid: ["validamais-dunid", "m"], dnomes: ["validamais-dnomes", "m"], ocultas: ["validamais-notas-ocultas", "l"], etqUni: ["validamais-etq-uni", "m"] };
+const FLVKEYS = new Set(Object.values(FLVCFG).map(x => x[0]));
+let flvTm = 0, flvEm = 0, flvVisto = false;
+const flvAdmin = () => PERFIL === "Admin" && SETOR === "FLV";
+const flvMonta = () => { const o = {}; Object.entries(FLVCFG).forEach(([n, [k]]) => { const v = store.get(k, null); if (v !== null) o[n] = v; }); return o; };
+function flvPub(aviso) { clearTimeout(flvTm); flvTm = setTimeout(() => { if (!db || !flvAdmin()) return; flvEm = Date.now();
+  V.setDoc(V.doc(db, "sh_cfg", "flv-cfg"), { j: JSON.stringify(flvMonta()), em: flvEm }).then(() => { if (aviso) toast("Suas configurações do FLV foram copiadas para todos do FLV."); }).catch(e => { console.warn("flv-cfg", e); toast("Não consegui enviar as configurações do FLV para a nuvem."); }); }, 800); }
+const _flvSet = store.set.bind(store); store.set = (k, v) => { const r = _flvSet(k, v); if (FLVKEYS.has(k) && db && flvAdmin()) flvPub(false); return r; };
+function flvAplica(sn) { try {
+  if (!sn.exists || !sn.exists()) { if (!flvVisto && flvAdmin()) flvPub(true); flvVisto = true; return; } flvVisto = true;
+  if (flvAdmin() || SETOR !== "FLV" || (sn.metadata && sn.metadata.hasPendingWrites)) return;   // o Admin é a fonte; outros setores não recebem
+  const d = sn.data() || {}; let c = null; try { c = JSON.parse(d.j); } catch (e) {} if (!c) return;
+  let mudou = false;
+  Object.entries(FLVCFG).forEach(([n, [k, t]]) => { if (c[n] == null) return; const cur = store.get(k, null), novo = t === "m" ? { ...(cur || {}), ...c[n] } : c[n];   // mapas: o que o Admin definiu vale; o que só existe aqui continua
+    if (JSON.stringify(cur) !== JSON.stringify(novo)) { _flvSet(k, novo); mudou = true; } });
+  if (mudou) { try { render(); } catch (e) {} try { taraRefresh(); } catch (e) {} }
+} catch (e) { console.warn("flv-cfg", e); } }
+function flvIniciar() { try { V.onSnapshot(V.doc(db, "sh_cfg", "flv-cfg"), flvAplica, e => console.warn("flv-cfg", e)); } catch (e) { console.warn(e); } }
+if (db) flvIniciar();
+if (window.__VM_TESTE) window.__t = { setDb: v => { db = v; }, V, flvIniciar, flvAplica, flvAdmin, info: () => [PERFIL, SETOR], est: () => [flvVisto, flvTm, flvEm, !!db] };   // só para testes automáticos
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "visual"), sn => { visCloud = sn.exists() && sn.data().cores ? sn.data() : null; visAplica(); render(); }, e => console.warn("visual", e)); } catch (e) { console.warn(e); } }
 // v567: estilo «vidro» (cartões translúcidos, foto saltando); cada aparelho pode desligar em Mudar layout
 function vidroOn() { return store.get("validamais-vidro", 1) !== 0; }
