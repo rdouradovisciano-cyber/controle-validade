@@ -3302,10 +3302,13 @@ const plSnap = p => ({ u: p.u || "", h: plHist(p).slice(), ad: p.ad || "" });
 const plRep = () => { plPaint(); plBadge(); plAvisaCache(); };
 function plMarca(p, iso) { const h = plHist(p).filter(x => x !== iso); h.push(iso); h.sort(); p.h = h.slice(-12); p.u = p.h[p.h.length - 1]; delete p.ad; }
 function plRest(id, s) { const q = plL.find(x => x.id === id); if (!q) return; q.u = s.u; q.h = s.h; if (s.ad) q.ad = s.ad; else delete q.ad; plSalva(); plRep(); if ($("plM")) plDetalhe(id); }
+let plMig = "";
 function plSalva() { store.set(PL_K, plL); if (!db) return;
-  V.setDoc(V.doc(db, "sh_cfg", "plantas"), { l: plL, em: Date.now(), por: myName().slice(0, 40) }).catch(e => { console.error(e); toast("Não consegui salvar na nuvem."); }); }
+  V.setDoc(V.doc(db, "sh_cfg", "plantas"), { l: plL, em: Date.now(), por: myName().slice(0, 40), mig: plMig }).catch(e => { console.error(e); toast("Não consegui salvar na nuvem."); }); }
 function plInicia() { if (plNuvem || !db) return; plNuvem = true;
-  try { V.onSnapshot(V.doc(db, "sh_cfg", "plantas"), sn => { if (sn.exists() && Array.isArray(sn.data().l)) { plL = sn.data().l; store.set(PL_K, plL); } plPronto = true; plGaranteNovas(); plPaint(); plBadge(); plAvisaCache(); }, e => console.warn("plantas", e)); } catch (e) { console.warn(e); } }
+  try { V.onSnapshot(V.doc(db, "sh_cfg", "plantas"), sn => { if (sn.exists() && Array.isArray(sn.data().l)) { plL = sn.data().l; plMig = sn.data().mig || ""; store.set(PL_K, plL);
+      // v831: uma vez só — última rega de quem já tem registro passa a ser terça 08/12/2026
+      if (plMig.indexOf("rega1208") < 0) { plMig = (plMig + " rega1208").trim(); let n = 0; plL.forEach(p => { if (p && p.u) { plMarca(p, "2026-12-08"); n++; } }); plSalva(); if (n) toast("Última rega de " + n + " planta" + (n > 1 ? "s" : "") + " ajustada para 08/12."); } } plPronto = true; plGaranteNovas(); plPaint(); plBadge(); plAvisaCache(); }, e => console.warn("plantas", e)); } catch (e) { console.warn(e); } }
 // v614: as seis plantas que o Renato mandou entram sozinhas na primeira abertura; nunca duplica espécie já cadastrada (nem sinônimo)
 const PL_NOVAS_K = "validamais-plantas-v614";
 const PL_NOVAS = ["Bonsai de jabuticaba", "Zamioculcas", "Lírio laranja", "Antúrio", "Rosa do deserto", "Flor de Natal"];
