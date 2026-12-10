@@ -3395,7 +3395,7 @@ function plPaint() { const v = $("plV"); if (!v) return;
   const dev = tot.atr + tot.hj;
   if ($("plGuia")) $("plGuia").innerHTML = !plL.length ? "" : (dev ? `<div class="plg dia"><span><b>Hoje: regar ${dev} planta${dev > 1 ? "s" : ""}</b>Teste do dedo (2 cm): seca, regue. Úmida, «Ainda úmida».</span><button type="button" class="secondary" data-ptodas="1">Já regadas hoje</button></div>` : `<div class="plg ok"><b>Nada para regar hoje</b><span>Dê uma olhada nas folhas e na terra de vez em quando.</span></div>`);
   const sup = notifSuporte(), perm = sup ? Notification.permission : "unsupported", on = store.get(PL_ONK, false) && perm === "granted";
-  $("plAv").innerHTML = !sup ? `<span>Este aparelho não mostra avisos.</span>` : perm === "denied" ? `<span>Avisos bloqueados no navegador (libere nas configurações do celular).</span>`
+  $("plAv").innerHTML = !sup || perm === "denied" ? ""
     : on ? `<span>Aviso de rega todo dia às 08h: <b>ligado</b></span><button type="button" class="secondary" data-pav="teste">Testar</button><button type="button" class="secondary" data-pav="off">Desligar</button>`
     : `<span>Avisar quando tiver planta para regar (todo dia às 08h)</span><button type="button" class="primary" data-pav="on">Ativar aviso</button>`; }
 function plDetalhe(id) { const p = plL.find(x => x.id === id); if (!p) return;

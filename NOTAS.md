@@ -451,3 +451,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v830 (2026-12-09): cartão mostra «BAL código» (codigo_balanca) ao lado do «INT» (codigo_doacao), mesmo estilo fino; em telas estreitas quebra de linha em vez de cobrir o selo de dias.
 - v831 (2026-12-10): migração única (flag mig='rega1208' em sh_cfg/plantas): plantas com 'u' preenchido passam a 2026-12-08 via plMarca; sem registro ficam como estão.
 - v832 (2026-12-10): Plantas sem guia do regador/regras da loja no topo; setor padrão do Admin (sem escolha salva) = Perecíveis.
+- v833 (2026-12-10): removido aviso «Avisos bloqueados no navegador» da tela de Plantas.
