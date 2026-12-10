@@ -450,3 +450,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v829 (2026-12-09): configurações do FLV sincronizadas (sh_cfg/flv-cfg, campo j = JSON): o Admin (PERFIL Admin com setor FLV) publica tara, preço/kg, unidades e nomes da doação, etiquetas ocultas e códigos unificados; aparelhos do FLV só recebem (mapas: o do Admin vence, o que só existe local fica). Na 1ª vez publica o que o Admin já tem. Build com NOMIN=1 desliga a compressão (testes).
 - v830 (2026-12-09): cartão mostra «BAL código» (codigo_balanca) ao lado do «INT» (codigo_doacao), mesmo estilo fino; em telas estreitas quebra de linha em vez de cobrir o selo de dias.
 - v831 (2026-12-10): migração única (flag mig='rega1208' em sh_cfg/plantas): plantas com 'u' preenchido passam a 2026-12-08 via plMarca; sem registro ficam como estão.
+- v832 (2026-12-10): Plantas sem guia do regador/regras da loja no topo; setor padrão do Admin (sem escolha salva) = Perecíveis.

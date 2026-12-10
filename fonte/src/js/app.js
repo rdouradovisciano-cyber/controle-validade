@@ -15,7 +15,7 @@ const VER_K = "validamais-ver-como", PERFIL_REAL = PERFIL;
 const VER_COMO = (() => { try { const v = localStorage.getItem(VER_K); return PERFIL === "Admin" && (v === "FLV" || v === PER) ? v : null; } catch (e) { return null; } })();
 if (VER_COMO) PERFIL = VER_COMO;
 // v506: Admin volta no último setor aberto (localStorage), em vez de sempre FLV
-let SETOR = (() => { if (PERFIL === "FLV" || PERFIL === PER) return PERFIL; try { const s = localStorage.getItem("validamais-setor-adm") || sessionStorage.getItem("validamais-setor"); return s === PER ? s : "FLV"; } catch (e) { return "FLV"; } })();
+let SETOR = (() => { if (PERFIL === "FLV" || PERFIL === PER) return PERFIL; try { const s = localStorage.getItem("validamais-setor-adm") || sessionStorage.getItem("validamais-setor"); return s === "FLV" ? s : PER; } catch (e) { return PER; } })();
 const setorDe = p => p.category === PER ? PER : "FLV";   // Perecíveis tem cadastro próprio; FLV usa o cadastro «FLV» e as demais categorias
 const doSetor = p => { const s = setorDe(p); if (SETOR === PER) return s === PER; return s !== PER; };
 let formBip = false;   // o código do produto novo veio do bipe (ou de um produto já cadastrado)
@@ -3494,16 +3494,7 @@ function plSemeia() { const base = ["Orquídea Phalaenopsis", "Zamioculca", "Poi
 function plAbrir() { if (!ehRenato()) return; plInicia(); plFotosInicia(); if (!db) plGaranteNovas();
   let v = $("plV"); if (!v) { v = document.createElement("div"); v.id = "plV"; v.className = "plv"; document.body.appendChild(v);
     v.innerHTML = `<div class="plh"><button type="button" id="plX" class="secondary">Fechar</button><h2>Plantas</h2><button type="button" id="plNew" class="primary">＋ Nova</button></div>
-      <div id="plRes" class="plres"></div><div id="plGuia" class="plguia"></div>
-      <details class="plreg"><summary>Guia rápido do regador (iniciante)</summary>
-        <p><b>1. Teste do dedo.</b> Enfie o dedo 2 cm na terra. Seca: regue. Úmida: espere 1 dia (toque em «Ainda úmida»).</p>
-        <p><b>2. Regue devagar,</b> até começar a escorrer pelo furo do vaso, e esvazie o pratinho depois.</p>
-        <p><b>3. Quantidade de partida:</b> vaso pequeno ½ copo (100 ml), médio 1 copo (200 ml), grande 2 copos (400 ml). Suculentas e cactos: metade.</p>
-        <p><b>4. Na dúvida, espere.</b> Água demais mata mais planta do que água de menos.</p>
-        <p><b>5. Água só na terra</b> na poinsétia e no pinheiro de Natal: folha molhada queima.</p></details>
-      <details class="plreg plrloja"><summary>Regras da loja (passadas pela instrutora)</summary>
-        ${PL_REGRAS.map(r => `<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join("")}
-        <p>Ela vai colocar um número em cima de cada vaso para facilitar. Quando chegar, toque em 1x, 2x ou 3x no cadastro da planta.</p></details>
+      <div id="plRes" class="plres"></div>
       <div id="plAv" class="plav"></div>
       <div class="plqrow"><input id="plQ0" class="plq" type="search" placeholder="Buscar planta, espécie, local ou código" autocomplete="off" aria-label="Buscar planta"><button type="button" class="secondary plqbip" id="plQbip" aria-label="Bipar o código de uma planta">${ico("cam")}</button></div>
       <div id="plLista"></div>`;
