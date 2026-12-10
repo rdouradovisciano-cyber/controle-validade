@@ -3379,7 +3379,8 @@ function plCard(d, p) { const [big, small] = plBadgePar(d), qt = plAguaTxt(plAgu
     <div class="pi-main"><span class="pi-lead">${plFotoLado(p)}</span>
       <div class="pi-txt"><b class="pi-nome">${esc(plNome(p))}</b>
         ${sub ? `<small class="pi-sub"><b>${sub}</b></small>` : ""}
-        <small class="pi-sub2">${chips}</small></div>
+        <small class="pi-sub2">${chips}</small>
+        <small class="pi-rega">${ico("gota")}${esc(plAgua(p).modo)}</small></div>
       <div class="pi-badge"><b>${big}</b>${small ? `<span>${small}</span>` : ""}</div></div>
     <div class="pi-act"><button type="button" class="primary" data-pr="${esc(p.id)}">${ico("gota")}Reguei</button>${d <= 0 ? `<button type="button" class="secondary plum" data-pad="${esc(p.id)}">Ainda úmida</button>` : ""}</div>
   </article>`; }
