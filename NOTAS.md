@@ -458,3 +458,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v837 (2026-12-10): histórico de ações visível a todos (setor próprio); só Admin vê «abriu o histórico» (a=hist), badge e Limpar.
 - v838 (2026-12-11): puxar-para-atualizar ignora toques que começam em listas/cartões (só a partir do topo).
 - v839 (2026-12-11): puxar-para-atualizar também ignora janelas (.modal/.sheet/dialog) e listas.
+- v840 (2026-12-11): removido toast de ações novas do histórico (a bolinha do menu fica).

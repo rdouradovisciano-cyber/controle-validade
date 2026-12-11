@@ -3648,8 +3648,7 @@ function atvPerAtualiza() {
   try { atvPerUn = V.onSnapshot(V.query(V.collection(db, "acessos"), V.orderBy("t", "desc"), V.limit(120)), sn => {
     const vis = Number(store.get(PVK, 0)) || 0, eu = semAdmin(myName()); if (!vis) { store.set(PVK, Date.now()); return; }
     const n = sn.docs.map(d => d.data() || {}).filter(x => x.tipo === "atv" && Number(x.t) > vis && x.a !== "entrou" && x.a !== "acessou" && x.a !== "erro" && semAdmin(x.quem) !== eu).length;
-    const b = $("mnAtvPerN"); if (b) { b.textContent = n > 99 ? "99+" : String(n); b.classList.toggle("hidden", !n || !!$("atvModal")); }
-    if (n && !atvPerToast && !$("atvModal")) { atvPerToast = true; toast(n + " ação" + (n > 1 ? "ões" : "") + " nova" + (n > 1 ? "s" : "") + " dos usuários. Veja no ⋮ › Histórico de todas as ações."); } }, e => console.warn(e)); } catch (e) { console.warn(e); } }
+    const b = $("mnAtvPerN"); if (b) { b.textContent = n > 99 ? "99+" : String(n); b.classList.toggle("hidden", !n || !!$("atvModal")); } }, e => console.warn(e)); } catch (e) { console.warn(e); } }
 setTimeout(atvPerAtualiza, 1500);
 $("mnAtv").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } atvAbrir(); };
 // ---------- notificações de vencimento (cada pessoa liga e escolhe quantos dias antes quer ser avisada) ----------
