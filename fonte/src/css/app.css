@@ -3361,3 +3361,8 @@ html:root body #list .pitem .pi-cint+.pi-cint{margin-left:0!important}
 /* v834: resumo de como regar no cartão da planta */
 .pitem .pi-rega{display:flex!important;align-items:flex-start;gap:4px;margin-top:3px;font-size:11.5px!important;line-height:1.3;font-weight:500;color:var(--mut,#6b7280)}
 .pitem .pi-rega svg{flex:none;width:12px;height:12px;margin-top:1px}
+
+/* v835 */
+.atvr.atvnovo{background:color-mix(in srgb,var(--acc,#f0bd62) 14%,transparent);box-shadow:inset 3px 0 0 var(--acc,#f0bd62);padding-left:6px}
+#mnAtvPer .mnbd{margin-left:auto;min-width:20px;padding:1px 6px;border-radius:999px;background:#e5484d;color:#fff;font-size:12px;text-align:center}
+#mnAtvPer.hidden,#mnAtvPer .mnbd.hidden{display:none!important}

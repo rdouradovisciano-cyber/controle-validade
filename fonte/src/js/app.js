@@ -3593,13 +3593,15 @@ function atvItem(r) {
   return atvFoto(m[1]) + `<div class="atvit"><strong>${esc(m[1])}</strong><small>${esc(det)}</small>${mot}</div>`;
 }
 function atvFoto(nome) { if (!iconesOn()) return ""; const d = fotoVal(fotoK(nome)); return `<span class="atvfoto">${d ? `<img src="${d}" alt="" decoding="async">` : ""}</span>`; }
+const PVK = "validamais-atv-vis-per", ehPerAtv = r => r.setor === PER || r.perfil === PER;
 let atvUn = null;
-function atvAbrir() {
+function atvAbrir(soPer) {
   const bg = document.createElement("div"); bg.className = "modal"; bg.id = "atvModal"; const q0 = x => bg.querySelector(x);
-  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Atividade dos usuários"><div class="sheethead"><h2>🕘 Atividade dos usuários</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
+  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Atividade dos usuários"><div class="sheethead"><h2>${soPer ? "🧀 Histórico de todas as ações · Perecíveis" : "🕘 Atividade dos usuários"}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
     <div class="atvf" id="atvF"></div><div id="atvSum" class="atvsum"></div><div id="atvL" class="atvl"><p class="note">Carregando…</p></div><button type="button" class="secondary atvlimpa" id="atvLimpa">🗑️ Limpar histórico</button></section>`;
   document.body.appendChild(bg);
-  let atvT = 0, atvPrim = false, dados = [], buscas = [], refs = [], filtro = "", pessoa = "", corte = store.get("validamais-atv-corte", null) || { t: 0, manter: false };
+  const visAnt = soPer ? Number(store.get(PVK, 0)) || 0 : 0; if (soPer) store.set(PVK, Date.now());
+  let atvT = 0, atvPrim = false, dados = [], buscas = [], refs = [], filtro = soPer ? "@tudo" : "", pessoa = "", corte = store.get("validamais-atv-corte", null) || { t: 0, manter: false };
   const hm = t => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }), dia = t => { const d = new Date(t), h = new Date(); h.setHours(0, 0, 0, 0); const ontem = new Date(h - 864e5); return d >= h ? "Hoje" : d >= ontem ? "Ontem" : d.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" }); };
   const mantem = r => r.a === "erro" || (r.a === "retirou" && r.motivo);   // erros e retiradas com motivo
   const escondido = r => (r.t <= corte.t && !(corte.manter && mantem(r))) || (() => { const c = (corte.p || {})[r.quem]; return !!c && r.t <= c.t && !(c.manter && mantem(r)); })();
@@ -3607,14 +3609,14 @@ function atvAbrir() {
     const nomes = [...new Set(dados.filter(r => r.a !== "erro").map(r => r.quem))].sort((a, b) => a.localeCompare(b, "pt-BR"));
     bg.querySelector("#atvF").innerHTML = `<label class="atvp"><select id="atvPes" aria-label="Pessoa"><option value="">Todas as pessoas</option>${nomes.map(n => `<option value="${esc(n)}"${n === pessoa ? " selected" : ""}>${esc(semAdmin(n))}</option>`).join("")}</select></label><button type="button" class="atvmais${filtro === "@tudo" ? " on" : ""}" data-n="${filtro === "@tudo" ? "" : "@tudo"}" aria-pressed="${filtro === "@tudo"}">Entradas e telas</button>`;   // v493: básico — só ações; entradas e telas ficam atrás deste botão
     bg.querySelector("#atvLimpa").classList.remove("hidden");
-    const l = dados.filter(r => r.a !== "erro" && (filtro === "@tudo" || (r.a !== "acessou" && r.a !== "entrou")) && (!pessoa || r.quem === pessoa)).sort((a, b) => b.t - a.t), hj = new Date(); hj.setHours(0, 0, 0, 0);
+    const l = dados.filter(r => r.a !== "erro" && (!soPer || ehPerAtv(r)) && (filtro === "@tudo" || (r.a !== "acessou" && r.a !== "entrou")) && (!pessoa || r.quem === pessoa)).sort((a, b) => b.t - a.t), hj = new Date(); hj.setHours(0, 0, 0, 0);
     const res = {}; dados.filter(r => r.t >= hj).forEach(r => { const o = res[r.quem] || (res[r.quem] = { ent: 0, n: 0, ult: 0 }); if (r.a === "entrou") { if (!o.ent || r.t < o.ent) o.ent = r.t; } else o.n++; o.ult = Math.max(o.ult, r.t); });
     bg.querySelector("#atvSum").innerHTML = Object.keys(res).length ? "<b>Hoje</b>" + Object.entries(res).sort((x, y) => y[1].ult - x[1].ult).filter(([n]) => !pessoa || n === pessoa).map(([n, o]) => `<div><span>${esc(semAdmin(n))}</span><small>${o.ent ? hm(o.ent) + " – " : "até "}${hm(o.ult)}${o.n ? " · " + o.n + (o.n === 1 ? " ação" : " ações") : ""}</small></div>`).join("") : "";
     let ult = "";
     const gp = {}, l2 = [];   // máx. 150 linhas desenhadas; várias "entrou no app" da mesma pessoa no mesmo dia viram uma linha só
     l.forEach(r => { if (r.a !== "entrou") { l2.push(r); return; } const k = r.quem + "|" + dia(r.t), g = gp[k]; if (g) { g.n++; g.prim = Math.min(g.prim, r.t); } else { const c = { ...r, n: 1, prim: r.t }; gp[k] = c; l2.push(c); } });
     bg.querySelector("#atvL").innerHTML = l2.length ? l2.slice(0, 150).map(r => { const d = dia(r.t), h = d !== ult ? `<div class="atvd">${esc(d)}</div>` : ""; ult = d;
-      return h + `<div class="atvr a-${esc(r.a)}${r.a === "entrou" ? " ent" : ""}"><time>${hm(r.t)}</time><div><b>${esc(semAdmin(r.quem))}</b> ${ATV_ICO[r.a] || "•"} ${esc(ATV_VERBO[r.a] || r.a)}${r.n > 1 ? ` <small>${r.n}× no dia · 1ª às ${hm(r.prim)}</small>` : ""}${r.a === "erro" ? `<span class="atverr"><b>${esc(r.cat || "")}</b> ${esc(r.txt || "")}<small>${esc(r.ctx || "")}</small></span>` : `<div class="atvbox">${atvItem(r)}</div>`}</div></div>`; }).join("") : '<p class="note">Nenhuma ação registrada.</p>';
+      return h + `<div class="atvr a-${esc(r.a)}${r.a === "entrou" ? " ent" : ""}${soPer && visAnt && r.t > visAnt && semAdmin(r.quem) !== semAdmin(myName()) ? " atvnovo" : ""}"><time>${hm(r.t)}</time><div><b>${esc(semAdmin(r.quem))}</b> ${ATV_ICO[r.a] || "•"} ${esc(ATV_VERBO[r.a] || r.a)}${r.n > 1 ? ` <small>${r.n}× no dia · 1ª às ${hm(r.prim)}</small>` : ""}${r.a === "erro" ? `<span class="atverr"><b>${esc(r.cat || "")}</b> ${esc(r.txt || "")}<small>${esc(r.ctx || "")}</small></span>` : `<div class="atvbox">${atvItem(r)}</div>`}</div></div>`; }).join("") : '<p class="note">Nenhuma ação registrada.</p>';
   };
   const fecha = () => { try { atvUn && atvUn(); } catch (e) {} atvUn = null; bg.remove(); };
   bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) fecha(); const b = e.target.closest("[data-n]"); if (b) { filtro = b.dataset.n; desenha(); } };
@@ -3634,6 +3636,19 @@ function atvAbrir() {
     refs = sn.docs.filter(d => (d.data() || {}).tipo === "atv" && d.data().t); dados = refs.map(d => ({ ...d.data(), _ref: d.ref })).filter(r => !escondido(r)); clearTimeout(atvT); atvT = setTimeout(desenha, dados.length > 0 && !atvPrim ? 0 : 200); atvPrim = true; }, e => { console.warn(e); bg.querySelector("#atvL").innerHTML = '<p class="note">Não consegui ler o histórico na nuvem (confira se as regras permitem ler «acessos»).</p>'; }); } catch (e) { console.warn(e); } }
   else { dados = store.get(ATK, []); desenha(); }
 }
+$("mnAtvPer").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } atvAbrir(true); const b = $("mnAtvPerN"); if (b) b.classList.add("hidden"); };
+// v835: Admin no setor Perecíveis: item «Histórico de todas as ações» no ⋮ + aviso de ações novas dos usuários desde a última vez que abriu
+let atvPerUn = null, atvPerToast = false;
+function atvPerAtualiza() {
+  const mostra = PERFIL === "Admin" && ehRenatoReal() && SETOR === PER; $("mnAtvPer").classList.toggle("hidden", !mostra);
+  if (!mostra) { if (atvPerUn) { try { atvPerUn(); } catch (e) {} atvPerUn = null; } return; }
+  if (!db || atvPerUn) return;
+  try { atvPerUn = V.onSnapshot(V.query(V.collection(db, "acessos"), V.orderBy("t", "desc"), V.limit(120)), sn => {
+    const vis = Number(store.get(PVK, 0)) || 0, eu = semAdmin(myName()); if (!vis) { store.set(PVK, Date.now()); return; }
+    const n = sn.docs.map(d => d.data() || {}).filter(x => x.tipo === "atv" && Number(x.t) > vis && ehPerAtv(x) && x.a !== "entrou" && x.a !== "acessou" && x.a !== "erro" && semAdmin(x.quem) !== eu).length;
+    const b = $("mnAtvPerN"); if (b) { b.textContent = n > 99 ? "99+" : String(n); b.classList.toggle("hidden", !n || !!$("atvModal")); }
+    if (n && !atvPerToast && !$("atvModal")) { atvPerToast = true; toast(n + " ação" + (n > 1 ? "ões" : "") + " nova" + (n > 1 ? "s" : "") + " dos usuários dos Perecíveis. Veja no ⋮ › Histórico de todas as ações."); } }, e => console.warn(e)); } catch (e) { console.warn(e); } }
+setTimeout(atvPerAtualiza, 1500);
 $("mnAtv").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } atvAbrir(); };
 // ---------- notificações de vencimento (cada pessoa liga e escolhe quantos dias antes quer ser avisada) ----------
 const NTK = "validamais-notif";
@@ -3754,7 +3769,7 @@ function trocaSetor(alvo) {   // troca FLV / Perecíveis sem recarregar a págin
   cFiltro = ""; retView = false; $("statusFilter").value = "";
   fillCategories(); $("categoryFilter").dataset.sig = ""; $("categoryFilter").value = CATSET; store.set(LC, CATSET);
   cadReset();
-  pintaSetor(); rotulosSetor();
+  pintaSetor(); rotulosSetor(); try { atvPerAtualiza(); } catch (e) {}
   render(); cadPaint(); renderDon(); renderLabels();
   tab(tabInicial()); window.scrollTo(0, 0); }
 tab(tabInicial());

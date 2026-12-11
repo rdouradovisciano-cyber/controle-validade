@@ -453,3 +453,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v832 (2026-12-10): Plantas sem guia do regador/regras da loja no topo; setor padrão do Admin (sem escolha salva) = Perecíveis.
 - v833 (2026-12-10): removido aviso «Avisos bloqueados no navegador» da tela de Plantas.
 - v834 (2026-12-10): cartão da planta mostra resumo de como regar (plAgua().modo).
+- v835 (2026-12-10): Admin em Perecíveis: ⋮ › «Histórico de todas as ações» (atvAbrir(true), filtra setor/perfil Perecíveis, destaca novas desde validamais-atv-vis-per) + badge/toast de ações novas.
