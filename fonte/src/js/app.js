@@ -348,7 +348,8 @@ function silRecorta1(src, TT) { const apertado = TT < 24; return new Promise(res
   const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h), px = d.data, N = w * h; const xzm = silXadrez(px, w, h);   // xzm: pixels de xadrez (fundo certo)
   const bord = []; for (let i = 0; i < w; i++) { bord.push(i, (h - 1) * w + i); } for (let j = 0; j < h; j++) { bord.push(j * w, j * w + w - 1); }
   let r = 0, g = 0, b = 0, tr = 0; bord.forEach(i => { const o = i * 4; r += px[o]; g += px[o + 1]; b += px[o + 2]; if (px[o + 3] < 200) tr++; }); const nb = bord.length; r /= nb; g /= nb; b /= nb;
-  if (tr > nb * .05) return res(/^data:image\/png/.test(src) ? src + "#a" : false);   // já tem transparência (recorte da IA): usa como está
+  let trAll = 0; for (let i = 3; i < px.length; i += 4) if (px[i] < 200) trAll++;   // v847: recorte que encosta nas bordas (embalagem inteira) também tem transparência — não vira «fundo preto»
+  if (tr > nb * .05 || trAll > N * .02) return res(/^data:image\/png/.test(src) ? src + "#a" : false);   // já tem transparência (recorte da IA): usa como está
   if ((r + g + b) / 3 < 218) return res(false);   // fundo não é claro: não arrisca
   const dist = o => Math.max(Math.abs(px[o] - r), Math.abs(px[o + 1] - g), Math.abs(px[o + 2] - b));
   let vz = 0; bord.forEach(i => { if (dist(i * 4) > 30) vz++; }); if (vz > nb * .45) return res(false);   // borda cheia de produto: sem fundo para tirar
@@ -2895,7 +2896,7 @@ function flvAplica(sn) { try {
 } catch (e) { console.warn("flv-cfg", e); } }
 function flvIniciar() { try { V.onSnapshot(V.doc(db, "sh_cfg", "flv-cfg"), flvAplica, e => console.warn("flv-cfg", e)); } catch (e) { console.warn(e); } }
 if (db) flvIniciar();
-if (window.__VM_TESTE) window.__t = { fotoContorna, mlRemoveFundo, fotoCorrige, fotoCache, fotoK, get products() { return products; }, setDb: v => { db = v; }, V, flvIniciar, flvAplica, flvAdmin, info: () => [PERFIL, SETOR], est: () => [flvVisto, flvTm, flvEm, !!db] };   // só para testes automáticos
+if (window.__VM_TESTE) window.__t = { fotoContorna, mlRemoveFundo, fotoCorrige, fotoCache, fotoK, get products() { return products; }, render: () => render(), setDb: v => { db = v; }, V, flvIniciar, flvAplica, flvAdmin, info: () => [PERFIL, SETOR], est: () => [flvVisto, flvTm, flvEm, !!db] };   // só para testes automáticos
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "visual"), sn => { visCloud = sn.exists() && sn.data().cores ? sn.data() : null; visAplica(); render(); }, e => console.warn("visual", e)); } catch (e) { console.warn(e); } }
 // v567: estilo «vidro» (cartões translúcidos, foto saltando); cada aparelho pode desligar em Mudar layout
 function vidroOn() { return store.get("validamais-vidro", 1) !== 0; }
