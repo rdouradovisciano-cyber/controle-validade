@@ -4390,7 +4390,7 @@ $("rodOn").onclick = () => $("onChip").click();
     let y0 = 0, pull = 0, on = false, busy = false;
     const modalAberto = () => { const m = document.getElementById("modal"); return m && !m.classList.contains("hidden"); };
     const mostra = (t, p) => { el.textContent = t; el.style.opacity = p > 0 ? Math.min(1, p / 50) : 0; el.style.transform = "translate(-50%," + Math.round(p * 0.6) + "px)"; };
-    document.addEventListener("touchstart", e => { on = false; pull = 0; if (busy || e.touches.length !== 1 || window.scrollY > 0 || modalAberto() || e.target.closest("input,textarea,select,.topdo,#reader")) return; y0 = e.touches[0].clientY; on = true; }, { passive: true });
+    document.addEventListener("touchstart", e => { on = false; pull = 0; if (busy || e.touches.length !== 1 || window.scrollY > 0 || modalAberto() || e.target.closest("input,textarea,select,.topdo,#reader,#list,article,.pitem,.rows,.peslista,.row,li,table")) return; y0 = e.touches[0].clientY; on = true; }, { passive: true });
     document.addEventListener("touchmove", e => { if (!on) return; const dy = e.touches[0].clientY - y0; if (dy <= 0 || window.scrollY > 0) { if (pull) mostra("", 0); pull = 0; return; } pull = Math.min(dy * 0.5, 80); mostra(pull >= 56 ? "Solte para atualizar" : "Puxe para atualizar", pull); }, { passive: true });
     document.addEventListener("touchend", async () => { if (!on) return; on = false; const ok = pull >= 56; pull = 0;
       if (!ok) { mostra("", 0); return; }
