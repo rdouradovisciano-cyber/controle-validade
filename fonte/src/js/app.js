@@ -3581,8 +3581,8 @@ function erroAbrir() {
     bg.remove(); };
 }
 $("mnErro").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } erroAbrir(); };
-const ATV_ICO = { entrou: "🚪", cadastrou: "➕", editou: "✏️", retirou: "📦", devolveu: "↩️", removeu: "🗑️", "doação": "🎁", etiqueta: "🏷️", acessou: "👁️", importou: "📥", oferta: "🔥", foto: "🖼️", erro: "🐞" };
-const ATV_VERBO = { entrou: "entrou no app", cadastrou: "lançou uma validade", editou: "corrigiu um lançamento", retirou: "retirou da loja", devolveu: "devolveu à loja", removeu: "apagou da lista", "doação": "fez doação", etiqueta: "lançou etiqueta", acessou: "acessou", importou: "importou", oferta: "criou oferta", foto: "mudou a foto de um produto", erro: "reportou um erro" };
+const ATV_ICO = { hist: "🕵️", entrou: "🚪", cadastrou: "➕", editou: "✏️", retirou: "📦", devolveu: "↩️", removeu: "🗑️", "doação": "🎁", etiqueta: "🏷️", acessou: "👁️", importou: "📥", oferta: "🔥", foto: "🖼️", erro: "🐞" };
+const ATV_VERBO = { hist: "abriu o histórico de ações", entrou: "entrou no app", cadastrou: "lançou uma validade", editou: "corrigiu um lançamento", retirou: "retirou da loja", devolveu: "devolveu à loja", removeu: "apagou da lista", "doação": "fez doação", etiqueta: "lançou etiqueta", acessou: "acessou", importou: "importou", oferta: "criou oferta", foto: "mudou a foto de um produto", erro: "reportou um erro" };
 // v521: detalhe claro de cada ação (nome, validade com dias, quantidade, motivo) + foto do item
 function atvItem(r) {
   const m = /^(.*?) · vence (\d{2})\/(\d{2})\/(\d{4})(?: · qtd (\d+))?(?: · (.+))?$/.exec(r.txt || "");
@@ -3597,19 +3597,21 @@ const PVK = "validamais-atv-vis-per", ehPerAtv = r => r.setor === PER || r.perfi
 let atvUn = null;
 function atvAbrir(soPer) {
   const bg = document.createElement("div"); bg.className = "modal"; bg.id = "atvModal"; const q0 = x => bg.querySelector(x);
-  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Atividade dos usuários"><div class="sheethead"><h2>${soPer ? "🧀 Histórico de todas as ações" : "🕘 Atividade dos usuários"}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
+  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Atividade dos usuários"><div class="sheethead"><h2>${soPer ? "🕘 Histórico de todas as ações · " + SETOR : "🕘 Atividade dos usuários"}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
     <div class="atvf" id="atvF"></div><div id="atvSum" class="atvsum"></div><div id="atvL" class="atvl"><p class="note">Carregando…</p></div><button type="button" class="secondary atvlimpa" id="atvLimpa">🗑️ Limpar histórico</button></section>`;
   document.body.appendChild(bg);
-  const visAnt = soPer ? Number(store.get(PVK, 0)) || 0 : 0; if (soPer) store.set(PVK, Date.now());
-  let atvT = 0, atvPrim = false, dados = [], buscas = [], refs = [], filtro = soPer ? "@tudo" : "", pessoa = "", corte = store.get("validamais-atv-corte", null) || { t: 0, manter: false };
+  const adminV = PERFIL === "Admin" && ehRenatoReal();
+  const visAnt = soPer && adminV ? Number(store.get(PVK, 0)) || 0 : 0; if (soPer && adminV) store.set(PVK, Date.now());
+  let atvT = 0, atvPrim = false, dados = [], buscas = [], refs = [], filtro = soPer && adminV ? "@tudo" : "", pessoa = "", corte = store.get("validamais-atv-corte", null) || { t: 0, manter: false };
   const hm = t => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }), dia = t => { const d = new Date(t), h = new Date(); h.setHours(0, 0, 0, 0); const ontem = new Date(h - 864e5); return d >= h ? "Hoje" : d >= ontem ? "Ontem" : d.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" }); };
   const mantem = r => r.a === "erro" || (r.a === "retirou" && r.motivo);   // erros e retiradas com motivo
   const escondido = r => (r.t <= corte.t && !(corte.manter && mantem(r))) || (() => { const c = (corte.p || {})[r.quem]; return !!c && r.t <= c.t && !(c.manter && mantem(r)); })();
   const desenha = () => {
     const nomes = [...new Set(dados.filter(r => r.a !== "erro").map(r => r.quem))].sort((a, b) => a.localeCompare(b, "pt-BR"));
     bg.querySelector("#atvF").innerHTML = `<label class="atvp"><select id="atvPes" aria-label="Pessoa"><option value="">Todas as pessoas</option>${nomes.map(n => `<option value="${esc(n)}"${n === pessoa ? " selected" : ""}>${esc(semAdmin(n))}</option>`).join("")}</select></label><button type="button" class="atvmais${filtro === "@tudo" ? " on" : ""}" data-n="${filtro === "@tudo" ? "" : "@tudo"}" aria-pressed="${filtro === "@tudo"}">Entradas e telas</button>`;   // v493: básico — só ações; entradas e telas ficam atrás deste botão
-    bg.querySelector("#atvLimpa").classList.remove("hidden");
-    const l = dados.filter(r => r.a !== "erro" && (filtro === "@tudo" || (r.a !== "acessou" && r.a !== "entrou")) && (!pessoa || r.quem === pessoa)).sort((a, b) => b.t - a.t), hj = new Date(); hj.setHours(0, 0, 0, 0);
+    bg.querySelector("#atvLimpa").classList.toggle("hidden", !adminV);
+    if (!adminV) { const m = bg.querySelector(".atvmais"); if (m) m.remove(); }
+    const l = dados.filter(r => r.a !== "erro" && (!soPer || ((r.setor || r.perfil) === SETOR && (adminV || r.a !== "hist"))) && (r.a !== "hist" || adminV) && (filtro === "@tudo" || (r.a !== "acessou" && r.a !== "entrou")) && (!pessoa || r.quem === pessoa)).sort((a, b) => b.t - a.t), hj = new Date(); hj.setHours(0, 0, 0, 0);
     const res = {}; dados.filter(r => r.t >= hj).forEach(r => { const o = res[r.quem] || (res[r.quem] = { ent: 0, n: 0, ult: 0 }); if (r.a === "entrou") { if (!o.ent || r.t < o.ent) o.ent = r.t; } else o.n++; o.ult = Math.max(o.ult, r.t); });
     bg.querySelector("#atvSum").innerHTML = Object.keys(res).length ? "<b>Hoje</b>" + Object.entries(res).sort((x, y) => y[1].ult - x[1].ult).filter(([n]) => !pessoa || n === pessoa).map(([n, o]) => `<div><span>${esc(semAdmin(n))}</span><small>${o.ent ? hm(o.ent) + " – " : "até "}${hm(o.ult)}${o.n ? " · " + o.n + (o.n === 1 ? " ação" : " ações") : ""}</small></div>`).join("") : "";
     let ult = "";
@@ -3636,11 +3638,11 @@ function atvAbrir(soPer) {
     refs = sn.docs.filter(d => (d.data() || {}).tipo === "atv" && d.data().t); dados = refs.map(d => ({ ...d.data(), _ref: d.ref })).filter(r => !escondido(r)); clearTimeout(atvT); atvT = setTimeout(desenha, dados.length > 0 && !atvPrim ? 0 : 200); atvPrim = true; }, e => { console.warn(e); bg.querySelector("#atvL").innerHTML = '<p class="note">Não consegui ler o histórico na nuvem (confira se as regras permitem ler «acessos»).</p>'; }); } catch (e) { console.warn(e); } }
   else { dados = store.get(ATK, []); desenha(); }
 }
-$("mnAtvPer").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } atvAbrir(true); const b = $("mnAtvPerN"); if (b) b.classList.add("hidden"); };
+$("mnAtvPer").onclick = () => { if (!(PERFIL === "Admin" && ehRenatoReal())) logAtv("hist", "abriu o histórico de ações (" + SETOR + ")"); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } atvAbrir(true); const b = $("mnAtvPerN"); if (b) b.classList.add("hidden"); };
 // v835: Admin no setor Perecíveis: item «Histórico de todas as ações» no ⋮ + aviso de ações novas dos usuários desde a última vez que abriu
 let atvPerUn = null, atvPerToast = false;
 function atvPerAtualiza() {
-  const mostra = PERFIL === "Admin" && ehRenatoReal(); $("mnAtvPer").classList.toggle("hidden", !mostra);
+  $("mnAtvPer").classList.remove("hidden"); const mostra = PERFIL === "Admin" && ehRenatoReal();
   if (!mostra) { if (atvPerUn) { try { atvPerUn(); } catch (e) {} atvPerUn = null; } return; }
   if (!db || atvPerUn) return;
   try { atvPerUn = V.onSnapshot(V.query(V.collection(db, "acessos"), V.orderBy("t", "desc"), V.limit(120)), sn => {
