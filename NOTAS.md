@@ -464,3 +464,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v843 (2026-12-11): contorno: removidos Livre e Régua; modos Quadrado (arrasta na diagonal) e Oval.
 - v844 (2026-12-11): «Refazer contorno (IA)»: se a IA errar/cortar (perde >25%), abre direto o contorno manual (quadrado/oval) sobre a foto atual (fotoManual).
 - v845 (2026-12-11): contorno: modo «Tirar fundo» (varinha: toque no fundo, flood-fill com força ajustável) é o padrão; Quadrado e Oval continuam.
+- v846 (2026-12-11): remover fundo (IA): fotos com fundo liso nos 4 cantos usam flood-fill das bordas (tol 24) quando acha >30% mais produto que a IA; botão «Tirar fundo à mão»; força padrão 24.
