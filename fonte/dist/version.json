@@ -1,1 +1,1 @@
-{"versao":"2026.12.11-843","nota":"• Contorno do produto: removidos o desenho livre e a régua; agora Quadrado (arrastar na diagonal abre o quadrado) e Oval"}
+{"versao":"2026.12.11-844","nota":"• Refazer contorno (IA): se a IA errar ou cortar o produto, abre direto o quadrado/oval para você contornar à mão em vez de não fazer nada"}

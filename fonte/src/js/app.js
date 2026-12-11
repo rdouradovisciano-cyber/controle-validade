@@ -439,6 +439,9 @@ function silLimpa(src) { return new Promise(res => { const im = new Image(); im.
   const mxc = comps.reduce((a, b) => Math.max(a, b.length), 0); comps.forEach(cl => { if (cl.length < mxc * .04) cl.forEach(i => { px[i * 4 + 3] = 0; }); });   // pedaços soltos
   for (let i = 0; i < N; i++) { if (!op(i) || px[i * 4 + 3] < 255) continue; if (borda(i)) px[i * 4 + 3] = 170; }   // borda suave
   x.putImageData(d, 0, 0); res(c.toDataURL("image/png")); } catch (e) { res(null); } }; im.onerror = () => res(null); im.src = src; }); }
+async function fotoManual(id, canvas, aviso) {   // v844: contorno manual (quadrado/oval) sobre a foto atual
+  toast(aviso); const bin = atob(canvas.toDataURL("image/png").split(",")[1]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); const blob = new Blob([u8], { type: "image/png" }); const r = await fotoContorna(new File([blob], "foto.png", { type: "image/png" }), true);
+  if (r) { fotoGaleria = false; await fotoSalva(id, r, true); } }
 async function fotoCorrige(id) {
   const p = products.find(x => x.id === id); if (!p) return; const d = fotoDe(p); if (!d) { toast("Este produto ainda não tem foto."); return; }
   const antes = d.replace(/#a$/, "");
@@ -450,7 +453,8 @@ async function fotoCorrige(id) {
     const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = fl.toDataURL("image/png"); });
     const b = await mlRemoveFundo(im, t => toast(t), true);
     if (b && area0) { const bi = await createImageBitmap(b), o2 = document.createElement("canvas"); o2.width = bi.width; o2.height = bi.height; const x2 = o2.getContext("2d", { willReadFrequently: true }); x2.drawImage(bi, 0, 0); const d2 = x2.getImageData(0, 0, o2.width, o2.height).data; let a1 = 0; for (let i = 3; i < d2.length; i += 4) if (d2[i] > 127) a1++;
-      if (a1 < area0 * 0.75) { toast("A IA cortou parte do produto. Mantive a foto atual — use «Outra imagem» ou «Buscar na internet»."); return; } }
+      if (a1 < area0 * 0.75) return fotoManual(id, fl, "A IA cortou parte do produto. Abra o quadrado ou o oval em volta dele."); }
+    if (!b) return fotoManual(id, fl, "A IA não achou o produto com clareza. Abra o quadrado ou o oval em volta dele.");
     if (b) { fotoGaleria = false; await fotoSalva(id, b, true); toast("Contorno refeito pela IA.", "Desfazer", async () => { try { const r = await (await fetch(antes)).blob(); fotoGaleria = false; await fotoSalva(id, r, true); } catch (e) {} }); return; } } catch (e) { console.warn("ia-contorno", e); }
   // 2) sem IA (sem rede para baixar o modelo, ou não achou o produto): limpeza simples dos pixels da borda
   const cur = silCache.get(d); if (!cur) { toast("Não consegui corrigir esta foto."); return; }
@@ -571,7 +575,7 @@ async function mlRemoveFundo(im, msg, alfa) {   // alfa: devolve PNG com transpa
   ox.putImageData(id, 0, 0); const mg = Math.round(0.04 * Math.max(x1 - x0, y1 - y0)), sx = Math.max(0, x0 - mg), sy = Math.max(0, y0 - mg), sw = Math.min(W, x1 + mg) - sx, sh = Math.min(H, y1 + mg) - sy;
   const fc = document.createElement("canvas"); fc.width = sw; fc.height = sh; const fx = fc.getContext("2d"); if (!alfa) { fx.fillStyle = "#fff"; fx.fillRect(0, 0, sw, sh); } fx.drawImage(oc, sx, sy, sw, sh, 0, 0, sw, sh);
   return new Promise(res => fc.toBlob(b => res(b), alfa ? "image/png" : "image/jpeg", 0.92)); }
-function fotoContorna(file) { return new Promise(res => {
+function fotoContorna(file, direto) { return new Promise(res => {
   const im = new Image(), u = URL.createObjectURL(file);
   im.onerror = () => { URL.revokeObjectURL(u); res(file); };
   im.onload = () => {
@@ -580,6 +584,7 @@ function fotoContorna(file) { return new Promise(res => {
     const Wd = Math.round(Math.min(window.innerWidth - 20, im.width * (window.innerHeight * 0.55) / im.height)), prev = `<img class="ctn-img" src="${u}" alt="" style="width:${Wd}px">`;
     const btn = c => ov.querySelector('[data-c="' + c + '"]');
     let vivo = true;
+    if (direto) { vivo = false; setTimeout(() => lasso(), 0); return; }   // v844: «Refazer contorno» sem acerto da IA: vai direto para o quadrado/oval
     // ---- passo 1: IA automática ----
     ov.innerHTML = '<div class="ctn-t"><b>Removendo o fundo…</b><small id="ctnMsg">Iniciando…</small></div><div class="ctn-ld">' + prev + '</div><div class="ctn-b"><button type="button" class="secondary" data-c="x">✕ Cancelar</button><button type="button" class="secondary" data-c="m">✎ Contornar com o dedo</button></div>';
     const msg = t => { const e = ov.querySelector("#ctnMsg"); if (e) e.textContent = t; };
@@ -2869,7 +2874,7 @@ function flvAplica(sn) { try {
 } catch (e) { console.warn("flv-cfg", e); } }
 function flvIniciar() { try { V.onSnapshot(V.doc(db, "sh_cfg", "flv-cfg"), flvAplica, e => console.warn("flv-cfg", e)); } catch (e) { console.warn(e); } }
 if (db) flvIniciar();
-if (window.__VM_TESTE) window.__t = { fotoContorna, mlRemoveFundo, setDb: v => { db = v; }, V, flvIniciar, flvAplica, flvAdmin, info: () => [PERFIL, SETOR], est: () => [flvVisto, flvTm, flvEm, !!db] };   // só para testes automáticos
+if (window.__VM_TESTE) window.__t = { fotoContorna, mlRemoveFundo, fotoCorrige, fotoCache, fotoK, get products() { return products; }, setDb: v => { db = v; }, V, flvIniciar, flvAplica, flvAdmin, info: () => [PERFIL, SETOR], est: () => [flvVisto, flvTm, flvEm, !!db] };   // só para testes automáticos
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "visual"), sn => { visCloud = sn.exists() && sn.data().cores ? sn.data() : null; visAplica(); render(); }, e => console.warn("visual", e)); } catch (e) { console.warn(e); } }
 // v567: estilo «vidro» (cartões translúcidos, foto saltando); cada aparelho pode desligar em Mudar layout
 function vidroOn() { return store.get("validamais-vidro", 1) !== 0; }

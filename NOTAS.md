@@ -462,3 +462,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v841 (2026-12-11): contorno do produto com modos Livre/Oval/Régua (polígono de lados retos + Fechar).
 - v842 (2026-12-11): «Refazer contorno (IA)»: achata sobre branco, preenche buracos internos, não troca se perder >25% do produto.
 - v843 (2026-12-11): contorno: removidos Livre e Régua; modos Quadrado (arrasta na diagonal) e Oval.
+- v844 (2026-12-11): «Refazer contorno (IA)»: se a IA errar/cortar (perde >25%), abre direto o contorno manual (quadrado/oval) sobre a foto atual (fotoManual).
