@@ -461,3 +461,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v840 (2026-12-11): removido toast de ações novas do histórico (a bolinha do menu fica).
 - v841 (2026-12-11): contorno do produto com modos Livre/Oval/Régua (polígono de lados retos + Fechar).
 - v842 (2026-12-11): «Refazer contorno (IA)»: achata sobre branco, preenche buracos internos, não troca se perder >25% do produto.
+- v843 (2026-12-11): contorno: removidos Livre e Régua; modos Quadrado (arrasta na diagonal) e Oval.
