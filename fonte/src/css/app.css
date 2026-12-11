@@ -3366,3 +3366,9 @@ html:root body #list .pitem .pi-cint+.pi-cint{margin-left:0!important}
 .atvr.atvnovo{background:color-mix(in srgb,var(--acc,#f0bd62) 14%,transparent);box-shadow:inset 3px 0 0 var(--acc,#f0bd62);padding-left:6px}
 #mnAtvPer .mnbd{margin-left:auto;min-width:20px;padding:1px 6px;border-radius:999px;background:#e5484d;color:#fff;font-size:12px;text-align:center}
 #mnAtvPer.hidden,#mnAtvPer .mnbd.hidden{display:none!important}
+
+/* v841: contorno com oval e régua */
+.ctn-m{display:flex;gap:6px;justify-content:center;margin:6px 0;flex-wrap:wrap}
+.ctn-m button{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14px}
+.ctn-m button.on{background:#e8a800;color:#222;border-color:#e8a800}
+.ctn-m button.hidden{display:none}.ctn-m button:disabled{opacity:.45}
