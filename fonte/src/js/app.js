@@ -443,8 +443,14 @@ async function fotoCorrige(id) {
   const p = products.find(x => x.id === id); if (!p) return; const d = fotoDe(p); if (!d) { toast("Este produto ainda não tem foto."); return; }
   const antes = d.replace(/#a$/, "");
   // 1) IA: refaz o recorte do zero na foto guardada, com borda suave de verdade (resolve produto branco em fundo branco) e grava para todos os aparelhos
-  try { const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = antes; });
+  try { const im0 = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = antes; });
+    // v842: foto já recortada tem partes transparentes — achata sobre branco para a IA enxergar o produto inteiro
+    const fl = document.createElement("canvas"); fl.width = im0.naturalWidth; fl.height = im0.naturalHeight; const fx = fl.getContext("2d", { willReadFrequently: true }); fx.fillStyle = "#fff"; fx.fillRect(0, 0, fl.width, fl.height); fx.drawImage(im0, 0, 0);
+    let area0 = 0; try { const o = document.createElement("canvas"); o.width = fl.width; o.height = fl.height; const ox = o.getContext("2d", { willReadFrequently: true }); ox.drawImage(im0, 0, 0); const dd = ox.getImageData(0, 0, o.width, o.height).data; for (let i = 3; i < dd.length; i += 4) if (dd[i] > 127) area0++; } catch (e) {}
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = fl.toDataURL("image/png"); });
     const b = await mlRemoveFundo(im, t => toast(t), true);
+    if (b && area0) { const bi = await createImageBitmap(b), o2 = document.createElement("canvas"); o2.width = bi.width; o2.height = bi.height; const x2 = o2.getContext("2d", { willReadFrequently: true }); x2.drawImage(bi, 0, 0); const d2 = x2.getImageData(0, 0, o2.width, o2.height).data; let a1 = 0; for (let i = 3; i < d2.length; i += 4) if (d2[i] > 127) a1++;
+      if (a1 < area0 * 0.75) { toast("A IA cortou parte do produto. Mantive a foto atual — use «Outra imagem» ou «Buscar na internet»."); return; } }
     if (b) { fotoGaleria = false; await fotoSalva(id, b, true); toast("Contorno refeito pela IA.", "Desfazer", async () => { try { const r = await (await fetch(antes)).blob(); fotoGaleria = false; await fotoSalva(id, r, true); } catch (e) {} }); return; } } catch (e) { console.warn("ia-contorno", e); }
   // 2) sem IA (sem rede para baixar o modelo, ou não achou o produto): limpeza simples dos pixels da borda
   const cur = silCache.get(d); if (!cur) { toast("Não consegui corrigir esta foto."); return; }
@@ -556,6 +562,11 @@ async function mlRemoveFundo(im, msg, alfa) {   // alfa: devolve PNG com transpa
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = (y * W + x) * 4; let a = m[q + 3] / 255; const t0 = alfa ? .45 : .3, t1 = alfa ? .85 : .7; a = a <= t0 ? 0 : a >= t1 ? 1 : (a - t0) / (t1 - t0); a = a * a * (3 - 2 * a);
     if (a > .5) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     if (alfa) { id.data[q + 3] = Math.round(255 * a); continue; } id.data[q] = id.data[q] * a + 255 * (1 - a); id.data[q + 1] = id.data[q + 1] * a + 255 * (1 - a); id.data[q + 2] = id.data[q + 2] * a + 255 * (1 - a); id.data[q + 3] = 255; }
+  if (alfa) { const T = W * H, bg = new Uint8Array(T), st = []; const op = i => id.data[i * 4 + 3] > 127;   // v842: o que não é fundo ligado às bordas e ficou transparente por dentro do produto (rótulo claro, embalagem branca) volta a ser produto
+    const push = i => { if (!bg[i] && !op(i)) { bg[i] = 1; st.push(i); } };
+    for (let x = 0; x < W; x++) { push(x); push((H - 1) * W + x); } for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
+    while (st.length) { const i = st.pop(), x = i % W; if (x > 0) push(i - 1); if (x < W - 1) push(i + 1); if (i >= W) push(i - W); if (i < T - W) push(i + W); }
+    for (let i = 0; i < T; i++) if (!bg[i] && !op(i)) { id.data[i * 4 + 3] = 255; n++; if (i % W < x0) x0 = i % W; } }
   if (n < W * H * 0.04 || n > W * H * 0.97) return null;   // nada achado, ou a foto toda é «produto»
   ox.putImageData(id, 0, 0); const mg = Math.round(0.04 * Math.max(x1 - x0, y1 - y0)), sx = Math.max(0, x0 - mg), sy = Math.max(0, y0 - mg), sw = Math.min(W, x1 + mg) - sx, sh = Math.min(H, y1 + mg) - sy;
   const fc = document.createElement("canvas"); fc.width = sw; fc.height = sh; const fx = fc.getContext("2d"); if (!alfa) { fx.fillStyle = "#fff"; fx.fillRect(0, 0, sw, sh); } fx.drawImage(oc, sx, sy, sw, sh, 0, 0, sw, sh);
@@ -2859,7 +2870,7 @@ function flvAplica(sn) { try {
 } catch (e) { console.warn("flv-cfg", e); } }
 function flvIniciar() { try { V.onSnapshot(V.doc(db, "sh_cfg", "flv-cfg"), flvAplica, e => console.warn("flv-cfg", e)); } catch (e) { console.warn(e); } }
 if (db) flvIniciar();
-if (window.__VM_TESTE) window.__t = { fotoContorna, setDb: v => { db = v; }, V, flvIniciar, flvAplica, flvAdmin, info: () => [PERFIL, SETOR], est: () => [flvVisto, flvTm, flvEm, !!db] };   // só para testes automáticos
+if (window.__VM_TESTE) window.__t = { fotoContorna, mlRemoveFundo, setDb: v => { db = v; }, V, flvIniciar, flvAplica, flvAdmin, info: () => [PERFIL, SETOR], est: () => [flvVisto, flvTm, flvEm, !!db] };   // só para testes automáticos
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "visual"), sn => { visCloud = sn.exists() && sn.data().cores ? sn.data() : null; visAplica(); render(); }, e => console.warn("visual", e)); } catch (e) { console.warn(e); } }
 // v567: estilo «vidro» (cartões translúcidos, foto saltando); cada aparelho pode desligar em Mudar layout
 function vidroOn() { return store.get("validamais-vidro", 1) !== 0; }
