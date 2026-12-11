@@ -3372,3 +3372,6 @@ html:root body #list .pitem .pi-cint+.pi-cint{margin-left:0!important}
 .ctn-m button{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14px}
 .ctn-m button.on{background:#e8a800;color:#222;border-color:#e8a800}
 .ctn-m button.hidden{display:none}.ctn-m button:disabled{opacity:.45}
+
+/* v845 */
+#ctn .ctn-t2{display:flex;align-items:center;gap:8px;justify-content:center;color:#fff;font-size:13px;margin:0 0 6px}#ctn .ctn-t2 input{width:160px}
