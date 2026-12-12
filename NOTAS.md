@@ -471,3 +471,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v850 (2026-12-11): histórico registra «atualizou o app» (vX → vY + novidades; a=versao, só Admin vê); localStorage validamais-ver-log.
 - v851 (2026-12-12): linha do tempo do histórico inclui as versões (a=release, de window.UPDATES_H = 20 últimas novidades com v).
 - v852 (2026-12-12): puxar-para-atualizar vale na tela principal inteira (parada no topo, sem inércia, fora de janelas/áreas com rolagem própria); limiar 44.
+- v853 (2026-12-12): #scrub começa abaixo do ⋮ e #moreBtn z-index 60 (barra de rolagem rápida cobria o botão).
