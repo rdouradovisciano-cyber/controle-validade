@@ -17,6 +17,7 @@ const hoje = process.env.BUILD_DATE || new Intl.DateTimeFormat("sv-SE", { timeZo
 const versao = `${hoje}-${ver.seq}`;
 
 const updates = JSON.parse(fs.readFileSync(path.join(src, "data/updates.json"), "utf8"));
+if (process.argv.includes("--bump") && updates[0]) { updates[0].t = new Date().toISOString(); fs.writeFileSync(path.join(src, "data/updates.json"), JSON.stringify(updates)); }   // v855: a hora da versão é a hora real da publicação (não uma hora digitada)
 const updatesApp = updates.slice(0, 5);   // v819: o app só mostra as 5 últimas novidades — não carrega o histórico inteiro (116 KB) a cada abertura
 const nota = (updates[0] && updates[0].itens && updates[0].itens.length ? updates[0].itens.map(x => "• " + x).join("\n") : "");   // aviso mostra TODOS os itens da novidade, um por linha
 

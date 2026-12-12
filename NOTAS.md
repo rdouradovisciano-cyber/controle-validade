@@ -473,3 +473,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v852 (2026-12-12): puxar-para-atualizar vale na tela principal inteira (parada no topo, sem inércia, fora de janelas/áreas com rolagem própria); limiar 44.
 - v853 (2026-12-12): #scrub começa abaixo do ⋮ e #moreBtn z-index 60 (barra de rolagem rápida cobria o botão).
 - v854 (2026-12-12): histórico por setor: lista de pessoas e resumo «Hoje» também filtrados pelo setor (doSetor).
+- v855 (2026-12-11): horário das versões no histórico = hora real do commit; build --bump grava a hora real em updates[0].t.
