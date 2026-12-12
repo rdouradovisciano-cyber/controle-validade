@@ -477,3 +477,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v856 (2026-12-12): modo compacto nas Validades (#list[data-visao=compacto], store validamais-visao='compacto'): botão Normal/Compacto (#visSw, escondido no FLV), opção em Configurações, .pi-vc com data; layout flex; cartão aberto continua completo.
 - v857 (2026-12-12): compacto: .pi-ate/.pi-excl escondidos sobre a foto; promoção vira texto em .pi-vc (' · promo até DD/MM').
 - v858 (2026-12-12): Admin recebe toast quando usuário atualiza o app (a:'versao', chave validamais-ver-vis); 'versao' fora do histórico e do contador.
+- v859 (2026-12-12): #visSw mais baixo (botões 26px).

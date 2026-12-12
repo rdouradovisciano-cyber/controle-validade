@@ -3419,3 +3419,6 @@ html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-badge{flex:none!
 /* v857: modo compacto — etiquetas (promoção "até…", "!") não ficam em cima da foto pequena */
 html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead :is(.pi-ate,.pi-excl){display:none!important}
 html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead{overflow:hidden!important}
+/* v859: balão Normal/Compacto mais baixo (altura parecida com a do "Últimos lançados") */
+html:root body #visSw{padding:2px!important;gap:2px!important;margin:0 0 6px!important;border-radius:999px!important;align-items:center!important;height:auto!important;min-height:0!important}
+html:root body #visSw button{padding:0 12px!important;height:26px!important;min-height:0!important;line-height:26px!important;font-size:12.5px!important;border-radius:999px!important;margin:0!important;box-shadow:none!important}
