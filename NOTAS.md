@@ -482,3 +482,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v861 (2026-12-12): sh_cfg/histvis {oc:[tipos ocultos]}; botão #atvVis (Admin) com checkboxes por tipo; padrão oculto: hist, modo; Admin vê tudo (versao sempre fora do histórico).
 - v862 (2026-12-12): Admin toca numa linha do histórico → editaLinha (rot, txt, ed, txt0 no doc de acessos); 'Voltar ao original'; 'Apagar esta linha'. atvItem mostra txt puro se r.ed.
 - v863 (2026-12-12): lápis ✏️ (.atvlap) nas linhas editáveis do histórico (Admin).
+- v864 (2026-12-12): linhas 'release' editáveis/apagáveis pelo Admin (sh_cfg/histrel {m:{v:{txt,rot,del}}}).
