@@ -3387,3 +3387,32 @@ html:root body #list .pitem .pi-cint+.pi-cint{margin-left:0!important}
 /* v853: a barra de rolagem rápida não cobre mais o botão ⋮ (começa abaixo dele e o botão fica por cima) */
 html:root body #scrub{top:calc(max(var(--top-h, 0px), 62px) + env(safe-area-inset-top) + 14px)}
 html:root body #moreBtn{z-index:60!important}
+
+/* v856: modo compacto da lista de Validades (linhas curtas) + seletor Normal/Compacto */
+.visw{display:inline-flex;gap:2px;padding:3px;border-radius:14px;background:rgba(255,255,255,.07);margin:2px 0 8px}
+.visw.hidden{display:none}
+.visw button{padding:6px 14px;border:0;border-radius:11px;background:transparent;color:inherit;font-weight:700;font-size:13px;opacity:.7;min-height:0}
+.visw button.on{background:#e5b92b;color:#222;opacity:1}
+#list .pi-vc{display:none}
+html:root body #list[data-visao=compacto] .pitem:not(.open){margin:0 0 6px!important;padding:0!important;border-radius:12px!important;border-left-width:6px!important;min-height:0!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-main{display:grid!important;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:6px 8px!important;min-height:0!important;height:auto!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-toprow,html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2,html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-op,html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lotes,html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-act{display:none!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead,html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead .ico-lado,html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead .ico-lado.sil,html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead .ico-tile{width:42px!important;height:42px!important;margin:0!important;padding:0!important;border-radius:9px!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead .ico-img{width:42px!important;height:42px!important;padding:1px!important;border-width:1px!important;border-radius:9px!important;object-fit:contain}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-txt{grid-column:2;min-width:0;margin:0!important;padding:0!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-nome{display:block;margin:0!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-nome .pi-nt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px!important;line-height:1.25}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub{display:flex!important;gap:8px;align-items:baseline;margin:1px 0 0!important;font-size:12px!important;opacity:.95}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-qt b{font-size:15px!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-vc{display:inline!important;opacity:.75;font-size:12px}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-badge{position:static!important;transform:none!important;grid-column:3;margin:0!important;min-width:58px;padding:5px 9px!important;border-radius:11px!important;font-size:12px!important;display:flex;flex-direction:row;gap:4px;align-items:baseline;justify-content:center;width:auto!important;height:auto!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-badge b{font-size:15px!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead{position:relative!important;inset:auto!important;transform:none!important;grid-column:1;grid-row:1;align-self:center!important;justify-self:start;display:block!important;overflow:hidden;z-index:auto!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-txt{grid-row:1;align-self:center}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-badge{grid-row:1;align-self:center}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-main{grid-template-columns:42px minmax(0,1fr) auto!important;column-gap:10px!important;row-gap:0!important;grid-template-rows:auto!important}
+/* v856: layout por flex (mais previsível que grid com as regras antigas) */
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-main{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;flex-wrap:nowrap!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead{flex:none!important;grid-column:auto;grid-row:auto}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-txt{flex:1 1 auto!important;min-width:0!important;display:block!important;grid-column:auto;grid-row:auto;height:auto!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-badge{flex:none!important;grid-column:auto;grid-row:auto;align-self:center!important;margin:0!important}
