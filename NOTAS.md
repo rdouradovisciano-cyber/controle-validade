@@ -475,3 +475,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v854 (2026-12-12): histórico por setor: lista de pessoas e resumo «Hoje» também filtrados pelo setor (doSetor).
 - v855 (2026-12-11): horário das versões no histórico = hora real do commit; build --bump grava a hora real em updates[0].t.
 - v856 (2026-12-12): modo compacto nas Validades (#list[data-visao=compacto], store validamais-visao='compacto'): botão Normal/Compacto (#visSw, escondido no FLV), opção em Configurações, .pi-vc com data; layout flex; cartão aberto continua completo.
+- v857 (2026-12-12): compacto: .pi-ate/.pi-excl escondidos sobre a foto; promoção vira texto em .pi-vc (' · promo até DD/MM').

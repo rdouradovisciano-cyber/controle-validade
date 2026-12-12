@@ -3416,3 +3416,6 @@ html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-main{display:fle
 html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead{flex:none!important;grid-column:auto;grid-row:auto}
 html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-txt{flex:1 1 auto!important;min-width:0!important;display:block!important;grid-column:auto;grid-row:auto;height:auto!important}
 html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-badge{flex:none!important;grid-column:auto;grid-row:auto;align-self:center!important;margin:0!important}
+/* v857: modo compacto — etiquetas (promoção "até…", "!") não ficam em cima da foto pequena */
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead :is(.pi-ate,.pi-excl){display:none!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-lead{overflow:hidden!important}
