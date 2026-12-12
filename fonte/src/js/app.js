@@ -2925,7 +2925,7 @@ function visAbrir() {
   const prev = () => { bg.querySelectorAll("[data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === v.fonte)); };
   bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) bg.remove(); const f = e.target.closest("[data-f]"); if (f) { v.fonte = f.dataset.f; prev(); } };
   const vsVis = () => bg.querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === visaoDe())); vsVis();
-  q("#vsV").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; store.set(VSK, b.dataset.v); vsVis(); render(); };
+  q("#vsV").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; store.set(VSK, b.dataset.v); vsVis(); render(); logModo(b.dataset.v); };
   q("#vsIco").onchange = e => { store.set(ICK, e.target.checked); render(); };
   q("#vsVidro").onchange = e => { store.set("validamais-vidro", e.target.checked ? 1 : 0); vidroAplica(); };
   q("#vsPromo").onchange = e => { store.set("validamais-promo-selo2", e.target.checked ? 1 : 0); promoAplica(); };
@@ -3586,7 +3586,8 @@ try {
 } catch (e) { console.warn("plantas", e); }
 // ---------- atalhos do ícone (segurar o ícone do app): ?acao=bipar | hoje ----------
 $("acaoX").onclick = () => { acaoF = ""; render(); };
-$("visSw").onclick = e => { const b = e.target.closest("[data-vs]"); if (!b) return; store.set(VSK, b.dataset.vs); render(); };   // v856: Normal / Compacto
+const logModo = v => { try { if (PERFIL === "Admin" && ehRenatoReal()) return; logAtv("modo", "passou para o modo " + (v === "compacto" ? "Compacto" : v === "grade" ? "Grade" : "Normal")); } catch (e) {} };
+$("visSw").onclick = e => { const b = e.target.closest("[data-vs]"); if (!b) return; store.set(VSK, b.dataset.vs); render(); logModo(b.dataset.vs); };   // v856: Normal / Compacto
 $("novoBtn").onclick = () => { novoF = true; render(); window.scrollTo(0, 0); };
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-novochip]")) { novoF = true; render(); window.scrollTo(0, 0); } });   // v678: «Últimos» é um balão na própria barra de filtro   // «🆕 Últimos lançados»
 $("novoBar").onclick = () => { novoF = false; render(); };   // v464: tocar em qualquer parte do balão volta ao normal (o botão «Ver tudo» faz o mesmo)
@@ -3631,8 +3632,8 @@ function erroAbrir() {
     bg.remove(); };
 }
 $("mnErro").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } erroAbrir(); };
-const ATV_ICO = { release: "🚀", versao: "🔄", hist: "🕵️", entrou: "🚪", cadastrou: "➕", editou: "✏️", retirou: "📦", devolveu: "↩️", removeu: "🗑️", "doação": "🎁", etiqueta: "🏷️", acessou: "👁️", importou: "📥", oferta: "🔥", foto: "🖼️", erro: "🐞" };
-const ATV_VERBO = { release: "versão publicada", versao: "atualizou o app", hist: "abriu o histórico de ações", entrou: "entrou no app", cadastrou: "lançou uma validade", editou: "corrigiu um lançamento", retirou: "retirou da loja", devolveu: "devolveu à loja", removeu: "apagou da lista", "doação": "fez doação", etiqueta: "lançou etiqueta", acessou: "acessou", importou: "importou", oferta: "criou oferta", foto: "mudou a foto de um produto", erro: "reportou um erro" };
+const ATV_ICO = { release: "🚀", versao: "🔄", hist: "🕵️", modo: "👁‍🗨", entrou: "🚪", cadastrou: "➕", editou: "✏️", retirou: "📦", devolveu: "↩️", removeu: "🗑️", "doação": "🎁", etiqueta: "🏷️", acessou: "👁️", importou: "📥", oferta: "🔥", foto: "🖼️", erro: "🐞" };
+const ATV_VERBO = { release: "versão publicada", versao: "atualizou o app", hist: "abriu o histórico de ações", modo: "mudou o modo da lista", entrou: "entrou no app", cadastrou: "lançou uma validade", editou: "corrigiu um lançamento", retirou: "retirou da loja", devolveu: "devolveu à loja", removeu: "apagou da lista", "doação": "fez doação", etiqueta: "lançou etiqueta", acessou: "acessou", importou: "importou", oferta: "criou oferta", foto: "mudou a foto de um produto", erro: "reportou um erro" };
 // v521: detalhe claro de cada ação (nome, validade com dias, quantidade, motivo) + foto do item
 function atvItem(r) {
   const m = /^(.*?) · vence (\d{2})\/(\d{2})\/(\d{4})(?: · qtd (\d+))?(?: · (.+))?$/.exec(r.txt || "");
@@ -3662,7 +3663,7 @@ function atvAbrir(soPer) {
     bg.querySelector("#atvF").innerHTML = `<label class="atvp"><select id="atvPes" aria-label="Pessoa"><option value="">Todas as pessoas</option>${nomes.map(n => `<option value="${esc(n)}"${n === pessoa ? " selected" : ""}>${esc(semAdmin(n))}</option>`).join("")}</select></label><button type="button" class="atvmais${filtro === "@tudo" ? " on" : ""}" data-n="${filtro === "@tudo" ? "" : "@tudo"}" aria-pressed="${filtro === "@tudo"}">Entradas e telas</button>`;   // v493: básico — só ações; entradas e telas ficam atrás deste botão
     bg.querySelector("#atvLimpa").classList.toggle("hidden", !adminV); bg.querySelector("#atvCopia").classList.toggle("hidden", !adminV);
     if (!adminV) { const m = bg.querySelector(".atvmais"); if (m) m.remove(); }
-    const l = dados.filter(r => r.a !== "erro" && (!soPer || ((r.setor || r.perfil) === SETOR && (adminV || (r.a !== "hist" && r.a !== "versao")))) && (r.a !== "hist" || adminV) && r.a !== "versao" && (filtro === "@tudo" || (r.a !== "acessou" && r.a !== "entrou")) && (!pessoa || r.quem === pessoa)).concat(pessoa ? [] : (window.UPDATES_H || []).map(u => ({ a: "release", t: new Date(u.t).getTime(), quem: "App", setor: SETOR, txt: "v" + u.v + " · " + (u.itens || []).join(" • ") }))).sort((a, b) => b.t - a.t), hj = new Date(); hj.setHours(0, 0, 0, 0); ultL = l;
+    const l = dados.filter(r => r.a !== "erro" && (!soPer || ((r.setor || r.perfil) === SETOR && (adminV || (r.a !== "hist" && r.a !== "modo" && r.a !== "versao")))) && ((r.a !== "hist" && r.a !== "modo") || adminV) && r.a !== "versao" && (filtro === "@tudo" || (r.a !== "acessou" && r.a !== "entrou")) && (!pessoa || r.quem === pessoa)).concat(pessoa ? [] : (window.UPDATES_H || []).map(u => ({ a: "release", t: new Date(u.t).getTime(), quem: "App", setor: SETOR, txt: "v" + u.v + " · " + (u.itens || []).join(" • ") }))).sort((a, b) => b.t - a.t), hj = new Date(); hj.setHours(0, 0, 0, 0); ultL = l;
     const res = {}; dados.filter(r => r.t >= hj && doSetor(r)).forEach(r => { const o = res[r.quem] || (res[r.quem] = { ent: 0, n: 0, ult: 0 }); if (r.a === "entrou") { if (!o.ent || r.t < o.ent) o.ent = r.t; } else o.n++; o.ult = Math.max(o.ult, r.t); });
     bg.querySelector("#atvSum").innerHTML = Object.keys(res).length ? "<b>Hoje</b>" + Object.entries(res).sort((x, y) => y[1].ult - x[1].ult).filter(([n]) => !pessoa || n === pessoa).map(([n, o]) => `<div><span>${esc(semAdmin(n))}</span><small>${o.ent ? hm(o.ent) + " – " : "até "}${hm(o.ult)}${o.n ? " · " + o.n + (o.n === 1 ? " ação" : " ações") : ""}</small></div>`).join("") : "";
     let ult = "";
