@@ -26,7 +26,7 @@ fs.rmSync(path.join(dist, "version.json")); // contador interno; o público é o
 fs.rmSync(path.join(dist, "data"), { recursive: true, force: true });
 
 fs.writeFileSync(path.join(dist, "js/version.js"),
-  `/* gerado por tools/build.mjs — não editar */\nwindow.APP_VERSION=${JSON.stringify(versao)};\nwindow.UPDATES=${JSON.stringify(updatesApp)};\n`);
+  `/* gerado por tools/build.mjs — não editar */\nwindow.APP_VERSION=${JSON.stringify(versao)};\nwindow.UPDATES=${JSON.stringify(updatesApp)};\nwindow.UPDATES_H=${JSON.stringify(updates.slice(0, 20).map((u, i) => ({ v: (parseInt(String(versao).split("-").pop(), 10) || 0) - i, t: u.t, itens: u.itens })))};\n`);
 fs.writeFileSync(path.join(dist, "version.json"), JSON.stringify({ versao, nota }) + "\n");
 
 // v819: comprime js/*.js e css/*.css (esbuild, se instalado: npm i esbuild em fonte/). Sem ele, copia como está. Não renomeia nomes globais (scripts clássicos compartilham variáveis).
