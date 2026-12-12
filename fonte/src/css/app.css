@@ -3375,3 +3375,6 @@ html:root body #list .pitem .pi-cint+.pi-cint{margin-left:0!important}
 
 /* v845 */
 #ctn .ctn-t2{display:flex;align-items:center;gap:8px;justify-content:center;color:#fff;font-size:13px;margin:0 0 6px}#ctn .ctn-t2 input{width:160px}
+
+/* v848 */
+#atvModal .atvcopia{width:100%;margin-top:8px}
