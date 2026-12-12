@@ -483,3 +483,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v862 (2026-12-12): Admin toca numa linha do histórico → editaLinha (rot, txt, ed, txt0 no doc de acessos); 'Voltar ao original'; 'Apagar esta linha'. atvItem mostra txt puro se r.ed.
 - v863 (2026-12-12): lápis ✏️ (.atvlap) nas linhas editáveis do histórico (Admin).
 - v864 (2026-12-12): linhas 'release' editáveis/apagáveis pelo Admin (sh_cfg/histrel {m:{v:{txt,rot,del}}}).
+- v865 (2026-12-12): compacto mostra .pi-toprow (só tags reais) e .pi-sub2 (códigos) pequenos; .pi-vc 9.5px.

@@ -3429,3 +3429,22 @@ html:root body #visSw button{padding:0 12px!important;height:26px!important;min-
 .atvr.atved{cursor:pointer}
 #edRot,#edTxt{width:100%;box-sizing:border-box;margin:4px 0 10px;font:inherit}
 .atvlap{font-style:normal;font-size:12px;opacity:.55;margin-left:4px}
+/* v865: compacto — etiquetas e códigos voltam (pequenos); a data de vencimento fica bem discreta */
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-main{flex-wrap:wrap!important;row-gap:3px!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-vc{font-size:9.5px!important;opacity:.45!important;font-weight:500!important;letter-spacing:0!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2{display:flex!important;flex-wrap:wrap;gap:4px;margin:2px 0 0!important;min-height:0!important;font-size:10.5px!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2:not(:has(.pi-cint)){display:none!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2 .pi-cintw{display:flex!important;gap:4px;flex-wrap:wrap}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2 .pi-cint{font-size:10.5px!important;padding:1px 5px!important;min-height:0!important;line-height:1.3!important;border-radius:6px!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-toprow{display:flex!important;order:9;flex:1 0 100%!important;width:100%!important;margin:0!important;padding:0 0 0 52px!important;gap:4px!important;min-height:0!important;height:auto!important;position:static!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-toprow:not(:has(.pi-tag:not(.pi-slot))){display:none!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-toprow .pi-dt,html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-toprow .pi-slot{display:none!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-toprow .pi-tags{display:flex!important;flex-wrap:wrap;gap:4px;margin:0!important;padding:0!important;min-height:0!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-toprow .pi-tag:not(.pi-slot){display:inline-flex!important;transform:none!important;font-size:10.5px!important;padding:1px 6px!important;min-height:0!important;height:auto!important;line-height:1.3!important}
+/* v865b: sem quebra do selo; códigos e data bem pequenos */
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-txt{flex:1 1 0!important;min-width:0!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-vc{font-size:9px!important;opacity:.4!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2,html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2 *{font-size:10px!important;line-height:1.25!important;min-height:0!important;margin-top:0!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2 .pi-cint{padding:0 5px!important;gap:3px!important;display:inline-flex!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-toprow{padding-left:0!important;justify-content:flex-start}
+html:root body #list[data-visao=compacto] .pitem:not(.open) :is(.pi-sub2,.pi-cintw,.pi-cint){height:auto!important;max-height:16px!important;min-height:0!important;line-height:14px!important}
