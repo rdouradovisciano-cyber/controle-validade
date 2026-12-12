@@ -4441,12 +4441,15 @@ $("rodOn").onclick = () => $("onChip").click();
       f.onclick = () => { try { localStorage.removeItem(VER_K); } catch (e) {} location.reload(); }; document.body.appendChild(f); } }
   // v743: puxar o dedo para baixo NÃO recarrega mais a página (o que apagava a tela e mostrava silhuetas): atualiza por trás, com um aviso pequeno no topo
   { const el = document.createElement("div"); el.id = "ptr"; el.setAttribute("aria-live", "polite"); document.body.appendChild(el);
-    let y0 = 0, pull = 0, on = false, busy = false;
+    let y0 = 0, pull = 0, on = false, busy = false, ultRol = 0;
+    // v852: o gesto vale na tela principal inteira (lista incluída) quando a página está parada no topo; fica de fora se o dedo começa dentro de uma área que rola sozinha (janelas, listas internas) ou logo depois de uma rolagem (inércia)
+    addEventListener("scroll", () => { ultRol = Date.now(); }, { passive: true });
+    const rolaDentro = t => { for (let n = t; n && n !== document.body && n !== document.documentElement; n = n.parentElement) { const s = getComputedStyle(n); if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) return true; } return false; };
     const modalAberto = () => { const m = document.getElementById("modal"); return m && !m.classList.contains("hidden"); };
     const mostra = (t, p) => { el.textContent = t; el.style.opacity = p > 0 ? Math.min(1, p / 50) : 0; el.style.transform = "translate(-50%," + Math.round(p * 0.6) + "px)"; };
-    document.addEventListener("touchstart", e => { on = false; pull = 0; if (busy || e.touches.length !== 1 || window.scrollY > 0 || modalAberto() || e.target.closest("input,textarea,select,.topdo,#reader,#list,article,.pitem,.rows,.peslista,.row,li,table,.modal,.sheet,[role=dialog],.atvl,[class*=lista],[class*=list]")) return; y0 = e.touches[0].clientY; on = true; }, { passive: true });
-    document.addEventListener("touchmove", e => { if (!on) return; const dy = e.touches[0].clientY - y0; if (dy <= 0 || window.scrollY > 0) { if (pull) mostra("", 0); pull = 0; return; } pull = Math.min(dy * 0.5, 80); mostra(pull >= 56 ? "Solte para atualizar" : "Puxe para atualizar", pull); }, { passive: true });
-    document.addEventListener("touchend", async () => { if (!on) return; on = false; const ok = pull >= 56; pull = 0;
+    document.addEventListener("touchstart", e => { on = false; pull = 0; if (busy || e.touches.length !== 1 || window.scrollY > 0 || modalAberto() || Date.now() - ultRol < 350 || e.target.closest("input,textarea,select,.topdo,#reader,.modal,.sheet,[role=dialog]") || rolaDentro(e.target)) return; y0 = e.touches[0].clientY; on = true; }, { passive: true });
+    document.addEventListener("touchmove", e => { if (!on) return; const dy = e.touches[0].clientY - y0; if (dy <= 0 || window.scrollY > 0) { if (pull) mostra("", 0); pull = 0; return; } pull = Math.min(dy * 0.5, 80); mostra(pull >= 44 ? "Solte para atualizar" : "Puxe para atualizar", pull); }, { passive: true });
+    document.addEventListener("touchend", async () => { if (!on) return; on = false; const ok = pull >= 44; pull = 0;
       if (!ok) { mostra("", 0); return; }
       busy = true; el.classList.add("rodando"); mostra("Atualizando…", 56);
       try { render(); await check(false); } catch (x) {}
