@@ -1136,7 +1136,7 @@ function logAcesso(nome) {   // «acessou X»: no máximo 1× a cada 5 min por t
 // v522: PLU com o último dígito em vermelho (ajuda a conferir a digitação na balança)
 const pluH = v => { const t = String(v == null ? "" : v); return t ? esc(t.slice(0, -1)) + `<span class="plu-u">${esc(t.slice(-1))}</span>` : ""; };
 function logAtv(a, txt, extra) {
-  try { const rec = { tipo: "atv", t: Date.now(), quem: myName().slice(0, 40), perfil: PERFIL || "", setor: SETOR || "", dev: myId, a, txt: String(txt || "").slice(0, 140), ...(extra || {}) };
+  try { const rec = { tipo: "atv", t: Date.now(), quem: myName().slice(0, 40), perfil: PERFIL || "", setor: SETOR || "", dev: myId, a, txt: String(txt || "").slice(0, a === "versao" ? 420 : 140), ...(extra || {}) };
     if (db) V.addDoc(V.collection(db, "acessos"), rec).catch(e => console.warn("atividade:", e && (e.code || e.message)));
     else { const l = store.get(ATK, []); l.unshift(rec); store.set(ATK, l.slice(0, 300)); } } catch (e) { console.warn(e); }
 }
@@ -3599,6 +3599,10 @@ $("mnGrupos").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add
 $("mnVis").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } visAbrir(); };
 
 // entrada: ao abrir o app (sem repetir se foi há menos de 10 min) e ao voltar depois de 30 min fora; a tela de Atividade junta as do mesmo dia numa linha só
+// v850: registra no histórico quando o app do usuário é atualizado: de qual versão para qual, e o que mudou
+setTimeout(() => { try { const nv = String(window.APP_VERSION || "").split("-").pop(), ant = localStorage.getItem("validamais-ver-log"); if (!nv || ant === nv) return; localStorage.setItem("validamais-ver-log", nv);
+  if (ant) { const n = Math.max(1, Math.min(5, (parseInt(nv, 10) || 0) - (parseInt(ant, 10) || 0))), nov = (window.UPDATES || []).slice(0, n).map(u => (u.itens || []).join("; ")).join(" • ");
+    logAtv("versao", "v" + ant + " → v" + nv + (nov ? " · " + nov : "")); } } catch (e) {} }, 4000);
 { let fora = 0; const entra = () => { try { const u = Number(localStorage.getItem("validamais-ult-entrada") || 0); if (Date.now() - u < 10 * 60 * 1000) return; localStorage.setItem("validamais-ult-entrada", String(Date.now())); logAtv("entrou", "Abriu o app"); } catch (e) {} };
   setTimeout(entra, 2500);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") fora = Date.now(); else if (fora && Date.now() - fora > 30 * 60 * 1000) { fora = 0; try { localStorage.setItem("validamais-ult-entrada", "0"); } catch (e) {} entra(); } }); }
@@ -3626,8 +3630,8 @@ function erroAbrir() {
     bg.remove(); };
 }
 $("mnErro").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } erroAbrir(); };
-const ATV_ICO = { hist: "🕵️", entrou: "🚪", cadastrou: "➕", editou: "✏️", retirou: "📦", devolveu: "↩️", removeu: "🗑️", "doação": "🎁", etiqueta: "🏷️", acessou: "👁️", importou: "📥", oferta: "🔥", foto: "🖼️", erro: "🐞" };
-const ATV_VERBO = { hist: "abriu o histórico de ações", entrou: "entrou no app", cadastrou: "lançou uma validade", editou: "corrigiu um lançamento", retirou: "retirou da loja", devolveu: "devolveu à loja", removeu: "apagou da lista", "doação": "fez doação", etiqueta: "lançou etiqueta", acessou: "acessou", importou: "importou", oferta: "criou oferta", foto: "mudou a foto de um produto", erro: "reportou um erro" };
+const ATV_ICO = { versao: "🔄", hist: "🕵️", entrou: "🚪", cadastrou: "➕", editou: "✏️", retirou: "📦", devolveu: "↩️", removeu: "🗑️", "doação": "🎁", etiqueta: "🏷️", acessou: "👁️", importou: "📥", oferta: "🔥", foto: "🖼️", erro: "🐞" };
+const ATV_VERBO = { versao: "atualizou o app", hist: "abriu o histórico de ações", entrou: "entrou no app", cadastrou: "lançou uma validade", editou: "corrigiu um lançamento", retirou: "retirou da loja", devolveu: "devolveu à loja", removeu: "apagou da lista", "doação": "fez doação", etiqueta: "lançou etiqueta", acessou: "acessou", importou: "importou", oferta: "criou oferta", foto: "mudou a foto de um produto", erro: "reportou um erro" };
 // v521: detalhe claro de cada ação (nome, validade com dias, quantidade, motivo) + foto do item
 function atvItem(r) {
   const m = /^(.*?) · vence (\d{2})\/(\d{2})\/(\d{4})(?: · qtd (\d+))?(?: · (.+))?$/.exec(r.txt || "");
@@ -3656,7 +3660,7 @@ function atvAbrir(soPer) {
     bg.querySelector("#atvF").innerHTML = `<label class="atvp"><select id="atvPes" aria-label="Pessoa"><option value="">Todas as pessoas</option>${nomes.map(n => `<option value="${esc(n)}"${n === pessoa ? " selected" : ""}>${esc(semAdmin(n))}</option>`).join("")}</select></label><button type="button" class="atvmais${filtro === "@tudo" ? " on" : ""}" data-n="${filtro === "@tudo" ? "" : "@tudo"}" aria-pressed="${filtro === "@tudo"}">Entradas e telas</button>`;   // v493: básico — só ações; entradas e telas ficam atrás deste botão
     bg.querySelector("#atvLimpa").classList.toggle("hidden", !adminV); bg.querySelector("#atvCopia").classList.toggle("hidden", !adminV);
     if (!adminV) { const m = bg.querySelector(".atvmais"); if (m) m.remove(); }
-    const l = dados.filter(r => r.a !== "erro" && (!soPer || ((r.setor || r.perfil) === SETOR && (adminV || r.a !== "hist"))) && (r.a !== "hist" || adminV) && (filtro === "@tudo" || (r.a !== "acessou" && r.a !== "entrou")) && (!pessoa || r.quem === pessoa)).sort((a, b) => b.t - a.t), hj = new Date(); hj.setHours(0, 0, 0, 0); ultL = l;
+    const l = dados.filter(r => r.a !== "erro" && (!soPer || ((r.setor || r.perfil) === SETOR && (adminV || (r.a !== "hist" && r.a !== "versao")))) && ((r.a !== "hist" && r.a !== "versao") || adminV) && (filtro === "@tudo" || (r.a !== "acessou" && r.a !== "entrou")) && (!pessoa || r.quem === pessoa)).sort((a, b) => b.t - a.t), hj = new Date(); hj.setHours(0, 0, 0, 0); ultL = l;
     const res = {}; dados.filter(r => r.t >= hj).forEach(r => { const o = res[r.quem] || (res[r.quem] = { ent: 0, n: 0, ult: 0 }); if (r.a === "entrou") { if (!o.ent || r.t < o.ent) o.ent = r.t; } else o.n++; o.ult = Math.max(o.ult, r.t); });
     bg.querySelector("#atvSum").innerHTML = Object.keys(res).length ? "<b>Hoje</b>" + Object.entries(res).sort((x, y) => y[1].ult - x[1].ult).filter(([n]) => !pessoa || n === pessoa).map(([n, o]) => `<div><span>${esc(semAdmin(n))}</span><small>${o.ent ? hm(o.ent) + " – " : "até "}${hm(o.ult)}${o.n ? " · " + o.n + (o.n === 1 ? " ação" : " ações") : ""}</small></div>`).join("") : "";
     let ult = "";

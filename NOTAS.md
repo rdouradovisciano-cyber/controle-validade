@@ -468,3 +468,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v847 (2026-12-11): silRecorta1 reconhece PNG com transparência em qualquer parte (>2%), não só nas bordas — evita quadrado preto em recortes que encostam nas bordas.
 - v848 (2026-12-11): histórico (Admin): botão «Copiar histórico para colar no chat» (texto: data hora | pessoa | setor | ação | detalhe); limite de leitura 800 para Admin.
 - v849 (2026-12-11): atalhos de quantidade (10/20/30/40/50/100) no lançamento. A confirmação de validade distante já existia (askConfirm «Validade muito longe»).
+- v850 (2026-12-11): histórico registra «atualizou o app» (vX → vY + novidades; a=versao, só Admin vê); localStorage validamais-ver-log.
