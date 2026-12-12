@@ -3469,3 +3469,9 @@ html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2{flex-wrap:n
 html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2 .pi-vc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2 .pi-cintw{flex:none;display:inline-flex!important}
 html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2 .pi-vc{flex:none!important;min-width:auto!important;overflow:visible!important}
+/* v867: nome do produto bipado, bem grande */
+#bipNome{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:99999;padding:14px 16px 16px;border-radius:20px;background:linear-gradient(180deg,#f4d56a,#caa22e);color:#1a1405;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6);transform:translateY(-130%);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease}
+#bipNome.on{transform:none;opacity:1;pointer-events:auto}
+#bipNome small{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+#bipNome b{display:block;font-size:30px;line-height:1.1;font-weight:900;margin-top:4px;word-break:break-word}
+#qtNome{font-size:30px!important;line-height:1.1!important;font-weight:900!important;color:#f4d56a!important}

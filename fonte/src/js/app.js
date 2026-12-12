@@ -1361,6 +1361,15 @@ $("loteEdit").onclick = () => { $("productForm").classList.remove("lote"); $("lo
 // Etiquetas de gôndola trazem o EAN-13 + o preço (6 dígitos) no mesmo código de barras (ex.: 7898205078770 000798 = R$ 7,98). Só vale o EAN: os 13 primeiros dígitos.
 const eanOk = d => { let t = 0; for (let i = 0; i < 12; i++) t += Number(d[i]) * (i % 2 ? 3 : 1); return (10 - t % 10) % 10 === Number(d[12]); };
 const limpaCodigo = c => { c = String(c == null ? "" : c).trim(); return /^[013-9]\d{17,19}$/.test(c) && eanOk(c.slice(0, 13)) ? c.slice(0, 13) : c; };
+let bipT = 0;
+function bipBanner(nome, sub) {   // v867: nome do produto bipado, bem grande, por alguns segundos
+  if (!nome) return;
+  let b = document.getElementById("bipNome");
+  if (!b) { b = document.createElement("div"); b.id = "bipNome"; b.setAttribute("role", "status"); b.onclick = () => b.classList.remove("on"); document.body.appendChild(b); }
+  b.innerHTML = `<small>${esc(sub || "Produto lido")}</small><b>${esc(nome)}</b>`;
+  b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
+  clearTimeout(bipT); bipT = setTimeout(() => b.classList.remove("on"), 3500);
+}
 async function onCode(code) {
   code = limpaCodigo(code);
   try { const r = $("reader"); r.classList.add("lido"); setTimeout(() => r.classList.remove("lido"), 450); } catch {}   /* v729: pisca verde ao ler */
@@ -1373,11 +1382,11 @@ async function onCode(code) {
   stopScanner(); resetForm(); formBip = true;
   if (isScale(code)) {                                   // etiqueta de balança: o código de balança identifica o produto
     const plu = String(Number(parseScale(code).item)), k = products.find(p => p.codigo_balanca && Number(p.codigo_balanca) === Number(plu));
-    logScan(code, k); show(k ? `Novo lote de «${k.name}»` : "Produto novo: cadastre agora");
+    if (k) bipBanner(k.name, "Novo lote de"); logScan(code, k); show(k ? `Novo lote de «${k.name}»` : "Produto novo: cadastre agora");
     $("barcode").value = (k && k.barcode) || ""; $("name").value = (k && k.name) || ""; $("category").value = (k && k.category) || CATSET;
     $("cBalanca").value = plu; $("cDoacao").value = (k && k.codigo_doacao) || ""; toggleCodes(); loteMode(k); (k ? $("expiry") : $("name")).focus(); return;
   }
-  const known = products.find(p => p.barcode === code); logScan(code, known);
+  const known = products.find(p => p.barcode === code); if (known) bipBanner(known.name, "Novo lote de"); logScan(code, known);
   show(known ? `Novo lote de «${known.name}» (já há ${products.filter(p => p.barcode === code).length} validade(s))` : "Produto novo: cadastre agora");
   $("barcode").value = code; fillKnown(code); loteMode(known); (known ? $("expiry") : $("name")).focus();
 }
