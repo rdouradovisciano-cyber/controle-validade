@@ -3645,11 +3645,16 @@ function atvItem(r) {
 }
 function atvFoto(nome) { if (!iconesOn()) return ""; const d = fotoVal(fotoK(nome)); return `<span class="atvfoto">${d ? `<img src="${d}" alt="" decoding="async">` : ""}</span>`; }
 const PVK = "validamais-atv-vis-per", ehPerAtv = r => r.setor === PER || r.perfil === PER;
+// v861: o Admin escolhe quais tipos de ação os usuários enxergam no histórico (sh_cfg/histvis); o Admin sempre vê tudo
+const HV_TIPOS = [["cadastrou", "➕ Lançou validade"], ["editou", "✏️ Corrigiu lançamento"], ["retirou", "📦 Retirou da loja"], ["devolveu", "↩️ Devolveu"], ["removeu", "🗑️ Apagou da lista"], ["doação", "🎁 Doação"], ["etiqueta", "🏷️ Etiqueta"], ["oferta", "🔥 Oferta"], ["foto", "🖼️ Foto"], ["importou", "📥 Importou"], ["entrou", "🚪 Entradas no app"], ["acessou", "👁️ Telas acessadas"], ["hist", "🕵️ Abriu o histórico"], ["modo", "👁‍🗨 Mudou o modo da lista"], ["release", "🚀 Versões publicadas"]];
+let histOc = new Set(store.get("validamais-histoc", ["hist", "modo"]));
+const histOcSalva = () => { store.set("validamais-histoc", [...histOc]); if (db) V.setDoc(V.doc(db, "sh_cfg", "histvis"), { oc: [...histOc], em: Date.now() }).catch(e => { console.warn(e); toast("Salvo só neste aparelho (a nuvem recusou)."); }); };
+if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "histvis"), sn => { if (sn.exists() && Array.isArray(sn.data().oc)) { histOc = new Set(sn.data().oc); store.set("validamais-histoc", [...histOc]); if ($("atvModal") && window.__atvRedesenha) window.__atvRedesenha(); } }, e => console.warn(e)); } catch (e) {} }
 let atvUn = null;
 function atvAbrir(soPer) {
   const bg = document.createElement("div"); bg.className = "modal"; bg.id = "atvModal"; const q0 = x => bg.querySelector(x);
   bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Atividade dos usuários"><div class="sheethead"><h2>${soPer ? "🕘 Histórico de todas as ações · " + SETOR : "🕘 Atividade dos usuários"}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
-    <div class="atvf" id="atvF"></div><div id="atvSum" class="atvsum"></div><div id="atvL" class="atvl"><p class="note">Carregando…</p></div><button type="button" class="secondary atvcopia hidden" id="atvCopia">📋 Copiar histórico para colar no chat</button><button type="button" class="secondary atvlimpa" id="atvLimpa">🗑️ Limpar histórico</button></section>`;
+    <div class="atvf" id="atvF"></div><div id="atvSum" class="atvsum"></div><div id="atvL" class="atvl"><p class="note">Carregando…</p></div><button type="button" class="secondary atvcopia hidden" id="atvCopia">📋 Copiar histórico para colar no chat</button><button type="button" class="secondary atvcopia hidden" id="atvVis">⚙️ Escolher o que os usuários veem</button><button type="button" class="secondary atvlimpa" id="atvLimpa">🗑️ Limpar histórico</button></section>`;
   document.body.appendChild(bg);
   const adminV = PERFIL === "Admin" && ehRenatoReal();
   const visAnt = soPer && adminV ? Number(store.get(PVK, 0)) || 0 : 0; if (soPer && adminV) store.set(PVK, Date.now());
@@ -3661,9 +3666,9 @@ function atvAbrir(soPer) {
   const desenha = () => {
     const nomes = [...new Set(dados.filter(r => r.a !== "erro" && doSetor(r)).map(r => r.quem))].sort((a, b) => a.localeCompare(b, "pt-BR"));
     bg.querySelector("#atvF").innerHTML = `<label class="atvp"><select id="atvPes" aria-label="Pessoa"><option value="">Todas as pessoas</option>${nomes.map(n => `<option value="${esc(n)}"${n === pessoa ? " selected" : ""}>${esc(semAdmin(n))}</option>`).join("")}</select></label><button type="button" class="atvmais${filtro === "@tudo" ? " on" : ""}" data-n="${filtro === "@tudo" ? "" : "@tudo"}" aria-pressed="${filtro === "@tudo"}">Entradas e telas</button>`;   // v493: básico — só ações; entradas e telas ficam atrás deste botão
-    bg.querySelector("#atvLimpa").classList.toggle("hidden", !adminV); bg.querySelector("#atvCopia").classList.toggle("hidden", !adminV);
+    bg.querySelector("#atvLimpa").classList.toggle("hidden", !adminV); bg.querySelector("#atvCopia").classList.toggle("hidden", !adminV); bg.querySelector("#atvVis").classList.toggle("hidden", !adminV);
     if (!adminV) { const m = bg.querySelector(".atvmais"); if (m) m.remove(); }
-    const l = dados.filter(r => r.a !== "erro" && (!soPer || ((r.setor || r.perfil) === SETOR && (adminV || (r.a !== "hist" && r.a !== "modo" && r.a !== "versao")))) && ((r.a !== "hist" && r.a !== "modo") || adminV) && r.a !== "versao" && (filtro === "@tudo" || (r.a !== "acessou" && r.a !== "entrou")) && (!pessoa || r.quem === pessoa)).concat(pessoa ? [] : (window.UPDATES_H || []).map(u => ({ a: "release", t: new Date(u.t).getTime(), quem: "App", setor: SETOR, txt: "v" + u.v + " · " + (u.itens || []).join(" • ") }))).sort((a, b) => b.t - a.t), hj = new Date(); hj.setHours(0, 0, 0, 0); ultL = l;
+    const l = dados.filter(r => r.a !== "erro" && (!soPer || ((r.setor || r.perfil) === SETOR && (adminV || (!histOc.has(r.a) && r.a !== "versao")))) && (adminV || !histOc.has(r.a)) && r.a !== "versao" && (filtro === "@tudo" || (r.a !== "acessou" && r.a !== "entrou")) && (!pessoa || r.quem === pessoa)).concat(pessoa || (!adminV && histOc.has("release")) ? [] : (window.UPDATES_H || []).map(u => ({ a: "release", t: new Date(u.t).getTime(), quem: "App", setor: SETOR, txt: "v" + u.v + " · " + (u.itens || []).join(" • ") }))).sort((a, b) => b.t - a.t), hj = new Date(); hj.setHours(0, 0, 0, 0); ultL = l;
     const res = {}; dados.filter(r => r.t >= hj && doSetor(r)).forEach(r => { const o = res[r.quem] || (res[r.quem] = { ent: 0, n: 0, ult: 0 }); if (r.a === "entrou") { if (!o.ent || r.t < o.ent) o.ent = r.t; } else o.n++; o.ult = Math.max(o.ult, r.t); });
     bg.querySelector("#atvSum").innerHTML = Object.keys(res).length ? "<b>Hoje</b>" + Object.entries(res).sort((x, y) => y[1].ult - x[1].ult).filter(([n]) => !pessoa || n === pessoa).map(([n, o]) => `<div><span>${esc(semAdmin(n))}</span><small>${o.ent ? hm(o.ent) + " – " : "até "}${hm(o.ult)}${o.n ? " · " + o.n + (o.n === 1 ? " ação" : " ações") : ""}</small></div>`).join("") : "";
     let ult = "";
@@ -3676,6 +3681,13 @@ function atvAbrir(soPer) {
   bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) fecha(); const b = e.target.closest("[data-n]"); if (b) { filtro = b.dataset.n; desenha(); } };
   bg.onchange = e => { if (e.target.id === "atvPes") { pessoa = e.target.value; desenha(); } };
   if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "atividade"), sn => { if (sn.exists()) { const d = sn.data() || {}, c = { t: Math.max(Number(d.t) || 0, corte.t), manter: (Number(d.t) || 0) >= corte.t ? !!d.manter : corte.manter, p: Object.assign({}, corte.p || {}) }; Object.keys(d.p || {}).forEach(n => { const x = d.p[n]; if (x && Number(x.t) > ((c.p[n] || {}).t || 0)) c.p[n] = { t: Number(x.t), manter: !!x.manter }; }); corte = c; store.set("validamais-atv-corte", c); dados = dados.filter(r => !escondido(r)); desenha(); } }, () => {}); } catch (e) { console.warn(e); } }
+  window.__atvRedesenha = () => { try { desenha(); } catch (e) {} };
+  q0("#atvVis").onclick = () => {
+    const m = document.createElement("div"); m.className = "modal"; m.style.zIndex = 9999;
+    m.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="O que os usuários veem"><div class="sheethead"><h2>⚙️ O que os usuários veem</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note">Marcado = aparece no histórico dos usuários. Desmarcado = só você, Admin, vê.</p>${HV_TIPOS.map(([k, n]) => `<label class="atvvl"><input type="checkbox" data-k="${esc(k)}"${histOc.has(k) ? "" : " checked"}> ${n}</label>`).join("")}</section>`;
+    document.body.appendChild(m);
+    m.onclick = e => { if (e.target === m || e.target.closest("[data-x]")) { m.remove(); return; } const c = e.target.closest("input[data-k]"); if (!c) return; if (c.checked) histOc.delete(c.dataset.k); else histOc.add(c.dataset.k); histOcSalva(); desenha(); };
+  };
   q0("#atvCopia").onclick = async () => {   // v848: texto puro para o Admin colar no chat (respeita a pessoa escolhida)
     const f2 = n => String(n).padStart(2, "0"), dt = t => { const d = new Date(t); return f2(d.getDate()) + "/" + f2(d.getMonth() + 1) + " " + f2(d.getHours()) + ":" + f2(d.getMinutes()); };
     const L = ultL.slice().sort((a, b) => a.t - b.t), ext = r => Object.keys(r).filter(k => !["tipo", "t", "quem", "perfil", "setor", "dev", "a", "txt", "_ref", "n", "prim"].includes(k) && r[k] !== "" && r[k] != null && typeof r[k] !== "object").map(k => k + "=" + r[k]).join("; ");

@@ -479,3 +479,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v858 (2026-12-12): Admin recebe toast quando usuário atualiza o app (a:'versao', chave validamais-ver-vis); 'versao' fora do histórico e do contador.
 - v859 (2026-12-12): #visSw mais baixo (botões 26px).
 - v860 (2026-12-12): logAtv('modo') ao trocar Normal/Compacto/Grade (não-Admin); visível só ao Admin como 'hist'.
+- v861 (2026-12-12): sh_cfg/histvis {oc:[tipos ocultos]}; botão #atvVis (Admin) com checkboxes por tipo; padrão oculto: hist, modo; Admin vê tudo (versao sempre fora do histórico).
