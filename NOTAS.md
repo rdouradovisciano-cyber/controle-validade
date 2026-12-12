@@ -484,3 +484,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v863 (2026-12-12): lápis ✏️ (.atvlap) nas linhas editáveis do histórico (Admin).
 - v864 (2026-12-12): linhas 'release' editáveis/apagáveis pelo Admin (sh_cfg/histrel {m:{v:{txt,rot,del}}}).
 - v865 (2026-12-12): compacto mostra .pi-toprow (só tags reais) e .pi-sub2 (códigos) pequenos; .pi-vc 9.5px.
+- v866 (2026-12-12): compacto: .pi-ctags (etiquetas) na linha da quantidade; vc dentro de .pi-sub2 (miúdo); foto 48px contain; .pi-toprow oculta no compacto.
