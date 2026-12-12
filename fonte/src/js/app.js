@@ -1551,6 +1551,8 @@ $("fotoNovo").onclick = e => { if (e.target.closest("[data-fnc]")) $("fnCam").cl
 $("fotoNovo").onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return; if (!/^image\//.test(f.type)) return toast("Escolha uma imagem."); fnFile = f; fnPaint(); };
 $("name").addEventListener("input", fnVis);
 $("barcode").oninput = toggleCodes; $("category").onchange = toggleCodes; $("barcode").onchange = () => { fillKnown($("barcode").value.trim()); codConfere("codigo"); }; $("name").addEventListener("change", () => codConfere("nome")); $("cBalanca").addEventListener("change", () => codConfere("codigo")); $("cDoacao").addEventListener("change", () => codConfere("codigo"));
+// v849: atalhos de quantidade (10, 20, 30, 40, 50, 100) — o Ronaldo lança quase sempre quantidades redondas
+$("qChips").addEventListener("click", e => { const b = e.target.closest("[data-qv]"); if (!b) return; $("quantity").value = b.dataset.qv; $("quantity").dispatchEvent(new Event("input", { bubbles: true })); });
 $("qMinus").onclick = () => { const q = Number(String($("quantity").value).replace(",", ".")) || 1; $("quantity").value = Math.max(1, Math.round(q) - 1); };
 $("qPlus").onclick = () => { $("quantity").value = Math.round(Number(String($("quantity").value).replace(",", ".")) || 0) + 1; };
 $("exportScope").onchange = () => $("exportCategory").classList.toggle("hidden", $("exportScope").value !== "category");

@@ -3378,3 +3378,8 @@ html:root body #list .pitem .pi-cint+.pi-cint{margin-left:0!important}
 
 /* v848 */
 #atvModal .atvcopia{width:100%;margin-top:8px}
+
+/* v849 */
+.qchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.qchips button{flex:1 1 0;min-width:44px;padding:9px 0;border-radius:12px;border:1px solid var(--ln,#555);background:rgba(255,255,255,.06);color:inherit;font-weight:700;font-size:15px}
+.qchips button.on{background:var(--acc,#f0bd62);color:#222;border-color:transparent}
