@@ -3424,3 +3424,7 @@ html:root body #visSw{padding:2px!important;gap:2px!important;margin:0 0 6px!imp
 html:root body #visSw button{padding:0 12px!important;height:26px!important;min-height:0!important;line-height:26px!important;font-size:12.5px!important;border-radius:999px!important;margin:0!important;box-shadow:none!important}
 .atvvl{display:flex;align-items:center;gap:10px;padding:10px 4px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.07)}
 .atvvl input{width:20px;height:20px}
+.atvr.atved{cursor:pointer}
+#edRot,#edTxt{width:100%;box-sizing:border-box;margin:4px 0 10px;font:inherit}
+.atvr.atved{cursor:pointer}
+#edRot,#edTxt{width:100%;box-sizing:border-box;margin:4px 0 10px;font:inherit}
