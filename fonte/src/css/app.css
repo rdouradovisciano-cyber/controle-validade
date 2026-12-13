@@ -3579,9 +3579,6 @@ html:root body .ask.lotesbox .lcw{display:flex;gap:6px;align-items:stretch;flex:
 html:root body .ask.lotesbox .lcw button.lc{flex:1;min-width:0;width:auto;gap:8px}
 html:root body .ask.lotesbox button.lc-ret{flex:none;width:52px;margin:0;padding:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0!important;border-radius:16px!important;background:rgba(240,96,79,.16)!important;color:#f0604f!important;box-shadow:none!important;height:auto!important;font:inherit}
 .lc-ret .ic{width:18px;height:18px}.lc-ret small{font-size:10px;font-weight:800}
-html:root body button.selbtn{display:block;margin:0 0 6px auto;min-height:28px!important;height:28px;padding:0 12px!important;border-radius:14px!important;font-size:12px!important;font-weight:800;border:1px solid var(--ln,rgba(255,255,255,.2))!important;background:transparent!important;color:inherit!important;box-shadow:none!important}
-html:root body button.selbtn.hidden{display:none!important}
-html:root body button.selbtn.on{background:#e6c157!important;color:#111!important;border-color:transparent!important}
 html:root body #list#list.selecionando .pitem{cursor:pointer}
 html:root body #list#list.selecionando .pitem.selx{outline:3px solid #e6c157!important;outline-offset:-3px;border-radius:12px!important}
 html:root body #list#list.selecionando .pitem.selx::after{content:"✓"!important;display:flex!important;position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:#e6c157;color:#111;font-weight:900;font-size:14px;z-index:5;opacity:1!important;inset:4px auto auto 4px!important}
@@ -3599,3 +3596,6 @@ html:root body .ask.lotesbox .lcw button.lc{gap:7px;padding:9px 8px!important}
 html:root body .ask.lotesbox .lcw button.lc .lc-selo{width:46px;height:48px}
 html:root body .ask.lotesbox .lc-mid{font-size:13px}
 html:root body .ask.lotesbox .lc-qt b{font-size:23px}
+
+/* v876: segurar o cartão no compacto seleciona — sem marcar texto nem menu do sistema */
+html:root body #list#list[data-visao=compacto] .pitem:not(.open){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

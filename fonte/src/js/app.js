@@ -1344,11 +1344,10 @@ function loteAbre(id) {   // v875: toque no lote: abre o cartão dele na lista, 
 // v875: modo compacto — marcar vários produtos e retirar da loja de uma vez
 function selSai() { if (!selOn) return; selOn = false; selIds.clear(); selPinta(); }
 function selPinta() {
-  const btn = $("selBtn"), bar = $("selBar"); if (!btn || !bar) return;
+  const bar = $("selBar"); if (!bar) return;
   const pode = visaoDe() === "compacto" && !retView && !$("visSw").classList.contains("hidden") && curTab === "Loja";
   if (!pode) { selOn = false; selIds.clear(); }
   [...selIds].forEach(id => { const p = products.find(x => x.id === id); if (!p || p.retirado) selIds.delete(id); });
-  btn.classList.toggle("hidden", !pode); btn.classList.toggle("on", selOn); btn.textContent = selOn ? "✕ Cancelar" : "☑ Selecionar";
   $("list").classList.toggle("selecionando", selOn); bar.classList.toggle("hidden", !selOn);
   document.querySelectorAll("#list .pitem").forEach(el => el.classList.toggle("selx", selIds.has(el.dataset.id)));
   $("selN").textContent = selIds.size ? selIds.size + (selIds.size === 1 ? " selecionado" : " selecionados") : "Toque nos produtos"; $("selRet").disabled = !selIds.size;
@@ -1361,7 +1360,17 @@ async function selRetirar() {
   toast("✓ " + ids.length + (ids.length === 1 ? " produto retirado" : " produtos retirados") + " da loja.", "Desfazer", () => { ids.forEach(id => retirar(id, false, true, { quieto: true })); toast("Voltaram para a loja."); });
 }
 document.addEventListener("click", e => { if (!selOn) return; const c = e.target.closest && e.target.closest("#list .pitem"); if (!c) return; e.preventDefault(); e.stopPropagation(); const id = c.dataset.id; if (!selIds.delete(id)) selIds.add(id); selPinta(); }, true);
-$("selBtn").onclick = () => { if (selOn) return selSai(); selOn = true; if (openId) { openId = ""; render(); } selPinta(); };
+// v876: compacto — segurar o cartão (0,45 s) já liga a seleção e marca o produto (segurar a FOTO continua ampliando)
+(function selSegurar() {
+  let t = null, engole = false, x0 = 0, y0 = 0; const para = () => { clearTimeout(t); t = null; };
+  const alvo = e => { if (visaoDe() !== "compacto" || !e.target.closest) return null; if (e.target.closest(".ico-foto,input,textarea,select,button,.pi-act,.pi-foto")) return null; const c = e.target.closest("#list .pitem"); return c && !c.classList.contains("open") && !c.classList.contains("prret") && !c.classList.contains("saindo") ? c : null; };
+  document.addEventListener("pointerdown", e => { engole = false; para(); if (selOn || (e.pointerType === "mouse" && e.button !== 0) || retView) return; const c = alvo(e); if (!c) return; x0 = e.clientX; y0 = e.clientY; const id = c.dataset.id;
+    t = setTimeout(() => { t = null; if (curTab !== "Loja" || $("visSw").classList.contains("hidden")) return; engole = true; selOn = true; selIds.add(id); try { navigator.vibrate && navigator.vibrate(25); } catch (x) {} if (openId) { openId = ""; render(); } selPinta(); }, 450); }, true);
+  document.addEventListener("pointermove", e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) para(); }, true);
+  ["pointerup", "pointercancel", "scroll"].forEach(n => document.addEventListener(n, para, true));
+  window.addEventListener("click", e => { if (!engole) return; engole = false; e.preventDefault(); e.stopPropagation(); }, true);   // o clique que sobra ao soltar o dedo não desmarca
+  document.addEventListener("contextmenu", e => { if (selOn && e.target.closest && e.target.closest("#list")) e.preventDefault(); else if (alvo(e)) e.preventDefault(); });
+})();
 $("selNao").onclick = selSai; $("selRet").onclick = selRetirar;
 function loteNovo(k) {   // v586: abre o cadastro de um novo lote deste produto sem precisar bipar (mesmo caminho de «escolher pelo nome»)
   if (!k) return; stopScanner(); resetForm(); formBip = true; show(`Novo lote de «${k.name}»`);
@@ -4356,7 +4365,7 @@ function efeitoTV(el) { return new Promise(res => {
   const volta = c => { const m = mainDe(c); if (m) m.style.transform = ""; c.classList.remove("swp", "swgo"); const b = c.querySelector(".sw-ret"); if (b) setTimeout(() => { if (!c.classList.contains("swp")) b.remove(); }, 220); };
   L.addEventListener("pointerdown", e => { if (selOn || document.body.dataset.setor !== "Perecíveis" || (e.pointerType === "mouse" && e.button !== 0)) return; const c = e.target.closest(".pitem"); if (!c || c.classList.contains("saindo") || !livre(e)) return;
     const p = products.find(x => x.id === c.dataset.id); if (!p || p.retirado || retLoc[p.id]) return; el = c; id = p.id; x0 = e.clientX; y0 = e.clientY; dx = 0; on = false; pid = e.pointerId; w = c.getBoundingClientRect().width || 300; });
-  L.addEventListener("pointermove", e => { if (!el || e.pointerId !== pid) return; const mx = e.clientX - x0, my = e.clientY - y0;
+  L.addEventListener("pointermove", e => { if (selOn) el = null; if (!el || e.pointerId !== pid) return; const mx = e.clientX - x0, my = e.clientY - y0;
     if (!on) { if ((Math.abs(my) > 12 && Math.abs(my) > Math.abs(mx)) || mx < -12) { el = null; return; } if (mx < 12 || mx < Math.abs(my) * 1.4) return; on = true; el.classList.add("swp"); try { L.setPointerCapture(pid); } catch (x) {}
       if (!el.querySelector(".sw-ret")) { const b = document.createElement("span"); b.className = "sw-ret"; b.setAttribute("aria-hidden", "true"); b.textContent = "Retirar"; el.appendChild(b); } }
     dx = Math.max(0, mx); const m = mainDe(el); if (m) m.style.transform = `translateX(${dx}px)`; const go = dx > lim(); if (go !== el.classList.contains("swgo")) { el.classList.toggle("swgo", go); if (go) try { navigator.vibrate && navigator.vibrate(12); } catch (x) {} } });
