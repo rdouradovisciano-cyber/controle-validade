@@ -488,3 +488,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v867 (2026-12-12): bipBanner(nome) (#bipNome) ao bipar em onCode (loja/balança); #qtNome grande (doação).
 - v870 (2026-12-12): compacto: .pi-ctags em grid de 6 colunas fixas (tp-rb,pm,ar,cm,al,outros).
 - v872 (2026-12-13): histórico único (mnAtv oculto; mnAtvPer='Histórico'); título/nota 'visão Admin'/'visão do usuário'; podeEd=ehRenatoReal() (edita mesmo em VER_COMO); log 'perso' (admin-only por padrão, histoc v2); window.vmLogPerso.
+- (2026-12-13) Criado CONTEXTO.md na raiz com o resumo do projeto, rotina de publicação e preferências do Renato (para iniciar conversas novas).

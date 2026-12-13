@@ -1,0 +1,39 @@
+# CONTEXTO — ValidaMais / controle-validade (leia primeiro)
+
+**Dono/Admin:** Renato (loja). Pedidos curtos em português, muitas vezes com print do celular.
+**Como responder:** português, curto, direto. Quantidades simples e arredondadas (principalmente em receitas). Quando ele pedir ideias de visual, mostrar imagens (mockups) antes de aplicar e deixá-lo escolher. Ele costuma pedir reverter coisas — manter versões pequenas e fáceis de desfazer.
+
+## O app
+PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Admin) e **FLV**; também Pesáveis, Plantas, Doação, Etiquetas, Histórico.
+- Código-fonte: `fonte/src` — `js/app.js` (enorme, uma IIFE), `js/menu.js`, `js/tema.js`, `css/app.css` (camadas de `!important` acrescentadas por versão, as últimas vencem), `index.html`, `data/updates.json`, `version.json`.
+- Publicado na raiz do repositório: `index.html`, `version.json`, `js/`, `css/`, `sw.js`, `vendor.js` (vendor.js só existe na raiz, não no `dist`).
+- Dados: Firestore (coleções como `acessos` para o histórico; `sh_cfg/*` para configurações: `plantas`, `histvis`, `histrel`).
+- `NOTAS.md`: uma linha por versão — **fonte da verdade do que já foi feito**.
+
+## Publicar uma versão (rotina)
+1. Editar em `fonte/src`. Adicionar item no topo de `fonte/src/data/updates.json` (`{"t":ISO,"itens":["…"]}`; `t` é sobrescrito no `--bump`).
+2. `cd fonte && BUILD_DATE=AAAA.MM.DD node tools/build.mjs --bump` (rodar `--bump` **uma vez** por versão; sem `--bump` só reconstrói; `NOMIN=1` desliga a minificação para depurar).
+3. Da raiz: copiar `fonte/dist/index.html`, `fonte/dist/version.json`, `fonte/dist/js/*.js` → `js/`, `fonte/dist/css/*.css` → `css/`.
+4. Acrescentar linha em `NOTAS.md`. Commit + push (checar `git rev-parse HEAD origin/main`).
+5. No celular o app só atualiza quando o usuário abre/aceita "Nova versão disponível".
+
+## Regras de ouro / armadilhas
+- A sandbox **não alcança o Firestore** (proxy 403): dados reais e banco não podem ser lidos nem editados daqui. Testar só com dados simulados e dizer isso ao Renato.
+- Testes: Playwright (`/opt/pw-browsers/chromium`), servir uma pasta com raiz + arquivos do `dist`, trocar `login:{…}` por `login: null`, simular `window.V` (Firestore). `window.__VM_TESTE` expõe `window.__t` (render, products, setDb…). `store.get/set` gravam JSON.
+- `ehRenatoReal()` = é o Renato de verdade (vale também no "Ver como usuário normal"); `PERFIL==="Admin"` deixa de valer nesse modo. Edição do histórico usa `podeEd = ehRenatoReal()`.
+- CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
+- Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
+
+## Estado atual (v872)
+- Validades: modos Normal/Compacto/Grade; compacto com etiquetas em colunas fixas, foto inteira, vencimento miúdo.
+- ⋮ → **Personalização**: Padrão, 1 · OLED minimal, 2 · Café & cobre (chave `validamais-estilo`, `html[data-estilo]`).
+- ⋮ → **Histórico** (único): usuários veem só o próprio setor e só os tipos liberados; Admin vê tudo ("visão Admin"), pode escolher o que os usuários veem (⚙️), copiar para colar no chat, editar/apagar linhas (lápis ✏️, inclusive linhas 🚀 de versão publicada). Tipos só-Admin por padrão: `hist`, `modo`, `perso`. Atualização do app de um usuário vira **aviso (toast)** só para o Admin, não entra no histórico.
+- Ao bipar: nome do produto em cartão dourado grande (`bipBanner`).
+- Plantas: cartão com resumo de como regar; padrão do Admin = Perecíveis.
+- Fotos: "Tirar fundo" (varinha), Refazer contorno (IA) com contorno manual de reserva.
+
+## Ideias aceitas mas ainda não feitas
+- Do estudo do Ronaldo: lançamento rápido em sequência (marca), motivo de retirada com um toque (hoje é sempre "Outro"), "retirar hoje" em lote, desfazer depois de lançar, atalho para alternar Pesáveis/Validades.
+- Filtrar por setor a antiga tela "Atividade dos usuários" (hoje o item do menu está oculto; a função `atvAbrir()` ainda existe).
+- Outras sugestões visuais: cartão aberto mais leve, fotos padronizadas.
+- Problema do Juliano ao lançar: não resolvido.
