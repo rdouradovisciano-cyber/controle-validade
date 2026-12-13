@@ -1314,9 +1314,14 @@ function alarm() { /* sem som nem vibração: o aviso de vencimento agora é só
 function loteLista(id) {   // toque no selo "1/3": lista todos os lotes deste produto
   const p0 = products.find(x => String(x.id) === String(id)); if (!p0) return;
   const ls = lotesDe(p0), bg = document.createElement("div"); bg.className = "askbg";
+  // v874: foto grande no balão, nome em destaque e mais dados de cada lote
   const linha = (p, i) => { const d = daysLeft(p.expiry), cor = d === null ? "ok" : d < 0 ? "v" : d <= 3 ? "a" : d <= 7 ? "y" : "ok";
-    return `<button type="button" class="lt ${cor}${p.id === p0.id ? " me" : ""}" data-lt="${esc(p.id)}" aria-label="Abrir lote ${i + 1}"><b>Lote ${i + 1}/${ls.length}</b><span>${p.expiry ? "vence " + fmtCurto(p.expiry) : "sem validade"}${d === null ? "" : d < 0 ? " · vencido" : d === 0 ? " · hoje" : " · " + d + (d === 1 ? " dia" : " dias")}</span><em>${esc(p.quantity)} un.</em><i class="lt-go" aria-hidden="true">›</i></button>`; };
-  bg.innerHTML = `<div class="ask lotesbox" role="dialog" aria-modal="true"><h3>${esc(p0.name)}</h3><p class="asub">${ls.length} ${ls.length === 1 ? "lote" : "lotes"} na loja</p><div class="ltl">${ls.map(linha).join("")}</div><div class="arow"><button type="button" data-a="1">Fechar</button><button type="button" class="ok" data-novo="1">＋ Novo lote</button></div></div>`;
+    const selo = d === null ? "—" : d < 0 ? "VENC." : d === 0 ? "HOJE" : `<b>${d}</b>${d === 1 ? "dia" : "dias"}`, t = lancMs(p), por = semAdmin(p.por);
+    const lanc = [t ? new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "", por].filter(Boolean).join(" · "), tags = notasDe(p.id).sort(ntOrdem);
+    return `<button type="button" class="lc ${cor}${p.id === p0.id ? " me" : ""}" data-lt="${esc(p.id)}" aria-label="Abrir lote ${i + 1}"><span class="lc-selo">${selo}</span><span class="lc-mid"><b>Lote ${i + 1}</b><span>${p.expiry ? "vence " + fmtCurto(p.expiry) : "sem validade"}</span>${lanc ? `<small>lançado ${esc(lanc)}</small>` : ""}${tags.length ? `<span class="lc-tags">${tags.map(x => `<i>${esc(x.t)}</i>`).join("")}</span>` : ""}</span><span class="lc-qt"><b>${esc(p.quantity)}</b><small>un.</small></span><i class="lc-go" aria-hidden="true">›</i></button>`; };
+  const d0 = ls.concat(p0).map(fotoDe).find(Boolean) || "", foto = d0 ? silPronto(d0) : "";
+  const total = Math.round(ls.reduce((n, p) => n + (Number(p.quantity) || 0), 0) * 1000) / 1000;
+  bg.innerHTML = `<div class="ask lotesbox" role="dialog" aria-modal="true">${foto ? `<div class="lc-foto"><img src="${foto}" alt=""></div>` : ""}<h3>${esc(p0.name)}</h3><p class="asub">${ls.length} ${ls.length === 1 ? "lote" : "lotes"} · <b>${String(total).replace(".", ",")} un.</b> na loja</p><div class="ltl">${ls.map(linha).join("")}</div><div class="arow"><button type="button" data-a="1">Fechar</button><button type="button" class="ok" data-novo="1">＋ Novo lote</button></div></div>`;
   bg.onclick = e => { if (e.target === bg || e.target.closest("[data-a]")) { bg.remove(); return; }
     if (e.target.closest("[data-novo]")) { bg.remove(); loteNovo(p0); return; }   // v586: novo lote direto da lista de lotes, sem bipar
     const l = e.target.closest("[data-lt]"); if (!l) return; bg.remove();   // toque no lote: fecha e abre o cartão daquele lote (retirar, editar, nota…)
