@@ -31,10 +31,14 @@ lab();setTimeout(lab,500);
 /* v569: cabeçalho sempre no tamanho compacto (não muda ao rolar) */
 document.body.classList.add("hs");
 
-/* menu ⋮: visual OLED minimal (lista limpa, preto puro) — liga/desliga por aparelho */(function(){
+/* menu ⋮: personalização do visual (padrão, OLED minimal, café & cobre) — por aparelho */(function(){
 var g=function(i){return document.getElementById(i)},K="validamais-estilo",H=document.documentElement;
-function lab(){var on=H.dataset.estilo==="oled",b=g("mnOled");if(b){var u=b.querySelector(".mi");if(u)u.textContent=on?"🔳":"⬛";b.lastChild.textContent=on?"Voltar ao visual padrão":"Visual OLED minimal"}}
-var b=g("mnOled");if(b)b.onclick=function(){var on=H.dataset.estilo==="oled";try{if(on){delete H.dataset.estilo;localStorage.removeItem(K)}else{H.dataset.estilo="oled";localStorage.setItem(K,"oled")}}catch(e){}
-var m=g("moreMenu"),bg=g("moreBg");if(m)m.classList.add("hidden");if(bg)bg.classList.add("hidden");lab()};
-var mb=g("moreBtn");if(mb)mb.addEventListener("click",lab);lab();setTimeout(lab,500);
+var OP=[["","Padrão","Visual atual, com brilho e cores vivas","linear-gradient(135deg,#3b1d6e,#0d0a1f)"],["oled","1 · OLED minimal","Preto puro, lista limpa com linhas finas","#000"],["cafe","2 · Café & cobre","Marrom-grafite quente com detalhes em cobre","linear-gradient(135deg,#d9946a,#141210 60%)"]];
+function cur(){return H.dataset.estilo||""}
+function set(v){try{if(v){H.dataset.estilo=v;localStorage.setItem(K,v)}else{delete H.dataset.estilo;localStorage.removeItem(K)}}catch(e){}}
+function abre(){var m=document.createElement("div");m.className="modal";m.style.zIndex=9999;
+m.innerHTML='<section class="sheet" role="dialog" aria-modal="true" aria-label="Personalização"><div class="sheethead"><h2>🎨 Personalização</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note">Escolha o visual deste aparelho. Os outros usuários não são afetados.</p>'+OP.map(function(o){return '<button type="button" class="perso-op'+(cur()===o[0]?" on":"")+'" data-v="'+o[0]+'"><i style="background:'+o[3]+'"></i><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span><em>'+(cur()===o[0]?"✓":"")+'</em></button>'}).join("")+'</section>';
+document.body.appendChild(m);
+m.onclick=function(e){if(e.target===m||e.target.closest("[data-x]")){m.remove();return}var b=e.target.closest(".perso-op");if(!b)return;set(b.dataset.v);m.querySelectorAll(".perso-op").forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.querySelector("em").textContent=on?"✓":""})}}
+var b=g("mnOled");if(b){b.lastChild.textContent="Personalização";var u=b.querySelector(".mi");if(u)u.textContent="🎨";b.onclick=function(){var mm=g("moreMenu"),bg=g("moreBg");if(mm)mm.classList.add("hidden");if(bg)bg.classList.add("hidden");abre()}}
 })();

@@ -1,1 +1,2 @@
 - v868 (2026-12-12): ⋮ > 'Visual OLED minimal' (#mnOled, html[data-estilo=oled], chave validamais-estilo; tema.js aplica cedo; CSS v868 no fim do app.css).
+- v871 (2026-12-13): ⋮ > Personalização (menu.js: Padrão / oled / cafe, chave validamais-estilo); CSS html[data-estilo=cafe]; tema.js aceita oled|cafe.

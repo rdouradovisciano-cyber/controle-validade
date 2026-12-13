@@ -1,4 +1,4 @@
-try{if(localStorage.getItem("validamais-estilo")==="oled")document.documentElement.dataset.estilo="oled"}catch(e){}
+try{var _e=localStorage.getItem("validamais-estilo");if(_e==="oled"||_e==="cafe")document.documentElement.dataset.estilo=_e}catch(e){}
 try{document.documentElement.dataset.tema=localStorage.getItem("validamais-tema")||"dark";document.documentElement.dataset.oled="on"}catch(e){document.documentElement.dataset.tema="dark"}document.documentElement.dataset.oled="on";
 (function(){
 var K="validamais-tema",m=document.querySelector('meta[name=theme-color]'),claro=m?m.content:"#08090c";
