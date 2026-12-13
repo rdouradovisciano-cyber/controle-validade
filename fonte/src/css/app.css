@@ -3599,3 +3599,8 @@ html:root body .ask.lotesbox .lc-qt b{font-size:23px}
 
 /* v876: segurar o cartão no compacto seleciona — sem marcar texto nem menu do sistema */
 html:root body #list#list[data-visao=compacto] .pitem:not(.open){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* v877: selo «sem validade» inteiro (sem o traço) */
+html:root body #list#list#list .pitem .pi-badge.sv{width:auto!important;max-width:none!important;min-width:0!important;padding:5px 10px!important;overflow:visible!important;white-space:nowrap}
+html:root body #list#list#list .pitem .pi-badge.sv b{display:none!important}
+html:root body #list#list#list .pitem .pi-badge.sv span{font-size:11px!important;white-space:nowrap}
