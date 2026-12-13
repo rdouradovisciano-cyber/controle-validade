@@ -915,9 +915,9 @@ function render() {
   const agr = cat !== PER || gruposOn();   // Perecíveis: por padrão a lista inteira, só com a cor; o agrupamento por urgência é opção no menu ⋮
   { const mg = $("mnGrupos"); if (mg) { mg.classList.toggle("hidden", CATSET !== PER); $("mnGruposT").textContent = gruposOn() ? "Mostrar lista inteira (só cores)" : "Agrupar por urgência"; } }
   const recOn = agr && !!cat && !q && qtSel < 0 && !tierF && !nvF && !st && !acaoF && !retView;   // v463: só recolhe quando os títulos de grupo aparecem   // «Últimos lançados» ligado (buscando ou vendo retirados, o filtro fica de lado)
-  // v878: «sem validade» na busca lista cada registro sem data, um a um (pode juntar um nome: «sem validade queijo»)
+  // v879: «sem validade» lista só lançamentos sem data (cadastro automático nasce com quantidade 1 e fica escondido) (pode juntar um nome: «sem validade queijo»)
   const sv = /^\s*sem\s+validade\b(.*)$/.exec(norm(q));
-  const svOk = p => { if (p.retirado || daysLeft(p.expiry) !== null || (sv[1].trim() && !(buscaScore(p, sv[1]) > 0))) return false; p._bs = 1; return true; };
+  const svOk = p => { if (p.retirado || daysLeft(p.expiry) !== null || Number(p.quantity) === 1 || (sv[1].trim() && !(buscaScore(p, sv[1]) > 0))) return false; p._bs = 1; return true; };
   const rows = retView ? products.filter(p => p.retirado).sort((a, b) => (Number(b.retEm) || 0) - (Number(a.retEm) || 0)) : products.filter(p => sv ? svOk(p) : q ? (!p.retirado && (p._bs = buscaScore(p, q)) > 0)   // v670: busca não traz retirados; buscando: procura em TODOS os setores, com ou sem validade
       : (!p.retirado && (!cat || p.category === cat) && !((cat === "FLV" || cat === PER) && daysLeft(p.expiry) === null) && (!st || status(p) === st) && (!tierF || prioDe(p) === tierF) && (!acaoF || (daysLeft(p.expiry) ?? 9) <= 0) && (!nvF || lancMs(p) > 0) && ntOk(p)))
     .sort((a, b) => q && !retView ? (b._bs - a._bs) || (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }) : etSel ? (a.expiry || "9999").localeCompare(b.expiry || "9999") || (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }) : nvF ? lancMs(b) - lancMs(a) : cat ? (a.expiry || "9999").localeCompare(b.expiry || "9999")

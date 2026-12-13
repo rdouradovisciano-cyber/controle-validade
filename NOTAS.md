@@ -495,3 +495,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v876 (2026-12-13): compacto: segurar o cartão 450ms liga a seleção (selSegurar); removido #selBtn. Segurar a foto continua ampliando.
 - v877 (2026-12-13): busca «sem validade [nome]» lista produtos sem nenhuma data (1 por código/nome; ignora os que têm lote datado); selo .pi-badge.sv inteiro.
 - v878 (2026-12-13): busca «sem validade»: todos os registros sem data, um a um (sem juntar por produto nem excluir quem tem lote datado) — escolha do Renato.
+- v879 (2026-12-13): busca «sem validade» mostra só registros sem data com quantidade ≠ 1 (lançamentos); cadastros automáticos nascem com qtd 1 e ficam escondidos.
