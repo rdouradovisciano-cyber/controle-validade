@@ -491,3 +491,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - (2026-12-13) Criado CONTEXTO.md na raiz com o resumo do projeto, rotina de publicação e preferências do Renato (para iniciar conversas novas).
 - v873 (2026-12-13): Pesáveis: caixa «Mais pesquisados» (.pessug, fixa sobre a lista) com fundo sólido (tema claro/escuro/OLED/café), max-height 52vh e rolagem — letras apareciam por cima.
 - v874 (2026-12-13): janela de lotes (loteLista): foto grande em balão arredondado (fotoDe/silPronto), nome em destaque, total un., cartões com selo do prazo, lançado em/por e etiquetas; botões Fechar/Novo lote menores (opção 1 do mockup).
+- v875 (2026-12-13): janela de lotes com botão Retirar por lote (retirar com opc.antes) e toque no lote abre o cartão (loteAbre: limpa filtros, abre grupo). Compacto: #selBtn «Selecionar» + #selBar para retirada em lote com um motivo e Desfazer (selOn/selIds/selPinta).

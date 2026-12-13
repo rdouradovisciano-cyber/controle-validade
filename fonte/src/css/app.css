@@ -3573,3 +3573,29 @@ html:root body .ask.lotesbox .lc-selo b{display:block;width:auto;margin:0!import
 .lc-go{font-style:normal;font-size:22px;opacity:.45}
 html:root body .ask.lotesbox .arow{justify-content:center;margin-top:12px}
 html:root body .ask.lotesbox .arow button{flex:0 0 auto!important;min-height:36px!important;height:36px;font-size:13px!important;border-radius:18px!important;padding:0 18px!important}
+
+/* v875: retirar na janela de lotes + seleção no modo compacto */
+html:root body .ask.lotesbox .lcw{display:flex;gap:6px;align-items:stretch;flex:none}
+html:root body .ask.lotesbox .lcw button.lc{flex:1;min-width:0;width:auto;gap:8px}
+html:root body .ask.lotesbox button.lc-ret{flex:none;width:52px;margin:0;padding:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0!important;border-radius:16px!important;background:rgba(240,96,79,.16)!important;color:#f0604f!important;box-shadow:none!important;height:auto!important;font:inherit}
+.lc-ret .ic{width:18px;height:18px}.lc-ret small{font-size:10px;font-weight:800}
+html:root body button.selbtn{display:block;margin:0 0 6px auto;min-height:28px!important;height:28px;padding:0 12px!important;border-radius:14px!important;font-size:12px!important;font-weight:800;border:1px solid var(--ln,rgba(255,255,255,.2))!important;background:transparent!important;color:inherit!important;box-shadow:none!important}
+html:root body button.selbtn.hidden{display:none!important}
+html:root body button.selbtn.on{background:#e6c157!important;color:#111!important;border-color:transparent!important}
+html:root body #list#list.selecionando .pitem{cursor:pointer}
+html:root body #list#list.selecionando .pitem.selx{outline:3px solid #e6c157!important;outline-offset:-3px;border-radius:12px!important}
+html:root body #list#list.selecionando .pitem.selx::after{content:"✓"!important;display:flex!important;position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:#e6c157;color:#111;font-weight:900;font-size:14px;z-index:5;opacity:1!important;inset:4px auto auto 4px!important}
+.selbar{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:24px;background:#1b1826;color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.6);font-weight:800;font-size:14px}
+.selbar.hidden{display:none}.selbar span{flex:1}
+html:root body .selbar button{min-height:36px!important;height:36px;margin:0;padding:0 16px!important;border-radius:18px!important;border:0!important;font-size:13px!important;font-weight:800;background:rgba(255,255,255,.1)!important;color:#fff!important;box-shadow:none!important}
+html:root body .selbar button#selRet{background:#f0604f!important;color:#fff!important}
+html:root body .selbar button#selRet:disabled{opacity:.4}
+html:root body #list#list#list.selecionando .pitem.selx::after{inset:4px auto auto 4px!important;width:22px!important;height:22px!important;margin:0!important;padding:0!important;transform:none!important;animation:none!important;border:0!important;background:#e6c157!important;box-shadow:none!important;filter:none!important}
+html:root body .ask.lotesbox .lc-go{display:none}
+html:root body .ask.lotesbox .lc-mid>span:not(.lc-tags),html:root body .ask.lotesbox .lc-mid small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:root body .ask.lotesbox .lcw button.lc .lc-selo{width:52px;height:52px}
+html:root body .ask.lotesbox button.lc-ret{width:48px}
+html:root body .ask.lotesbox .lcw button.lc{gap:7px;padding:9px 8px!important}
+html:root body .ask.lotesbox .lcw button.lc .lc-selo{width:46px;height:48px}
+html:root body .ask.lotesbox .lc-mid{font-size:13px}
+html:root body .ask.lotesbox .lc-qt b{font-size:23px}

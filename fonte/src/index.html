@@ -79,7 +79,9 @@
 <div id="novoBar" class="acaobar novobar hidden" role="button" tabindex="0" aria-label="Voltar a ver todos os produtos"><button type="button" id="novoX" class="secondary novoback" aria-label="Voltar"><span aria-hidden="true">←</span> Voltar</button><span class="novotx">Os 15 últimos lançados</span></div>
 <div id="acaoBar" class="acaobar hidden"><span><svg class="ic ti" aria-hidden="true"><use href="#i-bus"/></svg>Só o que venceu ou vence hoje</span><button type="button" id="acaoX" class="secondary">Ver tudo</button></div>
 <div class="visw" id="visSw" role="group" aria-label="Modo da lista"><button type="button" data-vs="lista">Normal</button><button type="button" data-vs="compacto">Compacto</button></div>
+<button type="button" id="selBtn" class="selbtn hidden">☑ Selecionar</button>
 <div id="list"></div>
+<div id="selBar" class="selbar hidden" role="toolbar" aria-label="Retirada em lote"><span id="selN"></span><button type="button" id="selNao">Cancelar</button><button type="button" id="selRet">Retirar</button></div>
 <p id="listTotal" class="listtotal"></p>
 <script>/* v819: abertura instantânea — pinta a última lista guardada (mesmo dia, mesmo perfil/setor) antes dos scripts; o app troca pela lista real em seguida */
 try{var S=JSON.parse(localStorage.getItem("vm-snap")||"null"),G=function(k){return localStorage.getItem(k)};if(S&&S.h&&S.d===new Date().toLocaleDateString("sv")&&S.sig===["validamais-perfil","validamais-ver-como","validamais-setor-adm","validamais-operador"].map(G).join("|")+"|"+sessionStorage.getItem("validamais-setor")){var L=document.getElementById("list");L.innerHTML=S.h;L.setAttribute("data-pre","1");var T=document.getElementById("listTotal");if(T)T.textContent=S.tot||"";document.documentElement.classList.add("sem-splash")}}catch(e){}</script>

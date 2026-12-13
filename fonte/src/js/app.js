@@ -73,6 +73,7 @@ function perfilEscolher(troca, comAdmin) {   // pergunta uma vez qual é o setor
 if (!PERFIL) perfilEscolher(false);
 const $ = id => document.getElementById(id);
 const LK = "validamais-produtos-v1", LC = "validamais-ultima-categoria", TK = "validamais-tam";
+let selOn = false; const selIds = new Set();   // v875: seleção para retirada em lote (declarado aqui em cima: o 1º render já usa)
 let novoF = false, novoVisto = new Set(), novoIni = false, meuNovo = 0;   // «Últimos lançados»: filtro ligado · lotes que já tocaram o efeito · 1º desenho feito · hora do lote que ESTE aparelho acabou de lançar (declarados aqui em cima: o render() roda cedo)
 let catInicial = true;   // v622: o 1º desenho já filtra pelo setor da loja — antes ele pintava "todos" e refazia a lista logo em seguida
 const NOVO_MS = 30 * 60 * 1000, NOVO_N = 15;   // «NOVO» fica 30 min no item; o filtro mostra os 15 últimos
@@ -959,6 +960,7 @@ function render() {
   if (openId) fotoCarrega(openId);
   fotosTodas();
   novoEfeito();
+  selPinta();
   entradaLista(rows.length ? SETOR + "|" + (retView ? "r" : "v") + "|" + (typeof cat !== "undefined" ? cat : "") : "");
 }
 // os cartões sobem um a um — só quando a lista aparece pela 1ª vez ou o setor/visão muda (não a cada atualização da nuvem)
@@ -1256,14 +1258,14 @@ function efeitoSai(id) {
   return new Promise(r => setTimeout(r, 560));
 }
 const MOTIVOS = ["Vencido", "Quebra/estragou", "Vendido em oferta", "Vendido"], ENGANO = ["Lançado por engano"];   // "engano" só apaga o lote da lista, sem registro
-async function retirar(id, sai, semPerguntar) {
+async function retirar(id, sai, semPerguntar, opc = {}) {
   const p = products.find(x => x.id === id); if (!p) return;
-  if (sai && !semPerguntar) { const ok = await askConfirm({ icon: "📦", title: "Retirar produto", text: p.name + " · vence " + fmt(p.expiry), subtitle: "Por que está saindo?", motivos: MOTIVOS.concat(ENGANO), motivo: (daysLeft(p.expiry) !== null && daysLeft(p.expiry) <= 0) ? "Vencido" : "Vendido", okMap: { [ENGANO[0]]: "Remover" }, ok: "Retirar", cancel: "Cancelar" }); if (ok !== true) return; if (window.vmMotivo === ENGANO[0]) return remover(id); }
+  if (sai && !semPerguntar) { const ok = await askConfirm({ icon: "📦", title: "Retirar produto", text: p.name + " · vence " + fmt(p.expiry), subtitle: "Por que está saindo?", motivos: MOTIVOS.concat(ENGANO), motivo: (daysLeft(p.expiry) !== null && daysLeft(p.expiry) <= 0) ? "Vencido" : "Vendido", okMap: { [ENGANO[0]]: "Remover" }, ok: "Retirar", cancel: "Cancelar" }); if (ok !== true) return; if (opc.antes) opc.antes(); if (window.vmMotivo === ENGANO[0]) return remover(id); }
   if (sai) await efeitoSai(id);
-  { const mot = sai ? (semPerguntar ? "Outro" : (window.vmMotivo || "Outro")) : ""; logAtv(sai ? "retirou" : "devolveu", `${p.name} · vence ${fmt(p.expiry)}${mot ? " · " + mot : ""}`, sai ? { motivo: mot, qtd: Number(p.quantity) || 0, prod: String(p.name || "").slice(0, 80), cat: p.category || "", dl: daysLeft(p.expiry) ?? 99 } : null); }
+  { const mot = sai ? (semPerguntar ? (opc.motivo || "Outro") : (window.vmMotivo || "Outro")) : ""; logAtv(sai ? "retirou" : "devolveu", `${p.name} · vence ${fmt(p.expiry)}${mot ? " · " + mot : ""}`, sai ? { motivo: mot, qtd: Number(p.quantity) || 0, prod: String(p.name || "").slice(0, 80), cat: p.category || "", dl: daysLeft(p.expiry) ?? 99 } : null); }
   const em = Date.now(), por = myName(), campos = sai ? { retirado: true, retEm: em, retPor: por } : { retirado: false };
   const salvarLocal = () => { if (sai) retLoc[id] = { em, por }; else delete retLoc[id]; store.set(RLK, retLoc); Object.assign(p, campos); render(); };
-  const fim = (nuvem, motivo) => toast((sai ? "✓ " + p.name + " retirado da loja" : p.name + " voltou para a loja") + (nuvem ? "." : " (só neste aparelho: a nuvem recusou" + (motivo ? " — " + motivo : "") + ")."), sai ? "Desfazer" : undefined, sai ? () => retirar(id, false, true) : undefined);   /* v748: ao desfazer, o aviso «voltou para a loja» não oferece «Desfazer» de novo */
+  const fim = (nuvem, motivo) => opc.quieto && nuvem ? undefined : toast((sai ? "✓ " + p.name + " retirado da loja" : p.name + " voltou para a loja") + (nuvem ? "." : " (só neste aparelho: a nuvem recusou" + (motivo ? " — " + motivo : "") + ")."), sai ? "Desfazer" : undefined, sai ? () => retirar(id, false, true) : undefined);   /* v748: ao desfazer, o aviso «voltou para a loja» não oferece «Desfazer» de novo */
   if (db && !(!sai && retLoc[id])) {
     try { await V.updateDoc(V.doc(db, "products", id), { ...campos, updatedAt: V.serverTimestamp() }); if (!sai) { delete retLoc[id]; store.set(RLK, retLoc); } fim(true); }
     catch (e) { console.error(e); salvarLocal(); fim(false, e && (e.code || e.message)); }
@@ -1311,24 +1313,56 @@ function sinal(k) {
   else { tone(1000, 0, .09); v(60); }
 }
 function alarm() { /* sem som nem vibração: o aviso de vencimento agora é só a aba piscando */ }
-function loteLista(id) {   // toque no selo "1/3": lista todos os lotes deste produto
+function loteLista(id, fora = new Set()) {   // toque no selo "1/3": lista todos os lotes deste produto
   const p0 = products.find(x => String(x.id) === String(id)); if (!p0) return;
-  const ls = lotesDe(p0), bg = document.createElement("div"); bg.className = "askbg";
+  const ls = lotesDe(p0).filter(x => !fora.has(x.id)), bg = document.createElement("div"); bg.className = "askbg";
   // v874: foto grande no balão, nome em destaque e mais dados de cada lote
   const linha = (p, i) => { const d = daysLeft(p.expiry), cor = d === null ? "ok" : d < 0 ? "v" : d <= 3 ? "a" : d <= 7 ? "y" : "ok";
     const selo = d === null ? "—" : d < 0 ? "VENC." : d === 0 ? "HOJE" : `<b>${d}</b>${d === 1 ? "dia" : "dias"}`, t = lancMs(p), por = semAdmin(p.por);
     const lanc = [t ? new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "", por].filter(Boolean).join(" · "), tags = notasDe(p.id).sort(ntOrdem);
-    return `<button type="button" class="lc ${cor}${p.id === p0.id ? " me" : ""}" data-lt="${esc(p.id)}" aria-label="Abrir lote ${i + 1}"><span class="lc-selo">${selo}</span><span class="lc-mid"><b>Lote ${i + 1}</b><span>${p.expiry ? "vence " + fmtCurto(p.expiry) : "sem validade"}</span>${lanc ? `<small>lançado ${esc(lanc)}</small>` : ""}${tags.length ? `<span class="lc-tags">${tags.map(x => `<i>${esc(x.t)}</i>`).join("")}</span>` : ""}</span><span class="lc-qt"><b>${esc(p.quantity)}</b><small>un.</small></span><i class="lc-go" aria-hidden="true">›</i></button>`; };
+    return `<div class="lcw"><button type="button" class="lc ${cor}${p.id === p0.id ? " me" : ""}" data-lt="${esc(p.id)}" aria-label="Abrir lote ${i + 1}"><span class="lc-selo">${selo}</span><span class="lc-mid"><b>Lote ${i + 1}</b><span>${p.expiry ? "vence " + fmtCurto(p.expiry) : "sem validade"}</span>${lanc ? `<small>lançado ${esc(lanc)}</small>` : ""}${tags.length ? `<span class="lc-tags">${tags.map(x => `<i>${esc(x.t)}</i>`).join("")}</span>` : ""}</span><span class="lc-qt"><b>${esc(p.quantity)}</b><small>un.</small></span><i class="lc-go" aria-hidden="true">›</i></button><button type="button" class="lc-ret" data-ltret="${esc(p.id)}" aria-label="Retirar lote ${i + 1}">${ico("lixo")}<small>Retirar</small></button></div>`; };
   const d0 = ls.concat(p0).map(fotoDe).find(Boolean) || "", foto = d0 ? silPronto(d0) : "";
   const total = Math.round(ls.reduce((n, p) => n + (Number(p.quantity) || 0), 0) * 1000) / 1000;
   bg.innerHTML = `<div class="ask lotesbox" role="dialog" aria-modal="true">${foto ? `<div class="lc-foto"><img src="${foto}" alt=""></div>` : ""}<h3>${esc(p0.name)}</h3><p class="asub">${ls.length} ${ls.length === 1 ? "lote" : "lotes"} · <b>${String(total).replace(".", ",")} un.</b> na loja</p><div class="ltl">${ls.map(linha).join("")}</div><div class="arow"><button type="button" data-a="1">Fechar</button><button type="button" class="ok" data-novo="1">＋ Novo lote</button></div></div>`;
   bg.onclick = e => { if (e.target === bg || e.target.closest("[data-a]")) { bg.remove(); return; }
     if (e.target.closest("[data-novo]")) { bg.remove(); loteNovo(p0); return; }   // v586: novo lote direto da lista de lotes, sem bipar
-    const l = e.target.closest("[data-lt]"); if (!l) return; bg.remove();   // toque no lote: fecha e abre o cartão daquele lote (retirar, editar, nota…)
-    if (curTab !== "Loja") { try { document.getElementById("tbLoja").click(); } catch (x) {} }
-    openId = l.dataset.lt; render(); requestAnimationFrame(() => { const it = $("list").querySelector('.pitem[data-id="' + CSS.escape(openId) + '"]'); if (it) it.scrollIntoView({ block: "center", behavior: "smooth" }); }); };
+    const r = e.target.closest("[data-ltret]"); if (r) { const rid = r.dataset.ltret;   // v875: retirar direto da janela; ela volta com os lotes que sobraram
+      retirar(rid, true, false, { antes: () => { bg.remove(); fora.add(rid); const resta = ls.find(x => !fora.has(x.id)); if (resta) loteLista(resta.id, fora); } }); return; }
+    const l = e.target.closest("[data-lt]"); if (!l) return; bg.remove(); loteAbre(l.dataset.lt); };
   document.body.appendChild(bg);
 }
+function loteAbre(id) {   // v875: toque no lote: abre o cartão dele na lista, mesmo com filtro, busca ou grupo recolhido
+  const p = products.find(x => x.id === id); if (!p) return; selSai();
+  if (curTab !== "Loja") { try { document.getElementById("tbLoja").click(); } catch (x) {} }
+  $("search").value = ""; $("statusFilter").value = ""; tierF = ""; etSel = ""; acaoF = ""; novoF = false; retView = false; qtSel = -1;
+  { const cf = $("categoryFilter"); if (cf.value && cf.value !== p.category) cf.value = [...cf.options].some(o => o.value === p.category) ? p.category : ""; }
+  openId = id; render();
+  const acha = () => $("list").querySelector('.pitem[data-id="' + CSS.escape(id) + '"]'), it = acha(); if (!it) return;
+  const g = (/ pr(v|h|a|y)\b/.exec(it.className) || [0, "ok"])[1]; if (gRec.has(g)) { gRec.delete(g); render(); }
+  setTimeout(() => { const el = acha(); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 120);
+}
+// v875: modo compacto — marcar vários produtos e retirar da loja de uma vez
+function selSai() { if (!selOn) return; selOn = false; selIds.clear(); selPinta(); }
+function selPinta() {
+  const btn = $("selBtn"), bar = $("selBar"); if (!btn || !bar) return;
+  const pode = visaoDe() === "compacto" && !retView && !$("visSw").classList.contains("hidden") && curTab === "Loja";
+  if (!pode) { selOn = false; selIds.clear(); }
+  [...selIds].forEach(id => { const p = products.find(x => x.id === id); if (!p || p.retirado) selIds.delete(id); });
+  btn.classList.toggle("hidden", !pode); btn.classList.toggle("on", selOn); btn.textContent = selOn ? "✕ Cancelar" : "☑ Selecionar";
+  $("list").classList.toggle("selecionando", selOn); bar.classList.toggle("hidden", !selOn);
+  document.querySelectorAll("#list .pitem").forEach(el => el.classList.toggle("selx", selIds.has(el.dataset.id)));
+  $("selN").textContent = selIds.size ? selIds.size + (selIds.size === 1 ? " selecionado" : " selecionados") : "Toque nos produtos"; $("selRet").disabled = !selIds.size;
+}
+async function selRetirar() {
+  const l = products.filter(p => selIds.has(p.id) && !p.retirado); if (!l.length) return;
+  const ok = await askConfirm({ icon: "📦", title: "Retirar " + l.length + (l.length === 1 ? " produto" : " produtos"), text: l.slice(0, 4).map(p => p.name).join(" · ") + (l.length > 4 ? " e mais " + (l.length - 4) : ""), subtitle: "Por que estão saindo?", motivos: MOTIVOS, motivo: l.every(p => daysLeft(p.expiry) !== null && daysLeft(p.expiry) <= 0) ? "Vencido" : "Vendido", ok: "Retirar", cancel: "Cancelar" });
+  if (ok !== true) return; const motivo = window.vmMotivo || "Outro", ids = l.map(p => p.id); selSai();
+  ids.forEach(id => retirar(id, true, true, { motivo, quieto: true }));   // sem esperar a nuvem: cada um é enviado em paralelo
+  toast("✓ " + ids.length + (ids.length === 1 ? " produto retirado" : " produtos retirados") + " da loja.", "Desfazer", () => { ids.forEach(id => retirar(id, false, true, { quieto: true })); toast("Voltaram para a loja."); });
+}
+document.addEventListener("click", e => { if (!selOn) return; const c = e.target.closest && e.target.closest("#list .pitem"); if (!c) return; e.preventDefault(); e.stopPropagation(); const id = c.dataset.id; if (!selIds.delete(id)) selIds.add(id); selPinta(); }, true);
+$("selBtn").onclick = () => { if (selOn) return selSai(); selOn = true; if (openId) { openId = ""; render(); } selPinta(); };
+$("selNao").onclick = selSai; $("selRet").onclick = selRetirar;
 function loteNovo(k) {   // v586: abre o cadastro de um novo lote deste produto sem precisar bipar (mesmo caminho de «escolher pelo nome»)
   if (!k) return; stopScanner(); resetForm(); formBip = true; show(`Novo lote de «${k.name}»`);
   $("barcode").value = k.barcode || ""; $("name").value = k.name || ""; $("category").value = k.category || CATSET;
@@ -1826,7 +1860,7 @@ const dataBR = d => new Date(d + "T00:00:00").toLocaleDateString("pt-BR");
 const FERR = ["Etiquetas", "Inventario", "Cadastros"], FK = "validamais-ferr";
 function tab(t) {
   if (t !== curTab && ACS_NOMES[t]) logAcesso(ACS_NOMES[t]);
-  curTab = t;
+  curTab = t; if (t !== "Loja") selSai();
   ["Loja", "Doacao", "Pesaveis", "Etiquetas", "Inventario", "Cadastros"].forEach(n => { const p = $("tab" + n); if (p) p.classList.toggle("hidden", n !== t); const nb = $("nav" + n); if (nb) nb.classList.toggle("active", n === t); });
   [["Loja", t === "Loja"], ["Doacao", t === "Doacao"], ["Pesaveis", t === "Pesaveis"], ["Etiquetas", t === "Etiquetas"], ["Cadastros", t === "Cadastros"]].forEach(([n, on]) => { const b = $("tb" + n); if (b) b.classList.toggle("active", on); });
   const tAnt = document.body.dataset.tab; document.body.dataset.tab = t; document.body.dataset.grp = t;
@@ -4320,7 +4354,7 @@ function efeitoTV(el) { return new Promise(res => {
 (function swipeRetirar() { const L = $("list"); if (!L) return; let el = null, id = "", x0 = 0, y0 = 0, dx = 0, on = false, pid = -1, w = 300;
   const livre = e => !e.target.closest("input,textarea,select,.pi-act,.pi-foto"), lim = () => Math.min(150, w * .42), mainDe = c => c.querySelector(".pi-main");
   const volta = c => { const m = mainDe(c); if (m) m.style.transform = ""; c.classList.remove("swp", "swgo"); const b = c.querySelector(".sw-ret"); if (b) setTimeout(() => { if (!c.classList.contains("swp")) b.remove(); }, 220); };
-  L.addEventListener("pointerdown", e => { if (document.body.dataset.setor !== "Perecíveis" || (e.pointerType === "mouse" && e.button !== 0)) return; const c = e.target.closest(".pitem"); if (!c || c.classList.contains("saindo") || !livre(e)) return;
+  L.addEventListener("pointerdown", e => { if (selOn || document.body.dataset.setor !== "Perecíveis" || (e.pointerType === "mouse" && e.button !== 0)) return; const c = e.target.closest(".pitem"); if (!c || c.classList.contains("saindo") || !livre(e)) return;
     const p = products.find(x => x.id === c.dataset.id); if (!p || p.retirado || retLoc[p.id]) return; el = c; id = p.id; x0 = e.clientX; y0 = e.clientY; dx = 0; on = false; pid = e.pointerId; w = c.getBoundingClientRect().width || 300; });
   L.addEventListener("pointermove", e => { if (!el || e.pointerId !== pid) return; const mx = e.clientX - x0, my = e.clientY - y0;
     if (!on) { if ((Math.abs(my) > 12 && Math.abs(my) > Math.abs(mx)) || mx < -12) { el = null; return; } if (mx < 12 || mx < Math.abs(my) * 1.4) return; on = true; el.classList.add("swp"); try { L.setPointerCapture(pid); } catch (x) {}
