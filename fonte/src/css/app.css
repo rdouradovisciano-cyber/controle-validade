@@ -3604,3 +3604,6 @@ html:root body #list#list[data-visao=compacto] .pitem:not(.open){-webkit-user-se
 html:root body #list#list#list .pitem .pi-badge.sv{width:auto!important;max-width:none!important;min-width:0!important;padding:5px 10px!important;overflow:visible!important;white-space:nowrap}
 html:root body #list#list#list .pitem .pi-badge.sv b{display:none!important}
 html:root body #list#list#list .pitem .pi-badge.sv span{font-size:11px!important;white-space:nowrap}
+
+/* v880: aviso com botão pode ser arrastado para fora */
+html:root body .toast:has(button){touch-action:none;-webkit-user-select:none;user-select:none}

@@ -770,11 +770,27 @@ setInterval(() => {   // os «há 5 min» andam sozinhos e o «NOVO» some depoi
   document.querySelectorAll("#list .pitem.pnovo").forEach(el => { if (Date.now() - Number(el.dataset.lt) >= NOVO_MS) { el.classList.remove("pnovo"); const b = el.querySelector(".pi-novo"); if (b) b.remove(); } });
 }, 30000);
 function toast(msg, action, fn) {
-  const t = $("toast"); t.textContent = msg + " "; t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop");
+  const t = $("toast"); t.textContent = msg + " "; t.style.transition = t.style.translate = t.style.opacity = ""; t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop");
   if (action) { const b = document.createElement("button"); b.textContent = action === "Desfazer" ? "↶ Desfazer" : action; if (action === "Desfazer") b.className = "tdesf"; b.onclick = () => { t.classList.add("hidden"); fn(); }; t.append(b); }   /* v748: esconde antes, para o aviso de confirmação do fn() aparecer */
   t.classList.remove("hidden"); clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.add("hidden"), action ? 7000 : Math.max(2500, Math.min(7000, 1800 + String(msg).length * 55)));   // some sozinho; texto longo fica mais tempo; com «Desfazer», 6 s
 }
+// v880: deslizar o aviso (para os lados ou para cima) tira da tela — sem desfazer nada
+(function toastDeslizar() {
+  const t = $("toast"); let pid = null, x0 = 0, y0 = 0, dx = 0, dy = 0, arrastou = false;
+  const volta = () => { t.style.transition = "translate .18s, opacity .18s"; t.style.translate = ""; t.style.opacity = ""; };
+  t.addEventListener("pointerdown", e => { pid = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; arrastou = false; t.style.transition = ""; });
+  window.addEventListener("pointermove", e => { if (e.pointerId !== pid) return; dx = e.clientX - x0; dy = Math.min(0, e.clientY - y0);
+    if (!arrastou && Math.hypot(dx, dy) < 10) return; if (!arrastou) { arrastou = true; clearTimeout(toastTimer); t.classList.remove("pop"); }
+    if (Math.abs(dx) >= -dy) dy = 0; t.style.translate = (dy ? 0 : dx) + "px " + dy + "px"; t.style.opacity = String(Math.max(.2, 1 - Math.max(Math.abs(dx), -dy * 2) / 220)); });
+  const solta = e => { if (e.pointerId !== pid) return; pid = null; if (!arrastou) return;
+    if (e.type === "pointerup" && (Math.abs(dx) > 70 || dy < -35)) { t.style.transition = "translate .18s, opacity .18s"; t.style.translate = dy ? "0 -120px" : (dx < 0 ? "-110vw" : "110vw") + " 0"; t.style.opacity = "0";
+      toastTimer = setTimeout(() => { t.classList.add("hidden"); t.style.transition = t.style.translate = t.style.opacity = ""; }, 190); }
+    else { volta(); toastTimer = setTimeout(() => t.classList.add("hidden"), 4000); } };
+  window.addEventListener("pointerup", solta); window.addEventListener("pointercancel", solta);
+  t.addEventListener("click", e => { if (arrastou) { arrastou = false; e.preventDefault(); e.stopPropagation(); } }, true);   // arrasto que começa no botão não desfaz
+  ["touchstart", "touchmove", "touchend"].forEach(n => t.addEventListener(n, e => e.stopPropagation(), { passive: true }));
+})();
 const LIXO_MS = 3 * 864e5;   // lixeira: cadastros excluídos ficam 3 dias e depois somem de vez
 const persist = () => { if (!db) store.set(LK, products.concat(lixeira, outros)); };
 const LLK = "validamais-lixo-local";
