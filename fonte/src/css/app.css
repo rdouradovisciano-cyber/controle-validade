@@ -3499,3 +3499,25 @@ html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.pra .pi-ba
 html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem .pi-badge,html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem .pi-badge *{text-shadow:none!important;filter:none!important;opacity:1!important}
 html[data-estilo=oled][data-estilo]:root body .qtf.on{background:#fff!important;color:#000!important;border-color:#fff!important;box-shadow:none!important;background-image:none!important}
 html[data-estilo=oled][data-estilo]:root body .qtf:not(.on){background:#111!important;border-color:#111!important;box-shadow:none!important}
+/* v869: compacto — etiquetas em colunas fixas (cada tipo sempre no mesmo lugar, alinhadas na vertical) */
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags{display:grid!important;grid-template-columns:repeat(6,32px)!important;grid-auto-rows:auto;gap:4px!important;margin:1px 0 0!important;max-width:100%;justify-content:start}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .pi-tag{grid-column:6;width:32px!important;min-width:0!important;justify-content:center!important;padding:2px 0!important;font-size:15px!important;box-sizing:border-box}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .pi-tag i{font-size:15px!important;margin:0!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .tp-rb{grid-column:1}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .tp-pm{grid-column:2}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .tp-ar{grid-column:3}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .tp-cm{grid-column:4}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .tp-al{grid-column:5}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags{grid-template-columns:repeat(5,28px)!important;gap:3px!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .pi-tag{width:28px!important;font-size:14px!important;grid-column:5;border-radius:8px!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .pi-tag i{font-size:14px!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .tp-rb{grid-column:1}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .tp-pm{grid-column:2}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .tp-ar{grid-column:3}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .tp-cm{grid-column:4}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .tp-al{grid-column:5}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:0!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub .pi-qt{flex:none!important;min-width:50px!important;white-space:nowrap}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags{grid-template-columns:repeat(5,23px)!important;gap:2px!important;margin:0!important;flex:none}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .pi-tag{width:23px!important;font-size:12px!important;padding:2px 0!important;border-radius:6px!important}
+html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-ctags .pi-tag i{font-size:12px!important}
