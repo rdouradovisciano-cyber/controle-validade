@@ -3475,3 +3475,27 @@ html:root body #list[data-visao=compacto] .pitem:not(.open) .pi-sub2 .pi-vc{flex
 #bipNome small{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
 #bipNome b{display:block;font-size:30px;line-height:1.1;font-weight:900;margin-top:4px;word-break:break-word}
 #qtNome{font-size:30px!important;line-height:1.1!important;font-weight:900!important;color:#f4d56a!important}
+/* v868: visual OLED minimal (menu ⋮) — preto puro, lista com linhas finas, selos em tons suaves */
+html[data-estilo=oled]:root body,html[data-estilo=oled] body .panel,html[data-estilo=oled] body #list{background:#000!important;background-image:none!important}
+html[data-estilo=oled]:root body::before,html[data-estilo=oled]:root body::after{display:none!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem{background:#000!important;background-image:none!important;border:0!important;border-bottom:1px solid #1c1c1c!important;border-radius:0!important;box-shadow:none!important;margin:0!important;filter:none!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem::before,html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem::after,html[data-estilo=oled][data-estilo]:root body #list#list .pi-main::before,html[data-estilo=oled][data-estilo]:root body #list#list .pi-main::after{display:none!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.open{background:#0b0b0b!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pi-badge{box-shadow:none!important;text-shadow:none!important;border:0!important;outline:0!important;font-weight:800!important;border-radius:99px!important;background-image:none!important;letter-spacing:.02em}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.prv .pi-badge{background:#2b1210!important;color:#ff8f7e!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.prh .pi-badge{background:#221a2c!important;color:#caa9ee!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.pra .pi-badge{background:#2c1f10!important;color:#f2b878!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.pry .pi-badge{background:#2a2711!important;color:#e6d983!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.prok .pi-badge{background:#14231a!important;color:#8fd19b!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem .pi-badge *{color:inherit!important;text-shadow:none!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pi-nome,html[data-estilo=oled][data-estilo]:root body #list#list .pi-nt{color:#fff!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pi-sub,html[data-estilo=oled][data-estilo]:root body #list#list .pi-qt{color:#8a8a8a}
+html[data-estilo=oled][data-estilo]:root body #list#list .pi-qt b,html[data-estilo=oled][data-estilo]:root body #list#list .pi-qt strong{color:#fff!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pi-lead,html[data-estilo=oled][data-estilo]:root body #list#list .ico-lado{background:none!important;border:0!important;box-shadow:none!important}
+html[data-estilo=oled]:root body #visSw{background:#111!important;border:0!important}
+html[data-estilo=oled]:root body #visSw button.on{background:#fff!important;color:#000!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem .pi-lead .ico-lado,html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem .pi-lead .ico-img,html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem .pi-lead .ico-lado.sil .ico-img{border:0!important;box-shadow:none!important;outline:0!important;background:none!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.pra .pi-badge,html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.pd1 .pi-badge,html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.pd2 .pi-badge,html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem.pd3 .pi-badge{background:#2c1f10!important;color:#f2b878!important}
+html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem .pi-badge,html[data-estilo=oled][data-estilo]:root body #list#list .pitem.pitem .pi-badge *{text-shadow:none!important;filter:none!important;opacity:1!important}
+html[data-estilo=oled][data-estilo]:root body .qtf.on{background:#fff!important;color:#000!important;border-color:#fff!important;box-shadow:none!important;background-image:none!important}
+html[data-estilo=oled][data-estilo]:root body .qtf:not(.on){background:#111!important;border-color:#111!important;box-shadow:none!important}

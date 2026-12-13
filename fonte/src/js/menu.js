@@ -30,3 +30,11 @@ lab();setTimeout(lab,500);
 
 /* v569: cabeçalho sempre no tamanho compacto (não muda ao rolar) */
 document.body.classList.add("hs");
+
+/* menu ⋮: visual OLED minimal (lista limpa, preto puro) — liga/desliga por aparelho */(function(){
+var g=function(i){return document.getElementById(i)},K="validamais-estilo",H=document.documentElement;
+function lab(){var on=H.dataset.estilo==="oled",b=g("mnOled");if(b){var u=b.querySelector(".mi");if(u)u.textContent=on?"🔳":"⬛";b.lastChild.textContent=on?"Voltar ao visual padrão":"Visual OLED minimal"}}
+var b=g("mnOled");if(b)b.onclick=function(){var on=H.dataset.estilo==="oled";try{if(on){delete H.dataset.estilo;localStorage.removeItem(K)}else{H.dataset.estilo="oled";localStorage.setItem(K,"oled")}}catch(e){}
+var m=g("moreMenu"),bg=g("moreBg");if(m)m.classList.add("hidden");if(bg)bg.classList.add("hidden");lab()};
+var mb=g("moreBtn");if(mb)mb.addEventListener("click",lab);lab();setTimeout(lab,500);
+})();

@@ -1,0 +1,1 @@
+- v868 (2026-12-12): ⋮ > 'Visual OLED minimal' (#mnOled, html[data-estilo=oled], chave validamais-estilo; tema.js aplica cedo; CSS v868 no fim do app.css).
