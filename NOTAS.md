@@ -494,3 +494,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v875 (2026-12-13): janela de lotes com botão Retirar por lote (retirar com opc.antes) e toque no lote abre o cartão (loteAbre: limpa filtros, abre grupo). Compacto: #selBtn «Selecionar» + #selBar para retirada em lote com um motivo e Desfazer (selOn/selIds/selPinta).
 - v876 (2026-12-13): compacto: segurar o cartão 450ms liga a seleção (selSegurar); removido #selBtn. Segurar a foto continua ampliando.
 - v877 (2026-12-13): busca «sem validade [nome]» lista produtos sem nenhuma data (1 por código/nome; ignora os que têm lote datado); selo .pi-badge.sv inteiro.
+- v878 (2026-12-13): busca «sem validade»: todos os registros sem data, um a um (sem juntar por produto nem excluir quem tem lote datado) — escolha do Renato.

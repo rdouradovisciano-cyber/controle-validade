@@ -1,1 +1,1 @@
-{"versao":"2026.12.13-877","nota":"• Busca: digite \"sem validade\" para ver os produtos sem data lançada (dá para juntar o nome, ex.: \"sem validade queijo\")"}
+{"versao":"2026.12.13-878","nota":"• Busca \"sem validade\": agora mostra todos os registros sem data, um a um, mesmo de produto que tem outro lote com data"}
