@@ -487,3 +487,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v866 (2026-12-12): compacto: .pi-ctags (etiquetas) na linha da quantidade; vc dentro de .pi-sub2 (miúdo); foto 48px contain; .pi-toprow oculta no compacto.
 - v867 (2026-12-12): bipBanner(nome) (#bipNome) ao bipar em onCode (loja/balança); #qtNome grande (doação).
 - v870 (2026-12-12): compacto: .pi-ctags em grid de 6 colunas fixas (tp-rb,pm,ar,cm,al,outros).
+- v872 (2026-12-13): histórico único (mnAtv oculto; mnAtvPer='Histórico'); título/nota 'visão Admin'/'visão do usuário'; podeEd=ehRenatoReal() (edita mesmo em VER_COMO); log 'perso' (admin-only por padrão, histoc v2); window.vmLogPerso.
