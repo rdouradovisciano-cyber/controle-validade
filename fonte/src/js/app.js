@@ -3723,7 +3723,9 @@ try {
 $("acaoX").onclick = () => { acaoF = ""; render(); };
 window.vmLogPerso = v => { try { if (ehRenatoReal()) return; logAtv("perso", "escolheu o visual " + ({ oled: "OLED minimal", cafe: "Café & cobre", cal: "Calendário da semana" }[v] || "Padrão")); } catch (e) {} };
 const logModo = v => { try { if (ehRenatoReal()) return; logAtv("modo", "passou para o modo " + (v === "compacto" ? "Compacto" : v === "grade" ? "Grade" : "Normal")); } catch (e) {} };
-$("visSw").onclick = e => { const b = e.target.closest("[data-vs]"); if (!b) return; store.set(VSK, b.dataset.vs); render(); logModo(b.dataset.vs); };   // v856: Normal / Compacto
+const visAbre = v => { const sw = $("visSw"); sw.classList.toggle("aberto", v); sw.querySelector(".vis-abre").setAttribute("aria-expanded", v); };   // v890: fica só uma linha com seta; tocar mostra as opções no mesmo lugar
+$("visSw").onclick = e => { if (e.target.closest(".vis-abre")) return visAbre(true); const b = e.target.closest("[data-vs]"); if (!b) return; visAbre(false); store.set(VSK, b.dataset.vs); render(); logModo(b.dataset.vs); };   // v856: Normal / Compacto
+document.addEventListener("click", e => { if (e.target.closest && !e.target.closest("#visSw")) visAbre(false); });
 $("novoBtn").onclick = () => { novoF = true; render(); window.scrollTo(0, 0); };
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-novochip]")) { novoF = true; render(); window.scrollTo(0, 0); } });   // v678: «Últimos» é um balão na própria barra de filtro   // «🆕 Últimos lançados»
 $("novoBar").onclick = () => { novoF = false; render(); };   // v464: tocar em qualquer parte do balão volta ao normal (o botão «Ver tudo» faz o mesmo)

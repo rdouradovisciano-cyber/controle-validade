@@ -506,3 +506,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v887 (2026-12-14): Doação — a descrição do item mostra a TARA descontada (ex.: "TARA -2kg ×2 · -4kg"). Só na lista do lançamento; romaneio/PDF sem mudança.
 - v888 (2026-12-14): Top 3 mais doados (romaneio, PDF e texto do WhatsApp) passa de 30 dias para 14 dias, contando o dia da doação.
 - v889 (2026-12-14): Doação — no item, o PLU (codigo_balanca) substitui "N lançamento(s)"; sem cadastro aparece "sem PLU".
+- v890 (2026-12-14): Validades (Perecíveis) — os botões Normal/Compacto ficam recolhidos em uma linha com seta; tocar mostra as opções no mesmo lugar; escolher ou tocar fora recolhe.
