@@ -3648,3 +3648,7 @@ html:root body #dBar button#dBarScan{display:none!important}
 .perso-vis{display:flex;gap:8px}
 html:root body .perso-vis button{flex:1;min-height:44px;border-radius:14px;border:1px solid rgba(160,160,170,.3);background:transparent;color:inherit;font-weight:700}
 html:root body .perso-vis button.on{background:#e5b92b;border-color:#e5b92b;color:#222}
+
+/* v892: foto com quadro (sem recorte) menor e afastada do texto */
+html:root body #list[data-visao=lista] .pitem:not(.prret) .pi-lead:has(.ico-lado:not(.sil)){margin-right:6px!important;display:flex;align-items:center;justify-content:center}
+html:root body #list[data-visao=lista] .pitem:not(.prret) .pi-lead .ico-lado:not(.sil),html:root body #list[data-visao=lista] .pitem:not(.prret) .pi-lead .ico-lado:not(.sil) .ico-img{width:90px!important;height:100px!important}
