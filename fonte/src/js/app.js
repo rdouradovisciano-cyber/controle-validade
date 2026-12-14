@@ -2308,8 +2308,8 @@ $("dLista").onclick = e => { const q = e.target.closest("[data-edit]"); if (q) r
 $("dLimpar").onclick = () => { if (don.cont) return contCancela(); if (don.itens.length && confirm("Apagar toda a lista da doação atual?")) { const antes = don; don = { itens: [], inicio: new Date().toISOString() }; store.set(DK, don); renderDon();
   toast("Lista da doação apagada.", "Desfazer", () => { if (!don.itens.length) { don = antes; store.set(DK, don); renderDon(); toast("Lista restaurada."); } else toast("Já existem itens novos na lista; não dá mais para restaurar."); }); } };
 // romaneio
-function romTop(d) {    // top 3 dos 30 dias até a data desta doação (inclui ela mesma); por peso (kg), senão por quantidade
-  const hd = store.get("validamais-doculto", {}), fim = d.data, ini = new Date(new Date(fim + "T12:00:00").getTime() - 30 * 864e5).toISOString().slice(0, 10);
+function romTop(d) {    // top 3 das 2 últimas semanas (14 dias) até a data desta doação (inclui ela mesma); por peso (kg), senão por quantidade
+  const hd = store.get("validamais-doculto", {}), fim = d.data, ini = new Date(new Date(fim + "T12:00:00").getTime() - 13 * 864e5).toISOString().slice(0, 10);
   const kid = r => r._id || (typeof r.em === "number" ? String(r.em) : "");
   let recs = (db ? topDb : store.get(HK, [])).filter(r => r && r.data >= ini && r.data <= fim && !hd[kid(r)]);
   if (!recs.some(r => (d._id && r._id === d._id) || (d.em && r.em === d.em) || r === d)) recs = recs.concat([d]);   // a doação que está sendo enviada sempre conta
@@ -2321,7 +2321,7 @@ function romText(d) {   // texto para o WhatsApp + link da tela de conferência 
   return ["DOAÇÃO FLV", `Data: ${dataBR(d.data)}`, `Loja: ${LOJA}`, "------------------------",
     ...d.itens.map(i => `[ ] ${i.cod || "-"} | ${i.nome} | ${fq(i.qtd)} ${i.unidade}`), "------------------------",
     `TOTAL: ${totTxt(d.totalKg, d.totalUn, d.itens.length)}`, "",
-    "🏆 TOP 3 MAIS DOADOS · 30 DIAS", ...romTop(d).map(t => `${t.pos}º ${t.nome} — ${t.q}`), "",
+    "🏆 TOP 3 MAIS DOADOS · 2 SEMANAS", ...romTop(d).map(t => `${t.pos}º ${t.nome} — ${t.q}`), "",
     "👉 Toque no link para conferir e riscar os itens:", confUrl(d)].join("\n");
 }
 const romTitulo = d => `DOAÇÃO DE ${new Date(d.data + "T00:00:00").toLocaleDateString("pt-BR", { weekday: "long" }).toUpperCase()} ${dataBR(d.data)}`;
@@ -2334,7 +2334,7 @@ function romPdf(d) {    // PDF com coluna CONFERIDO (caixinhas vazias para marca
     foot: [["", "", "TOTAL", totTxt(d.totalKg, d.totalUn, 0).replace(/ · 0 itens$/, ""), `${d.itens.length} itens`]],
     didDrawCell: h => { if (h.section === "body" && h.column.index === 0) { const c = h.cell; pdf.setDrawColor(60); pdf.setLineWidth(.3); pdf.rect(c.x + 9, c.y + c.height / 2 - 2, 4, 4); } } });
   let y = (pdf.lastAutoTable ? pdf.lastAutoTable.finalY : 40) + 10; const top = romTop(d);
-  if (top.length) { if (y > 262) { pdf.addPage(); y = 20; } pdf.setFont("helvetica", "bold"); pdf.setFontSize(12); pdf.setTextColor(22, 101, 52); pdf.text("TOP 3 MAIS DOADOS · ÚLTIMOS 30 DIAS", 14, y); pdf.setTextColor(0); pdf.setFontSize(11);
+  if (top.length) { if (y > 262) { pdf.addPage(); y = 20; } pdf.setFont("helvetica", "bold"); pdf.setFontSize(12); pdf.setTextColor(22, 101, 52); pdf.text("TOP 3 MAIS DOADOS · ÚLTIMAS 2 SEMANAS", 14, y); pdf.setTextColor(0); pdf.setFontSize(11);
     top.forEach((t, x) => { pdf.setFont("helvetica", "bold"); pdf.text(`${t.pos}º`, 14, y + 7 + x * 6.5); pdf.setFont("helvetica", "normal"); pdf.text(`${t.nome} — ${t.q}`, 23, y + 7 + x * 6.5); }); }
   return pdf.output("blob");
 }
@@ -2345,7 +2345,7 @@ function showRomaneio(d) {
   $("romBody").innerHTML = `<div class="rwrap"><table class="rom"><thead><tr><th class="rn">Nº</th><th>CÓDIGO</th><th>NOME</th><th>QUANTIDADES</th></tr></thead><tbody>` +
     d.itens.map((i, x) => `<tr><td class="rn">${x + 1}</td><td>${esc(i.cod || "—")}</td><td>${esc(i.nome)}</td><td>${fq(i.qtd)} ${esc(i.unidade)}</td></tr>`).join("") +
     `</tbody></table></div><p class="romtotal">TOTAL: ${totTxt(d.totalKg, d.totalUn, d.itens.length)}</p>` +
-    (romTop(d).length ? `<div class="romtop"><b>🏆 TOP 3 MAIS DOADOS · 30 DIAS</b>${romTop(d).map(t => `<div>${t.pos}º ${esc(t.nome)} — <b>${esc(t.q)}</b></div>`).join("")}</div>` : "");
+    (romTop(d).length ? `<div class="romtop"><b>🏆 TOP 3 MAIS DOADOS · 2 SEMANAS</b>${romTop(d).map(t => `<div>${t.pos}º ${esc(t.nome)} — <b>${esc(t.q)}</b></div>`).join("")}</div>` : "");
 }
 $("rZap").onclick = async () => { const t = romText(curRom);
   if (navigator.share) { try { await navigator.share({ title: "Romaneio de doação", text: t }); markSent(curRom, true); } catch (e) { if (e.name !== "AbortError") toast("Não foi possível compartilhar."); } }
@@ -2774,7 +2774,7 @@ const go = t => { tab(t); side(false); };
 $("navHist").onclick = () => { go("Doacao"); try { if (typeof dView === "function") dView("lista"); } catch (e) {} document.body.classList.add("histOn"); const hb = $("histBox"); hb.open = true; hb.ontoggle && hb.ontoggle(); setTimeout(() => $("histSec").scrollIntoView({ block: "start", behavior: "smooth" }), 120); };
  $("tbPesaveis").onclick = () => go("Pesaveis");
  $("navLoja").onclick = () => go("Loja"); $("navDoacao").onclick = () => go("Doacao"); $("navEtiquetas").onclick = () => go("Etiquetas"); $("navInventario").onclick = () => go("Inventario"); $("navCadastros").onclick = () => go("Cadastros"); $("dScan").onclick = () => openScan("doacao");
-// ----- top 3 mais doados (últimos 30 dias, compacto) -----
+// ----- top 3 mais doados -----
 let topDb = [];
 // recalcula os balões «Mais doados» (o painel antigo de top 3 foi removido)
 function renderTop() { try { dTop6Render(); } catch (e) {} }

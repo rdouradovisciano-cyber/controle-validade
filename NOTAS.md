@@ -504,3 +504,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v885 (2026-12-14): Doação FLV — atalhos aparecem antes de "Começar doação"; botão de bipar no meio da barra, entre Doação e Etiquetas (sai o ao lado de "Buscar").
 - v886 (2026-12-14): PDF da doação com título "DOAÇÃO DE <dia da semana> dd/mm/aaaa" (também no nome do arquivo).
 - v887 (2026-12-14): Doação — a descrição do item mostra a TARA descontada (ex.: "TARA -2kg ×2 · -4kg"). Só na lista do lançamento; romaneio/PDF sem mudança.
+- v888 (2026-12-14): Top 3 mais doados (romaneio, PDF e texto do WhatsApp) passa de 30 dias para 14 dias, contando o dia da doação.
