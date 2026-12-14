@@ -1974,11 +1974,19 @@ const BICO = [[/maracuja/,MARACUJA_SVG],[/taiti|tahiti|\blima\b/,"🍋‍🟩"],
 function pkTag(n) { const s = String(n || ""), m = s.match(/(\d+(?:[.,]\d+)?)\s*(kg|g)\b/i);
   if (m) return `<span class="pk">📦 ${m[1].replace(".", ",")}${m[2].toLowerCase()}</span>`;
   return /\b(pacote|pct|bandeja|saco|caixa|embalad[oa]s?|unid(ade)?s?)\b/i.test(s) ? '<span class="pk">📦</span>' : ""; }
-function balIcoTop(w) { if (balFoto(w)) return balIco(w); return norm(String(w || "")) === "tomate" ? `<span class="bi">🍅</span>` : balIco(w); }   // balão Tomate: ícone de tomate
+// v882: desenhos das bancas (pelo nome do balão) e troca única dos nomes antigos
+function balBanca(w) { const e = (a, b, c) => `<span class="bi bq"><i>${a}</i><i>${c}</i><i>${b}</i></span>`, pitaya = '<svg width="1em" height="1em" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l3 5 6-3-2 7 5 3-5 2c0 7-3 10-7 10s-7-3-7-10l-5-2 5-3-2-7 6 3z" fill="#e0297e"/><path d="M6 7l3 7M26 7l-3 7M16 5v7M4 17l6 1M28 17l-6 1" stroke="#7cbf4a" stroke-width="2" stroke-linecap="round"/></svg>';
+  switch (norm(String(w || "")).trim()) { case "tropical": return e("🍌", "🍍", "🥭"); case "melao": case "meloes": return e("🍈", "🍉", "🍈"); case "exoticos": return e("🥝", pitaya, "🥥"); case "tomate": case "tomates": return e("🍅", "🍅", "🍅"); case "legumes": return e("🥔", "🥕", "🧅"); case "citricos": return e("🍊", "🍋", "🍋‍🟩"); }
+  return ""; }
+function balRenomeia() { const c = dBalCfg(); if (!c || !ehRenatoReal() || store.get("validamais-bancas", 0)) return;
+  const novo = { "banana": "Tropical", "pera": "Exóticos", "pera willians": "Exóticos", "cebola": "Legumes", "limao": "Cítricos", "limao taiti": "Cítricos" }; let mudou = false;
+  c.forEach(b => { const n = novo[norm(b.w || "").trim()]; if (n) { b.w = n; mudou = true; } }); store.set("validamais-bancas", 1); if (mudou) { dBalSave(c); try { dTop6Render(); } catch (e) {} } }
+function balIcoTop(w) { const q = balBanca(w); if (q) return q; if (balFoto(w)) return balIco(w); return norm(String(w || "")) === "tomate" ? `<span class="bi">🍅</span>` : balIco(w); }   // balão Tomate: ícone de tomate
 function balIco(w, fb, soft) { const ph = balFoto(w) || (fb ? balFoto(fb) : ""); if (ph) { const s = silPronto(ph), sl = s !== ph, sw = !sl && silEspera(ph); return `<span class="bi bf${sl ? " sil" : ""}${sw ? " silw" : ""}"><img class="bi-img" src="${s}" alt="" decoding="async"></span>`; }
   const n = norm(String(w || "")); for (const [re, e] of BICO) if (re.test(n)) return `<span class="bi">${e}</span>`;
   if (fb) return balIco(fb);
   if (soft) return "";
+  const q = balBanca(w); if (q) return q;
   return `<span class="bi bl">${esc((String(w || "?").trim().charAt(0) || "?").toUpperCase())}</span>`; }
 // atalhos (balões) da aba de baixo: o que o Admin deixa aqui vale para todos os aparelhos (sh_cfg/atalhos)
 function dBalSave(c) { store.set("validamais-dbal", c || null); if (db) V.setDoc(V.doc(db, "sh_cfg", "atalhos"), { l: c || [], em: Date.now() }).catch(e => { console.warn(e); toast("Atalhos salvos só neste aparelho (a nuvem recusou)."); }); }
@@ -3037,9 +3045,10 @@ function visAbrir() {
   prev();
 }
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "atalhos"), sn => {
-  if (sn.exists() && Array.isArray(sn.data().l)) { const l = sn.data().l, at = JSON.stringify(store.get("validamais-dbal", null)), nv = JSON.stringify(l.length ? l : null); if (at !== nv) { store.set("validamais-dbal", l.length ? l : null); try { dTop6Render(); } catch (e) {} } }
+  if (sn.exists() && Array.isArray(sn.data().l)) { const l = sn.data().l, at = JSON.stringify(store.get("validamais-dbal", null)), nv = JSON.stringify(l.length ? l : null); if (at !== nv) { store.set("validamais-dbal", l.length ? l : null); try { dTop6Render(); } catch (e) {} } if (!sn.metadata.fromCache) balRenomeia(); }
   else if (!sn.exists() && PERFIL === "Admin" && dBalCfg()) dBalSave(dBalCfg());   // primeira vez: os atalhos do Admin viram os oficiais
 }, e => console.warn("atalhos", e)); } catch (e) { console.warn(e); } }
+else setTimeout(balRenomeia, 1500);   // modo local
 
 // ---------- Escala 5x2 (perfis BENASSI e Admin; os dois podem editar e configurar): duas pessoas, tudo configurável (horários, folgas, ciclo, nomes, fotos) ----------
 const ESC_K = "validamais-escala", ESC_CK = "validamais-escala-cfg";

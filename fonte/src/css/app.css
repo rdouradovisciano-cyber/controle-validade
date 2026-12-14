@@ -3622,3 +3622,11 @@ html:root body .calbar .cal-dias button{flex:1;min-width:0;display:flex;flex-dir
 html:root body .calbar .cal-mais button{flex:1;height:32px!important;border-radius:16px!important;font-size:12.5px;font-weight:800}
 html:root body .calbar .cal-mais button.v{color:#f0604f!important}
 html:root body .calbar .cal-dias button.on,html:root body .calbar .cal-mais button.on{background:#e6c157!important;color:#111!important}
+
+/* v882: desenho das bancas nos balões (três itens sobrepostos) */
+html:root body .dt6 button .bi.bq{display:block;position:relative;width:76px;max-width:100%;height:46px;margin:0 auto 5px;padding:0;border:0;background:none;font-size:27px;line-height:1}
+html:root body .bi.bq i{position:absolute;top:8px;font-style:normal;line-height:1}
+html:root body .bi.bq i:nth-child(1){left:2px}
+html:root body .bi.bq i:nth-child(2){right:2px}
+html:root body .bi.bq i:nth-child(3){left:50%;top:13px;transform:translateX(-50%);font-size:33px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}
+html:root body .ditem .di .bi.bq{font-size:14px}.ditem .di .bi.bq i{display:none}.ditem .di .bi.bq i:nth-child(3){display:block;position:static;transform:none;font-size:21px}
