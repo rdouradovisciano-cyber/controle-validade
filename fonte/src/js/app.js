@@ -1962,6 +1962,7 @@ function dTop6Render(){ const box=$("dTop6"); if(!box) return; let rank=[]; try{
     try{ products.forEach(p=>{ if(!p||!p.name||dFamKey(p.name)!==f.k) return; if(cat&&p.category&&p.category!==cat) return; const nk=norm(dBase(p.name)); if(f.v.has(nk)) return; if(f.v.size>=8) return; f.v.set(nk,{n:p.name,c:p.codigo_doacao||"",u:unitOf(p.name),d:-1}); }); }catch(e){}
     f.list=[...f.v.values()].sort((a,b)=>b.d-a.d||a.n.localeCompare(b.n,"pt-BR")); });
   box._auto=top; const cfg=dBalCfg(); if(cfg) top=cfg.map(c=>({k:norm(c.w),w:c.w,list:c.v.map(o=>({n:o.n,c:o.c||"",u:o.u||"kg",d:0}))}));
+  top=top.map(f=>({...f,w:balNome(f.w)}));
   const ed=!!window.dEditBal; box.classList.toggle("vazio",!top.length&&!ed); box._f=top; const op=ed?-1:box._open;
   const colp=!!store.get("validamais-dcol",false)&&!ed&&op<0; $("dDock").classList.toggle("col",colp); $("dBalCol").textContent=colp?"▴ Mostrar":"▾ Recolher"; $("dBalCol").hidden=(ed||op>=0);
   $("dBalEdit").textContent=ed?"✔ Concluir":"✎ Editar"; $("dBalEdit").hidden=(op>=0); $("dBalAuto").hidden=!(ed&&cfg);
@@ -1995,9 +1996,9 @@ function pkTag(n) { const s = String(n || ""), m = s.match(/(\d+(?:[.,]\d+)?)\s*
 function balBanca(w) { const e = (a, b, c) => `<span class="bi bq"><i>${a}</i><i>${c}</i><i>${b}</i></span>`, pitaya = '<svg width="1em" height="1em" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l3 5 6-3-2 7 5 3-5 2c0 7-3 10-7 10s-7-3-7-10l-5-2 5-3-2-7 6 3z" fill="#e0297e"/><path d="M6 7l3 7M26 7l-3 7M16 5v7M4 17l6 1M28 17l-6 1" stroke="#7cbf4a" stroke-width="2" stroke-linecap="round"/></svg>';
   switch (norm(String(w || "")).trim()) { case "tropical": return e("🍌", "🍍", "🥭"); case "melao": case "meloes": return e("🍈", "🍉", "🍈"); case "exoticos": return e("🥝", pitaya, "🥥"); case "tomate": case "tomates": return e("🍅", "🍅", "🍅"); case "legumes": return e("🥔", "🥕", "🧅"); case "citricos": return e("🍊", "🍋", "🍋‍🟩"); }
   return ""; }
-function balRenomeia() { const c = dBalCfg(); if (!c || !ehRenatoReal() || store.get("validamais-bancas", 0)) return;
-  const novo = { "banana": "Tropical", "pera": "Exóticos", "pera willians": "Exóticos", "cebola": "Legumes", "limao": "Cítricos", "limao taiti": "Cítricos" }; let mudou = false;
-  c.forEach(b => { const n = novo[norm(b.w || "").trim()]; if (n) { b.w = n; mudou = true; } }); store.set("validamais-bancas", 1); if (mudou) { dBalSave(c); try { dTop6Render(); } catch (e) {} } }
+// v884: os nomes antigos viram os das bancas direto na tela e no editor, sem depender da nuvem
+function balNome(w) { const N = { "banana": "Tropical", "bananas": "Tropical", "pera": "Exóticos", "pera willians": "Exóticos", "pera williams": "Exóticos", "cebola": "Legumes", "limao": "Cítricos", "limoes": "Cítricos", "limao taiti": "Cítricos" };
+  return N[norm(String(w || "")).replace(/\s+/g, " ")] || w; }
 function balIcoTop(w) { const q = balBanca(w); if (q) return q; if (balFoto(w)) return balIco(w); return norm(String(w || "")) === "tomate" ? `<span class="bi">🍅</span>` : balIco(w); }   // balão Tomate: ícone de tomate
 function balIco(w, fb, soft) { const ph = balFoto(w) || (fb ? balFoto(fb) : ""); if (ph) { const s = silPronto(ph), sl = s !== ph, sw = !sl && silEspera(ph); return `<span class="bi bf${sl ? " sil" : ""}${sw ? " silw" : ""}"><img class="bi-img" src="${s}" alt="" decoding="async"></span>`; }
   const n = norm(String(w || "")); for (const [re, e] of BICO) if (re.test(n)) return `<span class="bi">${e}</span>`;
@@ -2007,7 +2008,7 @@ function balIco(w, fb, soft) { const ph = balFoto(w) || (fb ? balFoto(fb) : "");
   return `<span class="bi bl">${esc((String(w || "?").trim().charAt(0) || "?").toUpperCase())}</span>`; }
 // atalhos (balões) da aba de baixo: o que o Admin deixa aqui vale para todos os aparelhos (sh_cfg/atalhos)
 function dBalSave(c) { store.set("validamais-dbal", c || null); if (db) V.setDoc(V.doc(db, "sh_cfg", "atalhos"), { l: c || [], em: Date.now() }).catch(e => { console.warn(e); toast("Atalhos salvos só neste aparelho (a nuvem recusou)."); }); }
-function dBalCfg(){ const v=store.get("validamais-dbal",null); return Array.isArray(v)&&v.length?v:null; }
+function dBalCfg(){ const v=store.get("validamais-dbal",null); return Array.isArray(v)&&v.length?v.map(b=>({...b,w:balNome(b.w)})):null; }
 function dBalEnsure(){ let c=dBalCfg(); if(c) return c; const a=$("dTop6")._auto||[]; c=a.map(f=>({w:dTitle(f.w),v:f.list.map(o=>({n:o.n,c:o.c||"",u:o.u||"kg"}))})); store.set("validamais-dbal",c); return c; }
 let dbIdx=-1, dbDraft=null;
 function dBalOpen(i){ const c=dBalEnsure(); dbIdx=i; dbDraft=i>=0?JSON.parse(JSON.stringify(c[i])):{w:"",v:[]};
@@ -3064,10 +3065,9 @@ function visAbrir() {
   prev();
 }
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "atalhos"), sn => {
-  if (sn.exists() && Array.isArray(sn.data().l)) { const l = sn.data().l, at = JSON.stringify(store.get("validamais-dbal", null)), nv = JSON.stringify(l.length ? l : null); if (at !== nv) { store.set("validamais-dbal", l.length ? l : null); try { dTop6Render(); } catch (e) {} } if (!sn.metadata.fromCache) balRenomeia(); }
+  if (sn.exists() && Array.isArray(sn.data().l)) { const l = sn.data().l, at = JSON.stringify(store.get("validamais-dbal", null)), nv = JSON.stringify(l.length ? l : null); if (at !== nv) { store.set("validamais-dbal", l.length ? l : null); try { dTop6Render(); } catch (e) {} } }
   else if (!sn.exists() && PERFIL === "Admin" && dBalCfg()) dBalSave(dBalCfg());   // primeira vez: os atalhos do Admin viram os oficiais
 }, e => console.warn("atalhos", e)); } catch (e) { console.warn(e); } }
-else setTimeout(balRenomeia, 1500);   // modo local
 
 // ---------- Escala 5x2 (perfis BENASSI e Admin; os dois podem editar e configurar): duas pessoas, tudo configurável (horários, folgas, ciclo, nomes, fotos) ----------
 const ESC_K = "validamais-escala", ESC_CK = "validamais-escala-cfg";
