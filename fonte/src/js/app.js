@@ -73,6 +73,7 @@ function perfilEscolher(troca, comAdmin) {   // pergunta uma vez qual é o setor
 if (!PERFIL) perfilEscolher(false);
 const $ = id => document.getElementById(id);
 const LK = "validamais-produtos-v1", LC = "validamais-ultima-categoria", TK = "validamais-tam";
+let calDia = null, calSem = 0;   // v881: calendário (null = hoje, "v" = vencidos, "" = tudo)
 let selOn = false; const selIds = new Set();   // v875: seleção para retirada em lote (declarado aqui em cima: o 1º render já usa)
 let novoF = false, novoVisto = new Set(), novoIni = false, meuNovo = 0;   // «Últimos lançados»: filtro ligado · lotes que já tocaram o efeito · 1º desenho feito · hora do lote que ESTE aparelho acabou de lançar (declarados aqui em cima: o render() roda cedo)
 let catInicial = true;   // v622: o 1º desenho já filtra pelo setor da loja — antes ele pintava "todos" e refazia a lista logo em seguida
@@ -930,12 +931,17 @@ function render() {
   const nvF = novoF && !q && !retView;
   const agr = cat !== PER || gruposOn();   // Perecíveis: por padrão a lista inteira, só com a cor; o agrupamento por urgência é opção no menu ⋮
   { const mg = $("mnGrupos"); if (mg) { mg.classList.toggle("hidden", CATSET !== PER); $("mnGruposT").textContent = gruposOn() ? "Mostrar lista inteira (só cores)" : "Agrupar por urgência"; } }
-  const recOn = agr && !!cat && !q && qtSel < 0 && !tierF && !nvF && !st && !acaoF && !retView;   // v463: só recolhe quando os títulos de grupo aparecem   // «Últimos lançados» ligado (buscando ou vendo retirados, o filtro fica de lado)
+  const recOn = agr && !(document.documentElement.dataset.estilo === "cal" && calDia !== "") && !!cat && !q && qtSel < 0 && !tierF && !nvF && !st && !acaoF && !retView;   // v463: só recolhe quando os títulos de grupo aparecem   // «Últimos lançados» ligado (buscando ou vendo retirados, o filtro fica de lado)
   // v879: «sem validade» lista só lançamentos sem data (cadastro automático nasce com quantidade 1 e fica escondido) (pode juntar um nome: «sem validade queijo»)
   const sv = /^\s*sem\s+validade\b(.*)$/.exec(norm(q));
   const svOk = p => { if (p.retirado || daysLeft(p.expiry) !== null || Number(p.quantity) === 1 || (sv[1].trim() && !(buscaScore(p, sv[1]) > 0))) return false; p._bs = 1; return true; };
+  // v881: visual «Calendário da semana» — semana no topo filtra a lista pelo dia; busca e filtros passam por cima
+  const calAtivo = document.documentElement.dataset.estilo === "cal" && cat !== "FLV" && !q && !retView && !st && !tierF && !etSel && !acaoF && !nvF && qtSel < 0;
+  const calHoje = calIso(0), calSel = calDia === null ? calHoje : calDia, calFiltra = calAtivo && calSel !== "";
+  const calOk = p => !calFiltra || p.id === openId || (calSel === "v" ? daysLeft(p.expiry) < 0 : p.expiry === calSel);
+  calPinta(calAtivo, calSel, cat);
   const rows = retView ? products.filter(p => p.retirado).sort((a, b) => (Number(b.retEm) || 0) - (Number(a.retEm) || 0)) : products.filter(p => sv ? svOk(p) : q ? (!p.retirado && (p._bs = buscaScore(p, q)) > 0)   // v670: busca não traz retirados; buscando: procura em TODOS os setores, com ou sem validade
-      : (!p.retirado && (!cat || p.category === cat) && !((cat === "FLV" || cat === PER) && daysLeft(p.expiry) === null) && (!st || status(p) === st) && (!tierF || prioDe(p) === tierF) && (!acaoF || (daysLeft(p.expiry) ?? 9) <= 0) && (!nvF || lancMs(p) > 0) && ntOk(p)))
+      : (!p.retirado && (!cat || p.category === cat) && !((cat === "FLV" || cat === PER) && daysLeft(p.expiry) === null) && (!st || status(p) === st) && (!tierF || prioDe(p) === tierF) && (!acaoF || (daysLeft(p.expiry) ?? 9) <= 0) && (!nvF || lancMs(p) > 0) && ntOk(p) && calOk(p)))
     .sort((a, b) => q && !retView ? (b._bs - a._bs) || (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }) : etSel ? (a.expiry || "9999").localeCompare(b.expiry || "9999") || (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }) : nvF ? lancMs(b) - lancMs(a) : cat ? (a.expiry || "9999").localeCompare(b.expiry || "9999")
       : (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }) || (a.expiry || "9999").localeCompare(b.expiry || "9999"))
     .slice(0, nvF && !etSel ? NOVO_N : 9e9);
@@ -961,14 +967,14 @@ function render() {
   + (ntNovo === p.id ? `<div class="nt-addrow"><input type="text" class="nt-novo" maxlength="60" data-nota="${esc(p.id)}" value="" placeholder="Escreva a etiqueta" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"><button type="button" class="nt-okadd" data-ntaddok="${esc(p.id)}">OK</button></div>` : "")
   + (outras.length ? `<div class="nt-lista" aria-label="Outras etiquetas">${outras.map(x => ntTag(x, true)).join("")}</div>` : "")
   + (ed ? `<div class="nt-ed"><input type="text" maxlength="60" data-ntedt value="${esc(ed.v)}" aria-label="Texto da nota" enterkeyhint="done"><div class="nt-cores" role="group" aria-label="Cor da nota">${NT_CORES.map(([c, n]) => `<button type="button" class="nt-cor tp-${c}" data-ntcor="${c}" aria-label="${n}"></button>`).join("")}</div><button type="button" class="nt-ok" data-ntok="1">Pronto</button></div>` : ""); })()}<small class="pi-cod">Cód.: ${p.barcode ? esc(p.barcode) : p.codigo_balanca ? "PLU " + pluH(p.codigo_balanca) : "—"} · ${p.codigo_doacao ? `<button type="button" class="pi-int" data-intadd="${esc(p.id)}" aria-label="Código interno ${esc(p.codigo_doacao)}. Toque para mudar">INTERNO <b>${esc(p.codigo_doacao)}</b></button>` : `<button type="button" class="pi-int vz" data-intadd="${esc(p.id)}">＋ Cód. interno</button>`} · ${esc(p.category)}</small>${intNovo === p.id ? `<div class="nt-addrow int-row"><input type="text" class="int-in" maxlength="12" autocomplete="off" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" placeholder="Código interno" value="${esc(p.codigo_doacao || "")}" aria-label="Código interno"><button type="button" class="nt-okadd" data-intok="${esc(p.id)}">OK</button></div>` : ""}<div class="actions"><button class="secondary" data-edit="${esc(p.id)}">Editar</button><button class="primary" data-ret="${esc(p.id)}">Retirar</button></div></div></article>`;
-  }).join("") : (carregando && !products.length ? SKEL : cat === "FLV" && !q && !st ? EMPTY_FLV : '<p class="muted">Nenhum produto encontrado. Use "Bipar código" ou "Cadastro manual".</p>');
+  }).join("") : (carregando && !products.length ? SKEL : calFiltra ? '<p class="muted">Nada vence neste dia.</p>' : cat === "FLV" && !q && !st ? EMPTY_FLV : '<p class="muted">Nenhum produto encontrado. Use "Bipar código" ou "Cadastro manual".</p>');
   { const Ls = $("list");
     // v622: o 1º desenho espera as fotos salvas no aparelho; antes disso fica o esqueleto (sem quadrado vazio depois)
     if (!fotosConhecidas()) { if (!Ls.dataset.pre && (Ls._h !== null || Ls.innerHTML !== SKEL)) { Ls.innerHTML = SKEL; Ls._h = null; } }
     else if (Ls.dataset.pre && listaHtml === SKEL) { /* v819: dados ainda chegando: mantém a lista guardada na tela */ }
     else if (Ls._h !== listaHtml) { Ls.innerHTML = listaHtml; Ls._h = listaHtml; delete Ls.dataset.pre; } }
-  snapSalva(listaHtml, rows.length, !!(q || st || etSel || tierF || retView || openId || nvF || acaoF || qtSel >= 0 || cat !== CATSET));   // v608: HTML igual ao que já está na tela = não mexe
-  $("list").dataset.visao = visaoDe(); { const sw = $("visSw"); if (sw) { sw.querySelectorAll("[data-vs]").forEach(b => b.classList.toggle("on", b.dataset.vs === (visaoDe() === "compacto" ? "compacto" : "lista"))); sw.classList.toggle("hidden", cat === "FLV" || !rows.length); } }
+  snapSalva(listaHtml, rows.length, !!(calFiltra || q || st || etSel || tierF || retView || openId || nvF || acaoF || qtSel >= 0 || cat !== CATSET));   // v608: HTML igual ao que já está na tela = não mexe
+  $("list").dataset.visao = visaoDe(); { const sw = $("visSw"); if (sw) { sw.querySelectorAll("[data-vs]").forEach(b => b.classList.toggle("on", b.dataset.vs === (visaoDe() === "compacto" ? "compacto" : "lista"))); sw.classList.toggle("hidden", cat === "FLV" || (!rows.length && !calFiltra)); } }
   $("list").dataset.rec = recOn ? [...gRec].join(" ") : "";   // com busca/filtro ligado não há títulos de grupo: nada fica escondido
   $("acaoBar").classList.toggle("hidden", !acaoF);
   { const nb = $("novoBar"), bt = $("novoBtn"); if (nb) nb.classList.toggle("hidden", !nvF);   // botão «🆕 Últimos lançados» (com quantos entraram nos últimos 30 min) · faixa quando o filtro está ligado
@@ -1353,7 +1359,7 @@ function loteLista(id, fora = new Set()) {   // toque no selo "1/3": lista todos
 function loteAbre(id) {   // v875: toque no lote: abre o cartão dele na lista, mesmo com filtro, busca ou grupo recolhido
   const p = products.find(x => x.id === id); if (!p) return; selSai();
   if (curTab !== "Loja") { try { document.getElementById("tbLoja").click(); } catch (x) {} }
-  $("search").value = ""; $("statusFilter").value = ""; tierF = ""; etSel = ""; acaoF = ""; novoF = false; retView = false; qtSel = -1;
+  $("search").value = ""; $("statusFilter").value = ""; tierF = ""; etSel = ""; acaoF = ""; novoF = false; retView = false; qtSel = -1; calDia = "";
   { const cf = $("categoryFilter"); if (cf.value && cf.value !== p.category) cf.value = [...cf.options].some(o => o.value === p.category) ? p.category : ""; }
   openId = id; render();
   const acha = () => $("list").querySelector('.pitem[data-id="' + CSS.escape(id) + '"]'), it = acha(); if (!it) return;
@@ -1391,6 +1397,20 @@ document.addEventListener("click", e => { if (!selOn) return; const c = e.target
   document.addEventListener("contextmenu", e => { if (selOn && e.target.closest && e.target.closest("#list")) e.preventDefault(); else if (alvo(e)) e.preventDefault(); });
 })();
 $("selNao").onclick = selSai; $("selRet").onclick = selRetirar;
+// v881: calendário da semana
+function calIso(n) { const d = new Date(today()); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function calPinta(ativo, sel, cat) {
+  const bar = $("calBar"); if (!bar) return; bar.classList.toggle("hidden", !ativo); if (!ativo) return;
+  const n = {}; let venc = 0; products.forEach(p => { if (p.retirado || (cat && p.category !== cat)) return; const d = daysLeft(p.expiry); if (d === null) return; if (d < 0) venc++; n[p.expiry] = (n[p.expiry] || 0) + 1; });
+  const dias = [0, 1, 2, 3, 4, 5, 6].map(i => calIso(calSem * 7 + i)), dt = s => new Date(s + "T00:00:00");
+  const mes = dt(dias.includes(sel) ? sel : dias[0]).toLocaleDateString("pt-BR", { month: "long" });
+  const h = `<div class="cal-top"><b>${mes[0].toUpperCase() + mes.slice(1)}</b><button type="button" data-calsem="-1" aria-label="Semana anterior"${calSem ? "" : " disabled"}>‹</button><button type="button" data-calsem="1" aria-label="Próxima semana">›</button></div><div class="cal-dias">${dias.map(s => `<button type="button" data-cal="${s}" class="${s === sel ? "on" : ""}" aria-pressed="${s === sel}"><small>${dt(s).toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "")}</small><b>${dt(s).getDate()}</b><i>${n[s] || 0}</i></button>`).join("")}</div><div class="cal-mais"><button type="button" data-cal="v" class="v${sel === "v" ? " on" : ""}">Vencidos · ${venc}</button><button type="button" data-cal="" class="${sel === "" ? "on" : ""}">Ver tudo</button></div>`;
+  if (bar._h !== h) { bar.innerHTML = h; bar._h = h; }
+}
+$("calBar").onclick = e => { const b = e.target.closest("button"); if (!b) return; openId = "";
+  if (b.dataset.calsem) { calSem = Math.max(0, calSem + Number(b.dataset.calsem)); calDia = calIso(calSem * 7); } else { calDia = b.dataset.cal === calIso(0) ? null : b.dataset.cal; }
+  render(); };
+window.addEventListener("vm-estilo", () => { calDia = null; calSem = 0; render(); });
 function loteNovo(k) {   // v586: abre o cadastro de um novo lote deste produto sem precisar bipar (mesmo caminho de «escolher pelo nome»)
   if (!k) return; stopScanner(); resetForm(); formBip = true; show(`Novo lote de «${k.name}»`);
   $("barcode").value = k.barcode || ""; $("name").value = k.name || ""; $("category").value = k.category || CATSET;
@@ -3662,7 +3682,7 @@ try {
 } catch (e) { console.warn("plantas", e); }
 // ---------- atalhos do ícone (segurar o ícone do app): ?acao=bipar | hoje ----------
 $("acaoX").onclick = () => { acaoF = ""; render(); };
-window.vmLogPerso = v => { try { if (ehRenatoReal()) return; logAtv("perso", "escolheu o visual " + ({ oled: "OLED minimal", cafe: "Café & cobre" }[v] || "Padrão")); } catch (e) {} };
+window.vmLogPerso = v => { try { if (ehRenatoReal()) return; logAtv("perso", "escolheu o visual " + ({ oled: "OLED minimal", cafe: "Café & cobre", cal: "Calendário da semana" }[v] || "Padrão")); } catch (e) {} };
 const logModo = v => { try { if (ehRenatoReal()) return; logAtv("modo", "passou para o modo " + (v === "compacto" ? "Compacto" : v === "grade" ? "Grade" : "Normal")); } catch (e) {} };
 $("visSw").onclick = e => { const b = e.target.closest("[data-vs]"); if (!b) return; store.set(VSK, b.dataset.vs); render(); logModo(b.dataset.vs); };   // v856: Normal / Compacto
 $("novoBtn").onclick = () => { novoF = true; render(); window.scrollTo(0, 0); };

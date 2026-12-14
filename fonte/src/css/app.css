@@ -3607,3 +3607,18 @@ html:root body #list#list#list .pitem .pi-badge.sv span{font-size:11px!important
 
 /* v880: aviso com botão pode ser arrastado para fora */
 html:root body .toast:has(button){touch-action:none;-webkit-user-select:none;user-select:none}
+
+/* v881: calendário da semana */
+.calbar{margin:0 0 10px}.calbar.hidden{display:none}
+html:root body .calbar button{min-height:0!important;height:auto!important;margin:0;padding:0!important;border:0!important;box-shadow:none!important;background:rgba(127,127,160,.14)!important;color:inherit!important;font:inherit;cursor:pointer}
+.cal-top{display:flex;align-items:center;gap:6px;margin-bottom:8px}.cal-top>b{flex:1;font-size:24px;font-weight:800}
+html:root body .calbar .cal-top button{width:36px;height:32px!important;border-radius:12px!important;font-size:20px}
+html:root body .calbar .cal-top button:disabled{opacity:.3}
+.cal-dias{display:flex;gap:4px}
+html:root body .calbar .cal-dias button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0!important;border-radius:14px!important}
+.cal-dias small{font-size:10px;text-transform:uppercase;opacity:.65}.cal-dias b{font-size:19px;line-height:1.1}
+.cal-dias i{font-style:normal;font-size:11px;font-weight:800;min-width:20px;border-radius:9px;background:rgba(127,127,160,.28)}
+.cal-mais{display:flex;gap:6px;margin-top:6px}
+html:root body .calbar .cal-mais button{flex:1;height:32px!important;border-radius:16px!important;font-size:12.5px;font-weight:800}
+html:root body .calbar .cal-mais button.v{color:#f0604f!important}
+html:root body .calbar .cal-dias button.on,html:root body .calbar .cal-mais button.on{background:#e6c157!important;color:#111!important}

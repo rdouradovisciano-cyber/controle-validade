@@ -497,3 +497,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v878 (2026-12-13): busca «sem validade»: todos os registros sem data, um a um (sem juntar por produto nem excluir quem tem lote datado) — escolha do Renato.
 - v879 (2026-12-13): busca «sem validade» mostra só registros sem data com quantidade ≠ 1 (lançamentos); cadastros automáticos nascem com qtd 1 e ficam escondidos.
 - v880 (2026-12-13): aviso (#toast) com botão pode ser deslizado para os lados ou para cima para fechar, sem acionar o Desfazer.
+- v881 (2026-12-14): Personalização «3 · Calendário da semana» (data-estilo=cal): #calBar com 7 dias e contagem, ‹ ›, Vencidos e Ver tudo; busca/filtros passam por cima.
