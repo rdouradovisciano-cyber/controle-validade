@@ -1932,7 +1932,7 @@ function renderDon() {
   if (window.dBurn) { const k = window.dBurn; setTimeout(() => dFx(k), 380); }
   window.dBurn = ""; renderKey();
 }
-// v883: «Começar doação» marca o início (os atalhos só sobem depois); ao finalizar mostra quanto durou. Os horários ficam neste aparelho (as regras do banco não aceitam campos novos)
+// v883: «Começar doação» marca o início; ao finalizar mostra quanto durou. Os horários ficam neste aparelho (as regras do banco não aceitam campos novos)
 const DTK = "validamais-dtempos";
 const dHora = ms => new Date(ms).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 const dDur = ms => { const m = Math.round(ms / 60000); return m < 1 ? "menos de 1 min" : m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") + " min"; };
@@ -1940,12 +1940,11 @@ const dChave = r => [r.data, r.totalKg, r.totalUn, r.itens.length, (r.itens[0] |
 function dVazio() { return don.comecou ? `<div class="dini"><p>Doação começou às <b>${dHora(don.comecou)}</b>.<br>Toque num produto abaixo.</p><button type="button" class="dini-x" data-dcancela>Cancelar início</button></div>` : '<div class="dini"><button type="button" class="dini-b" data-dcomeca>▶ Começar doação</button></div>'; }
 function dTempoPinta() {
   if (don.comecou && !don.itens.length && Date.now() - don.comecou > 12 * 36e5) { delete don.comecou; store.set(DK, don); }   // início esquecido de outro dia
-  const dk = $("dDock"); if (dk) dk.classList.toggle("espera", !don.comecou && !don.itens.length && !window.dEditBal);
   const t = $("dTempo"); if (!t) return; const on = !!don.comecou && !don.cont && don.itens.length > 0; t.classList.toggle("hidden", !on); if (on) t.textContent = `⏱ Início ${dHora(don.comecou)} · ${dDur(Date.now() - don.comecou)}`;
 }
 setInterval(() => { try { dTempoPinta(); } catch (e) {} }, 30000);
 $("dLista").addEventListener("click", e => {
-  if (e.target.closest("[data-dcomeca]")) { don.comecou = Date.now(); store.set("validamais-dcol", false); store.set(DK, don); buzz(); renderDon(); const dk = $("dDock"); dk.classList.add("sobe"); setTimeout(() => dk.classList.remove("sobe"), 500); }
+  if (e.target.closest("[data-dcomeca]")) { don.comecou = Date.now(); store.set("validamais-dcol", false); store.set(DK, don); buzz(); renderDon(); }
   else if (e.target.closest("[data-dcancela]")) { delete don.comecou; store.set(DK, don); renderDon(); }
 });
 const dBase = n => String(n || "").replace(/\s+(kg|un)$/i, "").trim();
