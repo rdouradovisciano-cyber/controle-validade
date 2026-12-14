@@ -1923,11 +1923,18 @@ function dCodTxt(i) {   // kg: código interno · un: código de barras (ou, sem
     : ((pr.codigo_doacao || i.cod) ? "Cód. interno: " + esc(pr.codigo_doacao || i.cod) : "");
 }
 const burnTxt = (t, off) => [...String(t)].map((c, k) => c === " " ? " " : `<span class="bc" style="animation-delay:${off + k * 38}ms">${esc(c)}</span>`).join("");
+function dTaraTxt(i) {   // quais TARAs foram descontadas neste item, ex.: «TARA -2kg ×2 · -4kg»
+  const vz = n => n > 1 ? " ×" + n : "", ks = Object.keys(i.tv || {}).sort((a, b) => a - b), antes = (i.cx || 0) - ks.reduce((t, k) => t + i.tv[k], 0), p = [];
+  if (ks.length) p.push("TARA " + ks.map(k => "-" + fq(Number(k)) + "kg" + vz(i.tv[k])).join(" · "));
+  if (antes > 0) p.push(antes + " com TARA");   // lançados antes desta versão
+  if (i.sem) p.push("sem TARA" + vz(i.sem));
+  return p.join(" · ");
+}
 function renderDon() {
   if (typeof dTop6Render === "function") dTop6Render();
   $("dKg").textContent = fq(sumU("kg")); $("dUn").textContent = fq(sumU("un")); $("dKg").parentElement.style.display = sumU("kg") > 0 ? "" : "none"; $("dUn").parentElement.style.display = sumU("un") > 0 ? "" : "none"; $("dItens").textContent = don.itens.length;
   dTempoPinta();
-  $("dLista").innerHTML = don.itens.length ? don.itens.map((i, x) => `<div class="ditem${window.dNovo===i.key?" novo":""}${(window.dLastKey&&don.itens.some(z=>z.key===window.dLastKey)?i.key===window.dLastKey:x===don.itens.length-1)?" ult":""}${dSel && norm(i.nome) === norm(dSel) ? " cur" : ""}">${dIco(i.nome)}<div class="dn"><b${window.dBurn===i.key?` class="burn" style="--n:${[...i.nome].length}"`:""}>${window.dBurn===i.key?burnTxt(i.nome,350):esc(i.nome)}</b>${dCodTxt(i) ? `<span class="dcod">${dCodTxt(i)}</span>` : ""}<small>${i.lanc} lançamento(s)${(i.cx || i.sem) ? `<span class="dtara">${i.cx ? i.cx + " com TARA" : ""}${i.cx && i.sem ? " · " : ""}${i.sem ? i.sem + " sem TARA" : ""}</span>` : ""}</small></div><div class="dq" data-edit="${x}" role="button" tabindex="0" title="Tocar para corrigir a quantidade"><span class="cnum" data-v="${i.qtd}">${fq(i.qtd)}</span> <span>${esc(i.unidade)}</span></div><button class="cdel" data-drop="${x}" aria-label="Remover ${esc(i.nome)}">✕</button></div>`).reverse().join("") : dVazio();
+  $("dLista").innerHTML = don.itens.length ? don.itens.map((i, x) => `<div class="ditem${window.dNovo===i.key?" novo":""}${(window.dLastKey&&don.itens.some(z=>z.key===window.dLastKey)?i.key===window.dLastKey:x===don.itens.length-1)?" ult":""}${dSel && norm(i.nome) === norm(dSel) ? " cur" : ""}">${dIco(i.nome)}<div class="dn"><b${window.dBurn===i.key?` class="burn" style="--n:${[...i.nome].length}"`:""}>${window.dBurn===i.key?burnTxt(i.nome,350):esc(i.nome)}</b>${dCodTxt(i) ? `<span class="dcod">${dCodTxt(i)}</span>` : ""}<small>${i.lanc} lançamento(s)${(i.cx || i.sem) ? `<span class="dtara">${dTaraTxt(i)}</span>` : ""}</small></div><div class="dq" data-edit="${x}" role="button" tabindex="0" title="Tocar para corrigir a quantidade"><span class="cnum" data-v="${i.qtd}">${fq(i.qtd)}</span> <span>${esc(i.unidade)}</span></div><button class="cdel" data-drop="${x}" aria-label="Remover ${esc(i.nome)}">✕</button></div>`).reverse().join("") : dVazio();
   { const b = $("dCont"); if (b) { b.classList.toggle("hidden", !don.cont); if (don.cont) $("dContT").textContent = `➕ Continuando a doação de ${dataBR(don.cont.data)}. O que você lançar soma nela.` + (don.pausa && don.pausa.itens.length ? ` Sua lista de hoje (${don.pausa.itens.length} itens) fica guardada.` : ""); } }
   if (window.dBurn) { const k = window.dBurn; setTimeout(() => dFx(k), 380); }
   window.dBurn = ""; renderKey();
@@ -2088,7 +2095,7 @@ function addDon(nome, unidade, qtd, cod = "", bar = "", meta = null) {
   const key = norm(nome) + "|" + unidade; let it = don.itens.find(i => i.key === key);
   if (it) { it.qtd = Math.round((it.qtd + qtd) * 1000) / 1000; it.lanc++; } else { it = { key, nome: nome.trim().slice(0, 60), unidade, qtd, lanc: 1 }; don.itens.push(it); if (!don.comecou && !don.cont) don.comecou = Date.now(); }
   if (bar && !it.bar) it.bar = bar;
-  if (meta) { if (meta.sem) it.sem = (it.sem || 0) + 1; else if (meta.tara) { it.cx = (it.cx || 0) + 1; it.tara = Math.round(((it.tara || 0) + meta.tara) * 1000) / 1000; } }
+  if (meta) { if (meta.sem) it.sem = (it.sem || 0) + 1; else if (meta.tara) { it.cx = (it.cx || 0) + 1; it.tv = it.tv || {}; it.tv[meta.tara] = (it.tv[meta.tara] || 0) + 1; it.tara = Math.round(((it.tara || 0) + meta.tara) * 1000) / 1000; } }
   const pr = products.find(x => norm(x.name) === norm(nome)); it.cod =it.cod || cod || (pr && (pr.codigo_doacao || pr.barcode || pr.codigo_balanca)) || "";
   dNovoMark(it.key); store.set(DK, don); renderDon(); return it.qtd;
 }
