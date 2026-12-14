@@ -3643,12 +3643,8 @@ html:root body[data-tab="Doacao"]:has(#donaEntrada[data-dview="lista"]:not(.hidd
 html:root body[data-tab="Doacao"]:has(#dNow:not(.vazio)) .fabwrap,html:root body[data-tab="Doacao"]:has(#dFinSheet:not(.hidden),#dBalModal:not(.hidden)) .fabwrap{display:none!important}
 html:root body #dBar button#dBarScan{display:none!important}
 
-/* v890: Normal / Compacto recolhido em uma linha com seta */
-html:root body #visSw{display:flex!important;width:fit-content;margin-left:auto!important;margin-right:auto!important;min-height:32px!important}
-html:root body #visSw.hidden{display:none!important}
-html:root body #visSw button.vis-abre{display:none!important}
-html:root body #visSw[role]:not(.aberto){width:100%;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
-html:root body #visSw:not(.aberto) button[data-vs]{display:none!important}
-html:root body #visSw[role]:not(.aberto) button.vis-abre{display:flex!important;align-items:center;gap:10px;width:100%!important;height:32px!important;padding:0 4px!important;background:transparent!important;border:0!important;color:var(--mut)!important;opacity:1}
-html:root body #visSw button.vis-abre::before,html:root body #visSw button.vis-abre::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
-html:root body #visSw button.vis-abre svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* v891: Normal / Compacto dentro da Personalização */
+.perso-h{font-size:13px;font-weight:800;margin:12px 0 6px;color:var(--mut)}
+.perso-vis{display:flex;gap:8px}
+html:root body .perso-vis button{flex:1;min-height:44px;border-radius:14px;border:1px solid rgba(160,160,170,.3);background:transparent;color:inherit;font-weight:700}
+html:root body .perso-vis button.on{background:#e5b92b;border-color:#e5b92b;color:#222}

@@ -974,7 +974,7 @@ function render() {
     else if (Ls.dataset.pre && listaHtml === SKEL) { /* v819: dados ainda chegando: mantém a lista guardada na tela */ }
     else if (Ls._h !== listaHtml) { Ls.innerHTML = listaHtml; Ls._h = listaHtml; delete Ls.dataset.pre; } }
   snapSalva(listaHtml, rows.length, !!(calFiltra || q || st || etSel || tierF || retView || openId || nvF || acaoF || qtSel >= 0 || cat !== CATSET));   // v608: HTML igual ao que já está na tela = não mexe
-  $("list").dataset.visao = visaoDe(); { const sw = $("visSw"); if (sw) { sw.querySelectorAll("[data-vs]").forEach(b => b.classList.toggle("on", b.dataset.vs === (visaoDe() === "compacto" ? "compacto" : "lista"))); sw.classList.toggle("hidden", cat === "FLV" || (!rows.length && !calFiltra)); } }
+  $("list").dataset.visao = visaoDe();
   $("list").dataset.rec = recOn ? [...gRec].join(" ") : "";   // com busca/filtro ligado não há títulos de grupo: nada fica escondido
   $("acaoBar").classList.toggle("hidden", !acaoF);
   { const nb = $("novoBar"), bt = $("novoBtn"); if (nb) nb.classList.toggle("hidden", !nvF);   // botão «🆕 Últimos lançados» (com quantos entraram nos últimos 30 min) · faixa quando o filtro está ligado
@@ -1370,7 +1370,7 @@ function loteAbre(id) {   // v875: toque no lote: abre o cartão dele na lista, 
 function selSai() { if (!selOn) return; selOn = false; selIds.clear(); selPinta(); }
 function selPinta() {
   const bar = $("selBar"); if (!bar) return;
-  const pode = visaoDe() === "compacto" && !retView && !$("visSw").classList.contains("hidden") && curTab === "Loja";
+  const pode = visaoDe() === "compacto" && !retView && SETOR !== "FLV" && curTab === "Loja";
   if (!pode) { selOn = false; selIds.clear(); }
   [...selIds].forEach(id => { const p = products.find(x => x.id === id); if (!p || p.retirado) selIds.delete(id); });
   $("list").classList.toggle("selecionando", selOn); bar.classList.toggle("hidden", !selOn);
@@ -1390,7 +1390,7 @@ document.addEventListener("click", e => { if (!selOn) return; const c = e.target
   let t = null, engole = false, x0 = 0, y0 = 0; const para = () => { clearTimeout(t); t = null; };
   const alvo = e => { if (visaoDe() !== "compacto" || !e.target.closest) return null; if (e.target.closest(".ico-foto,input,textarea,select,button,.pi-act,.pi-foto")) return null; const c = e.target.closest("#list .pitem"); return c && !c.classList.contains("open") && !c.classList.contains("prret") && !c.classList.contains("saindo") ? c : null; };
   document.addEventListener("pointerdown", e => { engole = false; para(); if (selOn || (e.pointerType === "mouse" && e.button !== 0) || retView) return; const c = alvo(e); if (!c) return; x0 = e.clientX; y0 = e.clientY; const id = c.dataset.id;
-    t = setTimeout(() => { t = null; if (curTab !== "Loja" || $("visSw").classList.contains("hidden")) return; engole = true; selOn = true; selIds.add(id); try { navigator.vibrate && navigator.vibrate(25); } catch (x) {} if (openId) { openId = ""; render(); } selPinta(); }, 450); }, true);
+    t = setTimeout(() => { t = null; if (curTab !== "Loja" || SETOR === "FLV") return; engole = true; selOn = true; selIds.add(id); try { navigator.vibrate && navigator.vibrate(25); } catch (x) {} if (openId) { openId = ""; render(); } selPinta(); }, 450); }, true);
   document.addEventListener("pointermove", e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) para(); }, true);
   ["pointerup", "pointercancel", "scroll"].forEach(n => document.addEventListener(n, para, true));
   window.addEventListener("click", e => { if (!engole) return; engole = false; e.preventDefault(); e.stopPropagation(); }, true);   // o clique que sobra ao soltar o dedo não desmarca
@@ -3723,9 +3723,7 @@ try {
 $("acaoX").onclick = () => { acaoF = ""; render(); };
 window.vmLogPerso = v => { try { if (ehRenatoReal()) return; logAtv("perso", "escolheu o visual " + ({ oled: "OLED minimal", cafe: "Café & cobre", cal: "Calendário da semana" }[v] || "Padrão")); } catch (e) {} };
 const logModo = v => { try { if (ehRenatoReal()) return; logAtv("modo", "passou para o modo " + (v === "compacto" ? "Compacto" : v === "grade" ? "Grade" : "Normal")); } catch (e) {} };
-const visAbre = v => { const sw = $("visSw"); sw.classList.toggle("aberto", v); sw.querySelector(".vis-abre").setAttribute("aria-expanded", v); };   // v890: fica só uma linha com seta; tocar mostra as opções no mesmo lugar
-$("visSw").onclick = e => { if (e.target.closest(".vis-abre")) return visAbre(true); const b = e.target.closest("[data-vs]"); if (!b) return; visAbre(false); store.set(VSK, b.dataset.vs); render(); logModo(b.dataset.vs); };   // v856: Normal / Compacto
-document.addEventListener("click", e => { if (e.target.closest && !e.target.closest("#visSw")) visAbre(false); });
+window.addEventListener("vm-visao", e => { store.set(VSK, e.detail); render(); logModo(e.detail); });   // v891: Normal / Compacto em ⋮ → Personalização
 $("novoBtn").onclick = () => { novoF = true; render(); window.scrollTo(0, 0); };
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-novochip]")) { novoF = true; render(); window.scrollTo(0, 0); } });   // v678: «Últimos» é um balão na própria barra de filtro   // «🆕 Últimos lançados»
 $("novoBar").onclick = () => { novoF = false; render(); };   // v464: tocar em qualquer parte do balão volta ao normal (o botão «Ver tudo» faz o mesmo)
