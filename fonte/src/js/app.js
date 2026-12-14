@@ -2317,9 +2317,10 @@ function romText(d) {   // texto para o WhatsApp + link da tela de conferência 
     "🏆 TOP 3 MAIS DOADOS · 30 DIAS", ...romTop(d).map(t => `${t.pos}º ${t.nome} — ${t.q}`), "",
     "👉 Toque no link para conferir e riscar os itens:", confUrl(d)].join("\n");
 }
+const romTitulo = d => `DOAÇÃO DE ${new Date(d.data + "T00:00:00").toLocaleDateString("pt-BR", { weekday: "long" }).toUpperCase()} ${dataBR(d.data)}`;
 function romPdf(d) {    // PDF com coluna CONFERIDO (caixinhas vazias para marcar)
-  const pdf = new V.jsPDF(); pdf.setFontSize(18); pdf.setFont("helvetica", "bold"); pdf.text("DOAÇÃO FLV", 14, 16);
-  pdf.setFont("helvetica", "normal"); pdf.setFontSize(10); pdf.text(`Data: ${dataBR(d.data)}   Loja: ${LOJA}`, 14, 23);
+  const pdf = new V.jsPDF(); pdf.setFontSize(18); pdf.setFont("helvetica", "bold"); pdf.text(romTitulo(d), 14, 16);
+  pdf.setFont("helvetica", "normal"); pdf.setFontSize(10); pdf.text(`Loja: ${LOJA}`, 14, 23);
   pdf.setTextColor(22, 101, 52); pdf.textWithLink("Toque aqui para conferir e riscar os itens no celular", 14, 29, { url: confUrl(d) }); pdf.setTextColor(0);
   V.autoTable(pdf, { startY: 34, styles: { fontSize: 10, cellPadding: 2.5 }, headStyles: { fillColor: [22, 101, 52] }, footStyles: { fillColor: [226, 238, 229], textColor: [20, 83, 45] }, columnStyles: { 0: { cellWidth: 26 }, 1: { cellWidth: 12, halign: "center" } },
     head: [["CONFERIDO", "Nº", "CÓDIGO", "NOME", "QUANTIDADES"]], body: d.itens.map((i, x) => ["", String(x + 1), i.cod || "-", i.nome, `${fq(i.qtd)} ${i.unidade}`]),
@@ -2342,7 +2343,7 @@ function showRomaneio(d) {
 $("rZap").onclick = async () => { const t = romText(curRom);
   if (navigator.share) { try { await navigator.share({ title: "Romaneio de doação", text: t }); markSent(curRom, true); } catch (e) { if (e.name !== "AbortError") toast("Não foi possível compartilhar."); } }
   else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank"); };
-$("rPdf").onclick = async () => { try { const blob = romPdf(curRom), file = new File([blob], `romaneio-doacao-${curRom.data}.pdf`, { type: "application/pdf" });
+$("rPdf").onclick = async () => { try { const blob = romPdf(curRom), file = new File([blob], `${romTitulo(curRom).replace(/\//g, "-")}.pdf`, { type: "application/pdf" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ title: "Romaneio de doação", files: [file] }); else download(blob, file.name);
   } catch (e) { if (e.name !== "AbortError") { console.error(e); toast("Não foi possível gerar o PDF."); } } };
 $("rConf").onclick = () => { location.hash = confUrl(curRom).split("#")[1]; location.reload(); };

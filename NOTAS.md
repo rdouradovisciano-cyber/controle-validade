@@ -502,3 +502,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v883 (2026-12-14): Doação: «▶ Começar doação» no lugar de «Nada lançado ainda», atalhos sobem ao começar, don.comecou; duração no resumo, romaneio e histórico (logAtv). Tempos do romaneio só neste aparelho (validamais-dtempos): firestore.rules não aceita campos novos em doacoes.
 - v884 (2026-12-14): correção balões FLV: nomes antigos (banana, pera willians, cebola, limao taiti) viram os das bancas na tela e no editor (balNome), sem depender do snapshot da nuvem (balRenomeia removida).
 - v885 (2026-12-14): Doação FLV — atalhos aparecem antes de "Começar doação"; botão de bipar no meio da barra, entre Doação e Etiquetas (sai o ao lado de "Buscar").
+- v886 (2026-12-14): PDF da doação com título "DOAÇÃO DE <dia da semana> dd/mm/aaaa" (também no nome do arquivo).
