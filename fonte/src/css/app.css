@@ -3630,3 +3630,14 @@ html:root body .bi.bq i:nth-child(1){left:2px}
 html:root body .bi.bq i:nth-child(2){right:2px}
 html:root body .bi.bq i:nth-child(3){left:50%;top:13px;transform:translateX(-50%);font-size:33px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}
 html:root body .ditem .di .bi.bq{font-size:14px}.ditem .di .bi.bq i{display:none}.ditem .di .bi.bq i:nth-child(3){display:block;position:static;transform:none;font-size:21px}
+
+/* v883: começar doação */
+.dini{text-align:center;padding:30px 0}.dini p{margin:0 0 12px;font-size:15px;line-height:1.5}
+html:root body .dini button.dini-b{min-height:58px!important;width:100%;max-width:280px;border:0!important;border-radius:29px!important;background:linear-gradient(180deg,#f7e08c,#e8c13a)!important;color:#241b00!important;font-size:19px!important;font-weight:800;box-shadow:0 8px 22px rgba(232,193,58,.3)!important}
+html:root body .dini button.dini-x{min-height:30px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;opacity:.6;text-decoration:underline;font-size:13px}
+.dtempo{margin:6px 0;text-align:center;font-size:13px;font-weight:700;opacity:.75}.dtempo.hidden{display:none}
+html:root body #dDock.espera #dTop6{display:none!important}
+html:root body #dDock.sobe #dTop6{animation:dsobe .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes dsobe{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){html:root body #dDock.sobe #dTop6{animation:none}}
+html:root body #dDock.espera{background:transparent!important;border-color:transparent!important;box-shadow:none!important}

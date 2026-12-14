@@ -102,7 +102,7 @@ try{var S=JSON.parse(localStorage.getItem("vm-snap")||"null"),G=function(k){retu
 <section class="panel"><div id="dFindBox"><div id="dFind"><input id="dBusca" type="search" placeholder="Buscar produto ou código interno" autocomplete="off" enterkeyhint="search"><div id="dSug" class="rows sug"></div></div></div>
 <details style="margin-top:6px"><summary>Código interno deste produto</summary><div class="stepper"><input id="dCod" maxlength="12" placeholder="Ex.: B1"><button type="button" class="secondary" id="dCodSave" style="padding:0 14px">Salvar código</button></div></details></section>
 </div>
-<section class="panel dlistp" id="dListaBox"><div id="dLista"></div><div class="toolbar" style="margin-top:6px"><button class="secondary" id="dLimpar">Limpar</button><button class="primary big" id="dFinalizar">Finalizar doação</button></div>
+<section class="panel dlistp" id="dListaBox"><p id="dTempo" class="dtempo hidden"></p><div id="dLista"></div><div class="toolbar" style="margin-top:6px"><button class="secondary" id="dLimpar">Limpar</button><button class="primary big" id="dFinalizar">Finalizar doação</button></div>
 <small class="note">A lista fica salva neste aparelho até você finalizar. Ao finalizar, o romaneio é guardado no histórico.</small><button type="button" id="dEditOk" hidden aria-hidden="true" tabindex="-1"></button>
 </section>
 <section class="panel" id="histSec"><details id="histBox"><summary>Doações anteriores</summary><div id="dHist" class="rows"></div></details></section>

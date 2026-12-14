@@ -499,3 +499,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v880 (2026-12-13): aviso (#toast) com botão pode ser deslizado para os lados ou para cima para fechar, sem acionar o Desfazer.
 - v881 (2026-12-14): Personalização «3 · Calendário da semana» (data-estilo=cal): #calBar com 7 dias e contagem, ‹ ›, Vencidos e Ver tudo; busca/filtros passam por cima.
 - v882 (2026-12-14): balões FLV: desenhos por banca (balBanca, pelo nome) e troca única dos nomes no aparelho do Renato (balRenomeia → sh_cfg/atalhos; flag validamais-bancas): Tropical, Melão, Exóticos, Tomate, Legumes, Cítricos.
+- v883 (2026-12-14): Doação: «▶ Começar doação» no lugar de «Nada lançado ainda», atalhos sobem ao começar, don.comecou; duração no resumo, romaneio e histórico (logAtv). Tempos do romaneio só neste aparelho (validamais-dtempos): firestore.rules não aceita campos novos em doacoes.

@@ -1926,11 +1926,28 @@ const burnTxt = (t, off) => [...String(t)].map((c, k) => c === " " ? " " : `<spa
 function renderDon() {
   if (typeof dTop6Render === "function") dTop6Render();
   $("dKg").textContent = fq(sumU("kg")); $("dUn").textContent = fq(sumU("un")); $("dKg").parentElement.style.display = sumU("kg") > 0 ? "" : "none"; $("dUn").parentElement.style.display = sumU("un") > 0 ? "" : "none"; $("dItens").textContent = don.itens.length;
-  $("dLista").innerHTML = don.itens.length ? don.itens.map((i, x) => `<div class="ditem${window.dNovo===i.key?" novo":""}${(window.dLastKey&&don.itens.some(z=>z.key===window.dLastKey)?i.key===window.dLastKey:x===don.itens.length-1)?" ult":""}${dSel && norm(i.nome) === norm(dSel) ? " cur" : ""}">${dIco(i.nome)}<div class="dn"><b${window.dBurn===i.key?` class="burn" style="--n:${[...i.nome].length}"`:""}>${window.dBurn===i.key?burnTxt(i.nome,350):esc(i.nome)}</b>${dCodTxt(i) ? `<span class="dcod">${dCodTxt(i)}</span>` : ""}<small>${i.lanc} lançamento(s)${(i.cx || i.sem) ? `<span class="dtara">${i.cx ? i.cx + " com TARA" : ""}${i.cx && i.sem ? " · " : ""}${i.sem ? i.sem + " sem TARA" : ""}</span>` : ""}</small></div><div class="dq" data-edit="${x}" role="button" tabindex="0" title="Tocar para corrigir a quantidade"><span class="cnum" data-v="${i.qtd}">${fq(i.qtd)}</span> <span>${esc(i.unidade)}</span></div><button class="cdel" data-drop="${x}" aria-label="Remover ${esc(i.nome)}">✕</button></div>`).reverse().join("") : '<p class="empty">Nada lançado ainda.<br>' + (SETOR === PER ? "Toque em Buscar para escolher o produto." : "Toque num produto abaixo para começar.") + '</p>';
+  dTempoPinta();
+  $("dLista").innerHTML = don.itens.length ? don.itens.map((i, x) => `<div class="ditem${window.dNovo===i.key?" novo":""}${(window.dLastKey&&don.itens.some(z=>z.key===window.dLastKey)?i.key===window.dLastKey:x===don.itens.length-1)?" ult":""}${dSel && norm(i.nome) === norm(dSel) ? " cur" : ""}">${dIco(i.nome)}<div class="dn"><b${window.dBurn===i.key?` class="burn" style="--n:${[...i.nome].length}"`:""}>${window.dBurn===i.key?burnTxt(i.nome,350):esc(i.nome)}</b>${dCodTxt(i) ? `<span class="dcod">${dCodTxt(i)}</span>` : ""}<small>${i.lanc} lançamento(s)${(i.cx || i.sem) ? `<span class="dtara">${i.cx ? i.cx + " com TARA" : ""}${i.cx && i.sem ? " · " : ""}${i.sem ? i.sem + " sem TARA" : ""}</span>` : ""}</small></div><div class="dq" data-edit="${x}" role="button" tabindex="0" title="Tocar para corrigir a quantidade"><span class="cnum" data-v="${i.qtd}">${fq(i.qtd)}</span> <span>${esc(i.unidade)}</span></div><button class="cdel" data-drop="${x}" aria-label="Remover ${esc(i.nome)}">✕</button></div>`).reverse().join("") : dVazio();
   { const b = $("dCont"); if (b) { b.classList.toggle("hidden", !don.cont); if (don.cont) $("dContT").textContent = `➕ Continuando a doação de ${dataBR(don.cont.data)}. O que você lançar soma nela.` + (don.pausa && don.pausa.itens.length ? ` Sua lista de hoje (${don.pausa.itens.length} itens) fica guardada.` : ""); } }
   if (window.dBurn) { const k = window.dBurn; setTimeout(() => dFx(k), 380); }
   window.dBurn = ""; renderKey();
 }
+// v883: «Começar doação» marca o início (os atalhos só sobem depois); ao finalizar mostra quanto durou. Os horários ficam neste aparelho (as regras do banco não aceitam campos novos)
+const DTK = "validamais-dtempos";
+const dHora = ms => new Date(ms).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const dDur = ms => { const m = Math.round(ms / 60000); return m < 1 ? "menos de 1 min" : m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") + " min"; };
+const dChave = r => [r.data, r.totalKg, r.totalUn, r.itens.length, (r.itens[0] || {}).nome].join("|");
+function dVazio() { return don.comecou ? `<div class="dini"><p>Doação começou às <b>${dHora(don.comecou)}</b>.<br>Toque num produto abaixo.</p><button type="button" class="dini-x" data-dcancela>Cancelar início</button></div>` : '<div class="dini"><button type="button" class="dini-b" data-dcomeca>▶ Começar doação</button></div>'; }
+function dTempoPinta() {
+  if (don.comecou && !don.itens.length && Date.now() - don.comecou > 12 * 36e5) { delete don.comecou; store.set(DK, don); }   // início esquecido de outro dia
+  const dk = $("dDock"); if (dk) dk.classList.toggle("espera", !don.comecou && !don.itens.length && !window.dEditBal);
+  const t = $("dTempo"); if (!t) return; const on = !!don.comecou && !don.cont && don.itens.length > 0; t.classList.toggle("hidden", !on); if (on) t.textContent = `⏱ Início ${dHora(don.comecou)} · ${dDur(Date.now() - don.comecou)}`;
+}
+setInterval(() => { try { dTempoPinta(); } catch (e) {} }, 30000);
+$("dLista").addEventListener("click", e => {
+  if (e.target.closest("[data-dcomeca]")) { don.comecou = Date.now(); store.set("validamais-dcol", false); store.set(DK, don); buzz(); renderDon(); const dk = $("dDock"); dk.classList.add("sobe"); setTimeout(() => dk.classList.remove("sobe"), 500); }
+  else if (e.target.closest("[data-dcancela]")) { delete don.comecou; store.set(DK, don); renderDon(); }
+});
 const dBase = n => String(n || "").replace(/\s+(kg|un)$/i, "").trim();
 const dFamKey = n => norm(dBase(n).split(/\s+/)[0] || "");
 const dTitle = w => w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : "";
@@ -2020,7 +2037,7 @@ $("dT6L").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $
 $("dBalEdit").onclick=()=>{ window.dEditBal=!window.dEditBal; $("dTop6")._open=-1; dTop6Render(); };
 $("dBalAuto").onclick=()=>{ if(!confirm("Voltar aos atalhos automáticos? Os seus atalhos serão apagados.")) return; dBalSave(null); dTop6Render(); };
 function dFinOpen(){ if(!don.itens.length) return toast("Nada lançado ainda."); const nomes=[...don.itens].map(i=>esc(i.nome.replace(/\s+(kg|un)$/i,""))).join(" · ");
-  $("dFinBody").innerHTML=`<div class="ft"><span>Itens</span><b>${don.itens.length}</b></div><div class="ft"><span>Total</span><b>${[sumU("kg")>0?fq(sumU("kg"))+" kg":"",sumU("un")>0?fq(sumU("un"))+" un":""].filter(Boolean).join(" + ")}</b></div><div class="ft" style="font-weight:600;font-size:13px">${nomes}</div>`;
+  $("dFinBody").innerHTML=`<div class="ft"><span>Itens</span><b>${don.itens.length}</b></div><div class="ft"><span>Total</span><b>${[sumU("kg")>0?fq(sumU("kg"))+" kg":"",sumU("un")>0?fq(sumU("un"))+" un":""].filter(Boolean).join(" + ")}</b></div>${don.comecou && !don.cont ? `<div class="ft"><span>Início</span><b>${dHora(don.comecou)}</b></div><div class="ft"><span>Duração</span><b>${dDur(Date.now() - don.comecou)}</b></div>` : ""}<div class="ft" style="font-weight:600;font-size:13px">${nomes}</div>`;
   $("dFinSheet").classList.remove("hidden"); }
 function dFinClose(){ $("dFinSheet").classList.add("hidden"); }
 $("dStrip").onclick=dFinOpen; $("dStrip").onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); dFinOpen(); } };
@@ -2069,7 +2086,7 @@ function addDon(nome, unidade, qtd, cod = "", bar = "", meta = null) {
   if (romAberta()) return addToRom(nome, unidade, qtd, cod, bar);
   qtd = Math.round(qtd * 1000) / 1000; if (!(qtd > 0)) return 0; buzz();
   const key = norm(nome) + "|" + unidade; let it = don.itens.find(i => i.key === key);
-  if (it) { it.qtd = Math.round((it.qtd + qtd) * 1000) / 1000; it.lanc++; } else { it = { key, nome: nome.trim().slice(0, 60), unidade, qtd, lanc: 1 }; don.itens.push(it); }
+  if (it) { it.qtd = Math.round((it.qtd + qtd) * 1000) / 1000; it.lanc++; } else { it = { key, nome: nome.trim().slice(0, 60), unidade, qtd, lanc: 1 }; don.itens.push(it); if (!don.comecou && !don.cont) don.comecou = Date.now(); }
   if (bar && !it.bar) it.bar = bar;
   if (meta) { if (meta.sem) it.sem = (it.sem || 0) + 1; else if (meta.tara) { it.cx = (it.cx || 0) + 1; it.tara = Math.round(((it.tara || 0) + meta.tara) * 1000) / 1000; } }
   const pr = products.find(x => norm(x.name) === norm(nome)); it.cod =it.cod || cod || (pr && (pr.codigo_doacao || pr.barcode || pr.codigo_balanca)) || "";
@@ -2316,7 +2333,7 @@ function romPdf(d) {    // PDF com coluna CONFERIDO (caixinhas vazias para marca
 const byName = (a, b) => (a.nome || "").localeCompare(b.nome || "", "pt-BR", { sensitivity: "base" }) || (a.unidade || "").localeCompare(b.unidade || "");
 function showRomaneio(d) {
   curRom = d; romEdit = null; $("romBar").classList.remove("hidden"); $("donaEntrada").classList.add("hidden"); $("donaRomaneio").classList.remove("hidden");
-  $("romHead").innerHTML = `<h3 class="romtitle">DOAÇÃO FLV</h3><p class="note">Data: ${dataBR(d.data)} · Loja: ${esc(LOJA)}${d.editada ? " · editada" : ""}</p>`;
+  $("romHead").innerHTML = `<h3 class="romtitle">DOAÇÃO FLV</h3><p class="note">Data: ${dataBR(d.data)} · Loja: ${esc(LOJA)}${d.editada ? " · editada" : ""}</p>` + (tp => tp ? `<p class="note dtp">⏱ ${dHora(tp.ini)} às ${dHora(tp.fim)} · <b>durou ${dDur(tp.fim - tp.ini)}</b></p>` : "")(store.get(DTK, {})[dChave(d)]);
   $("romBody").innerHTML = `<div class="rwrap"><table class="rom"><thead><tr><th class="rn">Nº</th><th>CÓDIGO</th><th>NOME</th><th>QUANTIDADES</th></tr></thead><tbody>` +
     d.itens.map((i, x) => `<tr><td class="rn">${x + 1}</td><td>${esc(i.cod || "—")}</td><td>${esc(i.nome)}</td><td>${fq(i.qtd)} ${esc(i.unidade)}</td></tr>`).join("") +
     `</tbody></table></div><p class="romtotal">TOTAL: ${totTxt(d.totalKg, d.totalUn, d.itens.length)}</p>` +
@@ -2669,14 +2686,14 @@ $("rAdd").onclick = () => openScan("doacao");
 function romContinuar() {
   if (!curRom) return; if (!hid(curRom) && !(db && curRom._id)) return toast("Aguarde o salvamento da doação e tente de novo.");
   if (don.cont) return toast("Já há uma doação anterior em continuação. Finalize ou cancele primeiro.");
-  const pausa = don.itens.length ? { itens: don.itens, inicio: don.inicio } : null;
+  const pausa = don.itens.length || don.comecou ? { itens: don.itens, inicio: don.inicio, comecou: don.comecou } : null;
   don = { itens: curRom.itens.map(i => ({ key: norm(i.nome) + "|" + i.unidade, nome: i.nome, unidade: i.unidade, qtd: i.qtd, lanc: i.lanc || 1, cod: i.cod || "" })), inicio: new Date().toISOString(), cont: { id: hid(curRom), _id: curRom._id || "", data: curRom.data }, pausa };
   store.set(DK, don); $("donaRomaneio").classList.add("hidden"); $("donaEntrada").classList.remove("hidden"); try { if (typeof dView === "function") dView("lista"); } catch (e) {}
   renderDon(); window.scrollTo(0, 0); toast(`Doação de ${dataBR(curRom.data)} aberta: pode acrescentar itens.`);
 }
 function contCancela() {
   if (!don.cont || !confirm(`Cancelar a continuação da doação de ${dataBR(don.cont.data)}? O que você acrescentou agora será descartado (a doação original fica como estava).`)) return;
-  const p = don.pausa; don = p ? { itens: p.itens, inicio: p.inicio } : { itens: [], inicio: new Date().toISOString() }; store.set(DK, don); renderDon(); toast("Continuação cancelada.");
+  const p = don.pausa; don = p ? { itens: p.itens, inicio: p.inicio, comecou: p.comecou } : { itens: [], inicio: new Date().toISOString() }; store.set(DK, don); renderDon(); toast("Continuação cancelada.");
 }
 function finalizaCont() {
   logAtv("doação", `continuou uma doação anterior (+ itens)`);
@@ -2686,17 +2703,19 @@ function finalizaCont() {
   const local = () => { const m = store.get(EDK, {}); if (c._id) { m[c._id] = campos; store.set(EDK, m); } };
   if (db && c._id) V.updateDoc(V.doc(db, "doacoes", c._id), campos).catch(err => { console.error(err); local(); toast("Salvo só neste aparelho: o Firebase não permitiu alterar a doação na nuvem."); });
   else { const l = store.get(HK, []), y = l.find(z => String(z.em) === c.id); if (y) { Object.assign(y, campos); store.set(HK, l); } }
-  const p = don.pausa; don = p ? { itens: p.itens, inicio: p.inicio } : { itens: [], inicio: new Date().toISOString() }; store.set(DK, don);
+  const p = don.pausa; don = p ? { itens: p.itens, inicio: p.inicio, comecou: p.comecou } : { itens: [], inicio: new Date().toISOString() }; store.set(DK, don);
   renderDon(); showRomaneio(rec); if (!db) reloadLocalHist(); renderTop(); toast(`Doação de ${dataBR(c.data)} atualizada.`);
 }
 $("rCont").onclick = romContinuar; $("dContX").onclick = contCancela;
 function finalizeDon() {
   if (don.cont) return finalizaCont();
-  logAtv("doação", `${don.itens.length} item(ns) lançado(s)`);
+  const tp = don.comecou ? { ini: don.comecou, fim: Date.now() } : null;
+  logAtv("doação", `${don.itens.length} item(ns) lançado(s)` + (tp ? ` · durou ${dDur(tp.fim - tp.ini)} (${dHora(tp.ini)} às ${dHora(tp.fim)})` : ""));
   const rec = { data: iso(new Date()), por: myName().slice(0, 40), totalKg: Math.round(sumU("kg") * 1000) / 1000, totalUn: Math.round(sumU("un") * 1000) / 1000,
     itens: don.itens.map(({ nome, unidade, qtd, lanc, cod }) => ({ nome, unidade, qtd, lanc, cod: cod || "" })) };   // ordem de lançamento (romaneio)
   if (db) V.addDoc(V.collection(db, "doacoes"), { ...rec, em: V.serverTimestamp() }).then(r => { rec._id = r.id; }).catch(e => { console.error(e); toast("Erro ao salvar na nuvem (confira as regras). O romaneio foi gerado."); });
   else { const hh = store.get(HK, []), em = Date.now(); rec.em = em; hh.unshift({ ...rec }); store.set(HK, hh.slice(0, 50)); }
+  if (tp) { const m = store.get(DTK, {}), k = Object.keys(m); if (k.length > 60) delete m[k[0]]; m[dChave(rec)] = tp; store.set(DTK, m); }
   don = { itens: [], inicio: new Date().toISOString() }; store.set(DK, don); renderDon(); showRomaneio(rec); renderTop();
   setTimeout(doaFesta, 150);
 }
