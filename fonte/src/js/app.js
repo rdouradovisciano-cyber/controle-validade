@@ -3103,15 +3103,16 @@ if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "atalhos"), sn => {
 const CHT_K = "validamais-chat", CHT_V = "validamais-chat-visto", CHT_RET = 7 * 864e5;
 const CHT_NOME = { PER: "Equipe Perecíveis", FLV: "Equipe FLV", SUG: "💡 Sugestões ao Renato" };
 let chtMsgs = db ? [] : store.get(CHT_K, []), chtOpen = false, chtCanal = "", chtPend = null, chtMenu = false, chtPick = false, chtPrimeiro = true, chtTipT = 0;
+const chtEu = () => ehRenatoReal() ? "Renato" : semAdmin(myName()), chtNm = n => /\brenato\b/.test(norm(n || "")) ? "Renato" : semAdmin(n);   // v900: o nome no chat sai só «Renato»
 const chtMeu = () => PERFIL === "Admin" || PERFIL === "FLV" || PERFIL === PER;
 const chtCanais = () => PERFIL === "Admin" ? ["PER", "FLV", "SUG"] : [PERFIL === "FLV" ? "FLV" : "PER", "SUG"];
-const chtVe = m => chtCanais().includes(m.canal) && (m.canal !== "SUG" || ehRenato() || m.por === myName());
+const chtVe = m => chtCanais().includes(m.canal) && (m.canal !== "SUG" || ehRenato() || chtNm(m.por) === chtEu());
 const chtVisto = () => store.get(CHT_V, {});
-const chtNaoLidas = () => { const v = chtVisto(), eu = myName(); return chtMsgs.filter(m => chtVe(m) && ms(m.em) > (v[m.canal] || 0) && m.por !== eu); };
+const chtNaoLidas = () => { const v = chtVisto(), eu = chtEu(); return chtMsgs.filter(m => chtVe(m) && ms(m.em) > (v[m.canal] || 0) && chtNm(m.por) !== eu); };
 const chtHora = t => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 const chtDia = t => { const d = new Date(t), h = new Date(); return d.toDateString() === h.toDateString() ? "Hoje" : d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }); };
 function chtEnvia(m) {
-  const rec = { canal: chtCanal, por: myName().slice(0, 40), texto: String(m.texto || "").trim().slice(0, 500), tipo: m.tipo || "msg" };
+  const rec = { canal: chtCanal, por: chtEu().slice(0, 40), texto: String(m.texto || "").trim().slice(0, 500), tipo: m.tipo || "msg" };
   if (m.p) rec.p = m.p; if (m.r) rec.r = String(m.r).slice(0, 40);
   if (!rec.texto && !rec.p) return;
   if (db) V.addDoc(V.collection(db, "chat"), { ...rec, em: V.serverTimestamp() }).catch(e => { console.error(e); toast("Não consegui enviar. As regras do Firebase precisam liberar a coleção «chat»."); });
@@ -3128,14 +3129,14 @@ function chtBadge() {
 function chtPinta() {
   const p = $("chtPanel"); if (!p) return; chtBadge();
   if (!chtOpen) return;
-  const cs = chtCanais(), eu = myName(), lista = chtMsgs.filter(m => m.canal === chtCanal && chtVe(m)).sort((a, b) => ms(a.em) - ms(b.em));
+  const cs = chtCanais(), eu = chtEu(), lista = chtMsgs.filter(m => m.canal === chtCanal && chtVe(m)).sort((a, b) => ms(a.em) - ms(b.em));
   const resp = new Set(lista.filter(m => m.tipo === "res" && m.r).map(m => m.r));
   let dia = "", h = "";
   lista.forEach(m => {
     const t = ms(m.em), d = chtDia(t); if (d !== dia) { dia = d; h += `<div class="cht-dia">${esc(d)}</div>`; }
-    const meu = m.por === eu, pc = m.p ? (() => { const dl = daysLeft(m.p.e), bd = dl === null ? "sem validade" : dl < 0 ? "VENCIDO" : dl === 0 ? "HOJE" : dl + (dl === 1 ? " DIA" : " DIAS"); return `<button type="button" class="cht-pc" data-chtp="${esc(m.p.id)}"><b>${esc(nomeBonito(m.p.n))}</b><small>${m.p.e ? "vence " + esc(fmtCurto(m.p.e)) + " · " : ""}${esc(m.p.q)} un</small><em class="${dl !== null && dl <= 1 ? "r" : ""}">${bd}</em></button>`; })() : "";
+    const meu = chtNm(m.por) === eu, pc = m.p ? (() => { const dl = daysLeft(m.p.e), bd = dl === null ? "sem validade" : dl < 0 ? "VENCIDO" : dl === 0 ? "HOJE" : dl + (dl === 1 ? " DIA" : " DIAS"); return `<button type="button" class="cht-pc" data-chtp="${esc(m.p.id)}"><b>${esc(nomeBonito(m.p.n))}</b><small>${m.p.e ? "vence " + esc(fmtCurto(m.p.e)) + " · " : ""}${esc(m.p.q)} un</small><em class="${dl !== null && dl <= 1 ? "r" : ""}">${bd}</em></button>`; })() : "";
     const bts = m.tipo === "ped" && !meu && !resp.has(m.id) ? `<div class="cht-bt"><button type="button" data-chtr="ok" data-chtid="${esc(m.id)}" data-chtn="${esc(m.p ? m.p.n : "")}">✅ Conferi</button><button type="button" data-chtr="no" data-chtid="${esc(m.id)}" data-chtn="${esc(m.p ? m.p.n : "")}">❌ Não achei</button></div>` : "";
-    h += `<div class="cht-b ${meu ? "m" : "o"}${m.tipo === "ped" ? " ped" : ""}">${meu ? "" : `<b class="cht-por">${esc(m.por)}</b>`}${m.tipo === "ped" ? '<span class="cht-tag">🔎 Pedido de conferência</span>' : ""}${m.texto ? `<span>${esc(m.texto).replace(/\n/g, "<br>")}</span>` : ""}${pc}${bts}<small>${chtHora(t)}</small></div>`; });
+    h += `<div class="cht-b ${meu ? "m" : "o"}${m.tipo === "ped" ? " ped" : ""}">${meu ? "" : `<b class="cht-por">${esc(chtNm(m.por))}</b>`}${m.tipo === "ped" ? '<span class="cht-tag">🔎 Pedido de conferência</span>' : ""}${m.texto ? `<span>${esc(m.texto).replace(/\n/g, "<br>")}</span>` : ""}${pc}${bts}<small>${chtHora(t)}</small></div>`; });
   const pend = chtPend ? `<div class="cht-pend"><span>${chtPend.ped ? "🔎 " : "📦 "}<b>${esc(nomeBonito(chtPend.p.n))}</b></span><button type="button" data-chtx="1" aria-label="Tirar anexo">✕</button></div>` : "";
   let pk = "";
   if (chtPick) { const q = norm(($("chtQ") && $("chtQ").value) || ""); const m = new Map(); products.filter(x => !x.retirado && x.name && (!q || norm(x.name).includes(q))).sort((a, b) => String(a.expiry || "9").localeCompare(String(b.expiry || "9"))).forEach(x => { const k = norm(x.name); if (!m.has(k)) m.set(k, x); });
@@ -3144,7 +3145,7 @@ function chtPinta() {
   const keep = p.querySelector("#chtT") ? p.querySelector("#chtT").value : "", foco = document.activeElement && document.activeElement.id, selQ = $("chtQ") ? [$("chtQ").selectionStart] : 0;
   const perto = (() => { const l = p.querySelector(".cht-l"); return !l || l.scrollHeight - l.scrollTop - l.clientHeight < 80; })();
   p.innerHTML = `<div class="cht-hd"><div><b>💬 ${esc(CHT_NOME[chtCanal])}</b><small>${chtCanal === "SUG" ? (ehRenato() ? "Tudo o que a equipe sugeriu" : "Só o Renato lê") : "Conversa só do setor"}</small></div><button type="button" data-chtc="1" aria-label="Fechar">▾</button></div>
-    ${cs.length > 1 ? `<div class="cht-ab">${cs.map(c => { const n = chtMsgs.filter(m => m.canal === c && chtVe(m) && ms(m.em) > (chtVisto()[c] || 0) && m.por !== eu).length; return `<button type="button" class="${c === chtCanal ? "on" : ""}" data-chtcv="${c}">${esc(CHT_NOME[c].replace("Equipe ", "").replace(" ao Renato", ""))}${n ? ` <i>${n}</i>` : ""}</button>`; }).join("")}</div>` : ""}
+    ${cs.length > 1 ? `<div class="cht-ab">${cs.map(c => { const n = chtMsgs.filter(m => m.canal === c && chtVe(m) && ms(m.em) > (chtVisto()[c] || 0) && chtNm(m.por) !== eu).length; return `<button type="button" class="${c === chtCanal ? "on" : ""}" data-chtcv="${c}">${esc(CHT_NOME[c].replace("Equipe ", "").replace(" ao Renato", ""))}${n ? ` <i>${n}</i>` : ""}</button>`; }).join("")}</div>` : ""}
     <div class="cht-l">${h || '<p class="cht-vz">Nenhuma mensagem ainda. Escreva a primeira 👇</p>'}</div>${pk}${mn}${pend}
     <div class="cht-qk"><button type="button" data-chtq="👍 Ok">👍 Ok</button><button type="button" data-chtq="👀 Vi">👀 Vi</button><button type="button" data-chtq="✅ Feito">✅ Feito</button></div>
     <div class="cht-in"><button type="button" data-chtm="1" aria-label="Anexar">📎</button><textarea id="chtT" rows="1" maxlength="500" placeholder="Mensagem…" enterkeyhint="send"></textarea><button type="button" class="env" data-chte="1" aria-label="Enviar">➤</button></div>`;
@@ -3154,7 +3155,7 @@ function chtPinta() {
 }
 function chtAbre(c) { if (!chtMeu()) return; chtOpen = true; const cs = chtCanais(); chtCanal = c && cs.includes(c) ? c : (cs.includes(chtCanal) ? chtCanal : (cs.includes(SETOR === PER ? "PER" : "FLV") ? (SETOR === PER ? "PER" : "FLV") : cs[0])); chtMenu = chtPick = false; $("chtPanel").classList.remove("hidden"); $("chtTip").classList.add("hidden"); chtPosiciona(); chtPinta(); const l = $("chtPanel").querySelector(".cht-l"); if (l) l.scrollTop = l.scrollHeight; }
 function chtFecha() { chtOpen = false; chtMenu = chtPick = false; chtPend = null; $("chtPanel").classList.add("hidden"); chtPosiciona(); chtBadge(); }
-function chtTip(m) { const t = $("chtTip"); t.innerHTML = `<b>${esc(m.por)}</b>${esc(m.texto || (m.p ? "📦 " + nomeBonito(m.p.n) : ""))}`; t.classList.remove("hidden"); clearTimeout(chtTipT); chtTipT = setTimeout(() => t.classList.add("hidden"), 7000); }
+function chtTip(m) { const t = $("chtTip"); t.innerHTML = `<b>${esc(chtNm(m.por))}</b>${esc(m.texto || (m.p ? "📦 " + nomeBonito(m.p.n) : ""))}`; t.classList.remove("hidden"); clearTimeout(chtTipT); chtTipT = setTimeout(() => t.classList.add("hidden"), 7000); }
 function chtMontaUi() {
   if ($("chtFab")) return;
   const f = document.createElement("button"); f.type = "button"; f.id = "chtFab"; f.className = "hidden"; f.setAttribute("aria-label", "Conversa da equipe"); f.innerHTML = '💬<i id="chtBadge" class="hidden"></i>';
@@ -3181,7 +3182,7 @@ function chtMontaUi() {
     if (b = q("[data-chtp]")) { const id = b.dataset.chtp; if (products.some(x => x.id === id)) { chtFecha(); loteAbre(id); } else toast("Este item não está na lista deste setor."); return; }
     if (q("[data-chte]")) { const t = p.querySelector("#chtT"), txt = t.value.trim(); if (!txt && !chtPend) return; const pa = chtPend; t.value = ""; chtPend = null; chtMenu = chtPick = false; chtEnvia({ texto: txt, p: pa ? pa.p : null, tipo: pa && pa.ped ? "ped" : "msg" }); if (db) chtPinta(); const l = p.querySelector(".cht-l"); l.scrollTop = l.scrollHeight; } });
 }
-function chtNovas(novas) { const eu = myName(), v = novas.filter(m => chtVe(m) && m.por !== eu); if (!v.length) return; const u = v[v.length - 1]; if (!chtOpen || chtCanal !== u.canal) { chtTip(u); try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} } }
+function chtNovas(novas) { const eu = chtEu(), v = novas.filter(m => chtVe(m) && chtNm(m.por) !== eu); if (!v.length) return; const u = v[v.length - 1]; if (!chtOpen || chtCanal !== u.canal) { chtTip(u); try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} } }
 function chtIniciar() {
   chtMontaUi(); chtPosiciona(); setInterval(chtPosiciona, 1200); window.addEventListener("resize", chtPosiciona); chtBadge();
   if (db) V.onSnapshot(V.query(V.collection(db, "chat"), V.orderBy("em", "desc"), V.limit(200)), s => {
