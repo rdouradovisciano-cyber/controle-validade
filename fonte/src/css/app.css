@@ -3661,3 +3661,10 @@ html:root body #list[data-visao=lista] .pitem:not(.prret) .pi-lead .ico-lado:not
 #saudeModal .shin{flex-wrap:wrap}
 #saudeModal .shcodin{flex:1 1 100%}
 #lescModal{z-index:10000}
+
+/* v895: cores dos novos tipos de etiqueta (perda = laranja, conferir = amarelo) e o «%» da promoção */
+.tp-pd{--tf:#ffe9d2;--tb:#f0c08a;--tl:#e07a00;--tt:#5c3000}
+.tp-cf{--tf:#fff3c4;--tb:#e6c34a;--tl:#e0a800;--tt:#4a3a00}
+html[data-tema=dark] .tp-pd{--tf:#4a2b0c;--tb:#8a5620;--tt:#ffdcb8}
+html[data-tema=dark] .tp-cf{--tf:#4a3a08;--tb:#8a7020;--tt:#fff0b0}
+.tp-pm i{font-style:normal;font-weight:900}
