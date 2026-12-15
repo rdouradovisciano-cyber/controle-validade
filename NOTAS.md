@@ -510,3 +510,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v891 (2026-12-14): Validades — sai a linha/seta; a escolha Normal/Compacto fica em ⋮ → Personalização (só Perecíveis).
 - v892 (2026-12-14): Validades (modo Normal) — foto com quadro menor (90×100) para não encostar no nome do produto.
 - v893 (2026-12-15): Saúde do app — "FLV sem código interno": campo para digitar o código direto na linha + Salvar (confere duplicado); OK continua tirando da lista.
+- v894 (2026-12-15): Saúde do app — botão "📋 Lista" em cada produto sem código interno abre a lista do sistema (busca já pelo nome); tocar no código preenche o campo.

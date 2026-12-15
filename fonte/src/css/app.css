@@ -3657,3 +3657,7 @@ html:root body #list[data-visao=lista] .pitem:not(.prret) .pi-lead .ico-lado:not
 #saudeModal .shrow:has(.shin){flex-wrap:wrap}
 #saudeModal .shin{display:flex;gap:6px;flex:1 1 100%;align-items:center}
 #saudeModal .shcodin{flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:inherit;padding:0 10px;font-size:15px;text-transform:uppercase}
+
+#saudeModal .shin{flex-wrap:wrap}
+#saudeModal .shcodin{flex:1 1 100%}
+#lescModal{z-index:10000}
