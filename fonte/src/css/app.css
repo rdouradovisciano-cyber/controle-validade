@@ -3668,3 +3668,7 @@ html:root body #list[data-visao=lista] .pitem:not(.prret) .pi-lead .ico-lado:not
 html[data-tema=dark] .tp-pd{--tf:#4a2b0c;--tb:#8a5620;--tt:#ffdcb8}
 html[data-tema=dark] .tp-cf{--tf:#4a3a08;--tb:#8a7020;--tt:#fff0b0}
 .tp-pm i{font-style:normal;font-weight:900}
+
+/* v897: FLV — a lista de tipos do atalho (ex.: Exóticos) rola para ver todos */
+html:root body #dDock #dT6.var{max-height:calc(100dvh - 330px);min-height:120px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:4px}
+html:root body #dDock #dT6.var .dback{position:sticky;bottom:0;grid-column:1/-1}

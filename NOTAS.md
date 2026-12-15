@@ -513,3 +513,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v894 (2026-12-15): Saúde do app — botão "📋 Lista" em cada produto sem código interno abre a lista do sistema (busca já pelo nome); tocar no código preenche o campo.
 - v895 (2026-12-15): Ícones mais claros — etiquetas: Doação 💛, Perda/descarte 🗑️ (antes iguais), Na área 🏪, Conferir 🔍 (⚠️ fica p/ fornecedor/avaria), Promoção %; Vencidos = calendário riscado. Backup/restaurar não mudou.
 - v896 (2026-12-15): "Produto na área" volta ao carrinho 🛒 (o 🏪 da v895 não agradou).
+- v897 (2026-12-15): Doação FLV — lista de tipos do atalho (ex.: Exóticos) com rolagem (altura limitada à tela, botão voltar fixo no fim).
