@@ -3652,3 +3652,8 @@ html:root body .perso-vis button.on{background:#e5b92b;border-color:#e5b92b;colo
 /* v892: foto com quadro (sem recorte) menor e afastada do texto */
 html:root body #list[data-visao=lista] .pitem:not(.prret) .pi-lead:has(.ico-lado:not(.sil)){margin-right:6px!important;display:flex;align-items:center;justify-content:center}
 html:root body #list[data-visao=lista] .pitem:not(.prret) .pi-lead .ico-lado:not(.sil),html:root body #list[data-visao=lista] .pitem:not(.prret) .pi-lead .ico-lado:not(.sil) .ico-img{width:90px!important;height:100px!important}
+
+/* v893: Saúde do app — código interno direto na lista */
+#saudeModal .shrow:has(.shin){flex-wrap:wrap}
+#saudeModal .shin{display:flex;gap:6px;flex:1 1 100%;align-items:center}
+#saudeModal .shcodin{flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:inherit;padding:0 10px;font-size:15px;text-transform:uppercase}

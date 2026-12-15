@@ -509,3 +509,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v890 (2026-12-14): Validades (Perecíveis) — os botões Normal/Compacto ficam recolhidos em uma linha com seta; tocar mostra as opções no mesmo lugar; escolher ou tocar fora recolhe.
 - v891 (2026-12-14): Validades — sai a linha/seta; a escolha Normal/Compacto fica em ⋮ → Personalização (só Perecíveis).
 - v892 (2026-12-14): Validades (modo Normal) — foto com quadro menor (90×100) para não encostar no nome do produto.
+- v893 (2026-12-15): Saúde do app — "FLV sem código interno": campo para digitar o código direto na linha + Salvar (confere duplicado); OK continua tirando da lista.
