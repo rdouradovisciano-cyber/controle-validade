@@ -515,3 +515,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v896 (2026-12-15): "Produto na área" volta ao carrinho 🛒 (o 🏪 da v895 não agradou).
 - v897 (2026-12-15): Doação FLV — lista de tipos do atalho (ex.: Exóticos) com rolagem (altura limitada à tela, botão voltar fixo no fim).
 - v898 (2026-12-15): "Já na promoção" volta ao 🔥.
+- v899 (2026-12-15): Balão 💬 de conversa (canto inferior): canais por setor (PER/FLV) + Sugestões ao Renato; anexar produto, pedir conferência (✅/❌), vencendo hoje, passagem de turno; bolinha de não lidas e prévia; coleção "chat" no Firestore (regras novas em firestore.rules — PRECISA publicar); mensagens somem em 7 dias (limpeza feita pelo Renato).

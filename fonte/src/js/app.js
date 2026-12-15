@@ -3099,6 +3099,100 @@ if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "atalhos"), sn => {
   else if (!sn.exists() && PERFIL === "Admin" && dBalCfg()) dBalSave(dBalCfg());   // primeira vez: os atalhos do Admin viram os oficiais
 }, e => console.warn("atalhos", e)); } catch (e) { console.warn(e); } }
 
+// ---------- v899: balão de conversa (canto inferior) — equipe do setor, sugestões ao Renato, anexar produto, pedido de conferência ----------
+const CHT_K = "validamais-chat", CHT_V = "validamais-chat-visto", CHT_RET = 7 * 864e5;
+const CHT_NOME = { PER: "Equipe Perecíveis", FLV: "Equipe FLV", SUG: "💡 Sugestões ao Renato" };
+let chtMsgs = db ? [] : store.get(CHT_K, []), chtOpen = false, chtCanal = "", chtPend = null, chtMenu = false, chtPick = false, chtPrimeiro = true, chtTipT = 0;
+const chtMeu = () => PERFIL === "Admin" || PERFIL === "FLV" || PERFIL === PER;
+const chtCanais = () => PERFIL === "Admin" ? ["PER", "FLV", "SUG"] : [PERFIL === "FLV" ? "FLV" : "PER", "SUG"];
+const chtVe = m => chtCanais().includes(m.canal) && (m.canal !== "SUG" || ehRenato() || m.por === myName());
+const chtVisto = () => store.get(CHT_V, {});
+const chtNaoLidas = () => { const v = chtVisto(), eu = myName(); return chtMsgs.filter(m => chtVe(m) && ms(m.em) > (v[m.canal] || 0) && m.por !== eu); };
+const chtHora = t => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const chtDia = t => { const d = new Date(t), h = new Date(); return d.toDateString() === h.toDateString() ? "Hoje" : d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }); };
+function chtEnvia(m) {
+  const rec = { canal: chtCanal, por: myName().slice(0, 40), texto: String(m.texto || "").trim().slice(0, 500), tipo: m.tipo || "msg" };
+  if (m.p) rec.p = m.p; if (m.r) rec.r = String(m.r).slice(0, 40);
+  if (!rec.texto && !rec.p) return;
+  if (db) V.addDoc(V.collection(db, "chat"), { ...rec, em: V.serverTimestamp() }).catch(e => { console.error(e); toast("Não consegui enviar. As regras do Firebase precisam liberar a coleção «chat»."); });
+  else { chtMsgs.push({ ...rec, id: uid(), em: Date.now() }); chtMsgs = chtMsgs.slice(-200); store.set(CHT_K, chtMsgs); chtPinta(); }
+}
+function chtPosiciona() {
+  const f = $("chtFab"); if (!f) return; const dk = $("dDock"), emDoa = document.body.dataset.tab === "Doacao" && dk && dk.offsetHeight;
+  f.style.bottom = (emDoa ? dk.getBoundingClientRect().height + 100 : 70) + "px"; $("chtTip").style.bottom = (emDoa ? dk.getBoundingClientRect().height + 114 : 84) + "px";
+  const vis = chtMeu() && !!document.body.dataset.tab; f.classList.toggle("hidden", !vis || chtOpen); $("chtPanel").style.bottom = "60px";
+}
+function chtBadge() {
+  const n = chtNaoLidas().length, b = $("chtBadge"); if (!b) return; b.textContent = n > 9 ? "9+" : n; b.classList.toggle("hidden", !n);
+}
+function chtPinta() {
+  const p = $("chtPanel"); if (!p) return; chtBadge();
+  if (!chtOpen) return;
+  const cs = chtCanais(), eu = myName(), lista = chtMsgs.filter(m => m.canal === chtCanal && chtVe(m)).sort((a, b) => ms(a.em) - ms(b.em));
+  const resp = new Set(lista.filter(m => m.tipo === "res" && m.r).map(m => m.r));
+  let dia = "", h = "";
+  lista.forEach(m => {
+    const t = ms(m.em), d = chtDia(t); if (d !== dia) { dia = d; h += `<div class="cht-dia">${esc(d)}</div>`; }
+    const meu = m.por === eu, pc = m.p ? (() => { const dl = daysLeft(m.p.e), bd = dl === null ? "sem validade" : dl < 0 ? "VENCIDO" : dl === 0 ? "HOJE" : dl + (dl === 1 ? " DIA" : " DIAS"); return `<button type="button" class="cht-pc" data-chtp="${esc(m.p.id)}"><b>${esc(nomeBonito(m.p.n))}</b><small>${m.p.e ? "vence " + esc(fmtCurto(m.p.e)) + " · " : ""}${esc(m.p.q)} un</small><em class="${dl !== null && dl <= 1 ? "r" : ""}">${bd}</em></button>`; })() : "";
+    const bts = m.tipo === "ped" && !meu && !resp.has(m.id) ? `<div class="cht-bt"><button type="button" data-chtr="ok" data-chtid="${esc(m.id)}" data-chtn="${esc(m.p ? m.p.n : "")}">✅ Conferi</button><button type="button" data-chtr="no" data-chtid="${esc(m.id)}" data-chtn="${esc(m.p ? m.p.n : "")}">❌ Não achei</button></div>` : "";
+    h += `<div class="cht-b ${meu ? "m" : "o"}${m.tipo === "ped" ? " ped" : ""}">${meu ? "" : `<b class="cht-por">${esc(m.por)}</b>`}${m.tipo === "ped" ? '<span class="cht-tag">🔎 Pedido de conferência</span>' : ""}${m.texto ? `<span>${esc(m.texto).replace(/\n/g, "<br>")}</span>` : ""}${pc}${bts}<small>${chtHora(t)}</small></div>`; });
+  const pend = chtPend ? `<div class="cht-pend"><span>${chtPend.ped ? "🔎 " : "📦 "}<b>${esc(nomeBonito(chtPend.p.n))}</b></span><button type="button" data-chtx="1" aria-label="Tirar anexo">✕</button></div>` : "";
+  let pk = "";
+  if (chtPick) { const q = norm(($("chtQ") && $("chtQ").value) || ""); const m = new Map(); products.filter(x => !x.retirado && x.name && (!q || norm(x.name).includes(q))).sort((a, b) => String(a.expiry || "9").localeCompare(String(b.expiry || "9"))).forEach(x => { const k = norm(x.name); if (!m.has(k)) m.set(k, x); });
+    pk = `<div class="cht-pick"><input id="chtQ" type="search" placeholder="Buscar o produto…" autocomplete="off" value="${esc(($("chtQ") && $("chtQ").value) || "")}"><div class="cht-pl">${[...m.values()].slice(0, 30).map(x => `<button type="button" data-chtsel="${esc(x.id)}"><b>${esc(nomeBonito(x.name))}</b><small>${x.expiry ? esc(fmtCurto(x.expiry)) : "sem validade"} · ${esc(x.quantity)} un</small></button>`).join("") || '<p class="muted">Nenhum produto.</p>'}</div></div>`; }
+  const mn = chtMenu ? `<div class="cht-menu"><button type="button" data-chta="prod">📦 Produto da lista</button><button type="button" data-chta="ped">🔎 Pedir conferência de um produto</button><button type="button" data-chta="hoje">⏰ Vencendo hoje</button><button type="button" data-chta="turno">📋 Passagem de turno</button></div>` : "";
+  const keep = p.querySelector("#chtT") ? p.querySelector("#chtT").value : "", foco = document.activeElement && document.activeElement.id, selQ = $("chtQ") ? [$("chtQ").selectionStart] : 0;
+  const perto = (() => { const l = p.querySelector(".cht-l"); return !l || l.scrollHeight - l.scrollTop - l.clientHeight < 80; })();
+  p.innerHTML = `<div class="cht-hd"><div><b>💬 ${esc(CHT_NOME[chtCanal])}</b><small>${chtCanal === "SUG" ? (ehRenato() ? "Tudo o que a equipe sugeriu" : "Só o Renato lê") : "Conversa só do setor"}</small></div><button type="button" data-chtc="1" aria-label="Fechar">▾</button></div>
+    ${cs.length > 1 ? `<div class="cht-ab">${cs.map(c => { const n = chtMsgs.filter(m => m.canal === c && chtVe(m) && ms(m.em) > (chtVisto()[c] || 0) && m.por !== eu).length; return `<button type="button" class="${c === chtCanal ? "on" : ""}" data-chtcv="${c}">${esc(CHT_NOME[c].replace("Equipe ", "").replace(" ao Renato", ""))}${n ? ` <i>${n}</i>` : ""}</button>`; }).join("")}</div>` : ""}
+    <div class="cht-l">${h || '<p class="cht-vz">Nenhuma mensagem ainda. Escreva a primeira 👇</p>'}</div>${pk}${mn}${pend}
+    <div class="cht-qk"><button type="button" data-chtq="👍 Ok">👍 Ok</button><button type="button" data-chtq="👀 Vi">👀 Vi</button><button type="button" data-chtq="✅ Feito">✅ Feito</button></div>
+    <div class="cht-in"><button type="button" data-chtm="1" aria-label="Anexar">📎</button><textarea id="chtT" rows="1" maxlength="500" placeholder="Mensagem…" enterkeyhint="send"></textarea><button type="button" class="env" data-chte="1" aria-label="Enviar">➤</button></div>`;
+  const t = p.querySelector("#chtT"); t.value = keep; const l = p.querySelector(".cht-l"); if (perto) l.scrollTop = l.scrollHeight;
+  if (foco === "chtT") t.focus(); else if (foco === "chtQ" && $("chtQ")) { $("chtQ").focus(); try { $("chtQ").setSelectionRange(selQ[0], selQ[0]); } catch (e) {} }
+  const v = chtVisto(); const ult = Math.max(0, ...lista.map(m => ms(m.em))); if (ult > (v[chtCanal] || 0)) { v[chtCanal] = ult; store.set(CHT_V, v); chtBadge(); }
+}
+function chtAbre(c) { if (!chtMeu()) return; chtOpen = true; const cs = chtCanais(); chtCanal = c && cs.includes(c) ? c : (cs.includes(chtCanal) ? chtCanal : (cs.includes(SETOR === PER ? "PER" : "FLV") ? (SETOR === PER ? "PER" : "FLV") : cs[0])); chtMenu = chtPick = false; $("chtPanel").classList.remove("hidden"); $("chtTip").classList.add("hidden"); chtPosiciona(); chtPinta(); const l = $("chtPanel").querySelector(".cht-l"); if (l) l.scrollTop = l.scrollHeight; }
+function chtFecha() { chtOpen = false; chtMenu = chtPick = false; chtPend = null; $("chtPanel").classList.add("hidden"); chtPosiciona(); chtBadge(); }
+function chtTip(m) { const t = $("chtTip"); t.innerHTML = `<b>${esc(m.por)}</b>${esc(m.texto || (m.p ? "📦 " + nomeBonito(m.p.n) : ""))}`; t.classList.remove("hidden"); clearTimeout(chtTipT); chtTipT = setTimeout(() => t.classList.add("hidden"), 7000); }
+function chtMontaUi() {
+  if ($("chtFab")) return;
+  const f = document.createElement("button"); f.type = "button"; f.id = "chtFab"; f.className = "hidden"; f.setAttribute("aria-label", "Conversa da equipe"); f.innerHTML = '💬<i id="chtBadge" class="hidden"></i>';
+  const tp = document.createElement("div"); tp.id = "chtTip"; tp.className = "hidden";
+  const p = document.createElement("section"); p.id = "chtPanel"; p.className = "hidden"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Conversa da equipe");
+  document.body.append(f, tp, p);
+  f.onclick = () => chtAbre(); tp.onclick = () => chtAbre();
+  p.addEventListener("input", e => { if (e.target.id === "chtQ") chtPinta(); });
+  p.addEventListener("keydown", e => { if (e.target.id === "chtT" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); p.querySelector("[data-chte]").click(); } });
+  p.addEventListener("click", e => {
+    const q = s => e.target.closest(s);
+    if (q("[data-chtc]")) return chtFecha();
+    let b = q("[data-chtcv]"); if (b) { chtCanal = b.dataset.chtcv; chtPend = null; chtMenu = chtPick = false; return chtPinta(); }
+    if (q("[data-chtm]")) { chtMenu = !chtMenu; chtPick = false; return chtPinta(); }
+    if (q("[data-chtx]")) { chtPend = null; return chtPinta(); }
+    if (b = q("[data-chta]")) { const a = b.dataset.chta; chtMenu = false;
+      if (a === "prod" || a === "ped") { chtPick = a; return chtPinta(); }
+      if (a === "hoje") { const l = products.filter(x => !x.retirado && daysLeft(x.expiry) !== null && daysLeft(x.expiry) <= 0).sort((x, y) => String(x.expiry).localeCompare(String(y.expiry))); const nm = [...new Set(l.map(x => nomeBonito(x.name)))];
+        chtEnvia({ texto: nm.length ? `⏰ Vencidos ou vencendo hoje (${nm.length}): ${nm.slice(0, 8).join(", ")}${nm.length > 8 ? " e mais " + (nm.length - 8) : ""}` : "⏰ Nada vencido nem vencendo hoje." }); return; }
+      if (a === "turno") { const t = p.querySelector("#chtT"); t.value = "📋 Passagem de turno\n✔ Feito: \n⏳ Falta: \n🎁 Doação de hoje: "; t.focus(); return; } }
+    if (b = q("[data-chtsel]")) { const x = products.find(y => y.id === b.dataset.chtsel); if (x) { chtPend = { p: { id: x.id, n: x.name.slice(0, 120), e: x.expiry || "", q: String(x.quantity).slice(0, 12) }, ped: chtPick === "ped" }; } chtPick = false; return chtPinta(); }
+    if (b = q("[data-chtq]")) return chtEnvia({ texto: b.dataset.chtq });
+    if (b = q("[data-chtr]")) { const ok = b.dataset.chtr === "ok"; return chtEnvia({ texto: (ok ? "✅ Conferi" : "❌ Não achei") + (b.dataset.chtn ? ": " + nomeBonito(b.dataset.chtn) : ""), tipo: "res", r: b.dataset.chtid }); }
+    if (b = q("[data-chtp]")) { const id = b.dataset.chtp; if (products.some(x => x.id === id)) { chtFecha(); loteAbre(id); } else toast("Este item não está na lista deste setor."); return; }
+    if (q("[data-chte]")) { const t = p.querySelector("#chtT"), txt = t.value.trim(); if (!txt && !chtPend) return; const pa = chtPend; t.value = ""; chtPend = null; chtMenu = chtPick = false; chtEnvia({ texto: txt, p: pa ? pa.p : null, tipo: pa && pa.ped ? "ped" : "msg" }); if (db) chtPinta(); const l = p.querySelector(".cht-l"); l.scrollTop = l.scrollHeight; } });
+}
+function chtNovas(novas) { const eu = myName(), v = novas.filter(m => chtVe(m) && m.por !== eu); if (!v.length) return; const u = v[v.length - 1]; if (!chtOpen || chtCanal !== u.canal) { chtTip(u); try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} } }
+function chtIniciar() {
+  chtMontaUi(); chtPosiciona(); setInterval(chtPosiciona, 1200); window.addEventListener("resize", chtPosiciona); chtBadge();
+  if (db) V.onSnapshot(V.query(V.collection(db, "chat"), V.orderBy("em", "desc"), V.limit(200)), s => {
+    const ant = new Set(chtMsgs.map(m => m.id)); chtMsgs = s.docs.map(d => ({ id: d.id, ...d.data() })).reverse();
+    if (!chtPrimeiro) chtNovas(chtMsgs.filter(m => !ant.has(m.id)));
+    if (chtPrimeiro && ehRenato()) chtMsgs.filter(m => m.em && ms(m.em) < Date.now() - CHT_RET).forEach(m => V.deleteDoc(V.doc(db, "chat", m.id)).catch(() => {}));   // some depois de 7 dias
+    chtPrimeiro = false; chtPinta(); }, e => console.warn("chat", e));
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chtIniciar); else chtIniciar();
+if (window.__VM_TESTE) window.__chat = { abre: chtAbre, msgs: () => chtMsgs, novas: chtNovas, canais: chtCanais, posiciona: chtPosiciona };
+
 // ---------- Escala 5x2 (perfis BENASSI e Admin; os dois podem editar e configurar): duas pessoas, tudo configurável (horários, folgas, ciclo, nomes, fotos) ----------
 const ESC_K = "validamais-escala", ESC_CK = "validamais-escala-cfg";
 const ESC_DEF = { ini: "2026-11-09", dia: 504, int: 60, meta: 2520,
