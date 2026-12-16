@@ -518,3 +518,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v899 (2026-12-15): Balão 💬 de conversa (canto inferior): canais por setor (PER/FLV) + Sugestões ao Renato; anexar produto, pedir conferência (✅/❌), vencendo hoje, passagem de turno; bolinha de não lidas e prévia; coleção "chat" no Firestore (regras novas em firestore.rules — PRECISA publicar); mensagens somem em 7 dias (limpeza feita pelo Renato).
 - v900 (2026-12-15): Chat — o nome do Renato aparece só como "Renato" (sem "(Admin)"), inclusive nas mensagens antigas.
 - v901 (2026-12-15): Chat no estilo WhatsApp (balão verde com ícone de conversa, cabeçalho com avatar, abas por canal, balões com cauda, ✓/✓✓ azul, cores por pessoa, campo arredondado e botão enviar verde).
+- v902 (2026-12-16): Chat (balão 💬) removido por completo: código, estilos e bloco "chat" do firestore.rules. Mensagens que ficaram na coleção "chat" do Firebase não são apagadas automaticamente.

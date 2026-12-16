@@ -82,18 +82,5 @@ service cloud.firestore {
         && (!('codigo' in request.resource.data) || (request.resource.data.codigo is string && request.resource.data.codigo.size() <= 12))
         && request.resource.data.totalKg is number && request.resource.data.totalUn is number;
     }
-
-    // Conversa da equipe (balão): ler, criar e apagar (limpeza de mensagens com mais de 7 dias); nunca editar
-    match /chat/{id} {
-      allow read, delete: if true;
-      allow create: if request.resource.data.keys().hasOnly(['canal','por','texto','em','tipo','p','r'])
-        && request.resource.data.canal in ['PER','FLV','SUG']
-        && request.resource.data.por is string && request.resource.data.por.size() <= 40
-        && request.resource.data.texto is string && request.resource.data.texto.size() <= 500
-        && request.resource.data.tipo in ['msg','ped','res']
-        && (!('r' in request.resource.data) || (request.resource.data.r is string && request.resource.data.r.size() <= 40))
-        && (!('p' in request.resource.data) || request.resource.data.p is map);
-      allow update: if false;
-    }
   }
 }
