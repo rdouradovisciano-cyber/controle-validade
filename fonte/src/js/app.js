@@ -2430,9 +2430,9 @@ function dupGrupo(x, mapa) {   // cadastro: algum código (EAN, balança, doaç�
   const nomes = new Set(x.l.map(r => norm(r.name))), cods = []; x.l.forEach(r => cods.push(["ean", r.barcode], ["plu", r.codigo_balanca], ["doa", r.codigo_doacao]));
   const r = repetidosDe(nomes, cods, mapa);
   return r; }
-function filtBar(el, ativo, nRev, nDup) {
-  el.hidden = !ativo && !nRev && !nDup;
-  el.innerHTML = el.hidden ? "" : `<button type="button" class="fpill${ativo === "rev" ? " on" : ""}" data-f="rev">🚩 Revisar <b>${nRev}</b></button><button type="button" class="fpill${ativo === "dup" ? " on" : ""}" data-f="dup">⚠ Repetidos <b>${nDup}</b></button>`; }
+function filtBar(el, ativo, nRev, nDup, nSem = 0) {
+  el.hidden = !ativo && !nRev && !nDup && !nSem;
+  el.innerHTML = el.hidden ? "" : `${nSem ? `<button type="button" class="fpill${ativo === "sem" ? " on" : ""}" data-f="sem">⚠ Sem código interno <b>${nSem}</b></button>` : ""}<button type="button" class="fpill${ativo === "rev" ? " on" : ""}" data-f="rev">🚩 Revisar <b>${nRev}</b></button><button type="button" class="fpill${ativo === "dup" ? " on" : ""}" data-f="dup">⚠ Repetidos <b>${nDup}</b></button>`; }
 // ---------- aba Cadastros: cadastrar e editar produtos digitando (EAN até 13 dígitos) ----------
 let simOk = "", cadEdit = null, cFiltro = "";
 try { indexedDB.deleteDatabase("validamais-fotos-kor"); } catch (e) {}   // recurso de foto removido: apaga o que ficou guardado neste aparelho
@@ -2448,13 +2448,15 @@ function cadGroups() { const m = new Map(); products.forEach(p => { if (!p.name)
 function cadPaint() {
   const q = norm($("cBusca").value.trim()), all = cadGroups(), mapa = codMapa();
   all.forEach(x => { x.dup = dupGrupo(x, mapa); x.rev = revOn(x.name); });
-  filtBar($("cFilt"), cFiltro, all.filter(x => x.rev).length, all.filter(x => x.dup.length).length);
-  const g = all.filter(x => !q || norm(x.name).includes(q) || x.barcode.includes(q) || (x.plu === q || x.don.toLowerCase() === q)).filter(x => !cFiltro || (cFiltro === "rev" ? x.rev : x.dup.length));
+  const flv = SETOR === "FLV"; filtBar($("cFilt"), cFiltro, all.filter(x => x.rev).length, all.filter(x => x.dup.length).length, flv ? all.filter(x => !x.don).length : 0);
+  const g = all.filter(x => !q || norm(x.name).includes(q) || x.barcode.includes(q) || (flv ? (x.plu || "").startsWith(q) : x.plu === q) || x.don.toLowerCase() === q).filter(x => !cFiltro || (cFiltro === "rev" ? x.rev : cFiltro === "sem" ? !x.don : x.dup.length));
   lixoBtn(); $("cCount").textContent = all.length + (q ? " · " + g.length + " achados" : "");
   const ini = x => { const c = x.name.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : "#"; };
   let ult = "", letras = [];
-  const row = x => `<div class="cadrow${x.rev ? " rv" : ""}"><div class="ci"><b>${esc(x.name)}</b><small>EAN ${x.barcode ? esc(x.barcode) : "—"} · PLU ${x.plu ? pluH(x.plu) : "—"} · Interno ${x.don ? esc(x.don) : "—"}</small>${PERFIL === "Admin" ? `<small class="porx">👤 ${esc(x.l.map(l => l.por).find(Boolean) || "autor não registrado")} · ${dayOf(x.l[0])}</small>` : ""}${x.dup.length ? `<small class="duptxt">⚠ ${esc(dupTxt(x.dup))}</small><button type="button" class="dpres" data-cres="${esc(x.k)}">Resolver código repetido</button>` : ""}</div><button type="button" class="crev${x.rev ? " on" : ""}" data-crev="${esc(x.k)}" aria-label="${x.rev ? "Tirar a marca de revisar" : "Marcar para revisar"}: ${esc(x.name)}" aria-pressed="${x.rev ? "true" : "false"}">🚩</button><button class="secondary" data-ced="${esc(x.k)}">Editar</button><button class="cdel" data-cdel="${esc(x.k)}" aria-label="Excluir ${esc(x.name)}">✕</button></div>`;
-  $("cLista").innerHTML = g.length ? g.map(x => { const l = ini(x); let h = ""; if (l !== ult) { ult = l; letras.push(l); h = `<div class="cadlt" id="cl-${l === "#" ? "num" : l}">${l}</div>`; } return h + row(x); }).join("") : '<p class="empty">Nenhum produto encontrado.</p>';
+  const rowT = x => `<div class="cadtb${x.rev ? " rv" : ""}" data-ced="${esc(x.k)}"><span class="n"><b>${x.rev ? "🚩 " : ""}${esc(x.name)}</b>${x.dup.length ? `<button type="button" class="dpres" data-cres="${esc(x.k)}">⚠ código repetido · resolver</button>` : ""}</span><span class="p">${x.plu ? pluH(x.plu) : "—"}</span><span class="i${x.don ? "" : " m"}">${x.don ? esc(x.don) : "⚠ falta"}</span></div>`;
+  const row0 = x => `<div class="cadrow${x.rev ? " rv" : ""}"><div class="ci"><b>${esc(x.name)}</b><small>EAN ${x.barcode ? esc(x.barcode) : "—"} · PLU ${x.plu ? pluH(x.plu) : "—"} · Interno ${x.don ? esc(x.don) : "—"}</small>${PERFIL === "Admin" ? `<small class="porx">👤 ${esc(x.l.map(l => l.por).find(Boolean) || "autor não registrado")} · ${dayOf(x.l[0])}</small>` : ""}${x.dup.length ? `<small class="duptxt">⚠ ${esc(dupTxt(x.dup))}</small><button type="button" class="dpres" data-cres="${esc(x.k)}">Resolver código repetido</button>` : ""}</div><button type="button" class="crev${x.rev ? " on" : ""}" data-crev="${esc(x.k)}" aria-label="${x.rev ? "Tirar a marca de revisar" : "Marcar para revisar"}: ${esc(x.name)}" aria-pressed="${x.rev ? "true" : "false"}">🚩</button><button class="secondary" data-ced="${esc(x.k)}">Editar</button><button class="cdel" data-cdel="${esc(x.k)}" aria-label="Excluir ${esc(x.name)}">✕</button></div>`;
+  const row = flv ? rowT : row0;
+  $("cLista").innerHTML = (flv && g.length ? '<div class="cadth"><span>Produto</span><span>PLU</span><span>Interno</span></div>' : "") + (g.length ? g.map(x => { const l = ini(x); let h = ""; if (l !== ult) { ult = l; letras.push(l); h = `<div class="cadlt" id="cl-${l === "#" ? "num" : l}">${l}</div>`; } return h + row(x); }).join("") : '<p class="empty">Nenhum produto encontrado.</p>');
   const rail = $("cIdx"); rail.hidden = g.length < 12 || letras.length < 2; $("cLista").classList.toggle("cadidx", !rail.hidden);
   rail.innerHTML = rail.hidden ? "" : letras.map(l => `<button type="button" tabindex="-1" data-l="${l}">${l}</button>`).join("");
 }
@@ -2515,7 +2517,11 @@ $("cFotoIn").onchange = () => { const f = $("cFotoIn").files && $("cFotoIn").fil
 $("cFotoBox").onclick = e => { const b = e.target.closest("[data-ocr]"); if (b) { $("cNome").value = ocrNome(b.dataset.ocr); $("cNome").dispatchEvent(new Event("input")); } };
 const CAD_FOTO_TXT = "📷 Foto do produto (lê o nome do rótulo)";
 function cadFotoZera() { cFotoFile = null; const b = $("cFotoBox"); if (b) { b.hidden = true; b.innerHTML = ""; } const bt = $("cFotoBtn"); if (bt) bt.textContent = CAD_FOTO_TXT; }
-function cadReset() { cadFotoZera(); cadEdit = null; if ($("cEanAv")) { $("cEanAv").hidden = true; $("cEanAv").innerHTML = ""; } ["cNome", "cEan", "cPlu", "cDon"].forEach(i => $(i).value = ""); $("cTitulo").textContent = "Novo cadastro"; $("cSalvar").textContent = "Cadastrar"; $("cCancela").hidden = true; $("cEanN").textContent = "0/13"; simOk = ""; if ($("cSim")) { $("cSim").hidden = true; $("cSim").innerHTML = ""; } }
+function cFormMostra(v) { $("cForm").classList.toggle("aberto", v); }   // v903 (FLV): o formulário só aparece ao tocar em «＋ Novo» ou ao editar
+$("cNovo").onclick = () => { cFormMostra(true); $("cMais").open = true; $("cCancela").hidden = false; $("cNome").focus(); window.scrollTo(0, 0); };
+$("cRevBtn").onclick = () => { const x = cadGroups().find(y => y.k === cadEdit); if (!x) return; const on = !revOn(x.name); revSet(x.name, on); $("cRevBtn").textContent = on ? "🚩 Tirar marca de revisar" : "🚩 Marcar para revisar"; cadPaint(); toast(on ? "Marcado para revisar." : "Marca de revisão removida."); };
+$("cExcluir").onclick = () => { const x = cadGroups().find(y => y.k === cadEdit); if (x) cadExcluir(x); };
+function cadReset() { cadFotoZera(); cadEdit = null; if ($("cEanAv")) { $("cEanAv").hidden = true; $("cEanAv").innerHTML = ""; } ["cNome", "cEan", "cPlu", "cDon"].forEach(i => $(i).value = ""); $("cTitulo").textContent = "Novo cadastro"; $("cSalvar").textContent = "Cadastrar"; $("cCancela").hidden = true; $("cEditAcoes").hidden = true; cFormMostra(false); $("cEanN").textContent = "0/13"; simOk = ""; if ($("cSim")) { $("cSim").hidden = true; $("cSim").innerHTML = ""; } }
 function cadSimList() {   // cadastros com nome igual ou parecido ao que está sendo digitado
   const nm = $("cNome").value.trim().replace(/\s+/g, " "); if (nm.length < 3) return [];
   const own = cadEdit ? (cadGroups().find(y => y.k === cadEdit) || {}).name || "" : "", me = norm(nm), ig = norm(own);
@@ -2586,8 +2592,8 @@ $("cLista").onclick = e => {
   if (b.dataset.ced !== undefined) { const x = cadGroups().find(y => y.k === b.dataset.ced); if (x) cadAbrir(x); return; }
   const x = cadGroups().find(y => y.k === b.dataset.cdel); if (x) cadExcluir(x); };
 function cadAbrir(x) { cadEdit = x.k;
-  $("cNome").value = x.name; $("cEan").value = x.barcode; $("cPlu").value = x.plu; $("cDon").value = x.don; cMaisAuto(); $("cEanN").textContent = x.barcode.length + "/13";
-  $("cTitulo").textContent = "Editando cadastro"; $("cSalvar").textContent = "Salvar alterações"; $("cCancela").hidden = false;
+  cFormMostra(true); $("cNome").value = x.name; $("cEan").value = x.barcode; $("cPlu").value = x.plu; $("cDon").value = x.don; cMaisAuto(); $("cEanN").textContent = x.barcode.length + "/13";
+  $("cTitulo").textContent = "Editando cadastro"; $("cSalvar").textContent = "Salvar alterações"; $("cCancela").hidden = false; $("cEditAcoes").hidden = false; $("cRevBtn").textContent = revOn(x.name) ? "🚩 Tirar marca de revisar" : "🚩 Marcar para revisar";
   { cFotoFile = null; const d = fotoCache[fotoK(x.name)] || "", box = $("cFotoBox"); box.hidden = !d; box.innerHTML = d ? `<img class="pf-img" src="${d}" alt="Foto atual do produto"><div class="cfi"><b>Foto atual do produto</b><small class="muted">Para trocar, toque em «Trocar foto» e depois em «Salvar alterações».</small></div>` : ""; $("cFotoBtn").textContent = d ? "📷 Trocar foto do produto" : CAD_FOTO_TXT; }   // mostra a foto que o produto já tem e deixa trocar
   window.scrollTo(0, 0); }
 function cadApagar(x) {   // manda o cadastro e todos os lotes para a lixeira (3 dias) e tira a marca de revisar

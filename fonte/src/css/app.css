@@ -3672,3 +3672,23 @@ html[data-tema=dark] .tp-cf{--tf:#4a3a08;--tb:#8a7020;--tt:#fff0b0}
 /* v897: FLV — a lista de tipos do atalho (ex.: Exóticos) rola para ver todos */
 html:root body #dDock #dT6.var{max-height:calc(100dvh - 330px);min-height:120px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:4px}
 html:root body #dDock #dT6.var .dback{position:sticky;bottom:0;grid-column:1/-1}
+
+/* v903: Cadastros do FLV em tabela (nome · PLU · interno); formulário só ao tocar em «＋ Novo» */
+.cnovo,.cedit,.cadth,.cadtb{display:none}
+body[data-setor="FLV"] .cadtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+body[data-setor="FLV"] .cadtop .h2{margin:0}
+html:root body[data-setor="FLV"] .cnovo{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;border:0;background:#e5b92b;color:#222;font-weight:900;font-size:14px}
+body[data-setor="FLV"] #cForm:not(.aberto){display:none}
+body[data-setor="FLV"] #cForm.aberto .cedit:not([hidden]){display:flex;gap:8px;margin-top:8px}
+body[data-setor="FLV"] #cForm .cedit button{flex:1;min-height:44px}
+body[data-setor="FLV"] #cForm .cdelb{color:#e5534b}
+body[data-setor="FLV"] .cadth{display:grid;grid-template-columns:1fr 78px 70px;gap:6px;padding:8px 10px;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);border-bottom:1.5px solid rgba(150,150,170,.4)}
+body[data-setor="FLV"] .cadth span:nth-child(2),body[data-setor="FLV"] .cadth span:nth-child(3){text-align:center}
+body[data-setor="FLV"] .cadtb{display:grid;grid-template-columns:1fr 78px 70px;gap:6px;align-items:center;padding:12px 10px;min-height:52px;font-size:14px;cursor:pointer}
+body[data-setor="FLV"] .cadtb:nth-of-type(even){background:rgba(150,150,170,.09)}
+body[data-setor="FLV"] .cadtb .n b{font-weight:700;font-size:14.5px;display:block;word-break:break-word}
+body[data-setor="FLV"] .cadtb .p{text-align:center;font-weight:800;letter-spacing:.04em;font-size:15px}
+body[data-setor="FLV"] .cadtb .i{text-align:center;font-weight:700}
+body[data-setor="FLV"] .cadtb .i.m{color:#e08a00;font-size:12.5px}
+body[data-setor="FLV"] .cadtb.rv{box-shadow:inset 3px 0 0 #f0b429}
+body[data-setor="FLV"] .cadtb .dpres{margin-top:4px;min-height:32px;font-size:12px}

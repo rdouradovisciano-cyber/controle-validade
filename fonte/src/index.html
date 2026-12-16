@@ -145,8 +145,8 @@ try{var S=JSON.parse(localStorage.getItem("vm-snap")||"null"),G=function(k){retu
 <div id="cEanAv" class="csim" hidden></div>
 <details id="cMais" class="cmais"><summary>Mais códigos</summary><label for="cPlu">Código de balança (PLU)</label><input id="cPlu" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Opcional, até 6 números">
 <label for="cDon">Código interno</label><input id="cDon" maxlength="12" autocomplete="off" placeholder="Opcional, ex.: B1" style="text-transform:uppercase"></details>
-<div class="toolbar" style="margin-top:12px"><button class="primary big" id="cSalvar">Cadastrar</button><button class="secondary" id="cCancela" hidden>Cancelar</button></div></section>
-<section class="panel"><h2 class="h2">Produtos cadastrados <span class="cadcnt" id="cCount"></span></h2><input id="cBusca" type="search" placeholder="Buscar por nome ou código" autocomplete="off"><div id="cFilt" class="fbar" hidden></div><button type="button" id="cLixo" class="secondary lixobtn" hidden><svg class="ic ti" aria-hidden="true"><use href="#i-lixo"/></svg>Lixeira</button><div id="cLista"></div></section>
+<div class="toolbar" style="margin-top:12px"><button class="primary big" id="cSalvar">Cadastrar</button><button class="secondary" id="cCancela" hidden>Cancelar</button></div><div class="toolbar cedit" id="cEditAcoes" hidden><button type="button" class="secondary" id="cRevBtn">🚩 Marcar para revisar</button><button type="button" class="secondary cdelb" id="cExcluir">Excluir produto</button></div></section>
+<section class="panel"><div class="cadtop"><h2 class="h2">Produtos cadastrados <span class="cadcnt" id="cCount"></span></h2><button type="button" id="cNovo" class="cnovo">＋ Novo</button></div><input id="cBusca" type="search" placeholder="Buscar por nome ou código" autocomplete="off"><div id="cFilt" class="fbar" hidden></div><button type="button" id="cLixo" class="secondary lixobtn" hidden><svg class="ic ti" aria-hidden="true"><use href="#i-lixo"/></svg>Lixeira</button><div id="cLista"></div></section>
 <div id="cIdx" class="cadindex" hidden aria-label="Índice A a Z"></div>
 </div>
 <div id="tabInventario" class="hidden">
