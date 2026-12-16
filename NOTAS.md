@@ -520,3 +520,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v901 (2026-12-15): Chat no estilo WhatsApp (balão verde com ícone de conversa, cabeçalho com avatar, abas por canal, balões com cauda, ✓/✓✓ azul, cores por pessoa, campo arredondado e botão enviar verde).
 - v902 (2026-12-16): Chat (balão 💬) removido por completo: código, estilos e bloco "chat" do firestore.rules. Mensagens que ficaram na coleção "chat" do Firebase não são apagadas automaticamente.
 - v903 (2026-12-16): Cadastros do FLV em tabela (Produto · PLU · Interno), formulário só em «＋ Novo»/ao editar, filtro «Sem código interno», Excluir e Revisar dentro da edição. Perecíveis inalterado.
+- v904 (2026-12-16): Etiquetas sem animação ao adicionar item (removido vmOk + etqEscrever no add).
