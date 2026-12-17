@@ -3789,3 +3789,10 @@ html:root body[data-setor="Fiscal"] :is(#todayBanner,#topAlert,#outAlert,.today,
 .fcard .fcfoto{display:flex;justify-content:center;margin:6px 0 10px}.fcard .fcfoto img{max-width:100%;max-height:190px;border-radius:14px;object-fit:contain;background:#111}
 .fcard .fcbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.fcard .fcbtns button{min-height:48px;font-weight:700}
 .fcard #fcBar{margin-top:6px}
+
+/* v916: cabeçalho da tela do Fiscal */
+.fishead{display:none}
+body[data-setor="Fiscal"] .fishead{display:flex;align-items:center;gap:14px;padding:18px 16px;margin:4px 0 14px;border-radius:18px;background:linear-gradient(135deg,rgba(243,216,122,.22),rgba(243,216,122,.05));border:1px solid rgba(243,216,122,.35)}
+body[data-setor="Fiscal"] .fh-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:#f3d87a;color:#222;flex:none}
+body[data-setor="Fiscal"] .fishead h1{margin:0;font-size:22px;font-weight:900;letter-spacing:.01em}
+body[data-setor="Fiscal"] .fishead p{margin:3px 0 0;font-size:13px;color:var(--mut,#a9a38f)}

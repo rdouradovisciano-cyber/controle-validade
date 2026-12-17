@@ -2451,7 +2451,7 @@ function cadPaint() {
   const q = norm($("cBusca").value.trim()), all = cadGroups(), mapa = codMapa();
   all.forEach(x => { x.dup = dupGrupo(x, mapa); x.rev = revOn(x.name); });
   const flv = SETOR === "FLV", fis = SETOR === FIS; filtBar($("cFilt"), cFiltro, all.filter(x => x.rev).length, all.filter(x => x.dup.length).length, flv ? all.filter(x => !x.don).length : 0);
-  if (fis) fisPlLoad();
+  if (fis) { fisPlLoad(); $("fisSub").textContent = all.length + " produtos · FLV, Perecíveis e Fiscal"; }
   let g = all.filter(x => !q || norm(x.name).includes(q) || x.barcode.includes(q) || (fis ? x.plu.includes(q) || x.don.toLowerCase().includes(q) : flv ? (x.plu || "").startsWith(q) : x.plu === q) || (!fis && x.don.toLowerCase() === q)).filter(x => !cFiltro || (cFiltro === "rev" ? x.rev : cFiltro === "sem" ? !x.don : x.dup.length)).filter(x => !fis || !fSet || (fSet === PER ? x.p.category === PER : x.p.category !== PER));
   if (fis && (q || fisTodos)) g = g.concat(fisPl.filter(pl => pl && pl.n && (!q || norm([pl.n, pl.e, pl.loc].join(" ")).includes(q))).map(pl => ({ pl, k: "pl:" + (pl.id || pl.n), name: pl.n, dup: [], l: [], p: {}, barcode: "", plu: "", don: "" }))).sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
   lixoBtn(); $("cCount").textContent = all.length + (q ? " · " + g.length + " achados" : "");
