@@ -525,3 +525,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v906 (2026-12-17): Fiscal › códigos: produto com cód. de balança e sem EAN mostra código de barras EAN-13 gerado (2 + PLU 6 dígitos + 00000 + dígito verificador) em cadCodigos.
 - v907 (2026-12-17): Fiscal = só busca (FLV+Perecíveis) + cadastro próprio category "Fiscal" (invisível nos outros setores; firestore.rules agora aceita "Fiscal" — Renato precisa publicar as regras).
 - v908 (2026-12-17): Fiscal: atalhos (mais consultados + ⭐ fixar) na tela de busca; guardado no aparelho (localStorage validamais-fis-uso/fix).
+- v909 (2026-12-17): Fiscal: EAN curto (até 7 dígitos) conta como cód. de balança (fisCod).
