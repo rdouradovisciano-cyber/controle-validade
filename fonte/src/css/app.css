@@ -3764,3 +3764,7 @@ body[data-setor="Fiscal"] nav.menu,body[data-setor="Fiscal"] #cSetorF,body[data-
 body[data-setor="Fiscal"] .cadrow:not(.own) .crev,body[data-setor="Fiscal"] .cadrow .crev,body[data-setor="Fiscal"] .cadrow:not(.own) button[data-ced],body[data-setor="Fiscal"] .cadrow:not(.own) .cdel{display:none!important}
 body[data-setor="Fiscal"] #cBusca{font-size:17px;min-height:52px}
 html:root body[data-setor="Fiscal"] *:has(> #tbCadastros){display:none!important}
+
+/* v908: atalhos do Fiscal */
+.fatal h3{font-size:14px;margin:6px 0 10px;color:#f3d87a}.fatal small{display:block;margin-top:10px;color:var(--mut,#999)}
+.fatc{display:flex;flex-wrap:wrap;gap:8px}.fat{min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid rgba(243,216,122,.35);background:rgba(243,216,122,.08);color:inherit;font-weight:700;font-size:14px}.fat.fx{border-color:#f3d87a;background:rgba(243,216,122,.2)}
