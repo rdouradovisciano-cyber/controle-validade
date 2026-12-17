@@ -2595,11 +2595,14 @@ $("cSalvar").onclick = async () => {
   $("cFisNovo").onclick = () => { $("cForm").classList.toggle("fisopen"); if ($("cForm").classList.contains("fisopen")) { $("cNome").focus(); $("cForm").scrollIntoView({ block: "start" }); } }; }
 $("cFilt").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; cFiltro = cFiltro === b.dataset.f ? "" : b.dataset.f; cadPaint(); };
 function cadCodigos(x) {   // Fiscal: mostra o código de barras para ler no caixa, e os demais códigos grandes
-  const e0 = x.barcode, e13 = /^\d{12}$/.test(e0) ? "0" + e0 : e0, svg = /^\d{13}$/.test(e13) ? ean13Svg(e13) : "", cat = x.p.category, interno = cat === PER ? "Código interno" : "Código de doação";
+  // v906: produto de peso (tem cód. de balança) sem EAN: gera o código de barras da balança = 2 + PLU (6 dígitos) + 00000 (sem peso) + dígito verificador
+  let gerado = false, e0 = x.barcode;
+  if (!e0 && /^\d{1,6}$/.test(x.plu || "")) { const b12 = "2" + String(x.plu).padStart(6, "0") + "00000"; e0 = b12 + ((10 - b12.split("").reduce((t, n, i) => t + n * (i % 2 ? 3 : 1), 0) % 10) % 10); gerado = true; }
+  const e13 = /^\d{12}$/.test(e0) ? "0" + e0 : e0, svg = /^\d{13}$/.test(e13) ? ean13Svg(e13) : "", cat = x.p.category, interno = cat === PER ? "Código interno" : "Código de doação";
   const bg = document.createElement("div"); bg.className = "modal"; bg.id = "codModal";
   bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Códigos do produto"><div class="sheethead"><h2>${setEmo(cat)} ${esc(x.name)}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
     <p class="note">${esc(cat === PER ? "Perecíveis" : cat)}</p>
-    ${e0 ? `<div class="codbar">${svg ? `<div class="codsvg">${svg}</div>` : ""}<b class="codnum">${esc(e0)}</b>${svg ? "" : '<small>Sem desenho (não é EAN-13): digite no caixa.</small>'}</div>` : '<p class="note">Sem código de barras (EAN) cadastrado.</p>'}
+    ${e0 ? `<div class="codbar">${svg ? `<div class="codsvg">${svg}</div>` : ""}<b class="codnum">${esc(e0)}</b>${gerado ? "<small>Código gerado do cód. de balança (sem peso). Se o caixa pedir o peso, use a etiqueta da balança.</small>" : ""}${svg ? "" : '<small>Sem desenho (não é EAN-13): digite no caixa.</small>'}</div>` : '<p class="note">Sem código de barras (EAN) cadastrado.</p>'}
     <div class="codgrid"><div><small>Cód. de balança</small><b>${x.plu ? ultVm(x.plu) : "—"}</b></div>${cat === PER ? `<div><small>Código interno</small><b>${x.don ? esc(x.don) : "—"}</b></div>` : ""}</div>
     <p class="note" style="margin-top:8px">Para produto de peso, a etiqueta nova sai da balança com o código de balança acima.</p></section>`;
   bg.onclick = ev => { if (ev.target === bg || ev.target.closest("[data-x]")) bg.remove(); };

@@ -1,1 +1,1 @@
-{"versao":"2026.12.17-905","nota":"• Setor Fiscal de volta: perfil «Fiscal de loja» (consulta de cadastros de FLV e Perecíveis, códigos em blocos coloridos, código de barras para o caixa)"}
+{"versao":"2026.12.17-906","nota":"• Fiscal: produto de peso sem EAN (ex.: bacon) agora mostra um código de barras gerado a partir do cód. de balança"}
