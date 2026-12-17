@@ -529,3 +529,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v910 (2026-12-17): Saúde do app → «Conferir PLU pela lista da balança» (LISTA_PLU, 159 itens das 2 folhas; casa pelo cód. interno ou descrição; grava codigo_balanca = PLU+dígito sem traço).
 - v911 (2026-12-17): Fiscal: removidos do menu/tela o leitor (fab), Cadastros, Plantas, Histórico, Saúde, Escala etc.; sobra Tema/Personalização/Instalar.
 - v912 (2026-12-17): Fiscal: botão «Cadastrar este produto» só quando a busca não acha (preenche PLU se número, senão nome); PLU primeiro no formulário.
+- v913 (2026-12-17): Fiscal: escondidos todayBanner/topAlert/outAlert (avisos de validade). Notificação do sistema já estava desligada desde a v693.

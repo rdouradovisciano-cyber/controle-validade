@@ -3781,3 +3781,4 @@ body[data-setor="Fiscal"] #cForm.fisopen>#cMais{order:1;border:1.5px solid #f3d8
 body[data-setor="Fiscal"] #cMais>summary{display:none}
 body[data-setor="Fiscal"] #cMais label[for="cPlu"]{font-weight:800;color:#f3d87a;margin-top:0}
 body[data-setor="Fiscal"] #cPlu{font-size:22px;font-weight:800;letter-spacing:.06em;min-height:54px}
+html:root body[data-setor="Fiscal"] :is(#todayBanner,#topAlert,#outAlert,.today,.alert){display:none!important}
