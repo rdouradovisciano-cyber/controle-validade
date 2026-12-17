@@ -527,3 +527,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v908 (2026-12-17): Fiscal: atalhos (mais consultados + ⭐ fixar) na tela de busca; guardado no aparelho (localStorage validamais-fis-uso/fix).
 - v909 (2026-12-17): Fiscal: EAN curto (até 7 dígitos) conta como cód. de balança (fisCod).
 - v910 (2026-12-17): Saúde do app → «Conferir PLU pela lista da balança» (LISTA_PLU, 159 itens das 2 folhas; casa pelo cód. interno ou descrição; grava codigo_balanca = PLU+dígito sem traço).
+- v911 (2026-12-17): Fiscal: removidos do menu/tela o leitor (fab), Cadastros, Plantas, Histórico, Saúde, Escala etc.; sobra Tema/Personalização/Instalar.
