@@ -3769,8 +3769,7 @@ html:root body[data-setor="Fiscal"] *:has(> #tbCadastros){display:none!important
 .fatal h3{font-size:14px;margin:6px 0 10px;color:#f3d87a}.fatal small{display:block;margin-top:10px;color:var(--mut,#999)}
 .fatc{display:flex;flex-wrap:wrap;gap:8px}.fat{min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid rgba(243,216,122,.35);background:rgba(243,216,122,.08);color:inherit;font-weight:700;font-size:14px}.fat.fx{border-color:#f3d87a;background:rgba(243,216,122,.2)}
 /* v911: Fiscal só vê a busca — nada de menus/atalhos de outros setores */
-html:root body[data-setor="Fiscal"] :is(#fab,#mnCad,#mnPlantas,#mnAtvPer,#mnAtv,#mnSaude,#mnNotif,#mnSetor,#mnSetor2,#mnManual,#mnGrupos,#mnPes,#mnHist,#mnEtiq,#mnInv,#mnEscala,#mnErro,#mnVis,#mnVerComo,#mnSetorBox,#mnhAdm){display:none!important}
-html:root body[data-setor="Fiscal"] #moreMenu .mnh:has(+ #mnCad){display:none!important}
+html:root body[data-setor="Fiscal"] :is(#fab,#mnOled,#mnPlantas,#mnAtvPer,#mnAtv,#mnSaude,#mnNotif,#mnSetor,#mnSetor2,#mnManual,#mnGrupos,#mnPes,#mnHist,#mnEtiq,#mnInv,#mnEscala,#mnErro,#mnVis,#mnVerComo,#mnSetorBox,#mnhAdm){display:none!important}
 
 /* v912: Fiscal — botão de cadastrar só aparece quando a busca não acha; PLU em primeiro no formulário */
 html:root body[data-setor="Fiscal"] #cFisNovo{display:none!important}
@@ -3782,3 +3781,6 @@ body[data-setor="Fiscal"] #cMais>summary{display:none}
 body[data-setor="Fiscal"] #cMais label[for="cPlu"]{font-weight:800;color:#f3d87a;margin-top:0}
 body[data-setor="Fiscal"] #cPlu{font-size:22px;font-weight:800;letter-spacing:.06em;min-height:54px}
 html:root body[data-setor="Fiscal"] :is(#todayBanner,#topAlert,#outAlert,.today,.alert){display:none!important}
+
+/* v914: Fiscal — menu ⋮ tem «Cadastros» (lista de todos os setores + plantas) no lugar de Personalização */
+.fatall{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 8px}.fatall b{font-size:14px;color:#f3d87a}.fatall button{min-height:36px;padding:0 14px}
