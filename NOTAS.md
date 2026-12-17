@@ -531,3 +531,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v912 (2026-12-17): Fiscal: botão «Cadastrar este produto» só quando a busca não acha (preenche PLU se número, senão nome); PLU primeiro no formulário.
 - v913 (2026-12-17): Fiscal: escondidos todayBanner/topAlert/outAlert (avisos de validade). Notificação do sistema já estava desligada desde a v693.
 - v914 (2026-12-17): Fiscal: menu ⋮ mostra Cadastros (no lugar de Personalização) → lista todos os cadastros FLV+Perecíveis+Fiscal+plantas (leitura de sh_cfg/plantas, só leitura); plantas também entram na busca.
+- v915 (2026-12-17): Fiscal: cartão do produto (foto, códigos, Editar, Foto/Galeria, código de barras sob demanda, fixar).

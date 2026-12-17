@@ -2601,23 +2601,35 @@ $("cSalvar").onclick = async () => {
 $("cFilt").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; cFiltro = cFiltro === b.dataset.f ? "" : b.dataset.f; cadPaint(); };
 const fisCod = x => { const curto = /^\d{1,7}$/.test(x.barcode || ""); return { plu: x.plu || (curto ? x.barcode : ""), ean: curto ? "" : x.barcode }; };   // v909: PLU guardado no campo EAN (curto) também conta como cód. de balança
 const FIS_USO = "validamais-fis-uso", FIS_FIX = "validamais-fis-fix";
-function cadCodigos(x) {
-  { const u = store.get(FIS_USO, {}); u[x.k] = (u[x.k] || 0) + 1; store.set(FIS_USO, u); }   // Fiscal: mostra o código de barras para ler no caixa, e os demais códigos grandes
-  // v906: produto de peso (tem cód. de balança) sem EAN: gera o código de barras da balança = 2 + PLU (6 dígitos) + 00000 (sem peso) + dígito verificador
-  const fc = fisCod(x); let gerado = false, e0 = fc.ean;
+function cadCodigos(x) {   // v915 — Fiscal: cartão do produto (foto, códigos, código de barras sob demanda, editar)
+  { const u = store.get(FIS_USO, {}); u[x.k] = (u[x.k] || 0) + 1; store.set(FIS_USO, u); }
+  const fc = fisCod(x); let gerado = false, e0 = fc.ean;   // produto de peso sem EAN: código da balança = 2 + PLU (6 díg.) + 00000 (sem peso) + dígito verificador
   if (!e0 && /^\d{1,6}$/.test(fc.plu || "")) { const b12 = "2" + String(fc.plu).padStart(6, "0") + "00000"; e0 = b12 + ((10 - b12.split("").reduce((t, n, i) => t + n * (i % 2 ? 3 : 1), 0) % 10) % 10); gerado = true; }
-  const e13 = /^\d{12}$/.test(e0) ? "0" + e0 : e0, svg = /^\d{13}$/.test(e13) ? ean13Svg(e13) : "", cat = x.p.category, interno = cat === PER ? "Código interno" : "Código de doação";
+  const e13 = /^\d{12}$/.test(e0) ? "0" + e0 : e0, svg = /^\d{13}$/.test(e13) ? ean13Svg(e13) : "", cat = x.p.category;
+  const foto = () => fotoVal(fotoK(x.name)) || "";
   const bg = document.createElement("div"); bg.className = "modal"; bg.id = "codModal";
-  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Códigos do produto"><div class="sheethead"><h2>${setEmo(cat)} ${esc(x.name)}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
-    <p class="note">${esc(cat === PER ? "Perecíveis" : cat)}</p>
-    ${e0 ? `<div class="codbar">${svg ? `<div class="codsvg">${svg}</div>` : ""}<b class="codnum">${esc(e0)}</b>${gerado ? "<small>Código gerado do cód. de balança (sem peso). Se o caixa pedir o peso, use a etiqueta da balança.</small>" : ""}${svg ? "" : '<small>Sem desenho (não é EAN-13): digite no caixa.</small>'}</div>` : '<p class="note">Sem código de barras (EAN) cadastrado.</p>'}
-    <div class="codgrid"><div><small>Cód. de balança</small><b>${fc.plu ? ultVm(fc.plu) : "—"}</b></div>${cat === PER ? `<div><small>Código interno</small><b>${x.don ? esc(x.don) : "—"}</b></div>` : ""}</div>
-    <p class="note" style="margin-top:8px">Para produto de peso, a etiqueta nova sai da balança com o código de balança acima.</p></section>`;
+  const chip = (cl, t, v) => `<span class="fch ${cl}${v ? "" : " vz"}"><i>${t}</i><b>${v || "—"}</b></span>`;
+  bg.innerHTML = `<section class="sheet fcard" role="dialog" aria-modal="true" aria-label="Produto"><div class="sheethead"><h2>${setEmo(cat)} ${esc(x.name)}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
+    <p class="note">${esc(cat === PER ? "Perecíveis" : cat === FIS ? "Cadastrado pelo Fiscal" : cat)}</p>
+    <div class="fcfoto" id="fcFoto"></div>
+    <div class="fcod">${chip("bal", "CÓD. BALANÇA", fc.plu ? ultVm(fc.plu) : "")}${x.don ? chip("itn", cat === PER ? "INTERNO" : "DOAÇÃO", esc(x.don)) : ""}${chip("ean", "EAN", fc.ean ? esc(fc.ean) : "")}</div>
+    <div class="fcbtns"><button type="button" class="secondary" data-fbar>▥ Abrir código de barras</button><button type="button" class="secondary" data-fed>✏️ Editar</button><button type="button" class="secondary" data-fcam>📷 Foto</button><button type="button" class="secondary" data-fgal>🖼️ Galeria</button></div>
+    <div id="fcBar" hidden>${e0 ? `<div class="codbar">${svg ? `<div class="codsvg">${svg}</div>` : ""}<b class="codnum">${esc(e0)}</b>${gerado ? "<small>Código gerado do cód. de balança (sem peso). Se o caixa pedir o peso, use a etiqueta da balança.</small>" : ""}${svg ? "" : "<small>Sem desenho (não é EAN-13): digite no caixa.</small>"}</div>` : '<p class="note">Sem código de barras nem cód. de balança para gerar.</p>'}</div>
+    <input type="file" accept="image/*" capture="environment" hidden data-fin1><input type="file" accept="image/*" hidden data-fin2></section>`;
+  const pintaFoto = () => { const d = foto(); bg.querySelector("#fcFoto").innerHTML = d ? `<img src="${d}" alt="Foto do produto">` : '<small class="note">Sem foto. Toque em 📷 Foto para tirar.</small>'; }; pintaFoto();
   const fx = () => store.get(FIS_FIX, []).includes(x.k), bp = document.createElement("button"); bp.type = "button"; bp.className = "secondary fpin"; bp.style.cssText = "width:100%;margin-top:10px;min-height:44px";
   const pin = () => { bp.textContent = fx() ? "⭐ Fixado nos atalhos (tocar para tirar)" : "☆ Fixar nos atalhos"; }; pin();
   bp.onclick = () => { let l = store.get(FIS_FIX, []); l = fx() ? l.filter(k => k !== x.k) : [x.k, ...l]; store.set(FIS_FIX, l); pin(); cadPaint(); };
   bg.querySelector(".sheet").appendChild(bp);
-  bg.onclick = ev => { if (ev.target === bg || ev.target.closest("[data-x]")) bg.remove(); };
+  const foi = async f => { if (!f) return; toast("Salvando a foto…"); const ok = await fotoGravaNome(x.name, f); toast(ok ? "Foto salva." : "Não consegui salvar a foto."); pintaFoto(); try { cadPaint(); } catch (e) {} };
+  bg.querySelector("[data-fin1]").onchange = e => { foi(e.target.files[0]); e.target.value = ""; };
+  bg.querySelector("[data-fin2]").onchange = e => { foi(e.target.files[0]); e.target.value = ""; };
+  bg.onclick = ev => { if (ev.target === bg || ev.target.closest("[data-x]")) { bg.remove(); return; }
+    if (ev.target.closest("[data-fbar]")) { const b = bg.querySelector("#fcBar"); b.hidden = !b.hidden; ev.target.closest("[data-fbar]").textContent = b.hidden ? "▥ Abrir código de barras" : "▥ Esconder código de barras"; if (!b.hidden) b.scrollIntoView({ block: "nearest" }); return; }
+    if (ev.target.closest("[data-fed]")) { bg.remove(); cadAbrir(x); return; }
+    if (ev.target.closest("[data-fcam]")) { bg.querySelector("[data-fin1]").click(); return; }
+    if (ev.target.closest("[data-fgal]")) { bg.querySelector("[data-fin2]").click(); return; }
+    const im = ev.target.closest("#fcFoto img"); if (im) fotoZoom(im.src, x.name); };
   document.body.appendChild(bg); }
 let fisTodos = false, fisPl = [], fisPlOk = false;
 function fisPlLoad() { if (fisPlOk) return; fisPlOk = true; fisPl = store.get(PL_K, []) || [];
