@@ -523,3 +523,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v904 (2026-12-16): Etiquetas sem animação ao adicionar item (removido vmOk + etqEscrever no add).
 - v905 (2026-12-17): Setor/perfil Fiscal de volta (reaplicado o inverso da v496: perfil Fiscal, chip de setor, Cadastros só de consulta com blocos de códigos, modal com código de barras, foto). Scanner modo fiscal NÃO voltou (fiscalScan já não existia desde a v495).
 - v906 (2026-12-17): Fiscal › códigos: produto com cód. de balança e sem EAN mostra código de barras EAN-13 gerado (2 + PLU 6 dígitos + 00000 + dígito verificador) em cadCodigos.
+- v907 (2026-12-17): Fiscal = só busca (FLV+Perecíveis) + cadastro próprio category "Fiscal" (invisível nos outros setores; firestore.rules agora aceita "Fiscal" — Renato precisa publicar as regras).

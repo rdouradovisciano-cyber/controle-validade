@@ -16,8 +16,8 @@ const VER_COMO = (() => { try { const v = localStorage.getItem(VER_K); return PE
 if (VER_COMO) PERFIL = VER_COMO;
 // v506: Admin volta no último setor aberto (localStorage), em vez de sempre FLV
 let SETOR = (() => { if (PERFIL === "FLV" || PERFIL === PER || PERFIL === FIS) return PERFIL; try { const s = localStorage.getItem("validamais-setor-adm") || sessionStorage.getItem("validamais-setor"); return s === "FLV" || s === FIS ? s : PER; } catch (e) { return PER; } })();
-const setorDe = p => p.category === PER ? PER : "FLV";   // Perecíveis tem cadastro próprio; FLV usa o cadastro «FLV» e as demais categorias
-const doSetor = p => { const s = setorDe(p); if (SETOR === FIS) return true; if (SETOR === PER) return s === PER; return s !== PER; };
+const setorDe = p => p.category === PER ? PER : p.category === FIS ? FIS : "FLV";   // Perecíveis tem cadastro próprio; FLV usa o cadastro «FLV» e as demais categorias
+const doSetor = p => { const s = setorDe(p); if (SETOR === FIS) return true; if (SETOR === PER) return s === PER; return s === "FLV"; };
 let formBip = false;   // o código do produto novo veio do bipe (ou de um produto já cadastrado)
 let CATS_VIS, CATSET;   // CATSET = categoria gravada nos cadastros do setor atual
 const derivaSetor = () => { CATS_VIS = SETOR === PER ? [PER] : SETOR === FIS ? CATS : CATS.filter(c => c !== PER); CATSET = SETOR === PER ? PER : "FLV"; document.body.dataset.setor = SETOR; document.body.dataset.perfil = PERFIL || ""; };
@@ -2457,7 +2457,8 @@ function cadPaint() {
   let ult = "", letras = [];
   const rowT = x => `<div class="cadtb${x.rev ? " rv" : ""}" data-ced="${esc(x.k)}"><span class="n"><b>${x.rev ? "🚩 " : ""}${esc(x.name)}</b>${x.dup.length ? `<button type="button" class="dpres" data-cres="${esc(x.k)}">⚠ código repetido · resolver</button>` : ""}</span><span class="p">${x.plu ? pluH(x.plu) : "—"}</span><span class="i${x.don ? "" : " m"}">${x.don ? esc(x.don) : "⚠ falta"}</span></div>`;
   const row0 = x => `<div class="cadrow${x.rev ? " rv" : ""}"><div class="ci"><b>${esc(x.name)}</b><small>EAN ${x.barcode ? esc(x.barcode) : "—"} · PLU ${x.plu ? pluH(x.plu) : "—"} · Interno ${x.don ? esc(x.don) : "—"}</small>${PERFIL === "Admin" ? `<small class="porx">👤 ${esc(x.l.map(l => l.por).find(Boolean) || "autor não registrado")} · ${dayOf(x.l[0])}</small>` : ""}${x.dup.length ? `<small class="duptxt">⚠ ${esc(dupTxt(x.dup))}</small><button type="button" class="dpres" data-cres="${esc(x.k)}">Resolver código repetido</button>` : ""}</div><button type="button" class="crev${x.rev ? " on" : ""}" data-crev="${esc(x.k)}" aria-label="${x.rev ? "Tirar a marca de revisar" : "Marcar para revisar"}: ${esc(x.name)}" aria-pressed="${x.rev ? "true" : "false"}">🚩</button><button class="secondary" data-ced="${esc(x.k)}">Editar</button><button class="cdel" data-cdel="${esc(x.k)}" aria-label="Excluir ${esc(x.name)}">✕</button></div>`;
-  const rowF = x => `<div class="cadrow${x.rev ? " rv" : ""}">${SETOR === FIS && fotoDe(x.p) ? `<span class="cfoto"><img src="${fotoDe(x.p)}" alt="" decoding="async"></span>` : ""}<div class="ci"${SETOR === FIS ? ` data-cdet="${esc(x.k)}"` : ""}>${SETOR === FIS ? `<div class="fcod"><span class="fch bal${x.plu ? "" : " vz"}"><i>CÓD. BALANÇA</i><b>${x.plu ? ultVm(x.plu) : "—"}</b></span>${x.p.category === PER ? `<span class="fch itn${x.don ? "" : " vz"}"><i>INTERNO</i><b>${x.don ? esc(x.don) : "—"}</b></span>` : ""}<span class="fch ean${x.barcode ? "" : " vz"}"><i>EAN</i><b>${x.barcode ? esc(x.barcode) : "—"}</b></span></div>` : ""}<b${SETOR === FIS ? ' class="fnome"' : ""}>${SETOR === FIS ? setEmo(x.p.category) + " " : ""}${esc(x.name)}</b><small${SETOR === FIS ? " hidden" : ""}>EAN ${x.barcode ? esc(x.barcode) : "—"} · PLU ${x.plu ? esc(x.plu) : "—"} · ${SETOR === PER || (SETOR === FIS && x.p.category === PER) ? "Interno" : "Doação"} ${x.don ? esc(x.don) : "—"}</small>${PERFIL === "Admin" ? `<small class="porx">👤 ${esc(x.l.map(l => l.por).find(Boolean) || "autor não registrado")} · ${dayOf(x.l[0])}</small>` : ""}${x.dup.length ? `<small class="duptxt">⚠ ${esc(dupTxt(x.dup))}</small><button type="button" class="dpres" data-cres="${esc(x.k)}">Resolver código repetido</button>` : ""}</div><button type="button" class="crev${x.rev ? " on" : ""}" data-crev="${esc(x.k)}" aria-label="${x.rev ? "Tirar a marca de revisar" : "Marcar para revisar"}: ${esc(x.name)}" aria-pressed="${x.rev ? "true" : "false"}">🚩</button><button class="secondary" data-ced="${esc(x.k)}">Editar</button><button class="cdel" data-cdel="${esc(x.k)}" aria-label="Excluir ${esc(x.name)}">✕</button></div>`;
+  const rowF = x => `<div class="cadrow${x.rev ? " rv" : ""}${x.p.category === FIS ? " own" : ""}">${SETOR === FIS && fotoDe(x.p) ? `<span class="cfoto"><img src="${fotoDe(x.p)}" alt="" decoding="async"></span>` : ""}<div class="ci"${SETOR === FIS ? ` data-cdet="${esc(x.k)}"` : ""}>${SETOR === FIS ? `<div class="fcod"><span class="fch bal${x.plu ? "" : " vz"}"><i>CÓD. BALANÇA</i><b>${x.plu ? ultVm(x.plu) : "—"}</b></span>${x.p.category === PER ? `<span class="fch itn${x.don ? "" : " vz"}"><i>INTERNO</i><b>${x.don ? esc(x.don) : "—"}</b></span>` : ""}<span class="fch ean${x.barcode ? "" : " vz"}"><i>EAN</i><b>${x.barcode ? esc(x.barcode) : "—"}</b></span></div>` : ""}<b${SETOR === FIS ? ' class="fnome"' : ""}>${SETOR === FIS ? setEmo(x.p.category) + " " : ""}${esc(x.name)}</b><small${SETOR === FIS ? " hidden" : ""}>EAN ${x.barcode ? esc(x.barcode) : "—"} · PLU ${x.plu ? esc(x.plu) : "—"} · ${SETOR === PER || (SETOR === FIS && x.p.category === PER) ? "Interno" : "Doação"} ${x.don ? esc(x.don) : "—"}</small>${PERFIL === "Admin" ? `<small class="porx">👤 ${esc(x.l.map(l => l.por).find(Boolean) || "autor não registrado")} · ${dayOf(x.l[0])}</small>` : ""}${x.dup.length ? `<small class="duptxt">⚠ ${esc(dupTxt(x.dup))}</small><button type="button" class="dpres" data-cres="${esc(x.k)}">Resolver código repetido</button>` : ""}</div><button type="button" class="crev${x.rev ? " on" : ""}" data-crev="${esc(x.k)}" aria-label="${x.rev ? "Tirar a marca de revisar" : "Marcar para revisar"}: ${esc(x.name)}" aria-pressed="${x.rev ? "true" : "false"}">🚩</button><button class="secondary" data-ced="${esc(x.k)}">Editar</button><button class="cdel" data-cdel="${esc(x.k)}" aria-label="Excluir ${esc(x.name)}">✕</button></div>`;
+  if (fis && !q) { $("cLista").innerHTML = '<p class="empty">Digite o nome ou o código do produto para buscar.</p>'; $("cIdx").hidden = true; $("cLista").classList.remove("cadidx"); return; }
   const row = fis ? rowF : flv ? rowT : row0;
   $("cLista").innerHTML = (flv && g.length ? '<div class="cadth"><span>Produto</span><span>PLU</span><span>Interno</span></div>' : "") + (g.length ? g.map(x => { const l = ini(x); let h = ""; if (l !== ult) { ult = l; letras.push(l); h = `<div class="cadlt" id="cl-${l === "#" ? "num" : l}">${l}</div>`; } return h + row(x); }).join("") : '<p class="empty">Nenhum produto encontrado.</p>');
   const rail = $("cIdx"); rail.hidden = g.length < 12 || letras.length < 2; $("cLista").classList.toggle("cadidx", !rail.hidden);
@@ -2497,7 +2498,7 @@ function ocrNome(t) { const v = String(t).toLowerCase().replace(/(^|\s)(\p{L})/g
 async function cadFotoLer(file) {
   const box = $("cFotoBox"); cFotoFile = file; box.hidden = false;
   let thumb = ""; try { thumb = await fotoReduz(file); } catch (e) {}
-  const per = (SETOR === FIS ? $("cCat").value : CATSET) === PER;
+  const per = false;
   const cab = `<img class="pf-img" src="${thumb}" alt="Foto do produto"><div class="cfi"><b id="cFotoSt">Lendo o rótulo…</b><div id="cFotoOp"></div><small class="muted">${cadEdit ? "Esta será a nova foto do produto. Toque em «Salvar alterações» para guardar." : "Esta foto fica salva no produto."}</small></div>`;
   box.innerHTML = cab;
   const st = t => { const e = $("cFotoSt"); if (e) e.textContent = t; };
@@ -2520,7 +2521,7 @@ $("cFotoIn").onchange = () => { const f = $("cFotoIn").files && $("cFotoIn").fil
 $("cFotoBox").onclick = e => { const b = e.target.closest("[data-ocr]"); if (b) { $("cNome").value = ocrNome(b.dataset.ocr); $("cNome").dispatchEvent(new Event("input")); } };
 const CAD_FOTO_TXT = "📷 Foto do produto (lê o nome do rótulo)";
 function cadFotoZera() { cFotoFile = null; const b = $("cFotoBox"); if (b) { b.hidden = true; b.innerHTML = ""; } const bt = $("cFotoBtn"); if (bt) bt.textContent = CAD_FOTO_TXT; }
-function cFormMostra(v) { $("cForm").classList.toggle("aberto", v); }   // v903 (FLV): o formulário só aparece ao tocar em «＋ Novo» ou ao editar
+function cFormMostra(v) { $("cForm").classList.toggle("aberto", v); if (SETOR === FIS) $("cForm").classList.toggle("fisopen", v); }   // v903 (FLV): o formulário só aparece ao tocar em «＋ Novo» ou ao editar
 $("cNovo").onclick = () => { cFormMostra(true); $("cMais").open = true; $("cCancela").hidden = false; $("cNome").focus(); window.scrollTo(0, 0); };
 $("cRevBtn").onclick = () => { const x = cadGroups().find(y => y.k === cadEdit); if (!x) return; const on = !revOn(x.name); revSet(x.name, on); $("cRevBtn").textContent = on ? "🚩 Tirar marca de revisar" : "🚩 Marcar para revisar"; cadPaint(); toast(on ? "Marcado para revisar." : "Marca de revisão removida."); };
 $("cExcluir").onclick = () => { const x = cadGroups().find(y => y.k === cadEdit); if (x) cadExcluir(x); };
@@ -2572,7 +2573,6 @@ $("cSalvar").onclick = async () => {
   if (don && (d = outros.find(x => String(x.codigo_doacao || "").toUpperCase() === don))) return toast(`Esse código interno já pertence a «${d.name}».`);
   if (!ean && !mine.length && outros.some(x => norm(x.name || "") === norm(name) && !x.barcode)) return toast("Já existe um produto com esse nome.");
   if (!cadEdit && simOk !== norm(name)) { const sl = cadSimList(); if (sl.length) { simOk = norm(name); cadSimPaint(); return toast("Já existe «" + sl[0] + "». Toque no nome para usar, ou em Cadastrar de novo para criar mesmo assim."); } }
-  if (SETOR === FIS && !cadEdit && !$("cCat").value) { toast("Escolha o setor do produto."); return $("cCat").focus(); }
   const f = { name, barcode: ean, codigo_balanca: plu, codigo_doacao: don }, fail = e => { console.error(e); toast("Erro ao salvar na nuvem (confira as regras do Firebase)."); };
   if (mine.length) {
     if (mine[0].name && fotoK(mine[0].name) !== fotoK(name)) fotoMove(mine[0].name, name);   // v516: a foto acompanha o nome novo também na tela de Cadastros
@@ -2580,18 +2580,17 @@ $("cSalvar").onclick = async () => {
     else { mine.forEach(x => Object.assign(x, f)); persist(); render(); }
     toast("Cadastro atualizado.");
   } else {
-    const rec = { ...f, category: SETOR === FIS ? $("cCat").value : CATSET, expiry: "", quantity: 1, por: myName() };
+    const rec = { ...f, category: SETOR === FIS ? FIS : CATSET, expiry: "", quantity: 1, por: myName() };
     if (db) { const ts = V.serverTimestamp(); V.addDoc(V.collection(db, "products"), { ...rec, createdAt: ts, updatedAt: ts }).catch(fail); }
     else { products.push({ ...rec, id: uid(), updatedAt: Date.now() }); persist(); render(); }
     toast("«" + name + "» cadastrado.");
   }
   if (cFotoFile) fotoGravaNome(name, cFotoFile).then(ok => ok && toast("Foto salva no produto."));
-  cadReset(); if ($("cCat")) $("cCat").value = ""; $("cForm").classList.remove("fisopen", "perSel"); setTimeout(cadPaint, db ? 600 : 0);
+  cadReset(); $("cForm").classList.remove("fisopen", "perSel"); setTimeout(cadPaint, db ? 600 : 0);
 };
-{ $("cCat").innerHTML = '<option value="">Escolha o setor…</option><option value="FLV">🥬 FLV</option><option value="Perecíveis">🧀 Perecíveis</option>';
+{
   const pf = () => { $("cSetorF").innerHTML = [["", "Todos"], ["FLV", "🥬 FLV"], [PER, "🧀 Perecíveis"]].map(([k, t]) => `<button type="button" data-fs="${esc(k)}" class="${k === fSet ? "on" : ""}">${t}</button>`).join(""); };
   pf(); $("cSetorF").onclick = e => { const b = e.target.closest("[data-fs]"); if (!b) return; fSet = b.dataset.fs; pf(); cadPaint(); };
-  $("cCat").onchange = () => $("cForm").classList.toggle("perSel", $("cCat").value === PER);
   $("cFisNovo").onclick = () => { $("cForm").classList.toggle("fisopen"); if ($("cForm").classList.contains("fisopen")) { $("cNome").focus(); $("cForm").scrollIntoView({ block: "start" }); } }; }
 $("cFilt").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; cFiltro = cFiltro === b.dataset.f ? "" : b.dataset.f; cadPaint(); };
 function cadCodigos(x) {   // Fiscal: mostra o código de barras para ler no caixa, e os demais códigos grandes
