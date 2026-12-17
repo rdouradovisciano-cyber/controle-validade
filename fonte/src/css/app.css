@@ -3771,3 +3771,13 @@ html:root body[data-setor="Fiscal"] *:has(> #tbCadastros){display:none!important
 /* v911: Fiscal só vê a busca — nada de menus/atalhos de outros setores */
 html:root body[data-setor="Fiscal"] :is(#fab,#mnCad,#mnPlantas,#mnAtvPer,#mnAtv,#mnSaude,#mnNotif,#mnSetor,#mnSetor2,#mnManual,#mnGrupos,#mnPes,#mnHist,#mnEtiq,#mnInv,#mnEscala,#mnErro,#mnVis,#mnVerComo,#mnSetorBox,#mnhAdm){display:none!important}
 html:root body[data-setor="Fiscal"] #moreMenu .mnh:has(+ #mnCad){display:none!important}
+
+/* v912: Fiscal — botão de cadastrar só aparece quando a busca não acha; PLU em primeiro no formulário */
+html:root body[data-setor="Fiscal"] #cFisNovo{display:none!important}
+body[data-setor="Fiscal"] #cForm.fisopen{display:flex;flex-direction:column}
+body[data-setor="Fiscal"] #cForm.fisopen>*{order:5}
+body[data-setor="Fiscal"] #cForm.fisopen>#cTitulo{order:0}
+body[data-setor="Fiscal"] #cForm.fisopen>#cMais{order:1;border:1.5px solid #f3d87a;border-radius:14px;padding:10px 12px;margin:6px 0 12px;background:rgba(243,216,122,.07)}
+body[data-setor="Fiscal"] #cMais>summary{display:none}
+body[data-setor="Fiscal"] #cMais label[for="cPlu"]{font-weight:800;color:#f3d87a;margin-top:0}
+body[data-setor="Fiscal"] #cPlu{font-size:22px;font-weight:800;letter-spacing:.06em;min-height:54px}
