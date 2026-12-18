@@ -2,6 +2,12 @@
  {
   "t": "",
   "itens": [
+   "Fiscal: emoji do produto muda conforme o nome (Chester 🍗, queijo 🧀, banana 🍌…)"
+  ]
+ },
+ {
+  "t": "2026-12-18T11:32:45.652Z",
+  "itens": [
    "Fiscal: Etiquetas busca em todos os cadastros de FLV e Perecíveis, com busca inteligente"
   ]
  },

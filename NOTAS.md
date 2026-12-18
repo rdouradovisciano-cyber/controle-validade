@@ -585,3 +585,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v946 (2026.12.18): aviso/histórico de atualização filtra novidades por setor: itens começando com 'Fiscal:', 'FLV:' ou 'Perecíveis:' só aparecem para esse setor (Admin vê tudo); itens sem prefixo aparecem para todos.
 - v947 (2026.12.18): Fiscal: etiquetas com lista própria e independente do FLV (chave -fis), só o modelo/visual copiado.
 - v948 (2026.12.18): Fiscal Etiquetas: busca em todos os cadastros (FLV, Perecíveis, Fiscal) com busca inteligente, até 15 resultados.
+- v949 (2026.12.18): Fiscal: emoji pelo nome do produto (Chester 🍗, queijo 🧀, banana 🍌…); sem palavra conhecida, usa o do setor (setEmo/EMO_NOME).
