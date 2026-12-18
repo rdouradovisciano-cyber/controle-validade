@@ -1907,8 +1907,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("eanMod
 
 // ---------- aba Doação ----------
 const UK = "validamais-dunid", HK = "validamais-doacoes", NK = "validamais-dnomes";
-const flvLike = () => SETOR === "FLV" || SETOR === FIS;   // v945: o Fiscal usa as etiquetas do FLV (mesma lista, sincronizada)
-const chaveSetor = b => flvLike() ? b : b + "-" + (SETOR === PER ? "per" : "kor");
+const flvLike = () => SETOR === "FLV" || SETOR === FIS;   // v947: o Fiscal tem a própria lista de etiquetas (independente do FLV), só com o mesmo visual/modelo
+const chaveSetor = b => SETOR === "FLV" ? b : b + "-" + (SETOR === PER ? "per" : SETOR === FIS ? "fis" : "kor");
 let DK = chaveSetor("validamais-doacao");
 let don = store.get(DK, null) || { itens: [], inicio: new Date().toISOString() }, dSel = "", dVal = "", curRom = null, histList = [], unsubHist = null, lastScan = { c: "", t: 0 };
 function norm(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
@@ -4202,14 +4202,14 @@ function trocaSetor(alvo) {   // troca FLV / Perecíveis / Fiscal sem recarregar
   }
   try { if (typeof stopScanner === "function") stopScanner(); closeModal(); } catch (e) {}
   const todos = db ? rawAll : products.concat(lixeira, outros);   // todos os cadastros, de todos os setores
-  if (flvLike()) etqFlv = labels;
+  if (SETOR === "FLV") etqFlv = labels;
   clearTimeout(snapTm); try { localStorage.removeItem("vm-snap"); } catch (e) {}   // v924: a foto da lista de abertura é do setor antigo: descarta
   SETOR = alvo; try { sessionStorage.setItem("validamais-setor", alvo); if (adminReal) localStorage.setItem("validamais-setor-adm", alvo); } catch (e) {}
   document.body.classList.toggle("adm-on", PERFIL === "Admin");   // v928: faixa/header acompanham o perfil real
   derivaSetor(); separaLixo(todos); lixoBtn();   // v928: dataset.setor/perfil sempre acompanham o setor novo
   DK = chaveSetor("validamais-doacao"); don = store.get(DK, null) || { itens: [], inicio: new Date().toISOString() }; dSel = ""; dVal = "";
   EK = chaveSetor(EK_FLV); EHK = chaveSetor("validamais-etqhist");
-  labels = (alvo === "FLV" || alvo === FIS) ? (etqFlv || store.get(EK_FLV, [])) : store.get(EK, []); pend = null; eHits = []; eFiltro = "";
+  labels = alvo === "FLV" ? (etqFlv || store.get(EK_FLV, [])) : store.get(EK, []); pend = null; eHits = []; eFiltro = "";
   ["search", "cBusca", "eBusca", "dBusca"].forEach(i => { const e = $(i); if (e) e.value = ""; }); $("eRes").innerHTML = "";
   cFiltro = ""; retView = false; $("statusFilter").value = "";
   fillCategories(); $("categoryFilter").dataset.sig = ""; $("categoryFilter").value = CATSET; store.set(LC, CATSET);
@@ -4588,8 +4588,8 @@ $("lmUni").onclick = () => { const i = lmI; $("lModal").classList.add("hidden");
   const body = l => { const o = JSON.parse(JSON.stringify(l)); delete o.id; return o; };
   const canon = o => JSON.stringify(Object.keys(o).sort().reduce((a, k) => (a[k] = o[k], a), {}));
   const fail = e => { console.error(e); if (!warned) { warned = true; toast("Etiquetas: não consegui sincronizar com a nuvem (confira as regras da coleção «sh_etiquetas»). Ficou só neste aparelho."); } };
-  const L = () => flvLike() ? labels : (etqFlv || (etqFlv = store.get(EK_FLV, [])));   // a nuvem só sincroniza a lista do FLV, mesmo com outro setor aberto
-  const setL = v => { if (flvLike()) labels = v; else etqFlv = v; };
+  const L = () => SETOR === "FLV" ? labels : (etqFlv || (etqFlv = store.get(EK_FLV, [])));   // a nuvem só sincroniza a lista do FLV, mesmo com outro setor aberto
+  const setL = v => { if (SETOR === "FLV") labels = v; else etqFlv = v; };
   function ensure() {                     // todo item precisa de id próprio e de posição (ord) para ficar na mesma ordem em todos os aparelhos
     const labels = L();
     labels.forEach(l => { if (!l.id) l.id = newId(); });
@@ -4627,7 +4627,7 @@ $("lmUni").onclick = () => { const i = lmI; $("lModal").classList.add("hidden");
     last.clear(); remote.forEach(r => last.set(r.id, canon(body(r))));
     const sig = a => a.map(x => x.id + canon(body(x))).join("|");
     if (sig(remote) === sig(L())) return;                                     // nada mudou (eco da nossa própria escrita)
-    if (!flvLike()) { setL(remote); baseSet(EK_FLV, remote); return; }    // outro setor aberto: só atualiza a lista do FLV guardada
+    if (SETOR !== "FLV") { setL(remote); baseSet(EK_FLV, remote); return; }    // outro setor aberto: só atualiza a lista do FLV guardada
     const modal = $("lModal"), aberto = modal && !modal.classList.contains("hidden"), cur = aberto && labels[lmI] ? labels[lmI].id : null;
     labels = remote; baseSet(EK, labels);
     if (aberto) { const ni = cur ? labels.findIndex(l => l.id === cur) : -1; if (ni < 0) modal.classList.add("hidden"); else lmI = ni; }
