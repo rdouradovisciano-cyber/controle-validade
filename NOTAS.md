@@ -578,3 +578,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v939 (2026.12.18): Fiscal: cabeçalho (ícone, título, online, versão) colado no topo.
 - v940 (2026.12.18): Fiscal: ✕ em cada item de Mais buscados para remover.
 - v941 (2026.12.18): Fiscal: corrigido sumiço dos três pontinhos (header.topline escondido na v937).
+- v942 (2026.12.18): botão Internet do cadastro abre seletor de fotos (Open Food Facts por EAN/nome + Wikimedia) e aplica a foto escolhida; Fiscal: nome do produto maior na busca.

@@ -2546,13 +2546,14 @@ function ocrNomes(data) {   // linhas candidatas a nome: letras suficientes, sem
   const seen = new Set(); return out.sort((a, b) => b.s - a.s).filter(o => { const k = norm(o.t); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5).map(o => o.t);
 }
 function ocrNome(t) { const v = String(t).toLowerCase().replace(/(^|\s)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()); return v; }
-async function cadFotoLer(file) {
+async function cadFotoLer(file, semOcr) {
   const box = $("cFotoBox"); cFotoFile = file; box.hidden = false;
   let thumb = ""; try { thumb = await fotoReduz(file); } catch (e) {}
   const per = false;
   const cab = `<img class="pf-img" src="${thumb}" alt="Foto do produto"><div class="cfi"><b id="cFotoSt">Lendo o rótulo…</b><div id="cFotoOp"></div><small class="muted">${cadEdit ? "Esta será a nova foto do produto. Toque em «Salvar alterações» para guardar." : "Esta foto fica salva no produto."}</small></div>`;
   box.innerHTML = cab;
   const st = t => { const e = $("cFotoSt"); if (e) e.textContent = t; };
+  if (semOcr) { st("Foto da internet escolhida"); return; }
   try {   // código de barras na mesma foto
     if (V.Html5Qrcode && !$("cEan").value.trim()) { const r = new V.Html5Qrcode("cReadTmp", { verbose: false }); try { const txt = await r.scanFile(file, false); const d = String(txt || "").replace(/\D/g, ""); if (/^\d{8,13}$/.test(d) && !isScale(d)) { $("cEan").value = d; $("cEan").dispatchEvent(new Event("input")); toast("Código de barras lido: " + d); } } catch (e) {} try { r.clear(); } catch (e) {} }
   } catch (e) {}
@@ -2567,7 +2568,34 @@ async function cadFotoLer(file) {
 $("cFotoBtn").onclick = () => $("cFotoIn").click();
 $("cFotoGalBtn").onclick = () => $("cFotoGal").click();
 $("cFotoGal").onchange = () => { const f = $("cFotoGal").files && $("cFotoGal").files[0]; if (f) cadFotoLer(f); $("cFotoGal").value = ""; };
-$("cFotoNet").onclick = () => { const n = $("cNome").value.trim(), e = $("cEan").value.trim(); if (!n && !e) return toast("Digite o nome do produto primeiro."); window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent((e + " " + n).trim()), "_blank", "noopener"); toast("Segure a imagem escolhida › Baixar imagem. Depois toque em «Galeria»."); };   // foto da internet: busca, baixa no celular e escolhe na galeria
+$("cFotoNet").onclick = () => { const n = $("cNome").value.trim(), e = $("cEan").value.trim(); if (!n && !e) return toast("Digite o nome do produto primeiro."); fotoNetPicker(n, e, f => cadFotoLer(f, true)); };   // v942: fotos da internet escolhidas dentro do app (Open Food Facts + Wikimedia Commons)
+async function fotoNetBusca(nome, ean) {
+  const out = [], ok = (u, t) => { if (u && !out.some(o => o.u === u)) out.push({ u, t }); };
+  const j = async u => { const c = new AbortController(), tm = setTimeout(() => c.abort(), 8000); try { const r = await fetch(u, { signal: c.signal }); return await r.json(); } catch (e) { return null; } finally { clearTimeout(tm); } };
+  const q = encodeURIComponent(nome || "");
+  const [a, b, w] = await Promise.all([
+    /^\d{8,14}$/.test(ean) ? j("https://world.openfoodfacts.org/api/v2/product/" + ean + ".json?fields=product_name,image_front_url") : null,
+    nome ? j("https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=8&fields=product_name,image_front_url&search_terms=" + q) : null,
+    nome ? j("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=" + encodeURIComponent(nome + " filetype:bitmap") + "&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*") : null]);
+  if (a && a.product) ok(a.product.image_front_url, a.product.product_name);
+  ((b && b.products) || []).forEach(x => ok(x.image_front_url, x.product_name));
+  Object.values((w && w.query && w.query.pages) || {}).forEach(x => { const i = x.imageinfo && x.imageinfo[0]; if (i) ok(i.thumburl || i.url, "Wikimedia"); });
+  return out.slice(0, 12);
+}
+function fotoNetPicker(nome, ean, onPick) {
+  const bg = document.createElement("div"); bg.className = "modal"; bg.id = "fnetModal";
+  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Foto da internet"><div class="sheethead"><h2>Foto da internet</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note" id="fnSt">Buscando fotos de «${esc(nome || ean)}»…</p><div class="fngrid" id="fnGrid"></div><div class="toolbar" style="margin-top:10px"><button type="button" class="secondary" data-fng>Abrir busca do Google</button></div></section>`;
+  document.body.appendChild(bg);
+  bg.onclick = async ev => {
+    if (ev.target === bg || ev.target.closest("[data-x]")) { bg.remove(); return; }
+    if (ev.target.closest("[data-fng]")) { window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent((ean + " " + nome).trim()), "_blank", "noopener"); toast("Segure a imagem › Baixar. Depois toque em «Galeria»."); return; }
+    const it = ev.target.closest("[data-fnu]"); if (!it) return;
+    $("fnSt").textContent = "Baixando a foto…";
+    try { const r = await fetch(it.dataset.fnu), bl = await r.blob(); if (!/^image\//.test(bl.type)) throw 0; bg.remove(); onPick(new File([bl], "foto-internet.jpg", { type: bl.type })); }
+    catch (e) { $("fnSt").textContent = "Não consegui baixar essa foto. Tente outra."; } };
+  fotoNetBusca(nome, ean).then(l => { const st = $("fnSt"), g = $("fnGrid"); if (!st || !g) return; if (!l.length) { st.textContent = "Nenhuma foto encontrada. Use «Abrir busca do Google»."; return; }
+    st.textContent = "Toque na foto para usar:"; g.innerHTML = l.map(o => `<button type="button" class="fnit" data-fnu="${esc(o.u)}" title="${esc(o.t || "")}"><img src="${esc(o.u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.fnit').remove()"></button>`).join(""); });
+}
 $("cFotoIn").onchange = () => { const f = $("cFotoIn").files && $("cFotoIn").files[0]; if (f) cadFotoLer(f); $("cFotoIn").value = ""; };
 $("cFotoBox").onclick = e => { const b = e.target.closest("[data-ocr]"); if (b) { $("cNome").value = ocrNome(b.dataset.ocr); $("cNome").dispatchEvent(new Event("input")); } };
 const CAD_FOTO_TXT = "📷 Foto do produto (lê o nome do rótulo)";
