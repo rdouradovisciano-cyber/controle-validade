@@ -4013,6 +4013,13 @@ function atvPerAtualiza() {
     { const vk = Number(store.get("validamais-ver-vis", 0)) || 0, nv = sn.docs.map(d => d.data() || {}).filter(x => x.tipo === "atv" && x.a === "versao" && Number(x.t) > (vk || vis) && semAdmin(x.quem) !== eu).sort((a, b) => a.t - b.t); if (nv.length) { store.set("validamais-ver-vis", Number(nv[nv.length - 1].t)); toast(nv.slice(-3).map(x => "📲 " + (x.quem || "Alguém") + " atualizou o app (" + String(x.txt || "").split(" · ")[0] + ")").join("  ")); } else if (!vk) store.set("validamais-ver-vis", Date.now()); }
     const b = $("mnAtvPerN"); if (b) { b.textContent = n > 99 ? "99+" : String(n); b.classList.toggle("hidden", !n || !!$("atvModal")); } }, e => console.warn(e)); } catch (e) { console.warn(e); } }
 setTimeout(atvPerAtualiza, 1500);
+$("mnAcoes").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } atvAbrir(); };
+$("mnUpd").onclick = () => {   // v920: histórico das atualizações (data/updates.json) — Fiscal
+  if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); }
+  const bg = document.createElement("div"); bg.className = "modal"; bg.id = "updModal"; const L = (window.UPDATES || []).slice(0, 40);
+  const dt = t => { const d = new Date(t); return t && !isNaN(d) ? d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : ""; };
+  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Histórico das atualizações"><div class="sheethead"><h2>📜 Atualizações</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note">Versão atual: ${esc($("appVer").textContent)}</p>${L.length ? L.map(u => `<div class="updit">${dt(u.t) ? `<small class="note">${esc(dt(u.t))}</small>` : ""}<ul>${(u.itens || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("") : '<p class="empty">Sem registros.</p>'}</section>`;
+  bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) bg.remove(); }; document.body.appendChild(bg); };
 $("mnAtv").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } atvAbrir(); };
 // ---------- notificações de vencimento (cada pessoa liga e escolhe quantos dias antes quer ser avisada) ----------
 const NTK = "validamais-notif";

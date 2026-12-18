@@ -3808,3 +3808,9 @@ body[data-setor="Fiscal"] .fh-chips .fh-ver{margin-left:0}
 body[data-setor="Fiscal"] .fh-on{display:inline-block;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#cfd3dc;font-size:12px;font-weight:800}
 body[data-setor="Fiscal"] .fh-on.on{color:#b9f6ca;border-color:rgba(185,246,202,.5)}
 html:root body[data-setor="Fiscal"] :is(#onChip,#verTop){display:none!important}
+
+/* v920: ⋮ do Fiscal — histórico das atualizações (todos) e das ações (só Admin) */
+.fisonly{display:none!important}
+html:root body[data-setor="Fiscal"] #mnUpd{display:flex!important}
+html:root body[data-setor="Fiscal"][data-perfil="Admin"] #mnAcoes{display:flex!important}
+.updit{margin:10px 0 14px;padding-bottom:10px;border-bottom:1px solid rgba(150,150,170,.2)}.updit ul{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.45}
