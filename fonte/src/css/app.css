@@ -3886,3 +3886,6 @@ html:root body[data-setor="Fiscal"] .fishead .fh-on,html:root body[data-setor="F
 /* v939 Fiscal: cabeçalho colado no topo */
 html:root body[data-setor="Fiscal"]{padding-top:calc(env(safe-area-inset-top) + 6px)!important}
 html:root body[data-setor="Fiscal"] .fishead{padding-top:0!important}
+.fatw{display:inline-flex;align-items:center;gap:0;margin:0 6px 6px 0;border-radius:14px;background:rgba(243,216,122,.08);border:1px solid rgba(243,216,122,.25);overflow:hidden}
+.fatw .fat{margin:0!important;border:0!important;background:transparent!important}
+.fatw .fatx{min-height:0;height:100%;padding:0 10px;border:0;border-left:1px solid rgba(243,216,122,.2);background:transparent;color:#d9b4b0;font-size:13px}
