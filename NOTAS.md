@@ -539,3 +539,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v920 (2026-12-17): Fiscal: ⋮ ganha «Histórico das atualizações» (mnUpd, lê UPDATES) e «Histórico de ações» (mnAcoes → atvAbrir(), só Admin).
 - v921 (2026-12-17): Fiscal: atalhos recolhíveis (estado em validamais-fis-atcol).
 - v922 (2026-12-17): Fiscal: cadastro sem Foto/lê rótulo e sem Galeria (CSS).
+- v923 (2026-12-17): Fiscal: cartão do produto — «Fixar nos atalhos» virou «← Retornar».

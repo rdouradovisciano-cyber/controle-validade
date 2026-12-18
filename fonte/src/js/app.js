@@ -2641,9 +2641,7 @@ function cadCodigos(x) {   // v915 — Fiscal: cartão do produto (foto, código
     <div id="fcBar" hidden>${e0 ? `<div class="codbar">${svg ? `<div class="codsvg">${svg}</div>` : ""}<b class="codnum">${esc(e0)}</b>${gerado ? "<small>Código gerado do cód. de balança (sem peso). Se o caixa pedir o peso, use a etiqueta da balança.</small>" : ""}${svg ? "" : "<small>Sem desenho (não é EAN-13): digite no caixa.</small>"}</div>` : '<p class="note">Sem código de barras nem cód. de balança para gerar.</p>'}</div>
     <input type="file" accept="image/*" capture="environment" hidden data-fin1><input type="file" accept="image/*" hidden data-fin2></section>`;
   const pintaFoto = () => { const d = foto(); bg.querySelector("#fcFoto").innerHTML = d ? `<img src="${d}" alt="Foto do produto">` : '<small class="note">Sem foto. Toque em 📷 Foto para tirar.</small>'; }; pintaFoto();
-  const fx = () => store.get(FIS_FIX, []).includes(x.k), bp = document.createElement("button"); bp.type = "button"; bp.className = "secondary fpin"; bp.style.cssText = "width:100%;margin-top:10px;min-height:44px";
-  const pin = () => { bp.textContent = fx() ? "⭐ Fixado nos atalhos (tocar para tirar)" : "☆ Fixar nos atalhos"; }; pin();
-  bp.onclick = () => { let l = store.get(FIS_FIX, []); l = fx() ? l.filter(k => k !== x.k) : [x.k, ...l]; store.set(FIS_FIX, l); pin(); cadPaint(); };
+  const bp = document.createElement("button"); bp.type = "button"; bp.className = "secondary fpin"; bp.style.cssText = "width:100%;margin-top:10px;min-height:48px;font-weight:700"; bp.textContent = "← Retornar"; bp.onclick = () => bg.remove();
   bg.querySelector(".sheet").appendChild(bp);
   const foi = async f => { if (!f) return; toast("Salvando a foto…"); const ok = await fotoGravaNome(x.name, f); toast(ok ? "Foto salva." : "Não consegui salvar a foto."); pintaFoto(); try { cadPaint(); } catch (e) {} };
   bg.querySelector("[data-fin1]").onchange = e => { foi(e.target.files[0]); e.target.value = ""; };
