@@ -575,3 +575,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v936 (2026.12.18): Fiscal correria: busca grande em destaque, tela limpa, atalhos sempre recolhidos, 'Deixar pendente' quando não acha (lista Pendentes no aparelho, some ao cadastrar).
 - v937 (2026.12.18): Fiscal: topo com ícone Valida+ ao lado de 'Fiscal de loja', abaixo chips online e versão.
 - v938 (2026.12.18): Fiscal: 'Atalhos' virou 'Mais buscados', sempre abre recolhido.
+- v939 (2026.12.18): Fiscal: cabeçalho (ícone, título, online, versão) colado no topo.

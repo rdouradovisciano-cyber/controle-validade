@@ -3882,3 +3882,7 @@ html:root body[data-setor="Fiscal"] .fishead .fh-on,html:root body[data-setor="F
 html:root body[data-setor="Fiscal"] .fishead .fh-on{color:#8fdca4;background:rgba(80,200,120,.14);border:1px solid rgba(80,200,120,.35)}
 html:root body[data-setor="Fiscal"] .fishead .fh-ver{color:#c9b568;background:rgba(230,195,76,.1);border:1px solid rgba(230,195,76,.3)}
 html:root body[data-setor="Fiscal"] .fishead .fh-on,html:root body[data-setor="Fiscal"] .fishead .fh-ver{min-height:0!important;height:24px!important;padding:0 10px!important}
+
+/* v939 Fiscal: cabeçalho colado no topo */
+html:root body[data-setor="Fiscal"]{padding-top:calc(env(safe-area-inset-top) + 6px)!important}
+html:root body[data-setor="Fiscal"] .fishead{padding-top:0!important}
