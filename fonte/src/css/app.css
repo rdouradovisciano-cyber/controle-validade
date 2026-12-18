@@ -3915,3 +3915,12 @@ html:root body[data-setor="Fiscal"] .fch em.ult{color:#ff6b6b}
 html:root body[data-setor="Fiscal"] .cadrow .fnome{margin:0 0 2px!important}
 html:root body[data-setor="Fiscal"] .cadrow .ci[data-cdet]{display:flex;flex-direction:column;align-items:stretch}
 html:root body[data-setor="Fiscal"] .cadrow .ci[data-cdet] .fnome{order:-1;font-size:20px!important;margin:0 0 2px!important}
+
+/* v951 Fiscal: cada resultado da busca é um cartão separado */
+html:root body[data-setor="Fiscal"] #cLista .cadrow{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);box-shadow:0 6px 16px rgba(0,0,0,.28);border-bottom:1px solid rgba(255,255,255,.12)}
+html:root body[data-setor="Fiscal"] #cLista .cadrow:active{border-color:rgba(243,216,122,.5)}
+html:root body[data-setor="Fiscal"] #cLista .cadrow .cfoto{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;align-self:flex-start}
+html:root body[data-setor="Fiscal"] #cLista .cadrow .cfoto img{width:100%;height:100%;object-fit:cover}
+html:root body[data-setor="Fiscal"] #cLista .cadrow .ci{flex:1;min-width:0}
+html:root body[data-setor="Fiscal"] #cLista .cadrow.own{border-color:rgba(243,216,122,.3)}
+html:root body[data-setor="Fiscal"] #cBusca{margin-bottom:14px}

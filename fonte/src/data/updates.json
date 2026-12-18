@@ -2,6 +2,12 @@
  {
   "t": "",
   "itens": [
+   "Fiscal: cada resultado da busca é um cartão separado"
+  ]
+ },
+ {
+  "t": "2026-12-18T11:52:53.613Z",
+  "itens": [
    "Fiscal: na busca o nome vem primeiro e os códigos em cores neutras, com os números em destaque"
   ]
  },

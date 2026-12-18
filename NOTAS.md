@@ -587,3 +587,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v948 (2026.12.18): Fiscal Etiquetas: busca em todos os cadastros (FLV, Perecíveis, Fiscal) com busca inteligente, até 15 resultados.
 - v949 (2026.12.18): Fiscal: emoji pelo nome do produto (Chester 🍗, queijo 🧀, banana 🍌…); sem palavra conhecida, usa o do setor (setEmo/EMO_NOME).
 - v950 (2026.12.18): Fiscal busca: nome primeiro, códigos em chips neutros com só os números em destaque (também no cartão).
+- v951 (2026.12.18): Fiscal busca: cada resultado em cartão separado (borda, fundo, sombra, espaço).
