@@ -537,3 +537,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v918 (2026-12-17): Fiscal: busca inteligente (fisScore: final/meio do código, PLU sem dígito, palavras em qualquer ordem, fonética + Levenshtein; ordena por relevância).
 - v919 (2026-12-17): Fiscal: chips online (#fisOn → abre onChip) + versão lado a lado no cartão; chips do topo escondidos no Fiscal.
 - v920 (2026-12-17): Fiscal: ⋮ ganha «Histórico das atualizações» (mnUpd, lê UPDATES) e «Histórico de ações» (mnAcoes → atvAbrir(), só Admin).
+- v921 (2026-12-17): Fiscal: atalhos recolhíveis (estado em validamais-fis-atcol).
