@@ -2567,7 +2567,7 @@ async function cadFotoLer(file, semOcr) {
 }
 $("cFotoBtn").onclick = () => $("cFotoIn").click();
 $("cFotoGalBtn").onclick = () => $("cFotoGal").click();
-$("cFotoGal").onchange = () => { const f = $("cFotoGal").files && $("cFotoGal").files[0]; if (f) cadFotoLer(f); $("cFotoGal").value = ""; };
+$("cFotoGal").onchange = () => { const f = $("cFotoGal").files && $("cFotoGal").files[0]; if (f) cadFotoLer(f, SETOR === FIS); $("cFotoGal").value = ""; };
 $("cFotoNet").onclick = () => { const n = $("cNome").value.trim(), e = $("cEan").value.trim(); if (!n && !e) return toast("Digite o nome do produto primeiro."); fotoNetPicker(n, e, f => cadFotoLer(f, true)); };   // v942: fotos da internet escolhidas dentro do app (Open Food Facts + Wikimedia Commons)
 async function fotoNetBusca(nome, ean) {
   const out = [], ok = (u, t) => { if (u && !out.some(o => o.u === u)) out.push({ u, t }); };
