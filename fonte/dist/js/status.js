@@ -1,1 +1,3 @@
-(function(){var e=document.getElementById("syncState"),n=document.getElementById("syncDot");if(!e||!n)return;function a(){var t=e.textContent||"";n.title=t,n.className="sdot "+(/^sincronizado/.test(t)?"ok":/erro|falha/.test(t)?"err":/conectando|aguardando|offline|iniciando/.test(t)?"wait":"")}new MutationObserver(a).observe(e,{childList:!0,characterData:!0,subtree:!0}),a()})();
+/* ponto de status da sincronização */(function(){var s=document.getElementById("syncState"),d=document.getElementById("syncDot");if(!s||!d)return;
+function u(){var t=s.textContent||"";d.title=t;d.className="sdot "+(/^sincronizado/.test(t)?"ok":/erro|falha/.test(t)?"err":/conectando|aguardando|offline|iniciando/.test(t)?"wait":"")}
+new MutationObserver(u).observe(s,{childList:true,characterData:true,subtree:true});u()})();

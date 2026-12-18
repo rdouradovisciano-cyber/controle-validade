@@ -1,7 +1,11 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 01/12/2026 · versão 697.
+> Última atualização: 17/12/2026 · versão 925.
+
+## v925 (2026-12-17)
+- UI: "código de doação" renomeado para "código interno" em todos os lugares (campo `codigo_doacao` mantido).
+- Topo: removida a marca/ícone Valida+ do cabeçalho; app começa nas abas (header só aparece para admin/online).
 
 ## O que é
 App PWA de controle de validade de loja. JavaScript puro + Firebase Firestore, publicado no GitHub Pages

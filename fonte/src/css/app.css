@@ -3821,3 +3821,10 @@ html:root body[data-setor="Fiscal"][data-perfil="Admin"] #mnAcoes{display:flex!i
 .fatal.rec .fath i{transform:rotate(-90deg)}.fatal.rec .fatb{display:none}
 /* v922: Fiscal — cadastro sem «ler rótulo» (foto) e sem galeria */
 html:root body[data-setor="Fiscal"] :is(#cFotoBtn,#cFotoGalBtn){display:none!important}
+
+
+/* v925: topo sem marca Valida+ — app começa nas abas */
+header.topline{display:none;align-items:center;gap:8px;height:auto;min-height:0;padding:6px 10px 0;background:transparent}
+header.topline:has(.onchip:not(.hidden)){display:flex}
+body.adm-on header.topline{display:flex}
+header.topline h1{display:none}

@@ -1771,8 +1771,8 @@ function pintaSetor() {   // botões do setor (agora dentro do menu ⋮) conform
   const ch = $("setorChip"); if (ch) ch.querySelectorAll("[data-s]").forEach(b => { b.hidden = false; b.classList.toggle("on", b.dataset.s === SETOR); b.setAttribute("aria-pressed", b.dataset.s === SETOR); b.onclick = () => { trocaSetor(b.dataset.s); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } }; });
   const outros = ["FLV", PER].filter(x => x !== SETOR), nome = x => x;
   [["mnSetor", "mnSetorT", outros[0]], ["mnSetor2", "mnSetor2T", outros[1]]].forEach(([b, t, alvo]) => { if ($(b)) { $(t).textContent = "Ir para " + nome(alvo); $(b).onclick = () => { trocaSetor(alvo); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } }; } }); }
-function rotulosSetor() {   // Perecíveis: «código interno» vira «código interno»
-  [["label[for=cDoacao]", "Código interno", "Código interno"], ["label[for=cDon]", "Código interno", "Código interno"]].forEach(([q, per, flv]) => { const e = document.querySelector(q); if (!e) return; const t = SETOR === PER ? per : flv; const n = [...e.childNodes].find(c => c.nodeType === 3); if (n) n.textContent = t; else e.textContent = t; }); }
+function rotulosSetor() {   // v925: um só nome em todos os setores
+  ["label[for=cDoacao]", "label[for=cDon]"].forEach(q => { const e = document.querySelector(q); if (!e) return; const n = [...e.childNodes].find(c => c.nodeType === 3); if (n) n.textContent = "Código interno"; else e.textContent = "Código interno"; }); }
 pintaSetor();
 { const cf = $("categoryFilter"); store.set(LC, CATSET); if (cf.value !== CATSET) { cf.value = CATSET; render(); } }   // v622: se o 1º desenho já usou o setor, não repinta a lista
 { const sf = $("statusFilter"), stt = document.querySelectorAll("#tabLoja .stats .stat");
@@ -1877,7 +1877,7 @@ function eanPreview() {                              // assim que o código é d
   const v = $("eanCode").value.replace(/\D/g, ""), box = $("eanPrev");
   if (v.length < 6) { box.classList.add("hidden"); return; }
   const p = eanFind(v); box.classList.remove("hidden"); box.classList.toggle("none", !p);
-  box.innerHTML = p ? `<div><small>PRODUTO</small><span>${esc(p.name)}</span></div><div class="r"><small>CÓDIGO DE DOAÇÃO</small><b>${esc(p.codigo_doacao || "—")}</b></div>`
+  box.innerHTML = p ? `<div><small>PRODUTO</small><span>${esc(p.name)}</span></div><div class="r"><small>CÓDIGO INTERNO</small><b>${esc(p.codigo_doacao || "—")}</b></div>`
                     : '<div><small>NÃO CADASTRADO</small><span>Será cadastrado a seguir</span></div>';
 }
 const eanClose = () => $("eanModal").classList.add("hidden");
@@ -1918,7 +1918,7 @@ function tab(t) {
   if (t === "Pesaveis" && typeof renderPesaveis === "function") renderPesaveis();
   // v487: ao abrir Pesáveis a busca NÃO recebe foco (o teclado só abre quando a pessoa toca na busca)
 }
-function dCodTxt(i) {   // kg: código interno · un: código de barras (ou, sem ele, o de doação); nunca o de balança
+function dCodTxt(i) {   // kg: código interno · un: código de barras (ou, sem ele, o interno); nunca o de balança
   const pr = products.find(x => norm(x.name || "") === norm(i.nome)) || {};
   return i.unidade === "un"
     ? ((pr.barcode || i.bar) ? "Cód. barras: " + esc(pr.barcode || i.bar) : pr.codigo_doacao ? "Cód. interno: " + esc(pr.codigo_doacao) : "")
@@ -2409,7 +2409,7 @@ $("romBody").addEventListener("click", async e => { if (!romEdit) return; const 
 
 // ---------- revisão de códigos: marca "revisar" (guardada neste aparelho) e aviso de código repetido ----------
 const RVK = "validamais-revisar", TNOME = { ean: "EAN", plu: "Balança", doa: "Código interno" };
-const tNome = (t, per) => t === "doa" ? (per === true ? "Código interno" : per === false ? "Código interno" : "Código interno") : TNOME[t];   // em Perecíveis não existe código interno: é o «código interno»
+const tNome = t => TNOME[t];   // v925: um só nome em todos os setores
 const revOn = n => !!store.get(RVK, {})[norm(n || "")];
 function revSet(n, on) { const m = store.get(RVK, {}), k = norm(n || ""); if (!k) return; if (on) m[k] = Date.now(); else delete m[k]; store.set(RVK, m); }
 function codMapa() {   // "tipo:código" -> nomes (sem repetir) que usam esse código
