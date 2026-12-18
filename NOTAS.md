@@ -534,3 +534,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v915 (2026-12-17): Fiscal: cartão do produto (foto, códigos, Editar, Foto/Galeria, código de barras sob demanda, fixar).
 - v916 (2026-12-17): Fiscal: cabeçalho «Fiscal de loja» (#fisHead) com total de produtos.
 - v917 (2026-12-17): Fiscal: versão (fisVer) no cabeçalho; Admin volta a ver o seletor de setor (FLV/Perecíveis/Fiscal) no ⋮ dentro do Fiscal.
+- v918 (2026-12-17): Fiscal: busca inteligente (fisScore: final/meio do código, PLU sem dígito, palavras em qualquer ordem, fonética + Levenshtein; ordena por relevância).

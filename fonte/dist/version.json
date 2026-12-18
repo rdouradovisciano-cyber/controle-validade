@@ -1,1 +1,1 @@
-{"versao":"2026.12.17-917","nota":"• Fiscal: versão no cabeçalho (toque confere atualização) e troca de setor no ⋮ para o Admin"}
+{"versao":"2026.12.17-918","nota":"• Fiscal: busca inteligente — acha pelos 3 últimos números ou números do meio do código, PLU sem o dígito, palavras em qualquer ordem, erro de digitação e grafia parecida (xuxu → chuchu); mais parecido primeiro"}

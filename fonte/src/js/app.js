@@ -2447,13 +2447,36 @@ const ultVm = v => { v = String(v || ""); return v.length > 1 ? esc(v.slice(0, -
 const SET_EMO = { FLV: "🥬", [PER]: "🧀", Mercearia: "🛒", Padaria: "🥖", "Laticínios": "🥛", Bebidas: "🥤", Congelados: "🧊", "Higiene e limpeza": "🧴", Ovos: "🥚", Outros: "📦" }, setEmo = c => SET_EMO[c] || "📦";
 function cadGroups() { const m = new Map(); products.forEach(p => { if (!p.name) return; const k = cadKey(p); if (!m.has(k)) m.set(k, []); m.get(k).push(p); });
   return [...m.entries()].map(([k, l]) => ({ k, l, p: l[0], name: l[0].name, barcode: l.map(x => x.barcode).find(Boolean) || "", plu: l.map(x => x.codigo_balanca).find(Boolean) || "", don: l.map(x => x.codigo_doacao).find(Boolean) || "" })).sort((a, b) => a.name.localeCompare(b.name, "pt-BR")); }
+// ---------- v918: busca inteligente do Fiscal ----------
+// aceita: final do código (3 últimos números), números no meio, PLU sem o dígito, palavras em qualquer ordem, acento/maiúscula, erro de digitação e grafia parecida (jabuticaba/jabuticaba, chuchu/xuxu…)
+const fisFon = w => w.replace(/ph/g, "f").replace(/ch|sh/g, "x").replace(/qu/g, "k").replace(/c(?=[ei])/g, "s").replace(/g(?=[ei])/g, "j").replace(/ss|sc|xc|ç/g, "s").replace(/c/g, "k").replace(/h/g, "").replace(/y/g, "i").replace(/w/g, "v").replace(/z/g, "s").replace(/x/g, "x").replace(/([a-z0-9])\1+/g, "$1").replace(/[aeiou]+$/, m => m[0]);
+const fisLev = (a, b, max) => { if (Math.abs(a.length - b.length) > max) return max + 1; let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const cur = [i]; let mn = i; for (let j = 1; j <= b.length; j++) { let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev[j - 2] ? prev[j - 2] + 1 : 1); cur[j] = v; if (v < mn) mn = v; } if (mn > max) return max + 1; prev = cur; }
+  return prev[b.length]; };
+function fisScoreTok(t, nome, cods) {   // pontos (0 = não casa) de UMA palavra/número da busca
+  if (/^\d+$/.test(t)) { let best = 0; cods.forEach(c => { if (!c) return; const sd = c.length > 2 ? c.slice(0, -1) : "";
+      let v = c === t ? 100 : sd && sd === t ? 95 : c.endsWith(t) && t.length >= 2 ? 90 : c.startsWith(t) && t.length >= 2 ? 72 : t.length >= 2 && c.includes(t) ? 55 : 0; if (v > best) best = v; });
+    if (!best && t.length >= 2 && nome.includes(t)) best = 40; return best; }
+  const ws = nome.split(/[^a-z0-9]+/).filter(Boolean); let best = 0, ft = fisFon(t);
+  ws.forEach(w => { let v = 0;
+    if (w === t) v = 100; else if (w.startsWith(t)) v = 85; else if (t.length >= 3 && w.includes(t)) v = 62;
+    else if (t.length >= 3) { const fw = fisFon(w);
+      if (fw === ft) v = 75; else if (fw.startsWith(ft) && ft.length >= 3) v = 65;
+      else { const mx = t.length >= 7 ? 2 : t.length >= 4 || (t.length === 3 && w[0] === t[0]) ? 1 : 0, d = mx ? Math.min(fisLev(t, w, mx), fisLev(t, w.slice(0, t.length), mx), fisLev(ft, fw, mx)) : 9; if (d <= mx) v = 55 - d * 8; } }
+    if (v > best) best = v; });
+  return best; }
+function fisScore(nome, cods, q) {   // média das palavras; todas precisam casar
+  const ts = q.split(/\s+/).filter(Boolean); if (!ts.length) return 1; let tot = 0;
+  for (const t of ts) { const v = fisScoreTok(t, nome, cods); if (!v) return 0; tot += v; }
+  return tot / ts.length; }
 function cadPaint() {
   const q = norm($("cBusca").value.trim()), all = cadGroups(), mapa = codMapa();
   all.forEach(x => { x.dup = dupGrupo(x, mapa); x.rev = revOn(x.name); });
   const flv = SETOR === "FLV", fis = SETOR === FIS; filtBar($("cFilt"), cFiltro, all.filter(x => x.rev).length, all.filter(x => x.dup.length).length, flv ? all.filter(x => !x.don).length : 0);
   if (fis) { fisPlLoad(); $("fisSub").textContent = all.length + " produtos · FLV, Perecíveis e Fiscal"; }
-  let g = all.filter(x => !q || norm(x.name).includes(q) || x.barcode.includes(q) || (fis ? x.plu.includes(q) || x.don.toLowerCase().includes(q) : flv ? (x.plu || "").startsWith(q) : x.plu === q) || (!fis && x.don.toLowerCase() === q)).filter(x => !cFiltro || (cFiltro === "rev" ? x.rev : cFiltro === "sem" ? !x.don : x.dup.length)).filter(x => !fis || !fSet || (fSet === PER ? x.p.category === PER : x.p.category !== PER));
-  if (fis && (q || fisTodos)) g = g.concat(fisPl.filter(pl => pl && pl.n && (!q || norm([pl.n, pl.e, pl.loc].join(" ")).includes(q))).map(pl => ({ pl, k: "pl:" + (pl.id || pl.n), name: pl.n, dup: [], l: [], p: {}, barcode: "", plu: "", don: "" }))).sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  if (fis && q) all.forEach(x => { const c = fisCod(x); x.sc = fisScore(norm(x.name), [c.plu, String(x.don || "").toLowerCase(), c.ean, x.barcode].filter(Boolean), q); });
+  let g = all.filter(x => fis ? (!q || x.sc > 0) : !q || norm(x.name).includes(q) || x.barcode.includes(q) || (fis ? x.plu.includes(q) || x.don.toLowerCase().includes(q) : flv ? (x.plu || "").startsWith(q) : x.plu === q) || (!fis && x.don.toLowerCase() === q)).filter(x => !cFiltro || (cFiltro === "rev" ? x.rev : cFiltro === "sem" ? !x.don : x.dup.length)).filter(x => !fis || !fSet || (fSet === PER ? x.p.category === PER : x.p.category !== PER));
+  if (fis && (q || fisTodos)) g = g.concat(fisPl.filter(pl => pl && pl.n && (!q || (pl.sc = fisScore(norm([pl.n, pl.e, pl.loc].join(" ")), [], q)) > 0)).map(pl => ({ pl, sc: pl.sc || 0, k: "pl:" + (pl.id || pl.n), name: pl.n, dup: [], l: [], p: {}, barcode: "", plu: "", don: "" }))).sort((a, b) => q ? (b.sc - a.sc) || a.name.localeCompare(b.name, "pt-BR") : a.name.localeCompare(b.name, "pt-BR"));
   lixoBtn(); $("cCount").textContent = all.length + (q ? " · " + g.length + " achados" : "");
   const ini = x => { const c = x.name.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : "#"; };
   let ult = "", letras = [];
@@ -2466,7 +2489,7 @@ function cadPaint() {
   const rowPl = x => `<div class="cadrow"><div class="ci"><b class="fnome" style="color:inherit">🪴 ${esc(x.name)}</b><small>${esc([x.pl.e, x.pl.loc, x.pl.q ? x.pl.q + (x.pl.q > 1 ? " vasos" : " vaso") : ""].filter(Boolean).join(" · "))}</small></div></div>`;
   const row = x => x.pl ? rowPl(x) : (fis ? rowF : flv ? rowT : row0)(x);
   const rowX = fis ? rowF : flv ? rowT : row0;
-  $("cLista").innerHTML = (fis && fisTodos && !q ? `<div class="fatall"><b>Todos os cadastros · ${g.length}</b><button type="button" class="secondary" data-ctodos="0">Fechar</button></div>` : "") + (flv && g.length ? '<div class="cadth"><span>Produto</span><span>PLU</span><span>Interno</span></div>' : "") + (g.length ? g.map(x => { const l = ini(x); let h = ""; if (l !== ult) { ult = l; letras.push(l); h = `<div class="cadlt" id="cl-${l === "#" ? "num" : l}">${l}</div>`; } return h + row(x); }).join("") : '<p class="empty">Nenhum produto encontrado.</p>');
+  $("cLista").innerHTML = (fis && fisTodos && !q ? `<div class="fatall"><b>Todos os cadastros · ${g.length}</b><button type="button" class="secondary" data-ctodos="0">Fechar</button></div>` : "") + (flv && g.length ? '<div class="cadth"><span>Produto</span><span>PLU</span><span>Interno</span></div>' : "") + (g.length ? g.map(x => { const l = ini(x); let h = ""; if (l !== ult && !(fis && q)) { ult = l; letras.push(l); h = `<div class="cadlt" id="cl-${l === "#" ? "num" : l}">${l}</div>`; } return h + row(x); }).join("") : '<p class="empty">Nenhum produto encontrado.</p>');
   const rail = $("cIdx"); rail.hidden = g.length < 12 || letras.length < 2; $("cLista").classList.toggle("cadidx", !rail.hidden);
   rail.innerHTML = rail.hidden ? "" : letras.map(l => `<button type="button" tabindex="-1" data-l="${l}">${l}</button>`).join("");
 }
