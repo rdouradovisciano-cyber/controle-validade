@@ -883,7 +883,8 @@ document.addEventListener("focusout", () => { setTimeout(() => { if (renderPend 
 let snapTm = 0;
 const snapSig = () => { try { return ["validamais-perfil", "validamais-ver-como", "validamais-setor-adm", "validamais-operador"].map(k => localStorage.getItem(k)).join("|") + "|" + sessionStorage.getItem("validamais-setor"); } catch (e) { return ""; } };
 function snapSalva(h, n, fora) { clearTimeout(snapTm); if (fora || !n || h === SKEL || carregando || !fotosConhecidas()) return;
-  snapTm = setTimeout(() => { try { const corta = (x, n) => x.replace(new RegExp('<(span|div) class="([^"]*)"([^>]*)><img([^>]*?) src="data:[^"]{' + n + ',}"', "g"), '<$1 class="$2 silw"$3><img$4').replace(new RegExp(' src="data:[^"]{' + n + ',}"', "g"), "");
+  const sg0 = snapSig();   // v924: a assinatura vale para o setor em que a tela foi desenhada (se trocar de setor antes dos 2,5 s, não grava a lista do setor antigo)
+  snapTm = setTimeout(() => { try { if (snapSig() !== sg0) return; const corta = (x, n) => x.replace(new RegExp('<(span|div) class="([^"]*)"([^>]*)><img([^>]*?) src="data:[^"]{' + n + ',}"', "g"), '<$1 class="$2 silw"$3><img$4').replace(new RegExp(' src="data:[^"]{' + n + ',}"', "g"), "");
       const cartoes = x => x.split("<article ").slice(0, 31).join("<article ");
       const h1 = cartoes(h); let t = corta(h1, SIL_GRANDE); if (t.length > 600000) t = corta(h1, 1);   // mantém só fotos pequenas (recortes já reduzidos); se pesar demais, vai sem fotos if (t.length > 700000) return;   // só a 1ª tela (~30 cartões) já basta para a abertura instantânea
     localStorage.setItem("vm-snap", JSON.stringify({ sig: snapSig(), d: new Date().toLocaleDateString("sv"), h: t, tot: ($("listTotal") || {}).textContent || "" })); } catch (e) {} }, 2500); }
@@ -2967,7 +2968,7 @@ function listaPluAbrir(repinta) {
     if (e.target.closest("[data-go]")) { let f = 0, r = 0; [...ok, ...trocar].forEach(x => { if (saveCode(x.g.p, "codigo_balanca", x.c)) { f++; } else r++; }); bg.remove(); toast(f + " PLU gravados" + (r ? " · " + r + " recusados" : "") + "."); try { repinta && repinta(); } catch (e2) {} try { cadPaint(); } catch (e2) {} } };
 }
 const ST_NOME = "__AUTOTESTE__";
-const setSet = p => setorDe(p) === PER ? PER : "FLV";
+const setSet = p => { const d = setorDe(p); return d === PER ? PER : d === FIS ? FIS : "FLV"; };   // v924: produto cadastrado pelo Fiscal não é do FLV (antes entrava nas listas/duplicados do FLV)
 const SCI_OK = "validamais-sem-interno-ok";   // v699: produtos do FLV que o Renato marcou OK (ficam fora da lista «sem código interno»)
 function saudeCalc() {
   const grupos = cadGroups(), sec = [], atual = SETOR === PER ? PER : "FLV";
@@ -4129,6 +4130,7 @@ function trocaSetor(alvo) {   // troca FLV / Perecíveis sem recarregar a págin
   try { if (typeof stopScanner === "function") stopScanner(); closeModal(); } catch (e) {}
   const todos = db ? rawAll : products.concat(lixeira, outros);   // todos os cadastros, de todos os setores
   if (SETOR === "FLV") etqFlv = labels;
+  clearTimeout(snapTm); try { localStorage.removeItem("vm-snap"); } catch (e) {}   // v924: a foto da lista de abertura é do setor antigo: descarta
   SETOR = alvo; try { sessionStorage.setItem("validamais-setor", alvo); if (PERFIL === "Admin") localStorage.setItem("validamais-setor-adm", alvo); } catch (e) {}
   derivaSetor(); separaLixo(todos); lixoBtn();
   DK = chaveSetor("validamais-doacao"); don = store.get(DK, null) || { itens: [], inicio: new Date().toISOString() }; dSel = ""; dVal = "";
