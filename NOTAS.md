@@ -589,3 +589,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v950 (2026.12.18): Fiscal busca: nome primeiro, códigos em chips neutros com só os números em destaque (também no cartão).
 - v951 (2026.12.18): Fiscal busca: cada resultado em cartão separado (borda, fundo, sombra, espaço).
 - v952 (2026.12.18): Fiscal: Etiquetas compartilhadas entre aparelhos via sh_cfg/etq-fiscal (campo i={id:item}, merge; sem regra nova). 1ª vez junta a lista local com a da nuvem.
+- v953 (2026.12.18): leitor/busca: código longo (15–30 dígitos, ex.: EAN+preço da etiqueta da balança) fica só com o EAN de 13 dígitos do começo (limpaCodigo; também nos campos de busca do Fiscal e Etiquetas).

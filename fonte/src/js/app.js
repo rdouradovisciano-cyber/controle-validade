@@ -1452,7 +1452,7 @@ function loteMode(k) {          // produto já cadastrado: só pede validade e q
 $("loteEdit").onclick = () => { $("productForm").classList.remove("lote"); $("loteInfo").classList.add("hidden"); $("loteEdit").classList.add("hidden"); };
 // Etiquetas de gôndola trazem o EAN-13 + o preço (6 dígitos) no mesmo código de barras (ex.: 7898205078770 000798 = R$ 7,98). Só vale o EAN: os 13 primeiros dígitos.
 const eanOk = d => { let t = 0; for (let i = 0; i < 12; i++) t += Number(d[i]) * (i % 2 ? 3 : 1); return (10 - t % 10) % 10 === Number(d[12]); };
-const limpaCodigo = c => { c = String(c == null ? "" : c).trim(); return /^[013-9]\d{17,19}$/.test(c) && eanOk(c.slice(0, 13)) ? c.slice(0, 13) : c; };
+const limpaCodigo = c => { c = String(c == null ? "" : c).trim(); if (!/^\d{15,30}$/.test(c)) return c; const e = c.slice(0, 13); return eanOk(e) || c.length >= 20 ? e : c; };   // v953: código longo da etiqueta (EAN + preço/lote…): fica só o EAN de 13 dígitos do começo
 let bipT = 0;
 function bipBanner(nome, sub) {   // v867: nome do produto bipado, bem grande, por alguns segundos
   if (!nome) return;
@@ -2489,7 +2489,7 @@ function fisScore(nome, cods, q) {   // média das palavras; todas precisam casa
   for (const t of ts) { const v = fisScoreTok(t, nome, cods); if (!v) return 0; tot += v; }
   return tot / ts.length; }
 function cadPaint() {
-  const q = norm($("cBusca").value.trim()), all = cadGroups(), mapa = codMapa();
+  const q = limpaCodigo(norm($("cBusca").value.trim())), all = cadGroups(), mapa = codMapa();
   all.forEach(x => { x.dup = dupGrupo(x, mapa); x.rev = revOn(x.name); });
   const flv = SETOR === "FLV", fis = SETOR === FIS; filtBar($("cFilt"), cFiltro, all.filter(x => x.rev).length, all.filter(x => x.dup.length).length, flv ? all.filter(x => !x.don).length : 0);
   if (fis) { fisPlLoad(); $("fisSub").textContent = all.length + " produtos · FLV, Perecíveis e Fiscal"; }
@@ -4502,7 +4502,7 @@ store.set(EHK, ehLoad());
 $("eLimpa").onclick = async () => { if (!labels.length) return;
   const ok = await askConfirm({ icon: "🗑", title: "Remover todas as etiquetas?", text: labels.length + " produtos · " + labels.reduce((t, l) => t + (Number(l.qtd) || 0), 0) + " etiquetas", sub: (labels.filter(l => l.ok).length ? labels.filter(l => l.ok).length + " já marcadas. " : "") + "Use depois de imprimir. A lista ficará vazia.", ok: "Remover todos", cancel: "Cancelar" });
   if (!ok) return; ehAdd(labels); labels = []; store.set(EK, labels); pend = null; renderLabels(); toast("Lista de etiquetas limpa e guardada no histórico (3 dias)."); };
-$("eBusca").oninput = () => { const q = norm($("eBusca").value); if (q.length < 2) { $("eRes").innerHTML = ""; return; }
+$("eBusca").oninput = () => { const q = limpaCodigo(norm($("eBusca").value)); if (q.length < 2) { $("eRes").innerHTML = ""; return; }
   const seen = new Set();
   const base = SETOR === FIS   // v948: no Fiscal a busca de etiquetas varre FLV + Perecíveis + Fiscal, com a busca inteligente (últimos dígitos, palavra errada…)
     ? products.map(p => { const c = fisCod({ p, plu: p.codigo_balanca || "", don: p.codigo_doacao || "", barcode: p.barcode || "" }); return { p, sc: fisScore(norm(p.name || ""), [c.plu, String(p.codigo_doacao || "").toLowerCase(), c.ean, p.barcode].filter(Boolean), q) }; }).filter(o => o.sc > 0).sort((x, y) => y.sc - x.sc).map(o => o.p)
