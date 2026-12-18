@@ -3839,3 +3839,12 @@ body.adm-on header.topline{display:flex}
 header.topline h1{display:none}
 /* v925: Fiscal não mostra quem cadastrou o produto */
 html:root body[data-setor="Fiscal"] .porx{display:none!important}
+
+/* v932 cabeçalho: versão + online lado a lado para todos; sem bolinha de carregamento */
+html:root header.topline{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:8px;height:auto;min-height:0;padding:6px 12px 2px;background:transparent}
+html:root header.topline .vertop,html:root header.topline .onchip{display:inline-flex!important;align-items:center;flex:none!important;width:auto!important;max-width:none;height:22px;padding:0 9px!important;margin:0!important;border-radius:99px;font-size:11.5px;font-weight:800;line-height:1;white-space:nowrap}
+html:root header.topline .vertop{color:#c9b568;background:rgba(230,195,76,.1);border:1px solid rgba(230,195,76,.3);order:1}
+html:root header.topline .onchip{color:#8fdca4;background:rgba(80,200,120,.14);border:1px solid rgba(80,200,120,.35);order:2}
+html:root header.topline .onchip:empty,html:root header.topline .vertop:empty{display:none!important}
+#rodOn,body.adm-on #rodOn{display:none!important}
+#syncDot,.sdot{display:none!important}
