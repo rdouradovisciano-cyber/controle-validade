@@ -1734,7 +1734,8 @@ async function pollStats() {          // contagem agregada: 1 leitura por consul
     $("nOnline").textContent = on.data().n; $("nVisitas").textContent = all.data().v || 0; $("dotO").classList.toggle("on", on.data().n > 0); chipOnline(on.data().n);
   } catch (e) { console.warn(e); }
 }
-function chipOnline(n) { const c = $("onChip"); c.classList.remove("hidden"); c.textContent = "● " + n + " online"; c.classList.toggle("on", n > 0); document.body.classList.toggle("adm-on", PERFIL === "Admin"); }
+function chipOnline(n) { const c = $("onChip"); c.classList.remove("hidden"); c.textContent = "● " + n + " online"; c.classList.toggle("on", n > 0); { const f = $("fisOn"); if (f) { f.textContent = c.textContent; f.classList.toggle("on", n > 0); } } document.body.classList.toggle("adm-on", PERFIL === "Admin"); }
+$("fisOn").onclick = () => $("onChip").click();
 $("onChip").onclick = () => {
   if (!db) return toast("Modo local: só este aparelho está em uso.");
   if (PERFIL !== "Admin") return toast(($("nOnline").textContent || "–") + " online agora");   // v498: só o Admin vê os nomes de quem está online

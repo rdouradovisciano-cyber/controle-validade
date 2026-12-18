@@ -3800,3 +3800,11 @@ body[data-setor="Fiscal"] .fishead p{margin:3px 0 0;font-size:13px;color:var(--m
 
 .fh-ver{display:none}
 body[data-setor="Fiscal"] .fh-ver{display:inline-block;margin-left:auto;padding:5px 10px;border-radius:99px;border:1px solid rgba(243,216,122,.4);background:transparent;color:#f3d87a;font-size:12px;font-weight:800}
+
+/* v919: online + versão lado a lado no cartão do Fiscal */
+.fh-on{display:none}
+body[data-setor="Fiscal"] .fh-chips{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+body[data-setor="Fiscal"] .fh-chips .fh-ver{margin-left:0}
+body[data-setor="Fiscal"] .fh-on{display:inline-block;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#cfd3dc;font-size:12px;font-weight:800}
+body[data-setor="Fiscal"] .fh-on.on{color:#b9f6ca;border-color:rgba(185,246,202,.5)}
+html:root body[data-setor="Fiscal"] :is(#onChip,#verTop){display:none!important}
