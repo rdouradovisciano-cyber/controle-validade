@@ -3889,3 +3889,7 @@ html:root body[data-setor="Fiscal"] .fishead{padding-top:0!important}
 .fatw{display:inline-flex;align-items:center;gap:0;margin:0 6px 6px 0;border-radius:14px;background:rgba(243,216,122,.08);border:1px solid rgba(243,216,122,.25);overflow:hidden}
 .fatw .fat{margin:0!important;border:0!important;background:transparent!important}
 .fatw .fatx{min-height:0;height:100%;padding:0 10px;border:0;border-left:1px solid rgba(243,216,122,.2);background:transparent;color:#d9b4b0;font-size:13px}
+
+/* v941 Fiscal: os três pontinhos moram no header.topline; ele fica sem altura, só sem os chips repetidos */
+html:root body[data-setor="Fiscal"] header.topline{display:flex!important;height:0!important;min-height:0!important;padding:0!important;overflow:visible}
+html:root body[data-setor="Fiscal"] header.topline :is(#onChip,#verTop){display:none!important}

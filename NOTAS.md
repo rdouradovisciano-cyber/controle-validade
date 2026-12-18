@@ -577,3 +577,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v938 (2026.12.18): Fiscal: 'Atalhos' virou 'Mais buscados', sempre abre recolhido.
 - v939 (2026.12.18): Fiscal: cabeçalho (ícone, título, online, versão) colado no topo.
 - v940 (2026.12.18): Fiscal: ✕ em cada item de Mais buscados para remover.
+- v941 (2026.12.18): Fiscal: corrigido sumiço dos três pontinhos (header.topline escondido na v937).
