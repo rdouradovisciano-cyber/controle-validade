@@ -1,7 +1,11 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 18/12/2026 · versão 930.
+> Última atualização: 18/12/2026 · versão 931.
+
+## v931 (2026-12-18)
+- Fiscal: `#cadVoltar` (seta «Voltar» fixa no topo) escondido — no Fiscal a tela principal já é Cadastros e não há tela anterior para voltar (o botão levava à aba Loja).
+- Nos demais setores o «Voltar» do topo de Cadastros continua igual.
 
 ## v930 (2026-12-18)
 - Fiscal ganha a mesma barra inferior do FLV/Perecíveis: «Buscar produto» | leitor de código de barras | «Cadastros».
