@@ -4503,7 +4503,10 @@ $("eLimpa").onclick = async () => { if (!labels.length) return;
   if (!ok) return; ehAdd(labels); labels = []; store.set(EK, labels); pend = null; renderLabels(); toast("Lista de etiquetas limpa e guardada no histórico (3 dias)."); };
 $("eBusca").oninput = () => { const q = norm($("eBusca").value); if (q.length < 2) { $("eRes").innerHTML = ""; return; }
   const seen = new Set();
-  eHits = products.filter(p => norm(p.name || "").includes(q) || (p.barcode || "").includes(q)).filter(p => { const k = p.barcode || p.codigo_balanca || norm(p.name); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+  const base = SETOR === FIS   // v948: no Fiscal a busca de etiquetas varre FLV + Perecíveis + Fiscal, com a busca inteligente (últimos dígitos, palavra errada…)
+    ? products.map(p => { const c = fisCod({ p, plu: p.codigo_balanca || "", don: p.codigo_doacao || "", barcode: p.barcode || "" }); return { p, sc: fisScore(norm(p.name || ""), [c.plu, String(p.codigo_doacao || "").toLowerCase(), c.ean, p.barcode].filter(Boolean), q) }; }).filter(o => o.sc > 0).sort((x, y) => y.sc - x.sc).map(o => o.p)
+    : products.filter(p => norm(p.name || "").includes(q) || (p.barcode || "").includes(q));
+  eHits = base.filter(p => { const k = p.barcode || p.codigo_balanca || norm(p.name); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, SETOR === FIS ? 15 : 8);
   $("eRes").innerHTML = eHits.length ? eHits.map((p, i) => `<div class="pick" data-pick="${i}"><b>${esc(p.name)}</b> <small class="muted">${esc(p.category || "")}</small></div>`).join("") : '<p class="muted">Nada encontrado.</p>'; };
 $("eRes").onclick = e => { const b = e.target.closest("[data-pick]"); if (b) labelPick(eHits[Number(b.dataset.pick)]); };
 $("eTam").onclick = e => { const b = e.target.closest("button"); if (!b || !pend) return; pend.tam = b.dataset.t; { const m = store.get(TK, {}); m[pkey(pend.src)] = pend.tam; store.set(TK, m); } document.querySelectorAll("#eTam button").forEach(x => x.classList.toggle("sel", x === b)); };

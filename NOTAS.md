@@ -584,3 +584,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v945 (2026.12.18): Fiscal: aba inferior 'Cadastros' virou 'Etiquetas' (mesma lista do FLV, sincronizada); cadastros seguem no ⋮ (flvLike).
 - v946 (2026.12.18): aviso/histórico de atualização filtra novidades por setor: itens começando com 'Fiscal:', 'FLV:' ou 'Perecíveis:' só aparecem para esse setor (Admin vê tudo); itens sem prefixo aparecem para todos.
 - v947 (2026.12.18): Fiscal: etiquetas com lista própria e independente do FLV (chave -fis), só o modelo/visual copiado.
+- v948 (2026.12.18): Fiscal Etiquetas: busca em todos os cadastros (FLV, Perecíveis, Fiscal) com busca inteligente, até 15 resultados.
