@@ -1,3 +1,4 @@
+- v930 (2026-12-18): Fiscal com a barra inferior do FLV/Perecíveis — «Buscar produto» (foca `#cBusca`) | leitor (`#fab`, `openScan("fiscal")`) | «Cadastros» (`fisTodos`).
 - v929 (2026-12-17): `fisPlLoad()` usa `V.onSnapshot()` (o `vendor.js` não exporta `getDoc`); sem a exceção em `cadPaint()`, a troca ⋮ → Setor no Admin não deixa mais a tela anterior.
 - v928 (2026-12-17): troca de setor no Admin sem misturar layouts (`PERFIL_REAL`/`VER_COMO`/`SETOR`, dataset e repintura); «Ver como» mantém o setor atual; rótulos de código «Doação» viraram «Interno».
 - v868 (2026-12-12): ⋮ > 'Visual OLED minimal' (#mnOled, html[data-estilo=oled], chave validamais-estilo; tema.js aplica cedo; CSS v868 no fim do app.css).

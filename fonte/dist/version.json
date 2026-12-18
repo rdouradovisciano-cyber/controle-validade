@@ -1,1 +1,1 @@
-{"versao":"2026.12.17-929","nota":"• Corrigido: trocar de setor no Admin pelo ⋮ (FLV, Perecíveis ou Fiscal) não deixa mais a tela do setor anterior\n• Fiscal: leitura do cadastro de plantas usa a API disponível no app, sem erro ao abrir os cadastros"}
+{"versao":"2026.12.18-930","nota":"• Fiscal: barra inferior igual à do FLV/Perecíveis — «Buscar produto» | leitor de código de barras | «Cadastros»\n• Fiscal: «Buscar produto» coloca o cursor na busca; «Cadastros» mostra todos os cadastros"}

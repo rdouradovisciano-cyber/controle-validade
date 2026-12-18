@@ -1772,6 +1772,11 @@ $("scansBox").ontoggle = () => {
 
 // ---------- setor, menu lateral e voz ----------
 function pintaSetor() {   // botões do setor (agora dentro do menu ⋮) conforme o setor atual
+  const fis = SETOR === FIS, bd = $("tbDoacao");   // v930: no Fiscal a 1ª aba inferior vira «Buscar produto» (ícone de lupa)
+  if (bd) { const l = bd.querySelector(".tl"), u = bd.querySelector("use");
+    if (l) l.textContent = fis ? "Buscar produto" : "Doação";
+    if (u) u.setAttribute("href", fis ? "#i-bus" : "#i-doa");
+    bd.setAttribute("aria-label", fis ? "Buscar produto" : "Doação"); }
   const ch = $("setorChip"); if (ch) ch.querySelectorAll("[data-s]").forEach(b => { b.hidden = false; b.classList.toggle("on", b.dataset.s === SETOR); b.setAttribute("aria-pressed", b.dataset.s === SETOR); b.onclick = () => { trocaSetor(b.dataset.s); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } }; });
   const outros = ["FLV", PER].filter(x => x !== SETOR), nome = x => x;
   [["mnSetor", "mnSetorT", outros[0]], ["mnSetor2", "mnSetor2T", outros[1]]].forEach(([b, t, alvo]) => { if ($(b)) { $(t).textContent = "Ir para " + nome(alvo); $(b).onclick = () => { trocaSetor(alvo); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } }; } }); }
@@ -1917,6 +1922,11 @@ function tab(t) {
   curTab = t; if (t !== "Loja") selSai();
   ["Loja", "Doacao", "Pesaveis", "Etiquetas", "Inventario", "Cadastros"].forEach(n => { const p = $("tab" + n); if (p) p.classList.toggle("hidden", n !== t); const nb = $("nav" + n); if (nb) nb.classList.toggle("active", n === t); });
   [["Loja", t === "Loja"], ["Doacao", t === "Doacao"], ["Pesaveis", t === "Pesaveis"], ["Etiquetas", t === "Etiquetas"], ["Cadastros", t === "Cadastros"]].forEach(([n, on]) => { const b = $("tb" + n); if (b) b.classList.toggle("active", on); });
+  // v930: no Fiscal as duas abas inferiores representam «Buscar produto»/«Cadastros» da mesma tela;
+  //       a aba acesa segue fisTodos (tab() roda depois do cadPaint e precisa reafirmar o estado).
+  if (SETOR === FIS && t === "Cadastros") { const bd = $("tbDoacao"), bc = $("tbCadastros");
+    if (bd) bd.classList.toggle("active", !fisTodos);
+    if (bc) bc.classList.toggle("active", !!fisTodos); }
   const tAnt = document.body.dataset.tab; document.body.dataset.tab = t; document.body.dataset.grp = t;
   if (t === "Doacao" && typeof dView === "function") dView("lista");
   if (t === "Pesaveis" && typeof renderPesaveis === "function") renderPesaveis();
@@ -2498,6 +2508,9 @@ function cadPaint() {
   $("cLista").innerHTML = (fis && fisTodos && !q ? `<div class="fatall"><b>Todos os cadastros · ${g.length}</b><button type="button" class="secondary" data-ctodos="0">Fechar</button></div>` : "") + (flv && g.length ? '<div class="cadth"><span>Produto</span><span>PLU</span><span>Interno</span></div>' : "") + (g.length ? g.map(x => { const l = ini(x); let h = ""; if (l !== ult && !(fis && q)) { ult = l; letras.push(l); h = `<div class="cadlt" id="cl-${l === "#" ? "num" : l}">${l}</div>`; } return h + row(x); }).join("") : '<p class="empty">Nenhum produto encontrado.</p>');
   const rail = $("cIdx"); rail.hidden = g.length < 12 || letras.length < 2; $("cLista").classList.toggle("cadidx", !rail.hidden);
   rail.innerHTML = rail.hidden ? "" : letras.map(l => `<button type="button" tabindex="-1" data-l="${l}">${l}</button>`).join("");
+  if (fis) { const bd = $("tbDoacao"), bc = $("tbCadastros");   // v930: aba acesa acompanha o modo (busca ou todos)
+    if (bd) bd.classList.toggle("active", !fisTodos);
+    if (bc) bc.classList.toggle("active", !!fisTodos); }
 }
 function cadPula(l) { const e = $("cl-" + (l === "#" ? "num" : l)); if (!e) return; const h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || 0;
   window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - h - 4); }
@@ -2662,6 +2675,16 @@ function fisPlLoad() { if (fisPlOk) return; fisPlOk = true; fisPl = store.get(PL
     if (sn.exists() && Array.isArray(sn.data().l)) { fisPl = sn.data().l; if (SETOR === FIS) cadPaint(); }
   }, pronto); if (fim) pronto(); } catch (e) { pronto(); } }
 $("mnCad").addEventListener("click", () => { if (SETOR !== FIS) return; fisTodos = true; $("cBusca").value = ""; cadPaint(); window.scrollTo(0, 0); });
+// v930: abas inferiores do Fiscal — «Buscar produto» foca a busca; «Cadastros» mostra todos os cadastros
+document.addEventListener("click", e => {
+  if (SETOR !== FIS || !e.target || !e.target.closest) return;
+  if (e.target.closest("#tbDoacao")) {   // nav.js liga este botão à Doação: barra o clique e abre a busca do Fiscal
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    fisTodos = false; $("cBusca").value = ""; $("navCadastros").click();
+    setTimeout(() => { try { $("cBusca").focus(); } catch (x) {} }, 60); window.scrollTo(0, 0); return;
+  }
+  if (e.target.closest("#tbCadastros")) { fisTodos = true; $("cBusca").value = ""; }
+}, true);
 $("cLista").onclick = e => { { const tg = e.target.closest("[data-fatog]"); if (tg) { const col = !store.get("validamais-fis-atcol", false); store.set("validamais-fis-atcol", col); const f = tg.closest(".fatal"); f.classList.toggle("rec", col); tg.setAttribute("aria-expanded", col ? "false" : "true"); return; } } if (e.target.closest("[data-ctodos]")) { fisTodos = false; cadPaint(); window.scrollTo(0, 0); return; } if (e.target.closest("[data-cnovo]")) { const t = $("cBusca").value.trim(); cadReset(); cFormMostra(true); $("cMais").open = true; if (/^\d{1,7}$/.test(t)) $("cPlu").value = t; else $("cNome").value = t.replace(/\b\p{L}/gu, m => m.toUpperCase()); $("cCancela").hidden = false; window.scrollTo(0, 0); setTimeout(() => (/^\d{1,7}$/.test(t) ? $("cNome") : $("cPlu")).focus(), 50); return; } const dt = e.target.closest("[data-cdet]"); if (dt && SETOR === FIS) { const x = cadGroups().find(y => y.k === dt.dataset.cdet); if (x) cadCodigos(x); return; }
   const b = e.target.closest("[data-ced],[data-cdel],[data-crev],[data-cres]"); if (!b) return;
   if (b.dataset.cres !== undefined) { const x = cadGroups().find(y => y.k === b.dataset.cres); if (x) dupResolver(x); return; }
@@ -4154,6 +4177,7 @@ function trocaSetor(alvo) {   // troca FLV / Perecíveis / Fiscal sem recarregar
   cadReset();
   pintaSetor(); rotulosSetor(); try { atvPerAtualiza(); } catch (e) {}
   render(); cadPaint(); renderDon(); renderLabels();
+  if (SETOR === FIS) fisTodos = false;   // v930: abre no modo «Buscar produto»
   tab(tabInicial()); if (SETOR === FIS) cadPaint(); else render();   // v928: repinta depois da troca de aba (layout nunca fica do setor anterior)
   window.scrollTo(0, 0); }
 tab(tabInicial()); if (SETOR === FIS) cadPaint();

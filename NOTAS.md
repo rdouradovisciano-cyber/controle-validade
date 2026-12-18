@@ -1,7 +1,13 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 17/12/2026 · versão 929.
+> Última atualização: 18/12/2026 · versão 930.
+
+## v930 (2026-12-18)
+- Fiscal ganha a mesma barra inferior do FLV/Perecíveis: «Buscar produto» | leitor de código de barras | «Cadastros».
+- `pintaSetor()` relabela `#tbDoacao` (ícone de lupa) no Fiscal; `#fab` volta a aparecer e já abre `openScan("fiscal")`.
+- «Buscar produto» zera `fisTodos`, vai para Cadastros e foca `#cBusca`; «Cadastros» liga `fisTodos` e mostra todos os cadastros.
+- CSS: removida a regra que escondia `.tabbar` inteira no Fiscal; visíveis só as duas abas, com `margin-left:68px` na direita para centralizar o leitor.
 
 ## v929 (2026-12-17)
 - Causa do «layout do setor anterior» ao trocar de setor no Admin encontrada: `fisPlLoad()` chamava `V.getDoc()`, que `vendor.js` não exporta. A exceção ocorria dentro de `cadPaint()` na troca para Fiscal, antes de `tab(tabInicial())`, deixando a aba antiga na tela.
