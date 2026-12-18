@@ -1,1 +1,1 @@
-{"versao":"2026.12.17-927","nota":"• Fiscal: cartão do produto sem os botões Foto e Galeria"}
+{"versao":"2026.12.17-928","nota":"• Corrigido: trocar de setor no Admin (FLV, Perecíveis ou Fiscal) agora mantém o layout do setor escolhido\n• «Ver como usuário normal» mantém o setor atual; ao trocar de setor, o app volta ao Admin\n• Cadastros: o último rótulo «Doação» do código virou «Interno»"}

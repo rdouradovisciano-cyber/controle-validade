@@ -1,7 +1,13 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 17/12/2026 · versão 925.
+> Última atualização: 17/12/2026 · versão 928.
+
+## v928 (2026-12-17)
+- Corrigido o layout ao trocar de setor no Admin: `PERFIL_REAL` (Admin) deixa de ser confundido com o perfil simulado; `SETOR`, `body.dataset.setor/perfil` e `adm-on` são sincronizados e a tela é repintada depois da troca de aba.
+- «Ver como usuário normal» agora guarda o setor atual (inclusive Fiscal), em vez de cair no FLV; trocar de setor sai do modo simulado.
+- `perfilEscolher()` limpa `validamais-ver-como` e o setor salvo de Admin quando o aparelho vira outro perfil.
+- Últimos rótulos visíveis de código «Doação» viraram «Interno»/«INTERNO» (campos `codigo_doacao` mantidos).
 
 ## v925 (2026-12-17)
 - UI: "código de doação" renomeado para "código interno" em todos os lugares (campo `codigo_doacao` mantido).

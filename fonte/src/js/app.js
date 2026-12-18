@@ -8,14 +8,15 @@ const CATS = ["Ovos","FLV","Padaria","Laticínios","Mercearia","Bebidas","Congel
 // setor escolhido na abertura (sessionStorage): "FLV" (tudo que não é Perecíveis, como sempre foi) ou "Perecíveis" (cadastros e validades próprios)
 // perfil do aparelho (escolhido uma vez): "FLV" e "Perecíveis" entram direto e só nesse setor; "Admin" acessa os dois
 const PERFIL_K = "validamais-perfil";
-let PERFIL = (() => { try { const s = localStorage.getItem(PERFIL_K); if (s === "Admin" && !ehRenatoReal()) return null;   // v679: Admin só no aparelho do Renato — em outro nome volta a escolher FLV/Perecíveis
+let PERFIL_REAL = (() => { try { const s = localStorage.getItem(PERFIL_K); if (s === "Admin" && !ehRenatoReal()) return null;   // v679: Admin só no aparelho do Renato — em outro nome volta a escolher FLV/Perecíveis
   return s === "FLV" || s === PER || s === FIS || s === "Admin" ? s : null; } catch (e) { return null; } })();
-// v629: «Ver como usuário normal» — o aparelho continua Admin, mas o app se comporta como o perfil FLV/Perecíveis até voltar
-const VER_K = "validamais-ver-como", PERFIL_REAL = PERFIL;
-const VER_COMO = (() => { try { const v = localStorage.getItem(VER_K); return PERFIL === "Admin" && (v === "FLV" || v === PER || v === FIS) ? v : null; } catch (e) { return null; } })();
-if (VER_COMO) PERFIL = VER_COMO;
-// v506: Admin volta no último setor aberto (localStorage), em vez de sempre FLV
-let SETOR = (() => { if (PERFIL === "FLV" || PERFIL === PER || PERFIL === FIS) return PERFIL; try { const s = localStorage.getItem("validamais-setor-adm") || sessionStorage.getItem("validamais-setor"); return s === "FLV" || s === FIS ? s : PER; } catch (e) { return PER; } })();
+// v629: «Ver como usuário normal» — o aparelho continua Admin, mas o app se comporta como o perfil do setor aberto até voltar
+const VER_K = "validamais-ver-como";
+let VER_COMO = (() => { try { const v = localStorage.getItem(VER_K); return PERFIL_REAL === "Admin" && (v === "FLV" || v === PER || v === FIS) ? v : null; } catch (e) { return null; } })();
+let PERFIL = VER_COMO || PERFIL_REAL;   // v928: PERFIL_REAL continua sendo o Admin (para as permissões); PERFIL é o modo de exibição
+// v506/v928: o setor aberto segue o perfil — inclusive no «ver como» — e, no Admin, o último setor escolhido
+const setorOk = s => s === "FLV" || s === PER || s === FIS ? s : null;
+let SETOR = VER_COMO || setorOk(PERFIL_REAL) || (() => { try { return setorOk(localStorage.getItem("validamais-setor-adm")) || setorOk(sessionStorage.getItem("validamais-setor")); } catch (e) { return null; } })() || PER;
 const setorDe = p => p.category === PER ? PER : p.category === FIS ? FIS : "FLV";   // Perecíveis tem cadastro próprio; FLV usa o cadastro «FLV» e as demais categorias
 const doSetor = p => { const s = setorDe(p); if (SETOR === FIS) return true; if (SETOR === PER) return s === PER; return s === "FLV"; };
 let formBip = false;   // o código do produto novo veio do bipe (ou de um produto já cadastrado)
@@ -59,7 +60,10 @@ function perfilEscolher(troca, comAdmin) {   // pergunta uma vez qual é o setor
   const op = (v, ic, t, s) => `<button type="button" class="perfop${PERFIL === v ? " on" : ""}" data-p="${v}"><span>${ic}</span><b>${t}</b><small>${s}</small></button>`;
   bg.innerHTML = `<div class="ask perfil"><div class="ai">👤</div><h3>${troca ? "Perfil deste aparelho" : "Qual é o seu setor?"}</h3><p>${troca ? "Escolha o novo perfil." : "Você escolhe uma vez e o app abre direto no seu setor."}</p>
     ${op("FLV", "🥬", "FLV", "Hortifruti")}${op(PER, "🧀", "Perecíveis", "Validades e etiquetas")}${op(FIS, "🔎", "Fiscal de loja", "Consulta cadastros e códigos")}${(comAdmin || PERFIL === "Admin") && ehRenatoReal() ? op("Admin", "🛡️", "Admin", "Acesso a todos os setores") : ""}${troca ? '<button type="button" class="secondary" data-x style="margin-top:8px;width:100%">Cancelar</button>' : ""}</div>`;
-  const aplica = v => { try { localStorage.setItem(PERFIL_K, v); sessionStorage.removeItem("validamais-setor"); } catch (err) {} location.reload(); };
+  const aplica = v => { try { localStorage.setItem(PERFIL_K, v); sessionStorage.removeItem("validamais-setor");
+      localStorage.removeItem(VER_K);   // v928: perfil escolhido de verdade nunca herda o modo «ver como»
+      if (v !== "Admin") localStorage.removeItem("validamais-setor-adm");   // nem guarda setor de Admin quando o aparelho vira FLV/Perecíveis/Fiscal
+    } catch (err) {} location.reload(); };
   let ocupado = false;
   bg.onclick = async e => { if (troca && (e.target === bg || e.target.closest("[data-x]"))) return bg.remove();
     const b = e.target.closest("[data-p]"); if (!b || ocupado) return; const v = b.dataset.p; if (v === PERFIL) return bg.remove();
@@ -2484,7 +2488,7 @@ function cadPaint() {
   let ult = "", letras = [];
   const rowT = x => `<div class="cadtb${x.rev ? " rv" : ""}" data-ced="${esc(x.k)}"><span class="n"><b>${x.rev ? "🚩 " : ""}${esc(x.name)}</b>${x.dup.length ? `<button type="button" class="dpres" data-cres="${esc(x.k)}">⚠ código repetido · resolver</button>` : ""}</span><span class="p">${x.plu ? pluH(x.plu) : "—"}</span><span class="i${x.don ? "" : " m"}">${x.don ? esc(x.don) : "⚠ falta"}</span></div>`;
   const row0 = x => `<div class="cadrow${x.rev ? " rv" : ""}"><div class="ci"><b>${esc(x.name)}</b><small>EAN ${x.barcode ? esc(x.barcode) : "—"} · PLU ${x.plu ? pluH(x.plu) : "—"} · Interno ${x.don ? esc(x.don) : "—"}</small>${PERFIL === "Admin" ? `<small class="porx">👤 ${esc(x.l.map(l => l.por).find(Boolean) || "autor não registrado")} · ${dayOf(x.l[0])}</small>` : ""}${x.dup.length ? `<small class="duptxt">⚠ ${esc(dupTxt(x.dup))}</small><button type="button" class="dpres" data-cres="${esc(x.k)}">Resolver código repetido</button>` : ""}</div><button type="button" class="crev${x.rev ? " on" : ""}" data-crev="${esc(x.k)}" aria-label="${x.rev ? "Tirar a marca de revisar" : "Marcar para revisar"}: ${esc(x.name)}" aria-pressed="${x.rev ? "true" : "false"}">🚩</button><button class="secondary" data-ced="${esc(x.k)}">Editar</button><button class="cdel" data-cdel="${esc(x.k)}" aria-label="Excluir ${esc(x.name)}">✕</button></div>`;
-  const rowF = x => `<div class="cadrow${x.rev ? " rv" : ""}${x.p.category === FIS ? " own" : ""}">${SETOR === FIS && fotoDe(x.p) ? `<span class="cfoto"><img src="${fotoDe(x.p)}" alt="" decoding="async"></span>` : ""}<div class="ci"${SETOR === FIS ? ` data-cdet="${esc(x.k)}"` : ""}>${SETOR === FIS ? `<div class="fcod"><span class="fch bal${fisCod(x).plu ? "" : " vz"}"><i>CÓD. BALANÇA</i><b>${fisCod(x).plu ? ultVm(fisCod(x).plu) : "—"}</b></span>${x.p.category === PER ? `<span class="fch itn${x.don ? "" : " vz"}"><i>INTERNO</i><b>${x.don ? esc(x.don) : "—"}</b></span>` : ""}<span class="fch ean${fisCod(x).ean ? "" : " vz"}"><i>EAN</i><b>${x.barcode ? esc(x.barcode) : "—"}</b></span></div>` : ""}<b${SETOR === FIS ? ' class="fnome"' : ""}>${SETOR === FIS ? setEmo(x.p.category) + " " : ""}${esc(x.name)}</b><small${SETOR === FIS ? " hidden" : ""}>EAN ${x.barcode ? esc(x.barcode) : "—"} · PLU ${x.plu ? esc(x.plu) : "—"} · ${SETOR === PER || (SETOR === FIS && x.p.category === PER) ? "Interno" : "Doação"} ${x.don ? esc(x.don) : "—"}</small>${PERFIL === "Admin" ? `<small class="porx">👤 ${esc(x.l.map(l => l.por).find(Boolean) || "autor não registrado")} · ${dayOf(x.l[0])}</small>` : ""}${x.dup.length ? `<small class="duptxt">⚠ ${esc(dupTxt(x.dup))}</small><button type="button" class="dpres" data-cres="${esc(x.k)}">Resolver código repetido</button>` : ""}</div><button type="button" class="crev${x.rev ? " on" : ""}" data-crev="${esc(x.k)}" aria-label="${x.rev ? "Tirar a marca de revisar" : "Marcar para revisar"}: ${esc(x.name)}" aria-pressed="${x.rev ? "true" : "false"}">🚩</button><button class="secondary" data-ced="${esc(x.k)}">Editar</button><button class="cdel" data-cdel="${esc(x.k)}" aria-label="Excluir ${esc(x.name)}">✕</button></div>`;
+  const rowF = x => `<div class="cadrow${x.rev ? " rv" : ""}${x.p.category === FIS ? " own" : ""}">${SETOR === FIS && fotoDe(x.p) ? `<span class="cfoto"><img src="${fotoDe(x.p)}" alt="" decoding="async"></span>` : ""}<div class="ci"${SETOR === FIS ? ` data-cdet="${esc(x.k)}"` : ""}>${SETOR === FIS ? `<div class="fcod"><span class="fch bal${fisCod(x).plu ? "" : " vz"}"><i>CÓD. BALANÇA</i><b>${fisCod(x).plu ? ultVm(fisCod(x).plu) : "—"}</b></span>${x.p.category === PER ? `<span class="fch itn${x.don ? "" : " vz"}"><i>INTERNO</i><b>${x.don ? esc(x.don) : "—"}</b></span>` : ""}<span class="fch ean${fisCod(x).ean ? "" : " vz"}"><i>EAN</i><b>${x.barcode ? esc(x.barcode) : "—"}</b></span></div>` : ""}<b${SETOR === FIS ? ' class="fnome"' : ""}>${SETOR === FIS ? setEmo(x.p.category) + " " : ""}${esc(x.name)}</b><small${SETOR === FIS ? " hidden" : ""}>EAN ${x.barcode ? esc(x.barcode) : "—"} · PLU ${x.plu ? esc(x.plu) : "—"} · Interno ${x.don ? esc(x.don) : "—"}</small>${PERFIL === "Admin" ? `<small class="porx">👤 ${esc(x.l.map(l => l.por).find(Boolean) || "autor não registrado")} · ${dayOf(x.l[0])}</small>` : ""}${x.dup.length ? `<small class="duptxt">⚠ ${esc(dupTxt(x.dup))}</small><button type="button" class="dpres" data-cres="${esc(x.k)}">Resolver código repetido</button>` : ""}</div><button type="button" class="crev${x.rev ? " on" : ""}" data-crev="${esc(x.k)}" aria-label="${x.rev ? "Tirar a marca de revisar" : "Marcar para revisar"}: ${esc(x.name)}" aria-pressed="${x.rev ? "true" : "false"}">🚩</button><button class="secondary" data-ced="${esc(x.k)}">Editar</button><button class="cdel" data-cdel="${esc(x.k)}" aria-label="Excluir ${esc(x.name)}">✕</button></div>`;
   if (fis && q && !g.length) { $("cLista").innerHTML = `<p class="empty">Nenhum produto encontrado para «${esc($("cBusca").value.trim())}».</p><button type="button" class="primary big" data-cnovo="1" style="width:100%;min-height:54px">＋ Cadastrar este produto</button>`; $("cIdx").hidden = true; $("cLista").classList.remove("cadidx"); return; }
   if (fis && !q && !fisTodos) { const uso = store.get(FIS_USO, {}), fix = store.get(FIS_FIX, []), ordem = [...fix, ...Object.keys(uso).filter(k => !fix.includes(k)).sort((a, b) => uso[b] - uso[a])], ch = ordem.map(k => all.find(x => x.k === k)).filter(Boolean).slice(0, 12);
     $("cLista").innerHTML = ch.length ? `<div class="fatal${store.get("validamais-fis-atcol", false) ? " rec" : ""}"><button type="button" class="fath" data-fatog="1" aria-expanded="${store.get("validamais-fis-atcol", false) ? "false" : "true"}">⭐ Atalhos <span>${ch.length}</span><i>▾</i></button><div class="fatb"><div class="fatc">${ch.map(x => `<button type="button" class="fat${fix.includes(x.k) ? " fx" : ""}" data-cdet="${esc(x.k)}">${setEmo(x.p.category)} ${esc(x.name)}</button>`).join("")}</div><small>Os mais consultados aparecem aqui. Toque na ⭐ dentro do produto para fixar.</small></div></div>` : '<p class="empty">Digite o nome ou o código do produto para buscar.<br><small>Os produtos que você consultar mais vezes viram atalhos aqui.</small></p>'; $("cIdx").hidden = true; $("cLista").classList.remove("cadidx"); return; }
@@ -2637,7 +2641,7 @@ function cadCodigos(x) {   // v915 — Fiscal: cartão do produto (foto, código
   bg.innerHTML = `<section class="sheet fcard" role="dialog" aria-modal="true" aria-label="Produto"><div class="sheethead"><h2>${setEmo(cat)} ${esc(x.name)}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
     <p class="note">${esc(cat === PER ? "Perecíveis" : cat === FIS ? "Cadastrado pelo Fiscal" : cat)}</p>
     <div class="fcfoto" id="fcFoto"></div>
-    <div class="fcod">${chip("bal", "CÓD. BALANÇA", fc.plu ? ultVm(fc.plu) : "")}${x.don ? chip("itn", cat === PER ? "INTERNO" : "DOAÇÃO", esc(x.don)) : ""}${chip("ean", "EAN", fc.ean ? esc(fc.ean) : "")}</div>
+    <div class="fcod">${chip("bal", "CÓD. BALANÇA", fc.plu ? ultVm(fc.plu) : "")}${x.don ? chip("itn", "INTERNO", esc(x.don)) : ""}${chip("ean", "EAN", fc.ean ? esc(fc.ean) : "")}</div>
     <div class="fcbtns"><button type="button" class="secondary" data-fbar>▥ Abrir código de barras</button><button type="button" class="secondary" data-fed>✏️ Editar</button></div>
     <div id="fcBar" hidden>${e0 ? `<div class="codbar">${svg ? `<div class="codsvg">${svg}</div>` : ""}<b class="codnum">${esc(e0)}</b>${gerado ? "<small>Código gerado do cód. de balança (sem peso). Se o caixa pedir o peso, use a etiqueta da balança.</small>" : ""}${svg ? "" : "<small>Sem desenho (não é EAN-13): digite no caixa.</small>"}</div>` : '<p class="note">Sem código de barras nem cód. de balança para gerar.</p>'}</div></section>`;
   const pintaFoto = () => { const d = foto(); bg.querySelector("#fcFoto").innerHTML = d ? `<img src="${d}" alt="Foto do produto">` : ""; }; pintaFoto();
@@ -4118,15 +4122,23 @@ $("mnNotif").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add(
 const mnFecha = () => { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); };
 $("mnSaude").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } saudeAbrir(); };
 const tabInicial = () => SETOR === FIS ? "Cadastros" : SETOR === PER ? "Loja" : "Doacao";
-function trocaSetor(alvo) {   // troca FLV / Perecíveis sem recarregar a página
+function trocaSetor(alvo) {   // troca FLV / Perecíveis / Fiscal sem recarregar a página
   if (alvo === SETOR || ![ "FLV", PER, FIS ].includes(alvo)) return;
-  if (PERFIL !== "Admin" && alvo !== PERFIL) return;   // só o Admin troca de setor
+  const adminReal = PERFIL_REAL === "Admin" && ehRenatoReal();
+  if (!adminReal && alvo !== PERFIL) return;   // só o Admin troca de setor
+  if (VER_COMO) {   // v928: nunca mistura perfil simulado com setor novo — volta ao Admin de verdade
+    try { localStorage.removeItem(VER_K); } catch (e) {}
+    VER_COMO = null; PERFIL = "Admin";
+    const fx = $("verComoFaixa"); if (fx) fx.remove();
+    const vb = $("mnVerComo"); if (vb) { const sp = vb.querySelector("span"); if (sp) sp.textContent = "Ver como usuário normal"; }
+  }
   try { if (typeof stopScanner === "function") stopScanner(); closeModal(); } catch (e) {}
   const todos = db ? rawAll : products.concat(lixeira, outros);   // todos os cadastros, de todos os setores
   if (SETOR === "FLV") etqFlv = labels;
   clearTimeout(snapTm); try { localStorage.removeItem("vm-snap"); } catch (e) {}   // v924: a foto da lista de abertura é do setor antigo: descarta
-  SETOR = alvo; try { sessionStorage.setItem("validamais-setor", alvo); if (PERFIL === "Admin") localStorage.setItem("validamais-setor-adm", alvo); } catch (e) {}
-  derivaSetor(); separaLixo(todos); lixoBtn();
+  SETOR = alvo; try { sessionStorage.setItem("validamais-setor", alvo); if (adminReal) localStorage.setItem("validamais-setor-adm", alvo); } catch (e) {}
+  document.body.classList.toggle("adm-on", PERFIL === "Admin");   // v928: faixa/header acompanham o perfil real
+  derivaSetor(); separaLixo(todos); lixoBtn();   // v928: dataset.setor/perfil sempre acompanham o setor novo
   DK = chaveSetor("validamais-doacao"); don = store.get(DK, null) || { itens: [], inicio: new Date().toISOString() }; dSel = ""; dVal = "";
   EK = chaveSetor(EK_FLV); EHK = chaveSetor("validamais-etqhist");
   labels = alvo === "FLV" ? (etqFlv || store.get(EK_FLV, [])) : store.get(EK, []); pend = null; eHits = []; eFiltro = "";
@@ -4136,7 +4148,8 @@ function trocaSetor(alvo) {   // troca FLV / Perecíveis sem recarregar a págin
   cadReset();
   pintaSetor(); rotulosSetor(); try { atvPerAtualiza(); } catch (e) {}
   render(); cadPaint(); renderDon(); renderLabels();
-  tab(tabInicial()); window.scrollTo(0, 0); }
+  tab(tabInicial()); if (SETOR === FIS) cadPaint(); else render();   // v928: repinta depois da troca de aba (layout nunca fica do setor anterior)
+  window.scrollTo(0, 0); }
 tab(tabInicial()); if (SETOR === FIS) cadPaint();
 
 // ---------- aba Etiquetas ----------
@@ -4745,7 +4758,8 @@ $("rodOn").onclick = () => $("onChip").click();
   { const mb = $("mnVerComo");
     if (mb) { const pode = PERFIL_REAL === "Admin" && ehRenatoReal(); mb.classList.toggle("hidden", !pode);
       mb.querySelector("span").textContent = VER_COMO ? "Voltar ao modo Admin" : "Ver como usuário normal";
-      mb.onclick = () => { try { if (VER_COMO) localStorage.removeItem(VER_K); else localStorage.setItem(VER_K, SETOR === PER ? PER : "FLV"); } catch (e) {} location.reload(); }; }
+      mb.onclick = () => { try { if (VER_COMO) localStorage.removeItem(VER_K); else localStorage.setItem(VER_K, SETOR);   // v928: mantém o setor atual (FLV/Perecíveis/Fiscal) no modo normal
+      } catch (e) {} location.reload(); }; }
     if (VER_COMO) { const f = document.createElement("button"); f.type = "button"; f.id = "verComoFaixa"; f.textContent = "👁 Modo normal · voltar"; f.setAttribute("aria-label", "Modo normal (" + VER_COMO + "). Toque para voltar ao Admin");
       f.onclick = () => { try { localStorage.removeItem(VER_K); } catch (e) {} location.reload(); }; document.body.appendChild(f); } }
   // v743: puxar o dedo para baixo NÃO recarrega mais a página (o que apagava a tela e mostrava silhuetas): atualiza por trás, com um aviso pequeno no topo

@@ -1,2 +1,3 @@
+- v928 (2026-12-17): troca de setor no Admin sem misturar layouts (`PERFIL_REAL`/`VER_COMO`/`SETOR`, dataset e repintura); «Ver como» mantém o setor atual; rótulos de código «Doação» viraram «Interno».
 - v868 (2026-12-12): ⋮ > 'Visual OLED minimal' (#mnOled, html[data-estilo=oled], chave validamais-estilo; tema.js aplica cedo; CSS v868 no fim do app.css).
 - v871 (2026-12-13): ⋮ > Personalização (menu.js: Padrão / oled / cafe, chave validamais-estilo); CSS html[data-estilo=cafe]; tema.js aceita oled|cafe.
