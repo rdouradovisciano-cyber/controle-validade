@@ -3819,3 +3819,5 @@ html:root body[data-setor="Fiscal"][data-perfil="Admin"] #mnAcoes{display:flex!i
 .fath{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 4px;background:none;border:0;color:#f3d87a;font-size:14px;font-weight:800;text-align:left}
 .fath span{font-size:12px;padding:1px 8px;border-radius:99px;background:rgba(243,216,122,.18)}.fath i{margin-left:auto;font-style:normal;transition:transform .15s}
 .fatal.rec .fath i{transform:rotate(-90deg)}.fatal.rec .fatb{display:none}
+/* v922: Fiscal — cadastro sem «ler rótulo» (foto) e sem galeria */
+html:root body[data-setor="Fiscal"] :is(#cFotoBtn,#cFotoGalBtn){display:none!important}

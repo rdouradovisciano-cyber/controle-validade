@@ -538,3 +538,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v919 (2026-12-17): Fiscal: chips online (#fisOn → abre onChip) + versão lado a lado no cartão; chips do topo escondidos no Fiscal.
 - v920 (2026-12-17): Fiscal: ⋮ ganha «Histórico das atualizações» (mnUpd, lê UPDATES) e «Histórico de ações» (mnAcoes → atvAbrir(), só Admin).
 - v921 (2026-12-17): Fiscal: atalhos recolhíveis (estado em validamais-fis-atcol).
+- v922 (2026-12-17): Fiscal: cadastro sem Foto/lê rótulo e sem Galeria (CSS).
