@@ -2654,7 +2654,13 @@ function cadCodigos(x) {   // v915 — Fiscal: cartão do produto (foto, código
   document.body.appendChild(bg); }
 let fisTodos = false, fisPl = [], fisPlOk = false;
 function fisPlLoad() { if (fisPlOk) return; fisPlOk = true; fisPl = store.get(PL_K, []) || [];
-  if (db) V.getDoc(V.doc(db, "sh_cfg", "plantas")).then(sn => { if (sn.exists() && Array.isArray(sn.data().l)) { fisPl = sn.data().l; if (SETOR === FIS) cadPaint(); } }).catch(() => {}); }
+  // v929: V não exporta getDoc — ler o documento com onSnapshot (que o vendor expõe) e encerrar na 1ª resposta.
+  //       Sem isso, a troca para Fiscal lançava TypeError no meio de cadPaint() e a aba antiga ficava na tela.
+  if (!db) return;
+  let un = null, fim = false; const pronto = () => { if (fim) return; fim = true; try { un && un(); } catch (e) {} };
+  try { un = V.onSnapshot(V.doc(db, "sh_cfg", "plantas"), sn => { pronto();
+    if (sn.exists() && Array.isArray(sn.data().l)) { fisPl = sn.data().l; if (SETOR === FIS) cadPaint(); }
+  }, pronto); if (fim) pronto(); } catch (e) { pronto(); } }
 $("mnCad").addEventListener("click", () => { if (SETOR !== FIS) return; fisTodos = true; $("cBusca").value = ""; cadPaint(); window.scrollTo(0, 0); });
 $("cLista").onclick = e => { { const tg = e.target.closest("[data-fatog]"); if (tg) { const col = !store.get("validamais-fis-atcol", false); store.set("validamais-fis-atcol", col); const f = tg.closest(".fatal"); f.classList.toggle("rec", col); tg.setAttribute("aria-expanded", col ? "false" : "true"); return; } } if (e.target.closest("[data-ctodos]")) { fisTodos = false; cadPaint(); window.scrollTo(0, 0); return; } if (e.target.closest("[data-cnovo]")) { const t = $("cBusca").value.trim(); cadReset(); cFormMostra(true); $("cMais").open = true; if (/^\d{1,7}$/.test(t)) $("cPlu").value = t; else $("cNome").value = t.replace(/\b\p{L}/gu, m => m.toUpperCase()); $("cCancela").hidden = false; window.scrollTo(0, 0); setTimeout(() => (/^\d{1,7}$/.test(t) ? $("cNome") : $("cPlu")).focus(), 50); return; } const dt = e.target.closest("[data-cdet]"); if (dt && SETOR === FIS) { const x = cadGroups().find(y => y.k === dt.dataset.cdet); if (x) cadCodigos(x); return; }
   const b = e.target.closest("[data-ced],[data-cdel],[data-crev],[data-cres]"); if (!b) return;

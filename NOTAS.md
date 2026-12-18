@@ -1,7 +1,12 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 17/12/2026 · versão 928.
+> Última atualização: 17/12/2026 · versão 929.
+
+## v929 (2026-12-17)
+- Causa do «layout do setor anterior» ao trocar de setor no Admin encontrada: `fisPlLoad()` chamava `V.getDoc()`, que `vendor.js` não exporta. A exceção ocorria dentro de `cadPaint()` na troca para Fiscal, antes de `tab(tabInicial())`, deixando a aba antiga na tela.
+- `fisPlLoad()` agora lê `sh_cfg/plantas` com `V.onSnapshot()` e cancela a escuta na primeira resposta — API realmente disponível no `window.V`.
+- Validado localmente com Admin/Renato/FLV: ⋮ → Fiscal agora mostra `#fisHead` e `#tabCadastros`, esconde `#tabDoacao`, com `body.dataset.setor="Fiscal"`, sem erro de `getDoc`.
 
 ## v928 (2026-12-17)
 - Corrigido o layout ao trocar de setor no Admin: `PERFIL_REAL` (Admin) deixa de ser confundido com o perfil simulado; `SETOR`, `body.dataset.setor/perfil` e `adm-on` são sincronizados e a tela é repintada depois da troca de aba.
