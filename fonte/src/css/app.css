@@ -3898,3 +3898,7 @@ html:root body[data-setor="Fiscal"] header.topline :is(#onChip,#verTop){display:
 .fnit{padding:0;border:2px solid rgba(243,216,122,.25);border-radius:12px;overflow:hidden;aspect-ratio:1;background:#111}
 .fnit img{width:100%;height:100%;object-fit:cover;display:block}
 html:root body[data-setor="Fiscal"] .cadrow .fnome{font-size:19px!important;font-weight:800!important;line-height:1.25;color:var(--ink,#fff)!important;margin-top:4px}
+
+/* v945 Fiscal: a aba «Cadastros» da barra inferior vira «Etiquetas» (mesma lista do FLV); cadastros continuam no ⋮ */
+html:root body[data-setor="Fiscal"] .top .tabbar button#tbCadastros{display:none!important}
+html:root body[data-setor="Fiscal"] .top .tabbar button#tbEtiquetas{display:inline-flex!important;margin-left:68px!important}

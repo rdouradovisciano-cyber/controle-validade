@@ -534,7 +534,7 @@ function fotosTodas() {
     const gr = []; sn.docChanges().forEach(c => { const d = c.type === "removed" ? "" : (c.doc.data().d || ""); if (fotoCache[c.doc.id] !== d) { fotoCache[c.doc.id] = d; gr.push([c.doc.id, d || null]); } }); fidbGrava(gr);
     if (!sn.metadata.fromCache || Date.now() - t0 > 6000) fotosPronto = true;
     fotoIcones(); try { saudeRepinta && saudeRepinta(); } catch (e) {}
-    try { if (curTab === "Etiquetas" && SETOR === "FLV") renderLabels(); } catch (e) {}   // v501: foto chegou, repinta a lista de etiquetas
+    try { if (curTab === "Etiquetas" && flvLike()) renderLabels(); } catch (e) {}   // v501: foto chegou, repinta a lista de etiquetas
   }, e => { console.warn("fotos", e); fotosErro = true; try { saudeRepinta && saudeRepinta(); } catch (x) {} });
     setTimeout(() => { if (!fotosPronto && !fotosErro) { fotosPronto = true; try { saudeRepinta && saudeRepinta(); } catch (e) {} } }, 7000);   // se a nuvem não confirmar, vale o que veio do cache
   } catch (e) { console.warn("fotos", e); fotosErro = true; }
@@ -1907,12 +1907,13 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("eanMod
 
 // ---------- aba Doação ----------
 const UK = "validamais-dunid", HK = "validamais-doacoes", NK = "validamais-dnomes";
-const chaveSetor = b => SETOR === "FLV" ? b : b + "-" + (SETOR === PER ? "per" : "kor");
+const flvLike = () => SETOR === "FLV" || SETOR === FIS;   // v945: o Fiscal usa as etiquetas do FLV (mesma lista, sincronizada)
+const chaveSetor = b => flvLike() ? b : b + "-" + (SETOR === PER ? "per" : "kor");
 let DK = chaveSetor("validamais-doacao");
 let don = store.get(DK, null) || { itens: [], inicio: new Date().toISOString() }, dSel = "", dVal = "", curRom = null, histList = [], unsubHist = null, lastScan = { c: "", t: 0 };
 function norm(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
 function pkey(p) { return p.barcode || norm(p.name); }
-function tamOf(p) { if (SETOR === "FLV") return "P"; return (p && store.get(TK, {})[pkey(p)]) || "M"; }   // FLV: etiqueta nova sempre começa em P (serrilhado), sem lembrar o último tamanho; M e G só segurando o item
+function tamOf(p) { if (flvLike()) return "P"; return (p && store.get(TK, {})[pkey(p)]) || "M"; }   // FLV: etiqueta nova sempre começa em P (serrilhado), sem lembrar o último tamanho; M e G só segurando o item
 function dayOf(p) { const t = p.updatedAt, v = t && t.toMillis ? t.toMillis() : (t ? Number(t) : Date.now()); return new Date(v).toLocaleDateString("pt-BR"); }
 const fq = q => (Math.round(q * 1000) / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 3 });
 const sumU = u => don.itens.filter(i => i.unidade === u).reduce((a, i) => a + i.qtd, 0);
@@ -2717,7 +2718,6 @@ document.addEventListener("click", e => {
     fisTodos = false; $("cBusca").value = ""; $("navCadastros").click();
     setTimeout(() => { try { $("cBusca").focus(); } catch (x) {} }, 60); window.scrollTo(0, 0); return;
   }
-  if (e.target.closest("#tbCadastros")) { fisTodos = true; $("cBusca").value = ""; }
 }, true);
 $("cLista").onclick = e => { { const fx = e.target.closest("[data-fatdel]"); if (fx) { const k = fx.dataset.fatdel, u = store.get(FIS_USO, {}); delete u[k]; store.set(FIS_USO, u); store.set(FIS_FIX, store.get(FIS_FIX, []).filter(y => y !== k)); cadPaint(); return; } const pb = e.target.closest("[data-fpend]"); if (pb) { const t = $("cBusca").value.trim(); if (t) { const l = store.get(FIS_PEND, []); if (!l.some(x => norm(x.t) === norm(t))) l.unshift({ id: uid(), t, em: Date.now() }); store.set(FIS_PEND, l.slice(0, 50)); toast("Deixado pendente ✓"); $("cBusca").value = ""; cadPaint(); } return; }
   const fd = e.target.closest("[data-fpdel]"); if (fd) { store.set(FIS_PEND, store.get(FIS_PEND, []).filter(x => x.id !== fd.dataset.fpdel)); cadPaint(); return; }
@@ -4200,14 +4200,14 @@ function trocaSetor(alvo) {   // troca FLV / Perecíveis / Fiscal sem recarregar
   }
   try { if (typeof stopScanner === "function") stopScanner(); closeModal(); } catch (e) {}
   const todos = db ? rawAll : products.concat(lixeira, outros);   // todos os cadastros, de todos os setores
-  if (SETOR === "FLV") etqFlv = labels;
+  if (flvLike()) etqFlv = labels;
   clearTimeout(snapTm); try { localStorage.removeItem("vm-snap"); } catch (e) {}   // v924: a foto da lista de abertura é do setor antigo: descarta
   SETOR = alvo; try { sessionStorage.setItem("validamais-setor", alvo); if (adminReal) localStorage.setItem("validamais-setor-adm", alvo); } catch (e) {}
   document.body.classList.toggle("adm-on", PERFIL === "Admin");   // v928: faixa/header acompanham o perfil real
   derivaSetor(); separaLixo(todos); lixoBtn();   // v928: dataset.setor/perfil sempre acompanham o setor novo
   DK = chaveSetor("validamais-doacao"); don = store.get(DK, null) || { itens: [], inicio: new Date().toISOString() }; dSel = ""; dVal = "";
   EK = chaveSetor(EK_FLV); EHK = chaveSetor("validamais-etqhist");
-  labels = alvo === "FLV" ? (etqFlv || store.get(EK_FLV, [])) : store.get(EK, []); pend = null; eHits = []; eFiltro = "";
+  labels = (alvo === "FLV" || alvo === FIS) ? (etqFlv || store.get(EK_FLV, [])) : store.get(EK, []); pend = null; eHits = []; eFiltro = "";
   ["search", "cBusca", "eBusca", "dBusca"].forEach(i => { const e = $(i); if (e) e.value = ""; }); $("eRes").innerHTML = "";
   cFiltro = ""; retView = false; $("statusFilter").value = "";
   fillCategories(); $("categoryFilter").dataset.sig = ""; $("categoryFilter").value = CATSET; store.set(LC, CATSET);
@@ -4255,7 +4255,7 @@ function renderLabels() {
   const mapaE = codMapa(), infoE = labels.map(l => ({ rev: revOn(l.nome), dup: dupLabel(l, mapaE) }));
   filtBar($("eFilt"), eFiltro, infoE.filter(o => o.rev).length, infoE.filter(o => o.dup.length).length);
   const ord = { P: 0, M: 1, G: 2 };   // lista única: primeiro os P, depois M, depois G (mantém a ordem de inclusão dentro de cada tamanho)
-  $("eLista").innerHTML = labels.length ? labels.map((l, i) => ({ l, i })).sort((a, b) => (ord[a.l.tam || "M"] - ord[b.l.tam || "M"]) || (a.i - b.i)).filter(({ i }) => !eFiltro || (eFiltro === "rev" ? infoE[i].rev : infoE[i].dup.length)).map(({ l, i }) => `<div class="crwrap"><div class="crw${l.ok ? " done" : ""}${infoE[i].rev ? " rv" : ""}" data-li="${i}"><button type="button" class="lchk" data-lchk="${i}" role="checkbox" aria-checked="${l.ok ? "true" : "false"}" aria-label="Já colocada para impressão: ${esc(l.nome)}">${l.ok ? "✓" : ""}</button>${etqFoto(l)}<div class="crl"><div class="ccode${(l.code || "").length > 14 ? " long" : ""}">${l.code ? esc(l.code) : "SEM CÓDIGO"}${l.orig && l.orig !== l.code ? ` <span class="unib">unificado</span>` : ""}${infoE[i].rev ? ` <span class="rvtag">🚩 revisar</span>` : ""}${infoE[i].dup.length ? ` <span class="duptag" data-dupi="${i}">⚠ repetido</span>` : ""}</div><div class="cname">${esc(l.nome)}</div>${SETOR === "FLV" ? `<div class="ctam"><span class="tbadge">${(l.tam || "P") === "P" ? "P serrilhado" : l.tam}</span></div>` : ""}</div><div class="crr"><div class="cqty">${l.qtd}${SETOR !== "FLV" && (l.tam || "M") !== "M" ? `<span class="tbadge">${l.tam}</span>` : ""}</div></div><button type="button" class="crx" data-ldrop="${i}" aria-label="Remover etiqueta: ${esc(l.nome)}">✕</button></div></div>`).join("") : '<p class="empty">Nenhum item na lista.</p>';
+  $("eLista").innerHTML = labels.length ? labels.map((l, i) => ({ l, i })).sort((a, b) => (ord[a.l.tam || "M"] - ord[b.l.tam || "M"]) || (a.i - b.i)).filter(({ i }) => !eFiltro || (eFiltro === "rev" ? infoE[i].rev : infoE[i].dup.length)).map(({ l, i }) => `<div class="crwrap"><div class="crw${l.ok ? " done" : ""}${infoE[i].rev ? " rv" : ""}" data-li="${i}"><button type="button" class="lchk" data-lchk="${i}" role="checkbox" aria-checked="${l.ok ? "true" : "false"}" aria-label="Já colocada para impressão: ${esc(l.nome)}">${l.ok ? "✓" : ""}</button>${etqFoto(l)}<div class="crl"><div class="ccode${(l.code || "").length > 14 ? " long" : ""}">${l.code ? esc(l.code) : "SEM CÓDIGO"}${l.orig && l.orig !== l.code ? ` <span class="unib">unificado</span>` : ""}${infoE[i].rev ? ` <span class="rvtag">🚩 revisar</span>` : ""}${infoE[i].dup.length ? ` <span class="duptag" data-dupi="${i}">⚠ repetido</span>` : ""}</div><div class="cname">${esc(l.nome)}</div>${flvLike() ? `<div class="ctam"><span class="tbadge">${(l.tam || "P") === "P" ? "P serrilhado" : l.tam}</span></div>` : ""}</div><div class="crr"><div class="cqty">${l.qtd}${SETOR !== "FLV" && (l.tam || "M") !== "M" ? `<span class="tbadge">${l.tam}</span>` : ""}</div></div><button type="button" class="crx" data-ldrop="${i}" aria-label="Remover etiqueta: ${esc(l.nome)}">✕</button></div></div>`).join("") : '<p class="empty">Nenhum item na lista.</p>';
   fitCodigos(); setTimeout(fitCodigos, 350);   // v523: o código nunca fica cortado
 }
 // v523: encolhe o código da etiqueta até caber inteiro na linha (13+ dígitos + quantidade)
@@ -4553,7 +4553,7 @@ function labelUnify(i) {
 }
 // segurar o item da lista abre tamanho (P/M/G) e quantidade
 let lmI = -1;
-function lmDraw() { const l = labels[lmI]; if (!l) return; const flv = SETOR === "FLV"; document.querySelectorAll("#lmTam button").forEach(b => { b.classList.toggle("sel", b.dataset.t === (l.tam || (flv ? "P" : "M"))); if (b.dataset.t === "P") b.textContent = flv ? "P serrilhado" : "P"; }); $("lmQtd").value = l.qtd; }
+function lmDraw() { const l = labels[lmI]; if (!l) return; const flv = flvLike(); document.querySelectorAll("#lmTam button").forEach(b => { b.classList.toggle("sel", b.dataset.t === (l.tam || (flv ? "P" : "M"))); if (b.dataset.t === "P") b.textContent = flv ? "P serrilhado" : "P"; }); $("lmQtd").value = l.qtd; }
 // v826: Admin coloca/troca a foto do produto direto da lista de etiquetas do FLV (segurar o item): câmera, galeria ou buscar na internet. A foto é guardada pelo nome (vale para todos os lotes e para as Validades)
 const lmFotoOk = () => SETOR === "FLV" && (PERFIL === "Admin" || ehRenato());
 function lmFotoPinta() { const bx = $("lmFoto"); if (!bx) return; const l = labels[lmI]; if (!l || !lmFotoOk()) { bx.classList.add("hidden"); bx.innerHTML = ""; return; }
@@ -4586,8 +4586,8 @@ $("lmUni").onclick = () => { const i = lmI; $("lModal").classList.add("hidden");
   const body = l => { const o = JSON.parse(JSON.stringify(l)); delete o.id; return o; };
   const canon = o => JSON.stringify(Object.keys(o).sort().reduce((a, k) => (a[k] = o[k], a), {}));
   const fail = e => { console.error(e); if (!warned) { warned = true; toast("Etiquetas: não consegui sincronizar com a nuvem (confira as regras da coleção «sh_etiquetas»). Ficou só neste aparelho."); } };
-  const L = () => SETOR === "FLV" ? labels : (etqFlv || (etqFlv = store.get(EK_FLV, [])));   // a nuvem só sincroniza a lista do FLV, mesmo com outro setor aberto
-  const setL = v => { if (SETOR === "FLV") labels = v; else etqFlv = v; };
+  const L = () => flvLike() ? labels : (etqFlv || (etqFlv = store.get(EK_FLV, [])));   // a nuvem só sincroniza a lista do FLV, mesmo com outro setor aberto
+  const setL = v => { if (flvLike()) labels = v; else etqFlv = v; };
   function ensure() {                     // todo item precisa de id próprio e de posição (ord) para ficar na mesma ordem em todos os aparelhos
     const labels = L();
     labels.forEach(l => { if (!l.id) l.id = newId(); });
@@ -4625,7 +4625,7 @@ $("lmUni").onclick = () => { const i = lmI; $("lModal").classList.add("hidden");
     last.clear(); remote.forEach(r => last.set(r.id, canon(body(r))));
     const sig = a => a.map(x => x.id + canon(body(x))).join("|");
     if (sig(remote) === sig(L())) return;                                     // nada mudou (eco da nossa própria escrita)
-    if (SETOR !== "FLV") { setL(remote); baseSet(EK_FLV, remote); return; }    // outro setor aberto: só atualiza a lista do FLV guardada
+    if (!flvLike()) { setL(remote); baseSet(EK_FLV, remote); return; }    // outro setor aberto: só atualiza a lista do FLV guardada
     const modal = $("lModal"), aberto = modal && !modal.classList.contains("hidden"), cur = aberto && labels[lmI] ? labels[lmI].id : null;
     labels = remote; baseSet(EK, labels);
     if (aberto) { const ni = cur ? labels.findIndex(l => l.id === cur) : -1; if (ni < 0) modal.classList.add("hidden"); else lmI = ni; }
