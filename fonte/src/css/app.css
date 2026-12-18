@@ -3828,3 +3828,5 @@ header.topline{display:none;align-items:center;gap:8px;height:auto;min-height:0;
 header.topline:has(.onchip:not(.hidden)){display:flex}
 body.adm-on header.topline{display:flex}
 header.topline h1{display:none}
+/* v925: Fiscal não mostra quem cadastrou o produto */
+html:root body[data-setor="Fiscal"] .porx{display:none!important}

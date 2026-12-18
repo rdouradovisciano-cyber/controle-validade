@@ -1,11 +1,1 @@
-/* busca da Doação fica acima do teclado */(function(){
-var d=document,b=d.getElementById("dBusca"),box=d.getElementById("dFindBox"),f=d.getElementById("dFind"),sug=d.getElementById("dSug"),root=d.documentElement,vv=window.visualViewport,t;
-if(!b||!box||!f)return;
-function kb(){var k=0;if(vv)k=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));root.style.setProperty("--kb",k+"px")}
-function abre(){clearTimeout(t);if(!d.body.classList.contains("dfocus")){box.style.minHeight=f.offsetHeight+"px";d.body.classList.add("dfocus")}kb()}
-function fecha(){t=setTimeout(function(){if(d.activeElement===b)return;d.body.classList.remove("dfocus");box.style.minHeight="";root.style.removeProperty("--kb")},120)}
-b.addEventListener("focus",abre);b.addEventListener("blur",fecha);
-sug.addEventListener("pointerdown",function(e){e.preventDefault()});   // tocar numa sugestão não fecha antes de escolher
-if(vv){vv.addEventListener("resize",kb);vv.addEventListener("scroll",kb)}
-d.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.activeElement===b)b.blur()});
-})();
+(function(){var e=document,t=e.getElementById("dBusca"),d=e.getElementById("dFindBox"),s=e.getElementById("dFind"),u=e.getElementById("dSug"),r=e.documentElement,n=window.visualViewport,a;if(!t||!d||!s)return;function o(){var i=0;n&&(i=Math.max(0,Math.round(window.innerHeight-n.height-n.offsetTop))),r.style.setProperty("--kb",i+"px")}function c(){clearTimeout(a),e.body.classList.contains("dfocus")||(d.style.minHeight=s.offsetHeight+"px",e.body.classList.add("dfocus")),o()}function f(){a=setTimeout(function(){e.activeElement!==t&&(e.body.classList.remove("dfocus"),d.style.minHeight="",r.style.removeProperty("--kb"))},120)}t.addEventListener("focus",c),t.addEventListener("blur",f),u.addEventListener("pointerdown",function(i){i.preventDefault()}),n&&(n.addEventListener("resize",o),n.addEventListener("scroll",o)),e.addEventListener("keydown",function(i){i.key==="Escape"&&e.activeElement===t&&t.blur()})})();
