@@ -2,6 +2,12 @@
  {
   "t": "",
   "itens": [
+   "Fiscal: na busca o nome vem primeiro e os códigos em cores neutras, com os números em destaque"
+  ]
+ },
+ {
+  "t": "2026-12-18T11:49:30.493Z",
+  "itens": [
    "Fiscal: emoji do produto muda conforme o nome (Chester 🍗, queijo 🧀, banana 🍌…)"
   ]
  },

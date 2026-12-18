@@ -3902,3 +3902,16 @@ html:root body[data-setor="Fiscal"] .cadrow .fnome{font-size:19px!important;font
 /* v945 Fiscal: a aba «Cadastros» da barra inferior vira «Etiquetas» (mesma lista do FLV); cadastros continuam no ⋮ */
 html:root body[data-setor="Fiscal"] .top .tabbar button#tbCadastros{display:none!important}
 html:root body[data-setor="Fiscal"] .top .tabbar button#tbEtiquetas{display:inline-flex!important;margin-left:68px!important}
+
+/* v950 Fiscal: nome primeiro; códigos em cores neutras, só os números em destaque */
+html:root body[data-setor="Fiscal"] .fcod{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+html:root body[data-setor="Fiscal"] .fch{background:rgba(255,255,255,.05)!important;color:var(--mut,#a9a8b8)!important;border:1px solid rgba(255,255,255,.1);padding:4px 11px;border-radius:10px;flex:0 1 auto!important;align-items:baseline;gap:7px}
+html:root body[data-setor="Fiscal"] .fch.ean{flex:1 1 100%!important}
+html:root body[data-setor="Fiscal"] .fch i{font-size:10px;font-weight:700;letter-spacing:.08em;opacity:.75}
+html:root body[data-setor="Fiscal"] .fch b{font-size:21px;font-weight:900;color:var(--ink,#fff)!important}
+html:root body[data-setor="Fiscal"] .fch.vz b{font-size:16px;font-weight:600;opacity:.5}
+html:root body[data-setor="Fiscal"] .fch.vz{opacity:.7}
+html:root body[data-setor="Fiscal"] .fch em.ult{color:#ff6b6b}
+html:root body[data-setor="Fiscal"] .cadrow .fnome{margin:0 0 2px!important}
+html:root body[data-setor="Fiscal"] .cadrow .ci[data-cdet]{display:flex;flex-direction:column;align-items:stretch}
+html:root body[data-setor="Fiscal"] .cadrow .ci[data-cdet] .fnome{order:-1;font-size:20px!important;margin:0 0 2px!important}
