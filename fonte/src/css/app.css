@@ -3816,7 +3816,6 @@ body[data-setor="Fiscal"] .fh-chips{display:flex;gap:8px;margin-top:8px;flex-wra
 body[data-setor="Fiscal"] .fh-chips .fh-ver{margin-left:0}
 body[data-setor="Fiscal"] .fh-on{display:inline-block;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#cfd3dc;font-size:12px;font-weight:800}
 body[data-setor="Fiscal"] .fh-on.on{color:#b9f6ca;border-color:rgba(185,246,202,.5)}
-html:root body[data-setor="Fiscal"] :is(#onChip,#verTop){display:none!important}
 
 /* v920: ⋮ do Fiscal — histórico das atualizações (todos) e das ações (só Admin) */
 .fisonly{display:none!important}
@@ -3851,3 +3850,11 @@ html:root header.topline .onchip:empty,html:root header.topline .vertop:empty{di
 
 /* v934 sem tela de abertura: aparece direto o esqueleto da página */
 #splash{display:none!important}
+
+/* v935 Fiscal: cabeçalho da página mais elegante, sem o balão marrom (versão e online ficam no topo) */
+html:root body[data-setor="Fiscal"] .fishead{display:flex!important;align-items:center;gap:12px;padding:6px 4px 12px!important;margin:2px 0 12px!important;border:0!important;border-bottom:1px solid rgba(243,216,122,.18)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html:root body[data-setor="Fiscal"] .fh-ic{width:38px;height:38px;border-radius:12px;font-size:18px;background:rgba(243,216,122,.12)!important;border:1px solid rgba(243,216,122,.3);color:#f3d87a}
+html:root body[data-setor="Fiscal"] .fishead h1{font-size:19px!important;font-weight:800;letter-spacing:.02em;line-height:1.15;margin:0}
+html:root body[data-setor="Fiscal"] .fishead p{font-size:12.5px!important;margin:2px 0 0!important;opacity:.75}
+html:root body[data-setor="Fiscal"] .fh-chips{display:none!important}
+html:root header.topline #onChip:not(:empty){display:inline-flex!important}

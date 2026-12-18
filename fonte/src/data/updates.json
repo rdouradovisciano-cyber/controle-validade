@@ -2,6 +2,13 @@
  {
   "t": "",
   "itens": [
+   "Fiscal: cabeçalho mais elegante, sem o balão marrom",
+   "Versão e online aparecem no topo para todos"
+  ]
+ },
+ {
+  "t": "2026-12-18T06:58:52.439Z",
+  "itens": [
    "Removida a tela de abertura com bola de carregamento"
   ]
  },
