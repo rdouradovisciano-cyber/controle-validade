@@ -1701,7 +1701,7 @@ if (cloud && V.initializeApp) {
   } catch (e) { console.error(e); db = null; setSync("falha ao iniciar o Firebase"); }
 } else { setTimeout(() => notifVerifica(), 1500); separaLixo(store.get(LK, []).map(({ foto, ...r }) => r)); persist(); setSync("modo local neste aparelho (configure o Firebase para sincronizar)"); render(); }
 // v519: tela de abertura: só some quando a lista e as fotos estiverem prontas (no máximo ~5 s)
-(function splashAbertura() { const sp = document.getElementById("splash"); if (!sp) return; if (document.documentElement.classList.contains("sem-splash")) { sp.remove(); return; }   /* v742: só mostra na 1ª abertura; ao atualizar a página não repete */
+(function splashAbertura() { const sp = document.getElementById("splash"); if (!sp) return; sp.remove(); return; if (document.documentElement.classList.contains("sem-splash")) { sp.remove(); return; }   /* v742: só mostra na 1ª abertura; ao atualizar a página não repete */
   const t0 = Date.now(); let fechado = false, d = 0, fimEm = 0;
   const fim = () => { if (fechado) return; fechado = true; clearInterval(tm); try { sessionStorage.setItem("vm-aberto", "1"); } catch (e) {} sp.classList.add("sai"); setTimeout(() => sp.remove(), 320); };
   const pct = $("spPct"), fill = $("spFill"), ring = $("spRing"), msg = $("spMsg");

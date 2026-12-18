@@ -2,6 +2,12 @@
  {
   "t": "",
   "itens": [
+   "Removida a tela de abertura com bola de carregamento"
+  ]
+ },
+ {
+  "t": "2026-12-18T06:50:15.724Z",
+  "itens": [
    "Online no cabeçalho aparece sempre"
   ]
  },

@@ -3848,3 +3848,6 @@ html:root header.topline .onchip{color:#8fdca4;background:rgba(80,200,120,.14);b
 html:root header.topline .onchip:empty,html:root header.topline .vertop:empty{display:none!important}
 #rodOn,body.adm-on #rodOn{display:none!important}
 #syncDot,.sdot{display:none!important}
+
+/* v934 sem tela de abertura: aparece direto o esqueleto da página */
+#splash{display:none!important}
