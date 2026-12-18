@@ -2638,20 +2638,14 @@ function cadCodigos(x) {   // v915 — Fiscal: cartão do produto (foto, código
     <p class="note">${esc(cat === PER ? "Perecíveis" : cat === FIS ? "Cadastrado pelo Fiscal" : cat)}</p>
     <div class="fcfoto" id="fcFoto"></div>
     <div class="fcod">${chip("bal", "CÓD. BALANÇA", fc.plu ? ultVm(fc.plu) : "")}${x.don ? chip("itn", cat === PER ? "INTERNO" : "DOAÇÃO", esc(x.don)) : ""}${chip("ean", "EAN", fc.ean ? esc(fc.ean) : "")}</div>
-    <div class="fcbtns"><button type="button" class="secondary" data-fbar>▥ Abrir código de barras</button><button type="button" class="secondary" data-fed>✏️ Editar</button><button type="button" class="secondary" data-fcam>📷 Foto</button><button type="button" class="secondary" data-fgal>🖼️ Galeria</button></div>
-    <div id="fcBar" hidden>${e0 ? `<div class="codbar">${svg ? `<div class="codsvg">${svg}</div>` : ""}<b class="codnum">${esc(e0)}</b>${gerado ? "<small>Código gerado do cód. de balança (sem peso). Se o caixa pedir o peso, use a etiqueta da balança.</small>" : ""}${svg ? "" : "<small>Sem desenho (não é EAN-13): digite no caixa.</small>"}</div>` : '<p class="note">Sem código de barras nem cód. de balança para gerar.</p>'}</div>
-    <input type="file" accept="image/*" capture="environment" hidden data-fin1><input type="file" accept="image/*" hidden data-fin2></section>`;
-  const pintaFoto = () => { const d = foto(); bg.querySelector("#fcFoto").innerHTML = d ? `<img src="${d}" alt="Foto do produto">` : '<small class="note">Sem foto. Toque em 📷 Foto para tirar.</small>'; }; pintaFoto();
+    <div class="fcbtns"><button type="button" class="secondary" data-fbar>▥ Abrir código de barras</button><button type="button" class="secondary" data-fed>✏️ Editar</button></div>
+    <div id="fcBar" hidden>${e0 ? `<div class="codbar">${svg ? `<div class="codsvg">${svg}</div>` : ""}<b class="codnum">${esc(e0)}</b>${gerado ? "<small>Código gerado do cód. de balança (sem peso). Se o caixa pedir o peso, use a etiqueta da balança.</small>" : ""}${svg ? "" : "<small>Sem desenho (não é EAN-13): digite no caixa.</small>"}</div>` : '<p class="note">Sem código de barras nem cód. de balança para gerar.</p>'}</div></section>`;
+  const pintaFoto = () => { const d = foto(); bg.querySelector("#fcFoto").innerHTML = d ? `<img src="${d}" alt="Foto do produto">` : ""; }; pintaFoto();
   const bp = document.createElement("button"); bp.type = "button"; bp.className = "secondary fpin"; bp.style.cssText = "width:100%;margin-top:10px;min-height:48px;font-weight:700"; bp.textContent = "← Retornar"; bp.onclick = () => bg.remove();
   bg.querySelector(".sheet").appendChild(bp);
-  const foi = async f => { if (!f) return; toast("Salvando a foto…"); const ok = await fotoGravaNome(x.name, f); toast(ok ? "Foto salva." : "Não consegui salvar a foto."); pintaFoto(); try { cadPaint(); } catch (e) {} };
-  bg.querySelector("[data-fin1]").onchange = e => { foi(e.target.files[0]); e.target.value = ""; };
-  bg.querySelector("[data-fin2]").onchange = e => { foi(e.target.files[0]); e.target.value = ""; };
   bg.onclick = ev => { if (ev.target === bg || ev.target.closest("[data-x]")) { bg.remove(); return; }
     if (ev.target.closest("[data-fbar]")) { const b = bg.querySelector("#fcBar"); b.hidden = !b.hidden; ev.target.closest("[data-fbar]").textContent = b.hidden ? "▥ Abrir código de barras" : "▥ Esconder código de barras"; if (!b.hidden) b.scrollIntoView({ block: "nearest" }); return; }
     if (ev.target.closest("[data-fed]")) { bg.remove(); cadAbrir(x); return; }
-    if (ev.target.closest("[data-fcam]")) { bg.querySelector("[data-fin1]").click(); return; }
-    if (ev.target.closest("[data-fgal]")) { bg.querySelector("[data-fin2]").click(); return; }
     const im = ev.target.closest("#fcFoto img"); if (im) fotoZoom(im.src, x.name); };
   document.body.appendChild(bg); }
 let fisTodos = false, fisPl = [], fisPlOk = false;
