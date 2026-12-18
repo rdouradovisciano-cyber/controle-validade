@@ -572,3 +572,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v933 (2026.12.18): chip online aparece sempre (mínimo 1) e atualiza antes da leitura de visitas.
 - v934 (2026.12.18): removida a tela de abertura com bola/porcentagem; entra direto no esqueleto da página.
 - v935 (2026.12.18): Fiscal: cabeçalho da página sem balão marrom (título elegante); versão e online no topo; corrigido online oculto para não-Admin (regra #onChip display:none).
+- v936 (2026.12.18): Fiscal correria: busca grande em destaque, tela limpa, atalhos sempre recolhidos, 'Deixar pendente' quando não acha (lista Pendentes no aparelho, some ao cadastrar).

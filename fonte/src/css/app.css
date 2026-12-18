@@ -3858,3 +3858,14 @@ html:root body[data-setor="Fiscal"] .fishead h1{font-size:19px!important;font-we
 html:root body[data-setor="Fiscal"] .fishead p{font-size:12.5px!important;margin:2px 0 0!important;opacity:.75}
 html:root body[data-setor="Fiscal"] .fh-chips{display:none!important}
 html:root header.topline #onChip:not(:empty){display:inline-flex!important}
+
+/* v936 Fiscal na correria: busca em destaque, tela limpa, atalhos recolhidos, pendentes */
+html:root body[data-setor="Fiscal"] #cFisNovo,html:root body[data-setor="Fiscal"] .cadtop,html:root body[data-setor="Fiscal"] #cSetorF,html:root body[data-setor="Fiscal"] #fisSub,html:root body[data-setor="Fiscal"] #rodape,html:root body[data-setor="Fiscal"] .fh-ic{display:none!important}
+html:root body[data-setor="Fiscal"] .fishead{padding:2px 4px 8px!important;margin:0 0 6px!important;border-bottom:0!important}
+html:root body[data-setor="Fiscal"] .fishead h1{font-size:15px!important;font-weight:700;opacity:.7;letter-spacing:.06em;text-transform:uppercase}
+html:root body[data-setor="Fiscal"] #cBusca{height:62px;font-size:19px;font-weight:600;padding:0 18px 0 52px;border-radius:18px;border:2px solid rgba(243,216,122,.65);background:rgba(243,216,122,.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23f3d87a' stroke-width='2.4' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center;box-shadow:0 0 0 4px rgba(243,216,122,.1),0 8px 22px rgba(0,0,0,.3)}
+html:root body[data-setor="Fiscal"] #cBusca:focus{border-color:#f3d87a;box-shadow:0 0 0 5px rgba(243,216,122,.22),0 8px 22px rgba(0,0,0,.3)}
+.fpend{margin:14px 0 6px;padding:10px 12px;border-radius:14px;background:rgba(255,170,60,.08);border:1px solid rgba(255,170,60,.3)}
+.fpend>b{display:block;font-size:13px;margin-bottom:6px;color:#ffc46b}.fpend>b span{opacity:.7;font-weight:600}
+.fpr{display:flex;align-items:center;gap:8px;padding:5px 0}.fpr span{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.fpr button{min-height:36px;padding:0 12px;font-size:13px}.fpr .fpx{background:transparent;border:0;color:#aaa;padding:0 8px}
