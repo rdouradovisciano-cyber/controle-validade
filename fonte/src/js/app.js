@@ -4077,11 +4077,13 @@ function atvPerAtualiza() {
     const b = $("mnAtvPerN"); if (b) { b.textContent = n > 99 ? "99+" : String(n); b.classList.toggle("hidden", !n || !!$("atvModal")); } }, e => console.warn(e)); } catch (e) { console.warn(e); } }
 setTimeout(atvPerAtualiza, 1500);
 $("mnAcoes").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } atvAbrir(); };
+// v946: item de novidade começando por «Fiscal:», «FLV:» ou «Perecíveis:» só aparece para esse setor (Admin vê tudo)
+function itemSetorOk(t) { const m = /^(?:•\s*)?(Fiscal|FLV|Perecíveis):/.exec(String(t).trim()); return !m || PERFIL === "Admin" || m[1] === SETOR; }
 $("mnUpd").onclick = () => {   // v920: histórico das atualizações (data/updates.json) — Fiscal
   if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); }
   const bg = document.createElement("div"); bg.className = "modal"; bg.id = "updModal"; const L = (window.UPDATES || []).slice(0, 40);
   const dt = t => { const d = new Date(t); return t && !isNaN(d) ? d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : ""; };
-  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Histórico das atualizações"><div class="sheethead"><h2>📜 Atualizações</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note">Versão atual: ${esc($("appVer").textContent)}</p>${L.length ? L.map(u => `<div class="updit">${dt(u.t) ? `<small class="note">${esc(dt(u.t))}</small>` : ""}<ul>${(u.itens || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("") : '<p class="empty">Sem registros.</p>'}</section>`;
+  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Histórico das atualizações"><div class="sheethead"><h2>📜 Atualizações</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note">Versão atual: ${esc($("appVer").textContent)}</p>${L.length ? L.map(u => `<div class="updit">${dt(u.t) ? `<small class="note">${esc(dt(u.t))}</small>` : ""}<ul>${(u.itens || []).filter(itemSetorOk).map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("") : '<p class="empty">Sem registros.</p>'}</section>`;
   bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) bg.remove(); }; document.body.appendChild(bg); };
 $("mnAtv").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } atvAbrir(); };
 // ---------- notificações de vencimento (cada pessoa liga e escolhe quantos dias antes quer ser avisada) ----------
@@ -4800,6 +4802,7 @@ $("rodOn").onclick = () => $("onChip").click(); chipOnline(1);
   let shown = false;
   function banner(nova, nota) {
     if (shown) return; shown = true;
+    nota = String(nota || "").split("\n").filter(itemSetorOk).join("\n");   // v946: novidades de um setor só aparecem para quem é do setor
     const b = document.createElement("div");
     b.setAttribute("role", "alert");
     b.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:99999;background:#166534;color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);font:600 15px system-ui,sans-serif";

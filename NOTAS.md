@@ -582,3 +582,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v943 (2026.12.18): Fiscal: botão 'Tirar foto' (câmera, sem ler rótulo) no cadastro/edição ao lado de Internet.
 - v944 (2026.12.18): Fiscal: botão Galeria de volta no cadastro/edição (sem ler rótulo).
 - v945 (2026.12.18): Fiscal: aba inferior 'Cadastros' virou 'Etiquetas' (mesma lista do FLV, sincronizada); cadastros seguem no ⋮ (flvLike).
+- v946 (2026.12.18): aviso/histórico de atualização filtra novidades por setor: itens começando com 'Fiscal:', 'FLV:' ou 'Perecíveis:' só aparecem para esse setor (Admin vê tudo); itens sem prefixo aparecem para todos.
