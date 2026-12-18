@@ -2,6 +2,12 @@
  {
   "t": "",
   "itens": [
+   "Fiscal: a lista de Etiquetas agora é a mesma em todos os aparelhos dos fiscais"
+  ]
+ },
+ {
+  "t": "2026-12-18T11:55:33.843Z",
+  "itens": [
    "Fiscal: cada resultado da busca é um cartão separado"
   ]
  },

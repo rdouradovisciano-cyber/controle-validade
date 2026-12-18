@@ -4639,6 +4639,58 @@ $("lmUni").onclick = () => { const i = lmI; $("lModal").classList.add("hidden");
   }
   try { V.onSnapshot(V.collection(db, COL), { includeMetadataChanges: true }, adopt, fail); } catch (e) { fail(e); }
 })();
+// ---------- v952: Etiquetas dos fiscais compartilhadas (documento sh_cfg/etq-fiscal, campo i = { id: item }); não precisa de regra nova ----------
+(function () {
+  if (typeof db === "undefined" || !db || !V.setDoc || !V.onSnapshot || !V.doc || !V.deleteField) return;   // sem nuvem: segue só local
+  const KEY = "validamais-etiquetas-fis", FLAG = "validamais-etq-fis-cloud", ref = V.doc(db, "sh_cfg", "etq-fiscal"), prevSet = store.set.bind(store);
+  const last = new Map(); let ready = false, warned = false;
+  const newId = () => "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const body = l => { const o = JSON.parse(JSON.stringify(l)); delete o.id; return o; };
+  const canon = o => JSON.stringify(Object.keys(o).sort().reduce((a, k) => (a[k] = o[k], a), {}));
+  const fail = e => { console.error(e); if (!warned) { warned = true; toast("Etiquetas do Fiscal: não consegui sincronizar. Ficou só neste aparelho."); } };
+  const cur = () => SETOR === FIS ? labels : store.get(KEY, []);
+  function ensure(L) {
+    L.forEach(l => { if (!l.id) l.id = newId(); });
+    for (let i = 0; i < L.length; i++) {
+      if (typeof L[i].ord === "number" && isFinite(L[i].ord)) continue;
+      let prev = 0, next = null;
+      for (let j = i - 1; j >= 0; j--) if (typeof L[j].ord === "number") { prev = L[j].ord; break; }
+      for (let j = i + 1; j < L.length; j++) if (typeof L[j].ord === "number") { next = L[j].ord; break; }
+      L[i].ord = next === null ? prev + 1 : (prev + next) / 2;
+    }
+  }
+  function push() {
+    const L = cur(); ensure(L); if (!ready) return;
+    const upd = {}, ids = new Set(); let n = 0;
+    L.forEach(l => { ids.add(l.id); const j = canon(body(l)); if (last.get(l.id) === j) return; last.set(l.id, j); upd[l.id] = JSON.parse(j); n++; });
+    [...last.keys()].forEach(id => { if (!ids.has(id)) { last.delete(id); upd[id] = V.deleteField(); n++; } });
+    if (n) V.setDoc(ref, { i: upd }, { merge: true }).catch(fail);
+  }
+  store.set = (k, v) => { prevSet(k, v); if (k === KEY) push(); };
+  function adopt(snap) {
+    if (!ready && snap.metadata.fromCache && !snap.exists()) return;
+    const m = (snap.exists() && snap.data().i) || {};
+    const remote = Object.entries(m).filter(([, v]) => v && typeof v === "object").map(([id, v]) => ({ ...v, id }));
+    if (!ready) {
+      ready = true;
+      if (!localStorage.getItem(FLAG)) {   // 1ª vez neste aparelho: junta a lista local com a da nuvem (só uma vez)
+        prevSet(FLAG, 1); const L = cur(); ensure(L);
+        const ids = new Set(remote.map(r => r.id)); const extra = L.filter(l => !ids.has(l.id));
+        if (extra.length) { remote.forEach(r => last.set(r.id, canon(body(r)))); const u = {}; extra.forEach(l => { u[l.id] = body(l); last.set(l.id, canon(body(l))); remote.push({ ...l }); }); V.setDoc(ref, { i: u }, { merge: true }).catch(fail); }
+      }
+    }
+    remote.sort((a, b) => ((a.ord || 0) - (b.ord || 0)) || (a.id < b.id ? -1 : 1));
+    last.clear(); remote.forEach(r => last.set(r.id, canon(body(r))));
+    const sig = a => a.map(x => x.id + canon(body(x))).join("|");
+    if (sig(remote) === sig(cur())) return;   // eco da nossa própria escrita
+    if (SETOR !== FIS) { prevSet(KEY, remote); return; }
+    const modal = $("lModal"), aberto = modal && !modal.classList.contains("hidden"), c = aberto && labels[lmI] ? labels[lmI].id : null;
+    labels = remote; prevSet(KEY, labels);
+    if (aberto) { const ni = c ? labels.findIndex(l => l.id === c) : -1; if (ni < 0) modal.classList.add("hidden"); else lmI = ni; }
+    renderLabels(); if (aberto && lmI >= 0 && labels[lmI]) lmDraw();
+  }
+  try { V.onSnapshot(ref, { includeMetadataChanges: true }, adopt, fail); } catch (e) { fail(e); }
+})();
 (function () { const box = $("eLista"); let t = null, x0 = 0, y0 = 0;
   const stop = () => { clearTimeout(t); t = null; };
   box.addEventListener("pointerdown", e => { const r = e.target.closest(".crw"); if (!r || e.target.closest("[data-ldrop],[data-lchk],[data-ldup]")) return; x0 = e.clientX; y0 = e.clientY;

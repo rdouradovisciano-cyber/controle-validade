@@ -588,3 +588,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v949 (2026.12.18): Fiscal: emoji pelo nome do produto (Chester 🍗, queijo 🧀, banana 🍌…); sem palavra conhecida, usa o do setor (setEmo/EMO_NOME).
 - v950 (2026.12.18): Fiscal busca: nome primeiro, códigos em chips neutros com só os números em destaque (também no cartão).
 - v951 (2026.12.18): Fiscal busca: cada resultado em cartão separado (borda, fundo, sombra, espaço).
+- v952 (2026.12.18): Fiscal: Etiquetas compartilhadas entre aparelhos via sh_cfg/etq-fiscal (campo i={id:item}, merge; sem regra nova). 1ª vez junta a lista local com a da nuvem.
