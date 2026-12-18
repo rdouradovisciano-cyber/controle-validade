@@ -533,3 +533,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v914 (2026-12-17): Fiscal: menu ⋮ mostra Cadastros (no lugar de Personalização) → lista todos os cadastros FLV+Perecíveis+Fiscal+plantas (leitura de sh_cfg/plantas, só leitura); plantas também entram na busca.
 - v915 (2026-12-17): Fiscal: cartão do produto (foto, códigos, Editar, Foto/Galeria, código de barras sob demanda, fixar).
 - v916 (2026-12-17): Fiscal: cabeçalho «Fiscal de loja» (#fisHead) com total de produtos.
+- v917 (2026-12-17): Fiscal: versão (fisVer) no cabeçalho; Admin volta a ver o seletor de setor (FLV/Perecíveis/Fiscal) no ⋮ dentro do Fiscal.

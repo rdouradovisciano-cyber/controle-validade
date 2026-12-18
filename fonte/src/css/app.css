@@ -3769,7 +3769,8 @@ html:root body[data-setor="Fiscal"] *:has(> #tbCadastros){display:none!important
 .fatal h3{font-size:14px;margin:6px 0 10px;color:#f3d87a}.fatal small{display:block;margin-top:10px;color:var(--mut,#999)}
 .fatc{display:flex;flex-wrap:wrap;gap:8px}.fat{min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid rgba(243,216,122,.35);background:rgba(243,216,122,.08);color:inherit;font-weight:700;font-size:14px}.fat.fx{border-color:#f3d87a;background:rgba(243,216,122,.2)}
 /* v911: Fiscal só vê a busca — nada de menus/atalhos de outros setores */
-html:root body[data-setor="Fiscal"] :is(#fab,#mnOled,#mnPlantas,#mnAtvPer,#mnAtv,#mnSaude,#mnNotif,#mnSetor,#mnSetor2,#mnManual,#mnGrupos,#mnPes,#mnHist,#mnEtiq,#mnInv,#mnEscala,#mnErro,#mnVis,#mnVerComo,#mnSetorBox,#mnhAdm){display:none!important}
+html:root body[data-setor="Fiscal"] :is(#fab,#mnOled,#mnPlantas,#mnAtvPer,#mnAtv,#mnSaude,#mnNotif,#mnManual,#mnGrupos,#mnPes,#mnHist,#mnEtiq,#mnInv,#mnEscala,#mnErro,#mnVis,#mnVerComo,#mnhAdm){display:none!important}
+html:root body[data-setor="Fiscal"]:not([data-perfil="Admin"]) #mnSetorBox{display:none!important}
 
 /* v912: Fiscal — botão de cadastrar só aparece quando a busca não acha; PLU em primeiro no formulário */
 html:root body[data-setor="Fiscal"] #cFisNovo{display:none!important}
@@ -3796,3 +3797,6 @@ body[data-setor="Fiscal"] .fishead{display:flex;align-items:center;gap:14px;padd
 body[data-setor="Fiscal"] .fh-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:#f3d87a;color:#222;flex:none}
 body[data-setor="Fiscal"] .fishead h1{margin:0;font-size:22px;font-weight:900;letter-spacing:.01em}
 body[data-setor="Fiscal"] .fishead p{margin:3px 0 0;font-size:13px;color:var(--mut,#a9a38f)}
+
+.fh-ver{display:none}
+body[data-setor="Fiscal"] .fh-ver{display:inline-block;margin-left:auto;padding:5px 10px;border-radius:99px;border:1px solid rgba(243,216,122,.4);background:transparent;color:#f3d87a;font-size:12px;font-weight:800}
