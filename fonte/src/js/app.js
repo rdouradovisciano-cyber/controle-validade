@@ -1735,8 +1735,9 @@ async function pollStats() {          // contagem agregada: 1 leitura por consul
   if (document.visibilityState !== "visible") return;
   try { const col = V.collection(db, "devices");
     const on = await V.getAggregateFromServer(V.query(col, V.where("lastSeen", ">", V.Timestamp.fromMillis(Date.now() - ONLINE_MS))), { n: V.count() });
+    chipOnline(Math.max(1, on.data().n));
     const all = await V.getAggregateFromServer(col, { v: V.sum("visitas") });
-    $("nOnline").textContent = on.data().n; $("nVisitas").textContent = all.data().v || 0; $("dotO").classList.toggle("on", on.data().n > 0); chipOnline(on.data().n);
+    $("nOnline").textContent = on.data().n; $("nVisitas").textContent = all.data().v || 0; $("dotO").classList.toggle("on", on.data().n > 0); chipOnline(Math.max(1, on.data().n));
   } catch (e) { console.warn(e); }
 }
 function chipOnline(n) { const c = $("onChip"); c.classList.remove("hidden"); c.textContent = "● " + n + " online"; c.classList.toggle("on", n > 0); { const f = $("fisOn"); if (f) { f.textContent = c.textContent; f.classList.toggle("on", n > 0); } } document.body.classList.toggle("adm-on", PERFIL === "Admin"); }
@@ -4680,7 +4681,7 @@ const APP_VERSION = window.APP_VERSION;   // definido em js/version.js, gerado p
 window.vmVersion = APP_VERSION;
 $("appVer").textContent = "v" + APP_VERSION.split("-").pop(); $("verTop").textContent = $("appVer").textContent; $("fisVer").textContent = $("appVer").textContent; $("fisVer").onclick = () => $("verTop").click();
 $("rodVer").textContent = "VERSÃO " + APP_VERSION;
-$("rodOn").onclick = () => $("onChip").click();
+$("rodOn").onclick = () => $("onChip").click(); chipOnline(1);
 // ---------- backup (arquivo .json) + lembrete semanal ----------
 (function () {
   const BK = "validamais-bkp", BI = "validamais-bkp-ini", BS = "validamais-bkp-soneca", DIA = 864e5, SEMANA = 7 * DIA;

@@ -2,6 +2,12 @@
  {
   "t": "",
   "itens": [
+   "Online no cabeçalho aparece sempre"
+  ]
+ },
+ {
+  "t": "2026-12-18T06:48:53.782Z",
+  "itens": [
    "Cabeçalho: versão e online lado a lado para todos",
    "Removida a bolinha de carregamento"
   ]

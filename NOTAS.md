@@ -569,3 +569,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v925 (2026-12-17): Fiscal: oculta .porx (autor do cadastro).
 - v927 (2026-12-17): Fiscal: cartão sem botões Foto/Galeria (foto continua aparecendo se existir).
 - v932 (2026.12.18): cabeçalho com versão + online lado a lado para todos; removida bolinha de carregamento; rodapé ONLINE oculto.
+- v933 (2026.12.18): chip online aparece sempre (mínimo 1) e atualiza antes da leitura de visitas.
