@@ -1006,7 +1006,7 @@ function entradaLista(chave) {
 }
 
 // ---------- código de barras EAN-13 (SVG) ----------
-function ean13Svg(code) {
+function ean13Svg(code, q = 0) {   // q: margem branca (em módulos) dos dois lados — leitores de caixa pedem ~10
   if (!/^\d{13}$/.test(code || "")) return "";
   const dig = code.split("").map(Number); if ((10 - dig.slice(0, 12).reduce((a, n, i) => a + n * (i % 2 ? 3 : 1), 0) % 10) % 10 !== dig[12]) return "";
   const L = ["0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011", "0110111", "0001011"],
@@ -1014,8 +1014,10 @@ function ean13Svg(code) {
     par = ["LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL", "LGGLGL"][dig[0]];
   let b = "101"; for (let k = 0; k < 6; k++) b += (par[k] === "L" ? L : G)[dig[k + 1]]; b += "01010"; for (let k = 0; k < 6; k++) b += R[dig[k + 7]]; b += "101";
   let x = "", k = 0; while (k < b.length) { if (b[k] === "1") { let n = 1; while (b[k + n] === "1") n++; x += `<rect x="${k}" y="0" width="${n}" height="40"/>`; k += n; } else k++; }
-  return `<svg viewBox="0 0 95 40" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges">${x}</svg>`;
+  return `<svg viewBox="${-q} 0 ${95 + 2 * q} 40" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges">${q ? `<rect x="${-q}" y="0" width="${95 + 2 * q}" height="40" fill="#fff"/>` : ""}<g fill="#000">${x}</g></svg>`;
 }
+// v962: largura em pixels INTEIROS do aparelho por módulo (barra nítida, sem borrão) — usado no código gerado para o caixa
+function ean13Fit(svg, cssW, q = 10) { if (!svg) return; const dpr = window.devicePixelRatio || 1, mods = 95 + 2 * q, mpx = Math.max(1, Math.floor(cssW * dpr / mods)); svg.style.width = (mpx * mods / dpr) + "px"; svg.style.maxWidth = "none"; svg.dataset.mpx = mpx; }
 
 // ---------- modal e formulário ----------
 function show(title, scan) {
@@ -2681,6 +2683,13 @@ const FIS_PEND = "validamais-fis-pend";
 function fisPendList(all) { let l = store.get(FIS_PEND, []); if (!Array.isArray(l)) l = []; const nn = l.filter(t => !all.some(x => norm(x.name) === norm(t.t))); if (nn.length !== l.length) { store.set(FIS_PEND, nn); } return nn; }
 const FIS_USO = "validamais-fis-uso", FIS_FIX = "validamais-fis-fix";
 // v961: etiqueta de balança PRIX (UPC-A de 12 dígitos): 2 + item (5) + TOTAL em centavos (5) + dígito verificador — conferido numa etiqueta real (R$ 7,09 → 2 00307 00709 6)
+let fisPrixFull = "";
+function fisCodTela(c, nome) {   // v962: tela branca, código no maior tamanho possível e tela acesa — para o leitor do caixa
+  if (!c) return; const ov = document.createElement("div"); ov.id = "fcTela";
+  ov.innerHTML = `<div class="fcts"></div><div class="fctn">${esc(nome || "")}</div><div class="fctc">${c[0]} ${c.slice(1, 6)} ${c.slice(6, 11)} ${c[11]}</div><div class="fcth">Toque para fechar</div>`;
+  ov.querySelector(".fcts").innerHTML = ean13Svg("0" + c, 10); document.body.appendChild(ov); ean13Fit(ov.querySelector("svg"), window.innerWidth);
+  let wl = null; try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(w => { wl = w; }).catch(() => {}); } catch (e) {}
+  ov.onclick = () => { try { wl && wl.release(); } catch (e) {} ov.remove(); }; }
 const fisPrixOk = plu => /^\d{1,5}$/.test(String(plu || "")) && Number(plu) > 0;
 function fisPrix(plu, txt) {
   const v = parseFloat(String(txt || "").replace(/[^\d,.]/g, "").replace(/\.(?=\d{3}\b)/g, "").replace(",", ".")), c = Math.round(v * 100);
@@ -2712,8 +2721,10 @@ function cadCodigos(x, li) {   // v915 — Fiscal: cartão do produto (foto, có
     if (ev.target.closest("[data-fbar]")) { const b = bg.querySelector("#fcBar"); b.hidden = !b.hidden; ev.target.closest("[data-fbar]").textContent = b.hidden ? "▥ Abrir código de barras" : "▥ Esconder código de barras"; if (!b.hidden) b.scrollIntoView({ block: "nearest" }); return; }
     if (ev.target.closest("[data-fgerar]")) { const r = fisPrix(fc.plu, bg.querySelector("#fcTot").value), out = bg.querySelector("#fcGer"); out.hidden = false;
       if (r.err) { out.innerHTML = `<p class="note">${esc(r.err)}</p>`; return; }
-      const e13 = "0" + r.code, svg = ean13Svg(e13), c = r.code;
-      out.innerHTML = `<div class="codbar"><div class="codsvg">${svg}</div><b class="codnum">${c[0]} ${c.slice(1, 6)} ${c.slice(6, 11)} ${c[11]}</b><small>Total R$ ${brl(r.total)} · item ${r.plu}. Mostre ao leitor do caixa (brilho no máximo).</small></div>`; out.scrollIntoView({ block: "nearest" }); return; }
+      const c = r.code; fisPrixFull = c;
+      out.innerHTML = `<div class="codbar"><div class="codsvg" style="display:flex;justify-content:center">${ean13Svg("0" + c, 10)}</div><b class="codnum">${c[0]} ${c.slice(1, 6)} ${c.slice(6, 11)} ${c[11]}</b><small>Total R$ ${brl(r.total)} · item ${r.plu}. Se o caixa não ler, digite: <b>${c}</b></small></div><button type="button" class="secondary" data-ffull style="width:100%;min-height:52px;font-weight:800;margin-top:8px">🔆 Tela cheia para o caixa</button>`;
+      ean13Fit(out.querySelector("svg"), out.querySelector(".codsvg").clientWidth || 300); out.scrollIntoView({ block: "nearest" }); return; }
+    if (ev.target.closest("[data-ffull]")) { fisCodTela(fisPrixFull, x.name); return; }
     if (ev.target.closest("[data-fprob]")) { ocReportar(x); return; }   // v959: relatar problema ao Admin
     if (ev.target.closest("[data-fet]")) { etqFotoVer(li); return; }   // v958: foto da etiqueta tirada no bip
     if (ev.target.closest("[data-fed]")) { bg.remove(); if (curTab !== "Cadastros") { go("Cadastros"); setTimeout(() => cadAbrir(x), 60); } else cadAbrir(x); return; }   // v957: vindo da aba Etiquetas, troca para Cadastros antes de editar

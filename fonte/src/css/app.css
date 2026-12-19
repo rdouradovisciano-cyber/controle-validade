@@ -3987,3 +3987,12 @@ html:root body[data-setor="Fiscal"] main{padding-bottom:calc(160px + env(safe-ar
 
 /* v961: o botão do leitor não cobre o cartão do produto aberto */
 html:root body:has(#codModal) .fabwrap,html:root body:has(#etqVer) .fabwrap,html:root body:has(#ocRep) .fabwrap,html:root body:has(#ocModal) .fabwrap{display:none!important}
+
+/* v962: código gerado para o caixa — tela cheia (fundo branco, código grande) */
+#fcTela{position:fixed;inset:0;z-index:99999;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 0}
+#fcTela .fcts{width:100%;display:flex;justify-content:center}
+#fcTela .fcts svg{height:min(46vh,340px);display:block}
+#fcTela .fctn{font-size:18px;font-weight:800;text-align:center;padding:0 12px}
+#fcTela .fctc{font-size:30px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+#fcTela .fcth{font-size:13px;color:#666;margin-top:6px}
+.codsvg svg{background:#fff}

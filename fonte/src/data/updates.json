@@ -1,5 +1,13 @@
 [
  {
+  "t": "2026-12-19T15:20:40.579Z",
+  "itens": [
+   "Fiscal: o código de barras gerado para o caixa ficou mais fácil de ler (margem branca maior e barras nítidas)",
+   "Fiscal: novo botão «Tela cheia para o caixa», com o código grande e a tela acesa",
+   "Fiscal: se o caixa não ler, o número fica à mostra para digitar"
+  ]
+ },
+ {
   "t": "2026-12-19T14:31:37.839Z",
   "itens": [
    "Fiscal: produto de balança ganhou o campo «Total R$»: digite o valor da etiqueta e o app gera o código de barras completo para o caixa ler",

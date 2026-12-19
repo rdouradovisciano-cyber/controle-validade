@@ -1,1 +1,1 @@
-{"versao":"2026.12.19-961","nota":"• Fiscal: produto de balança ganhou o campo «Total R$»: digite o valor da etiqueta e o app gera o código de barras completo para o caixa ler\n• Fiscal: o botão do leitor não cobre mais o cartão do produto"}
+{"versao":"2026.12.19-962","nota":"• Fiscal: o código de barras gerado para o caixa ficou mais fácil de ler (margem branca maior e barras nítidas)\n• Fiscal: novo botão «Tela cheia para o caixa», com o código grande e a tela acesa\n• Fiscal: se o caixa não ler, o número fica à mostra para digitar"}
