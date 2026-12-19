@@ -2680,6 +2680,14 @@ let fisAtAberto = false;   // v938: «Mais buscados» sempre abre recolhido
 const FIS_PEND = "validamais-fis-pend";
 function fisPendList(all) { let l = store.get(FIS_PEND, []); if (!Array.isArray(l)) l = []; const nn = l.filter(t => !all.some(x => norm(x.name) === norm(t.t))); if (nn.length !== l.length) { store.set(FIS_PEND, nn); } return nn; }
 const FIS_USO = "validamais-fis-uso", FIS_FIX = "validamais-fis-fix";
+// v961: etiqueta de balança PRIX (UPC-A de 12 dígitos): 2 + item (5) + TOTAL em centavos (5) + dígito verificador — conferido numa etiqueta real (R$ 7,09 → 2 00307 00709 6)
+const fisPrixOk = plu => /^\d{1,5}$/.test(String(plu || "")) && Number(plu) > 0;
+function fisPrix(plu, txt) {
+  const v = parseFloat(String(txt || "").replace(/[^\d,.]/g, "").replace(/\.(?=\d{3}\b)/g, "").replace(",", ".")), c = Math.round(v * 100);
+  if (!isFinite(v) || c < 1 || c > 99999) return { err: "Digite o total da etiqueta (de R$ 0,01 até R$ 999,99)." };
+  const d = "2" + String(Number(plu)).padStart(5, "0") + String(c).padStart(5, "0");
+  const dv = (10 - ((d.split("").reduce((t, n, i) => t + n * (i % 2 ? 1 : 3), 0)) % 10)) % 10;
+  return { code: d + dv, total: c / 100, plu: Number(plu) }; }
 function cadCodigos(x, li) {   // v915 — Fiscal: cartão do produto (foto, códigos, código de barras sob demanda, editar)
   { const u = store.get(FIS_USO, {}); u[x.k] = (u[x.k] || 0) + 1; store.set(FIS_USO, u); }
   const fc = fisCod(x); let gerado = false, e0 = fc.ean;   // produto de peso sem EAN: código da balança = 2 + PLU (6 díg.) + 00000 (sem peso) + dígito verificador
@@ -2695,12 +2703,17 @@ function cadCodigos(x, li) {   // v915 — Fiscal: cartão do produto (foto, có
     <div class="fcbtns"><button type="button" class="secondary" data-fbar>▥ Abrir código de barras</button><button type="button" class="secondary" data-fed>✏️ Editar</button></div>
     ${SETOR === FIS ? '<button type="button" class="secondary ocbtn" data-fprob>⚠ Relatar problema</button>' : ""}
     ${li != null && labels[li] ? `<button type="button" class="secondary" data-fet style="width:100%;margin:0 0 8px;min-height:48px;font-weight:700">${labels[li].fo ? "🏷 Ver foto da etiqueta" : "📷 Tirar foto da etiqueta"}</button>` : ""}
+    ${fisPrixOk(fc.plu) ? `<div class="fcprec"><label for="fcTot">Total R$ da etiqueta (para o caixa ler)</label><div class="stepper"><input id="fcTot" inputmode="decimal" autocomplete="off" placeholder="Ex.: 7,09"><button type="button" class="secondary" data-fgerar>Gerar código</button></div><div id="fcGer" hidden></div></div>` : ""}
     <div id="fcBar" hidden>${e0 ? `<div class="codbar">${svg ? `<div class="codsvg">${svg}</div>` : ""}<b class="codnum">${esc(e0)}</b>${gerado ? "<small>Código gerado do cód. de balança (sem peso). Se o caixa pedir o peso, use a etiqueta da balança.</small>" : ""}${svg ? "" : "<small>Sem desenho (não é EAN-13): digite no caixa.</small>"}</div>` : '<p class="note">Sem código de barras nem cód. de balança para gerar.</p>'}</div></section>`;
   const pintaFoto = () => { const d = foto(); bg.querySelector("#fcFoto").innerHTML = d ? `<img src="${d}" alt="Foto do produto">` : ""; }; pintaFoto();
   const bp = document.createElement("button"); bp.type = "button"; bp.className = "secondary fpin"; bp.style.cssText = "width:100%;margin-top:10px;min-height:48px;font-weight:700"; bp.textContent = "← Retornar"; bp.onclick = () => bg.remove();
   bg.querySelector(".sheet").appendChild(bp);
   bg.onclick = ev => { if (ev.target === bg || ev.target.closest("[data-x]")) { bg.remove(); return; }
     if (ev.target.closest("[data-fbar]")) { const b = bg.querySelector("#fcBar"); b.hidden = !b.hidden; ev.target.closest("[data-fbar]").textContent = b.hidden ? "▥ Abrir código de barras" : "▥ Esconder código de barras"; if (!b.hidden) b.scrollIntoView({ block: "nearest" }); return; }
+    if (ev.target.closest("[data-fgerar]")) { const r = fisPrix(fc.plu, bg.querySelector("#fcTot").value), out = bg.querySelector("#fcGer"); out.hidden = false;
+      if (r.err) { out.innerHTML = `<p class="note">${esc(r.err)}</p>`; return; }
+      const e13 = "0" + r.code, svg = ean13Svg(e13), c = r.code;
+      out.innerHTML = `<div class="codbar"><div class="codsvg">${svg}</div><b class="codnum">${c[0]} ${c.slice(1, 6)} ${c.slice(6, 11)} ${c[11]}</b><small>Total R$ ${brl(r.total)} · item ${r.plu}. Mostre ao leitor do caixa (brilho no máximo).</small></div>`; out.scrollIntoView({ block: "nearest" }); return; }
     if (ev.target.closest("[data-fprob]")) { ocReportar(x); return; }   // v959: relatar problema ao Admin
     if (ev.target.closest("[data-fet]")) { etqFotoVer(li); return; }   // v958: foto da etiqueta tirada no bip
     if (ev.target.closest("[data-fed]")) { bg.remove(); if (curTab !== "Cadastros") { go("Cadastros"); setTimeout(() => cadAbrir(x), 60); } else cadAbrir(x); return; }   // v957: vindo da aba Etiquetas, troca para Cadastros antes de editar

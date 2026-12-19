@@ -3978,3 +3978,12 @@ html:root body[data-setor="Fiscal"] .fabwrap .fabrow{width:100%}
 html:root body[data-setor="Fiscal"] .fabwrap #fab.fabscan{width:100%!important;height:46px!important;min-height:46px!important;border-radius:14px!important;border:1.5px solid #f3d87a!important}
 html:root body[data-setor="Fiscal"] .fabwrap #fab .bipico{width:34px!important;height:25px!important}
 html:root body[data-setor="Fiscal"] main{padding-bottom:calc(160px + env(safe-area-inset-bottom))!important}
+
+/* v961: Fiscal — código completo da balança (Total R$ → 2 + item + centavos + dígito) */
+.fcprec{margin:6px 0 10px;padding:10px 12px;border:1px dashed rgba(243,216,122,.5);border-radius:14px;background:rgba(243,216,122,.06)}
+.fcprec label{display:block;margin:0 0 6px;font-size:13px;font-weight:700;color:#f3d87a}
+.fcprec input{font-size:20px;font-weight:800;min-height:48px}
+.fcprec #fcGer{margin-top:10px}
+
+/* v961: o botão do leitor não cobre o cartão do produto aberto */
+html:root body:has(#codModal) .fabwrap,html:root body:has(#etqVer) .fabwrap,html:root body:has(#ocRep) .fabwrap,html:root body:has(#ocModal) .fabwrap{display:none!important}

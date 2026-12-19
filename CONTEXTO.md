@@ -24,7 +24,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v960)
+## Estado atual (v961)
 - Validades: modos Normal/Compacto/Grade; compacto com etiquetas em colunas fixas, foto inteira, vencimento miúdo.
 - ⋮ → **Personalização**: Padrão, 1 · OLED minimal, 2 · Café & cobre, 3 · Calendário da semana (chave `validamais-estilo`, `html[data-estilo]`).
 - ⋮ → **Histórico** (único): usuários veem só o próprio setor e só os tipos liberados; Admin vê tudo ("visão Admin"), pode escolher o que os usuários veem (⚙️), copiar para colar no chat, editar/apagar linhas (lápis ✏️, inclusive linhas 🚀 de versão publicada). Tipos só-Admin por padrão: `hist`, `modo`, `perso`. Atualização do app de um usuário vira **aviso (toast)** só para o Admin, não entra no histórico.
@@ -36,6 +36,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - Fiscal (v958): linha de Etiquetas mostra a foto do PRODUTO (`etqProdFoto`, com 📷 amarelo se há foto da etiqueta); a foto da etiqueta abre pelo botão «Ver foto da etiqueta» no cartão (`cadCodigos(x, li)` → `etqFotoVer`).
 - Fiscal (v959): ocorrências. Cartão do produto tem «Relatar problema» (`ocReportar`: tipo, foto opcional, nota) → grava em `sh_cfg/ocorr-fiscal` (campo `i` = {id: {n,e,tp,nt,em,por,st a/r,fo,rEm,rPor}}); foto em `sh_cfg/ocorrf-<id>` (campo `img`). Admin vê no menu ⋮ «Ocorrências (n)» (`ocAbrir`: abertas/todas, ver foto, abrir cartão, resolvida/reabrir, apagar). Sem regra nova no Firebase.
 - Fiscal (v960): barra inferior em grade 2 colunas — «Buscar produto» (`#tbDoacao`) ocupa a 1ª linha inteira, grande e dourado; embaixo o leitor (`.fabwrap`, fixo à esquerda) e «Etiquetas» (`#tbEtiquetas`, à direita). `main` ganha 160 px de respiro embaixo. Conferido por captura de tela no Chrome (390x844) com dados simulados. Obs.: `.etqinfo{display:none!important}` (linha ~512) esconde o «Como usar» em todos os setores.
+- Fiscal (v961): produto de balança com PLU ≤ 5 dígitos ganha no cartão o campo «Total R$» (`fisPrix`) que gera o UPC-A PRIX completo: 2 + item(5) + centavos(5) + dígito (pesos 3,1,3,1… sobre os 11 primeiros). Conferido com etiqueta real: ABOBORA JAPONESA, item 307, R$ 7,09 → 2 00307 00709 6. O desenho usa `ean13Svg("0"+código)`. O `.fabwrap` some enquanto um cartão/modal do Fiscal está aberto.
 - Plantas: cartão com resumo de como regar; padrão do Admin = Perecíveis.
 - Fotos: "Tirar fundo" (varinha), Refazer contorno (IA) com contorno manual de reserva.
 
