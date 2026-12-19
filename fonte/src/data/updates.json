@@ -1,5 +1,13 @@
 [
  {
+  "t": "2026-12-19T09:36:14.328Z",
+  "itens": [
+   "Fiscal: na aba Etiquetas saíram tamanho e quantidade",
+   "Fiscal: ao bipar a etiqueta, o app guarda uma foto dela junto com o EAN (toque na foto para ampliar)",
+   "Fiscal: as fotos das etiquetas aparecem em todos os aparelhos dos fiscais"
+  ]
+ },
+ {
   "t": "2026-12-19T04:18:41.587Z",
   "itens": [
    "Fiscal: o quadro de editar/cadastrar ficou mais destacado e separado da busca",

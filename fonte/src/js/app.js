@@ -88,6 +88,7 @@ let curTab = "Loja", tierF = "", openId = "", pesOpen = "", acaoF = "";   // pes
 const LOJA = C.loja || "Sam's Club Radial Leste";
 const EMPTY_FLV = '<div class="empty"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#9db8a4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 28h44l-5 22a4 4 0 0 1-4 3H19a4 4 0 0 1-4-3z"/><path d="M22 28c0-9 4-16 10-16s10 7 10 16"/><path d="M32 12c0-4 3-7 8-7 0 5-3 8-8 7z"/></svg><p>Nenhum produto do FLV com validade para vencer no momento.</p></div>';
 const SKEL = '<div class="skel" role="status" aria-label="Carregando produtos">' + [58, 72, 46, 64].map((w, k) => `<article class="pitem prok skelc" aria-hidden="true" style="--d:${k * 0.15}s"><div class="pi-main"><div class="sk sk-ic"></div><div class="pi-txt"><div class="sk sk-t" style="width:${w}%"></div><div class="sk sk-m"></div></div><div class="sk sk-b"></div></div></article>`).join("") + '</div>';
+const etqImg = {}, etqImgBusy = {};   // v955: fotos das etiquetas do Fiscal (memória)
 let products = [], lixeira = [], outros = [], rawAll = [], db = null, scanner = null, toastTimer, carregando = false;   // carregando: Firebase ainda não respondeu (mostra silhuetas)
 window.vmProducts = () => products;
 window.vmRegister = o => registerProduct(o);
@@ -1466,7 +1467,7 @@ async function onCode(code) {
   code = limpaCodigo(code);
   try { const r = $("reader"); r.classList.add("lido"); setTimeout(() => r.classList.remove("lido"), 450); } catch {}   /* v729: pisca verde ao ler */
   if (scanMode === "doacao") return donationScan(code);
-  if (scanMode === "etiqueta") return labelScan(code);
+  if (scanMode === "etiqueta") return labelScan(code, SETOR === FIS ? etqFrame() : "");   // v955: no Fiscal guarda o quadro da câmera (a etiqueta) antes de o leitor parar
   if (scanMode === "cadastro") return cadScan(code);
   if (scanMode === "planta" || scanMode === "plantabusca") return plCode(code);   // v823: código de barras das plantas
   sinal((isScale(code) ? products.some(p => p.codigo_balanca && Number(p.codigo_balanca) === Number(String(Number(parseScale(code).item)))) : products.some(p => p.barcode === code)) ? "ok" : "novo");
@@ -1640,7 +1641,7 @@ $("list").onclick = e => { const nl = e.target.closest("[data-novolote]"); if (n
     if (pt) { openId = pt.dataset.id; render(); requestAnimationFrame(() => { const it = $("list").querySelector('.pitem[data-id="' + CSS.escape(openId) + '"]'); if (it) it.scrollIntoView({ block: "center", behavior: "smooth" }); }); return; }   // v500: toque na foto da prévia abre o grupo já com o card daquele item aberto
     requestAnimationFrame(() => { try { const th = (document.querySelector(".top") || {}).offsetHeight || 0; if (abrindo || gh.getBoundingClientRect().top < th + 4) gh.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (er) {} }); return; } if (e.target.closest(".pi-nota, .nt-addrow, .nt-ed, .nt-nm, .nt-ic, input, textarea")) return;   // v649: tocar no campo de etiqueta (ou na linha do nome) NÃO fecha o cartão — era isso que impedia o Ronaldo de digitar   // v475: toque na foto = comportamento normal do cartão; ampliar só segurando (ver fotoSegurar)
   if (fotoClique(e)) return; const b = e.target.closest("button"); if (!b) { const it = e.target.closest(".pitem"); if (it) { openId = openId === it.dataset.id ? "" : it.dataset.id; document.querySelectorAll("#list .pitem").forEach(x => x.classList.toggle("open", x.dataset.id === openId)); if (openId) fotoCarrega(openId); } return; } if (b.dataset.edit) edit(b.dataset.edit); if (b.dataset.ret) retirar(b.dataset.ret, true); if (b.dataset.volta) retirar(b.dataset.volta, false); };
-$("manualOpen").onclick = () => openForm(); $("fab").onclick = () => openScan(SETOR === FIS ? "fiscal" : curTab === "Doacao" ? "doacao" : curTab === "Pesaveis" ? "etiqueta" : curTab === "Etiquetas" ? "etiqueta" : curTab === "Cadastros" ? "cadastro" : "loja"); $("retryScan").onclick = () => openScan(scanMode);
+$("manualOpen").onclick = () => openForm(); $("fab").onclick = () => openScan(SETOR === FIS ? (curTab === "Etiquetas" ? "etiqueta" : "fiscal") : curTab === "Doacao" ? "doacao" : curTab === "Pesaveis" ? "etiqueta" : curTab === "Etiquetas" ? "etiqueta" : curTab === "Cadastros" ? "cadastro" : "loja"); $("retryScan").onclick = () => openScan(scanMode);
 $("scanManual").onclick = () => { stopScanner(); if (scanMode === "form") { show("Cadastrar produto"); return; } if (scanMode !== "loja") closeModal(); else openForm(); };
 $("closeModal").onclick = closeModal; $("cancelForm").onclick = closeModal;
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal").classList.contains("hidden")) closeModal(); });
@@ -4233,8 +4234,8 @@ let labels = store.get(EK, []), pend = null, eHits = [], eFiltro = "";
 const codeText = c => c.code ? `${c.kg ? "Código de balança" : "EAN"}: ${c.code}` : "⚠ Sem EAN nem código de balança cadastrado para este produto.";
 function labelDropMany(its) {
   const idx = its.map(l => ({ l, x: labels.indexOf(l) })).filter(o => o.x >= 0).sort((a, b) => a.x - b.x); if (!idx.length) return;
-  idx.slice().reverse().forEach(o => labels.splice(o.x, 1)); store.set(EK, labels); renderLabels();
-  toast(idx.length > 1 ? idx.length + " etiquetas removidas." : "Etiqueta removida.", "Desfazer", () => { idx.forEach(o => labels.splice(Math.min(o.x, labels.length), 0, o.l)); store.set(EK, labels); renderLabels(); });
+  idx.slice().reverse().forEach(o => labels.splice(o.x, 1)); store.set(EK, labels); renderLabels(); if (SETOR === FIS) etqImgApaga(idx.map(o => o.l));
+  toast(idx.length > 1 ? idx.length + " etiquetas removidas." : "Etiqueta removida.", "Desfazer", () => { idx.forEach(o => labels.splice(Math.min(o.x, labels.length), 0, o.l)); if (SETOR === FIS) etqImgVolta(idx.map(o => o.l)); store.set(EK, labels); renderLabels(); });
 }
 // etiquetas já na lista: se o produto tem EAN, mostra o EAN (em vez do código de balança); sem EAN, volta o código de balança
 function etqFixEan() {
@@ -4254,11 +4255,11 @@ function etqFoto(l) {   // v501: no FLV cada etiqueta da lista mostra a foto do 
   return `<span class="elead${sl ? " sil" : ""}${sw ? " silw" : ""}">${d ? `<img class="ico-img" src="${s}" alt="" decoding="async">` : icoVazio()}</span>`; }
 function renderLabels() {
   etqFixEan();
-  $("eLimpa").classList.toggle("hidden", labels.length <= 5); { const n = labels.filter(l => l.ok).length; $("eMarc").textContent = labels.length ? `✓ ${n} de ${labels.length} já colocadas para impressão` : ""; } $("eSumP").textContent = labels.length; $("eSumQ").textContent = labels.reduce((s, l) => s + (Number(l.qtd) || 0), 0);
+  $("eLimpa").classList.toggle("hidden", labels.length <= 5); if (SETOR === FIS && $("eLimpa").lastChild && $("eLimpa").lastChild.nodeType === 3) $("eLimpa").lastChild.nodeValue = "Limpar lista"; { const n = labels.filter(l => l.ok).length; $("eMarc").textContent = labels.length && SETOR !== FIS ? `✓ ${n} de ${labels.length} já colocadas para impressão` : ""; } $("eSumP").textContent = labels.length; $("eSumQ").textContent = labels.reduce((s, l) => s + (Number(l.qtd) || 0), 0);
   const mapaE = codMapa(), infoE = labels.map(l => ({ rev: revOn(l.nome), dup: dupLabel(l, mapaE) }));
   filtBar($("eFilt"), eFiltro, infoE.filter(o => o.rev).length, infoE.filter(o => o.dup.length).length);
   const ord = { P: 0, M: 1, G: 2 };   // lista única: primeiro os P, depois M, depois G (mantém a ordem de inclusão dentro de cada tamanho)
-  $("eLista").innerHTML = labels.length ? labels.map((l, i) => ({ l, i })).sort((a, b) => (ord[a.l.tam || "M"] - ord[b.l.tam || "M"]) || (a.i - b.i)).filter(({ i }) => !eFiltro || (eFiltro === "rev" ? infoE[i].rev : infoE[i].dup.length)).map(({ l, i }) => `<div class="crwrap"><div class="crw${l.ok ? " done" : ""}${infoE[i].rev ? " rv" : ""}" data-li="${i}"><button type="button" class="lchk" data-lchk="${i}" role="checkbox" aria-checked="${l.ok ? "true" : "false"}" aria-label="Já colocada para impressão: ${esc(l.nome)}">${l.ok ? "✓" : ""}</button>${etqFoto(l)}<div class="crl"><div class="ccode${(l.code || "").length > 14 ? " long" : ""}">${l.code ? esc(l.code) : "SEM CÓDIGO"}${l.orig && l.orig !== l.code ? ` <span class="unib">unificado</span>` : ""}${infoE[i].rev ? ` <span class="rvtag">🚩 revisar</span>` : ""}${infoE[i].dup.length ? ` <span class="duptag" data-dupi="${i}">⚠ repetido</span>` : ""}</div><div class="cname">${esc(l.nome)}</div>${flvLike() ? `<div class="ctam"><span class="tbadge">${(l.tam || "P") === "P" ? "P serrilhado" : l.tam}</span></div>` : ""}</div><div class="crr"><div class="cqty">${l.qtd}${SETOR !== "FLV" && (l.tam || "M") !== "M" ? `<span class="tbadge">${l.tam}</span>` : ""}</div></div><button type="button" class="crx" data-ldrop="${i}" aria-label="Remover etiqueta: ${esc(l.nome)}">✕</button></div></div>`).join("") : '<p class="empty">Nenhum item na lista.</p>';
+  $("eLista").innerHTML = labels.length ? labels.map((l, i) => ({ l, i })).sort((a, b) => SETOR === FIS ? b.i - a.i : (ord[a.l.tam || "M"] - ord[b.l.tam || "M"]) || (a.i - b.i)).filter(({ i }) => !eFiltro || (eFiltro === "rev" ? infoE[i].rev : infoE[i].dup.length)).map(({ l, i }) => `<div class="crwrap"><div class="crw${l.ok ? " done" : ""}${infoE[i].rev ? " rv" : ""}" data-li="${i}"><button type="button" class="lchk" data-lchk="${i}" role="checkbox" aria-checked="${l.ok ? "true" : "false"}" aria-label="Já colocada para impressão: ${esc(l.nome)}">${l.ok ? "✓" : ""}</button>${etqFoto(l)}${etqThumb(l, i)}<div class="crl"><div class="ccode${(l.code || "").length > 14 ? " long" : ""}">${l.code ? esc(l.code) : "SEM CÓDIGO"}${l.orig && l.orig !== l.code ? ` <span class="unib">unificado</span>` : ""}${infoE[i].rev ? ` <span class="rvtag">🚩 revisar</span>` : ""}${infoE[i].dup.length ? ` <span class="duptag" data-dupi="${i}">⚠ repetido</span>` : ""}</div><div class="cname">${esc(l.nome)}</div>${flvLike() && SETOR !== FIS ? `<div class="ctam"><span class="tbadge">${(l.tam || "P") === "P" ? "P serrilhado" : l.tam}</span></div>` : ""}</div>${SETOR === FIS ? "" : `<div class="crr"><div class="cqty">${l.qtd}${SETOR !== "FLV" && (l.tam || "M") !== "M" ? `<span class="tbadge">${l.tam}</span>` : ""}</div></div>`}<button type="button" class="crx" data-ldrop="${i}" aria-label="Remover etiqueta: ${esc(l.nome)}">✕</button></div></div>`).join("") : '<p class="empty">Nenhum item na lista.</p>';
   fitCodigos(); setTimeout(fitCodigos, 350);   // v523: o código nunca fica cortado
 }
 // v523: encolhe o código da etiqueta até caber inteiro na linha (13+ dígitos + quantidade)
@@ -4306,22 +4307,55 @@ function etqEscrever(row) {
     const rc = row.getBoundingClientRect(); if (rc.top < 70 || rc.bottom > innerHeight - 90) row.scrollIntoView({ block: "center", behavior: "smooth" });
   } catch (_) {}
 }
-function labelPick(p, ean) {   // ean: código de barras que foi bipado (item por unidade) — a etiqueta fica com o EAN, não com o código de balança
+function labelPick(p, ean, foto) {   // ean: código de barras que foi bipado (item por unidade) — a etiqueta fica com o EAN, não com o código de balança
   buzz();
-  const c = ean ? { code: ean, kg: false } : labelCode(p), key = pkey(p), ex = labels.find(l => !l.dup && l.key === key && (l.orig || l.code) === c.code);
-  if (ex) { ex.qtd = (Number(ex.qtd) || 1) + 1; ex.ok = false; } else labels.push({ nome: p.name, code: uniCode(c.code), orig: c.code, kg: c.kg, tam: tamOf(p), key, qtd: 1 });
+  const c = ean ? { code: ean, kg: false } : labelCode(p), key = pkey(p), ex = labels.find(l => !l.dup && l.key === key && (l.orig || l.code) === c.code), fis = SETOR === FIS;
+  let it = ex;
+  if (ex) { if (!fis) { ex.qtd = (Number(ex.qtd) || 1) + 1; ex.ok = false; } } else { it = { nome: p.name, code: uniCode(c.code), orig: c.code, kg: c.kg, tam: tamOf(p), key, qtd: 1 }; labels.push(it); }
+  if (fis && foto) { it.id = it.id || etqIdNovo(); it.fo = 1; etqImgSalva(it.id, foto); }   // v955: foto da etiqueta junto com o EAN
   store.set(EK, labels); pend = null; $("eBusca").value = ""; $("eRes").innerHTML = ""; renderLabels();
   // v904: sem animação ao adicionar etiqueta (antes: pulo dourado + tinta escrevendo)
-  toast((c.code ? c.code + " · " : "") + p.name + " adicionado.");
+  toast((c.code ? c.code + " · " : "") + p.name + (fis && ex ? (foto ? " já estava na lista · foto atualizada." : " já estava na lista.") : " adicionado."));
 }
-async function labelScan(code) {
+// ---------- v955: Fiscal — foto da etiqueta tirada no bip. Fica em sh_cfg/etqf-<id> (campo img, separado da lista compartilhada para não pesá-la); o item só leva fo:1 ----------
+function etqIdNovo() { return "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function etqJpg(el, sw, sh) {   // reduz para até 800 px de largura e comprime (~50–90 KB)
+  const w = Math.min(800, sw), h = Math.round(sh * w / sw), c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(el, 0, 0, w, h);
+  let q = 0.65, d = c.toDataURL("image/jpeg", q); while (d.length > 140000 && q > 0.35) { q -= 0.1; d = c.toDataURL("image/jpeg", q); } return d; }
+function etqFrame() { try { const v = document.querySelector("#reader video"); return v && v.videoWidth ? etqJpg(v, v.videoWidth, v.videoHeight) : ""; } catch (e) { console.warn(e); return ""; } }
+function etqArq(file, cb) { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => cb(etqJpg(im, im.naturalWidth, im.naturalHeight)); im.src = r.result; }; r.readAsDataURL(file); }
+function etqImgSalva(id, d) { etqImg[id] = d;
+  if (db) V.setDoc(V.doc(db, "sh_cfg", "etqf-" + id), { img: d, em: Date.now() }).catch(e => { console.warn(e); toast("Foto da etiqueta salva só neste aparelho (a nuvem recusou)."); });
+  else { try { localStorage.setItem("validamais-etqf-" + id, d); } catch (e) {} } etqImgPinta(id); }
+function etqImgApaga(ls) { ls.forEach(l => { if (l && l.fo && l.id) { if (db) V.deleteDoc(V.doc(db, "sh_cfg", "etqf-" + l.id)).catch(e => console.warn(e)); else { try { localStorage.removeItem("validamais-etqf-" + l.id); } catch (e) {} } } }); }
+function etqImgVolta(ls) { ls.forEach(l => { if (l && l.fo && l.id && etqImg[l.id]) etqImgSalva(l.id, etqImg[l.id]); }); }   // «Desfazer» a remoção: regrava a foto que ainda está na memória
+function etqImgPinta(id) { document.querySelectorAll('[data-efid="' + id + '"]').forEach(el => { el.classList.toggle("vz", !etqImg[id]); el.innerHTML = etqImg[id] ? `<img src="${etqImg[id]}" alt="" decoding="async">` : "📷"; }); }
+function etqImgLoad(id) {   // baixa a foto de uma etiqueta que outro aparelho tirou (espera até 30 s se ainda estiver subindo)
+  if (!id || etqImg[id] || etqImgBusy[id]) return;
+  if (!db) { try { const d = localStorage.getItem("validamais-etqf-" + id); if (d) etqImg[id] = d; } catch (e) {} return; }
+  etqImgBusy[id] = 1; let un = null, tm = null, feito = false;
+  const fim = () => { if (feito) return; feito = true; clearTimeout(tm); delete etqImgBusy[id]; try { un && un(); } catch (e) {} };
+  try { un = V.onSnapshot(V.doc(db, "sh_cfg", "etqf-" + id), sn => { if (sn.exists() && sn.data().img) { etqImg[id] = sn.data().img; etqImgPinta(id); fim(); } }, fim); tm = setTimeout(fim, 30000); if (feito) { try { un && un(); } catch (e) {} } } catch (e) { fim(); } }
+function etqThumb(l, i) { if (SETOR !== FIS) return ""; if (l.fo && l.id) etqImgLoad(l.id); const d = l.fo && l.id && etqImg[l.id];
+  return `<button type="button" class="etqfo${d ? "" : " vz"}" data-efo="${i}" data-efid="${esc(l.id || "")}" aria-label="Foto da etiqueta: ${esc(l.nome)}">${d ? `<img src="${d}" alt="" decoding="async">` : "📷"}</button>`; }
+function etqFotoVer(i) {
+  const l = labels[i]; if (!l || SETOR !== FIS) return; const d = l.fo && l.id && etqImg[l.id];
+  const bg = document.createElement("div"); bg.className = "modal"; bg.id = "etqVer";
+  bg.innerHTML = `<section class="sheet fcard" role="dialog" aria-modal="true" aria-label="Foto da etiqueta"><div class="sheethead"><h2>${esc(l.nome)}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note">${l.orig || l.code ? "EAN " + esc(l.orig || l.code) : "Sem código"}</p>${d ? `<div class="fcfoto"><img src="${d}" alt="Foto da etiqueta" style="max-height:60vh"></div>` : '<p class="note">Ainda sem foto desta etiqueta.</p>'}<div class="fcbtns"><button type="button" class="secondary" data-ft>📷 ${d ? "Tirar outra" : "Tirar foto"}</button>${d ? '<button type="button" class="secondary" data-fr>🗑 Remover foto</button>' : ""}</div><button type="button" class="secondary" data-x style="width:100%;margin-top:10px;min-height:48px;font-weight:700">← Retornar</button></section>`;
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*"; inp.setAttribute("capture", "environment"); inp.hidden = true; bg.appendChild(inp);
+  inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; etqArq(f, d2 => { l.id = l.id || etqIdNovo(); l.fo = 1; etqImgSalva(l.id, d2); store.set(EK, labels); renderLabels(); bg.remove(); toast("Foto da etiqueta guardada."); }); };
+  bg.onclick = ev => { if (ev.target === bg || ev.target.closest("[data-x]")) { bg.remove(); return; }
+    if (ev.target.closest("[data-ft]")) { inp.click(); return; }
+    if (ev.target.closest("[data-fr]")) { etqImgApaga([l]); if (l.id) delete etqImg[l.id]; delete l.fo; store.set(EK, labels); renderLabels(); bg.remove(); toast("Foto removida."); } };
+  document.body.appendChild(bg); }
+async function labelScan(code, foto) {
   stopScanner(); closeModal();
   const scale = isScale(code), item = scale ? Number(parseScale(code).item) : 0;
   let p = scale ? products.find(x => x.codigo_balanca && Number(x.codigo_balanca) === item) : products.find(x => x.barcode === code);
   sinal(p ? "ok" : "novo");
   if (!p) { const r = await askNewProduct(code, scale, scale ? String(item) : ""); if (!r) return;
     p = registerProduct({ name: r.nome, barcode: scale ? "" : code, codigo_balanca: scale ? String(item) : "" }); }
-  labelPick(p, scale ? "" : code);
+  labelPick(p, scale ? "" : code, foto);
 }
 $("eScan").onclick = () => openScan("etiqueta");
 
@@ -4500,8 +4534,8 @@ window.ehOpen = () => { ehDraw(); $("ehModal").classList.remove("hidden"); };
 $("ehClose").onclick = () => $("ehModal").classList.add("hidden");
 store.set(EHK, ehLoad());
 $("eLimpa").onclick = async () => { if (!labels.length) return;
-  const ok = await askConfirm({ icon: "🗑", title: "Remover todas as etiquetas?", text: labels.length + " produtos · " + labels.reduce((t, l) => t + (Number(l.qtd) || 0), 0) + " etiquetas", sub: (labels.filter(l => l.ok).length ? labels.filter(l => l.ok).length + " já marcadas. " : "") + "Use depois de imprimir. A lista ficará vazia.", ok: "Remover todos", cancel: "Cancelar" });
-  if (!ok) return; ehAdd(labels); labels = []; store.set(EK, labels); pend = null; renderLabels(); toast("Lista de etiquetas limpa e guardada no histórico (3 dias)."); };
+  const ok = await askConfirm({ icon: "🗑", title: SETOR === FIS ? "Limpar a lista?" : "Remover todas as etiquetas?", text: SETOR === FIS ? labels.length + " produtos (com as fotos)" : labels.length + " produtos · " + labels.reduce((t, l) => t + (Number(l.qtd) || 0), 0) + " etiquetas", sub: SETOR === FIS ? "A lista e as fotos das etiquetas serão apagadas para todos os fiscais." : (labels.filter(l => l.ok).length ? labels.filter(l => l.ok).length + " já marcadas. " : "") + "Use depois de imprimir. A lista ficará vazia.", ok: "Remover todos", cancel: "Cancelar" });
+  if (!ok) return; if (SETOR === FIS) etqImgApaga(labels); ehAdd(labels); labels = []; store.set(EK, labels); pend = null; renderLabels(); toast("Lista de etiquetas limpa e guardada no histórico (3 dias)."); };
 $("eBusca").oninput = () => { const q = limpaCodigo(norm($("eBusca").value)); if (q.length < 2) { $("eRes").innerHTML = ""; return; }
   const seen = new Set();
   const base = SETOR === FIS   // v948: no Fiscal a busca de etiquetas varre FLV + Perecíveis + Fiscal, com a busca inteligente (últimos dígitos, palavra errada…)
@@ -4524,6 +4558,7 @@ function labelDup(i) { const l = labels[i]; if (!l) return; const ord = ["P", "M
   labels.splice(i + 1, 0, { ...l, tam: novo, qtd: 1, ok: false, dup: true }); store.set(EK, labels); renderLabels(); lmOpen(i + 1); toast("Duplicado: escolha o tamanho e a quantidade."); }
 $("eFilt").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; eFiltro = eFiltro === b.dataset.f ? "" : b.dataset.f; renderLabels(); };
 $("eLista").onclick = e => {
+  const fo = e.target.closest("[data-efo]"); if (fo) { etqFotoVer(Number(fo.dataset.efo)); return; }   // v955: foto da etiqueta (Fiscal)
   const di = e.target.closest("[data-dupi]"); if (di) { const l = labels[Number(di.dataset.dupi)]; if (l) toast("⚠ " + dupTxt(dupLabel(l))); return; }
   const dd = e.target.closest("[data-ldrop]"); if (dd) { const l = labels[Number(dd.dataset.ldrop)]; if (l) labelDropMany([l]); return; }   // ✕: remove já, com «Desfazer»
   const dp = e.target.closest("[data-ldup]"); if (dp) { labelDup(Number(dp.dataset.ldup)); return; }
@@ -4693,7 +4728,7 @@ $("lmUni").onclick = () => { const i = lmI; $("lModal").classList.add("hidden");
 })();
 (function () { const box = $("eLista"); let t = null, x0 = 0, y0 = 0;
   const stop = () => { clearTimeout(t); t = null; };
-  box.addEventListener("pointerdown", e => { const r = e.target.closest(".crw"); if (!r || e.target.closest("[data-ldrop],[data-lchk],[data-ldup]")) return; x0 = e.clientX; y0 = e.clientY;
+  box.addEventListener("pointerdown", e => { if (SETOR === FIS) return; const r = e.target.closest(".crw"); if (!r || e.target.closest("[data-ldrop],[data-lchk],[data-ldup]")) return; x0 = e.clientX; y0 = e.clientY;
     const i = Number(r.dataset.li); t = setTimeout(() => { t = null; lmOpen(i); }, 800); });
   box.addEventListener("pointermove", e => { if (t && (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10)) stop(); });
   ["pointerup", "pointercancel", "pointerleave"].forEach(n => box.addEventListener(n, stop));
