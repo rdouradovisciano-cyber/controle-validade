@@ -2699,7 +2699,7 @@ function cadCodigos(x) {   // v915 — Fiscal: cartão do produto (foto, código
   bg.querySelector(".sheet").appendChild(bp);
   bg.onclick = ev => { if (ev.target === bg || ev.target.closest("[data-x]")) { bg.remove(); return; }
     if (ev.target.closest("[data-fbar]")) { const b = bg.querySelector("#fcBar"); b.hidden = !b.hidden; ev.target.closest("[data-fbar]").textContent = b.hidden ? "▥ Abrir código de barras" : "▥ Esconder código de barras"; if (!b.hidden) b.scrollIntoView({ block: "nearest" }); return; }
-    if (ev.target.closest("[data-fed]")) { bg.remove(); cadAbrir(x); return; }
+    if (ev.target.closest("[data-fed]")) { bg.remove(); if (curTab !== "Cadastros") { go("Cadastros"); setTimeout(() => cadAbrir(x), 60); } else cadAbrir(x); return; }   // v957: vindo da aba Etiquetas, troca para Cadastros antes de editar
     const im = ev.target.closest("#fcFoto img"); if (im) fotoZoom(im.src, x.name); };
   document.body.appendChild(bg); }
 let fisTodos = false, fisPl = [], fisPlOk = false;
@@ -4338,6 +4338,11 @@ function etqImgLoad(id) {   // baixa a foto de uma etiqueta que outro aparelho t
   try { un = V.onSnapshot(V.doc(db, "sh_cfg", "etqf-" + id), sn => { if (sn.exists() && sn.data().img) { etqImg[id] = sn.data().img; etqImgPinta(id); fim(); } }, fim); tm = setTimeout(fim, 30000); if (feito) { try { un && un(); } catch (e) {} } } catch (e) { fim(); } }
 function etqThumb(l, i) { if (SETOR !== FIS) return ""; if (l.fo && l.id) etqImgLoad(l.id); const d = l.fo && l.id && etqImg[l.id];
   return `<button type="button" class="etqfo${d ? "" : " vz"}" data-efo="${i}" data-efid="${esc(l.id || "")}" aria-label="Foto da etiqueta: ${esc(l.nome)}">${d ? `<img src="${d}" alt="" decoding="async">` : "📷"}</button>`; }
+function etqAbreCartao(i) {   // v957: Fiscal — cartão do produto (códigos, código de barras, editar) a partir da lista de etiquetas
+  const l = labels[i]; if (!l) return; const n = norm(l.nome || ""), eq = l.orig || "", g = cadGroups();
+  const x = g.find(y => norm(y.name) === n && (!eq || y.barcode === eq)) || g.find(y => norm(y.name) === n) || (eq && g.find(y => y.barcode === eq));
+  if (!x) return toast("Não achei esse produto nos cadastros.");
+  cadCodigos(x); }
 function etqFotoVer(i) {
   const l = labels[i]; if (!l || SETOR !== FIS) return; const d = l.fo && l.id && etqImg[l.id];
   const bg = document.createElement("div"); bg.className = "modal"; bg.id = "etqVer";
@@ -4559,6 +4564,7 @@ function labelDup(i) { const l = labels[i]; if (!l) return; const ord = ["P", "M
 $("eFilt").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; eFiltro = eFiltro === b.dataset.f ? "" : b.dataset.f; renderLabels(); };
 $("eLista").onclick = e => {
   const fo = e.target.closest("[data-efo]"); if (fo) { etqFotoVer(Number(fo.dataset.efo)); return; }   // v955: foto da etiqueta (Fiscal)
+  if (SETOR === FIS && !e.target.closest("[data-ldrop],[data-dupi],[data-lchk],[data-ldup]")) { const r = e.target.closest(".crw"); if (r) { etqAbreCartao(Number(r.dataset.li)); return; } }   // v957: toque no produto abre o cartão dele
   const di = e.target.closest("[data-dupi]"); if (di) { const l = labels[Number(di.dataset.dupi)]; if (l) toast("⚠ " + dupTxt(dupLabel(l))); return; }
   const dd = e.target.closest("[data-ldrop]"); if (dd) { const l = labels[Number(dd.dataset.ldrop)]; if (l) labelDropMany([l]); return; }   // ✕: remove já, com «Desfazer»
   const dp = e.target.closest("[data-ldup]"); if (dp) { labelDup(Number(dp.dataset.ldup)); return; }

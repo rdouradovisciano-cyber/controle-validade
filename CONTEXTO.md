@@ -24,7 +24,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v956)
+## Estado atual (v957)
 - Validades: modos Normal/Compacto/Grade; compacto com etiquetas em colunas fixas, foto inteira, vencimento miúdo.
 - ⋮ → **Personalização**: Padrão, 1 · OLED minimal, 2 · Café & cobre, 3 · Calendário da semana (chave `validamais-estilo`, `html[data-estilo]`).
 - ⋮ → **Histórico** (único): usuários veem só o próprio setor e só os tipos liberados; Admin vê tudo ("visão Admin"), pode escolher o que os usuários veem (⚙️), copiar para colar no chat, editar/apagar linhas (lápis ✏️, inclusive linhas 🚀 de versão publicada). Tipos só-Admin por padrão: `hist`, `modo`, `perso`. Atualização do app de um usuário vira **aviso (toast)** só para o Admin, não entra no histórico.
@@ -32,6 +32,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - Fiscal (v954): no formulário de editar/cadastrar (`#cForm.fisopen`) o «Mais códigos» (PLU) abre sozinho (`cFormMostra`) e os botões Salvar/Cancelar ficam abaixo dos campos, com divisória tracejada; o quadro tem borda dourada e margem antes da busca. A regra antiga `#cMais:not([open])+.toolbar{margin-top:-40px}` (FLV/Perecíveis) não vale no Fiscal.
 - Fiscal (v955) Etiquetas: sem tamanho/quantidade/marcação de impressão (CSS `body[data-setor="Fiscal"] #tabEtiquetas` + JS `SETOR === FIS`); lista com o mais novo primeiro. No leitor da aba Etiquetas (`openScan("etiqueta")`, fab quando `curTab === "Etiquetas"`) `onCode` tira o quadro do vídeo (`etqFrame`, JPEG até 800 px, ~140 KB no máx.) ANTES do `stopScanner` e `labelPick(p, ean, foto)` grava em `sh_cfg/etqf-<id>` (campo `img`, não `d`, para a busca de fotos `d>="data:"` não puxar) — o item da lista só leva `fo:1` e `id` (lista compartilhada em `sh_cfg/etq-fiscal`). Remover item apaga a foto; «Desfazer» regrava da memória. Toque na miniatura abre `etqFotoVer` (tirar outra / remover). Sem regra nova no Firebase.
 - Fiscal (v956): menu ⋮ mostra «Saúde do app» (`#mnSaude`) só para o Admin (regra no fim do app.css; antes escondido na v911).
+- Fiscal (v957): em Etiquetas, tocar na linha abre o cartão do produto (`etqAbreCartao` → `cadCodigos`); «Editar» do cartão troca para a aba Cadastros antes de abrir o formulário.
 - Plantas: cartão com resumo de como regar; padrão do Admin = Perecíveis.
 - Fotos: "Tirar fundo" (varinha), Refazer contorno (IA) com contorno manual de reserva.
 

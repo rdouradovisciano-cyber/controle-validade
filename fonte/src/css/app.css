@@ -3943,3 +3943,5 @@ body[data-setor="Fiscal"] #tabEtiquetas .csum>div:nth-child(2),body[data-setor="
 
 /* v956: Fiscal — «Saúde do app» volta no menu ⋮ (só Admin, como as Ações) */
 html:root body[data-setor="Fiscal"][data-perfil="Admin"] #mnSaude{display:flex!important}
+
+body[data-setor="Fiscal"] #tabEtiquetas .crw{cursor:pointer}
