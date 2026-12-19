@@ -3924,3 +3924,10 @@ html:root body[data-setor="Fiscal"] #cLista .cadrow .cfoto img{width:100%;height
 html:root body[data-setor="Fiscal"] #cLista .cadrow .ci{flex:1;min-width:0}
 html:root body[data-setor="Fiscal"] #cLista .cadrow.own{border-color:rgba(243,216,122,.3)}
 html:root body[data-setor="Fiscal"] #cBusca{margin-bottom:14px}
+
+/* v954: Fiscal — formulário de edição/cadastro: botões não cobrem mais o EAN; quadro bem separado da busca */
+html:root body[data-setor="Fiscal"] #cForm.fisopen{border:2px solid #f3d87a!important;border-radius:20px!important;padding:14px 14px 16px!important;margin:6px 0 28px!important;background:linear-gradient(180deg,rgba(243,216,122,.12),rgba(20,16,34,.96) 40%)!important;box-shadow:0 0 0 6px rgba(243,216,122,.08),0 10px 26px rgba(0,0,0,.5)!important}
+html:root body[data-setor="Fiscal"] #cForm.fisopen>#cTitulo{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid rgba(243,216,122,.45);font-size:18px}
+html:root body[data-setor="Fiscal"] #cForm.fisopen #cMais:not([open])+.toolbar,html:root body[data-setor="Fiscal"] #cForm.fisopen #cMais[open]+.toolbar,html:root body[data-setor="Fiscal"] #cForm.fisopen>.toolbar{margin-top:16px!important;padding-top:14px;border-top:1px dashed rgba(243,216,122,.45);position:static;pointer-events:auto;display:flex;gap:10px;justify-content:stretch}
+html:root body[data-setor="Fiscal"] #tabCadastros #cForm.fisopen>.toolbar>button{flex:1 1 0!important;width:auto!important;height:46px!important;min-height:46px!important;font-size:15px!important;border-radius:14px!important}
+html:root body[data-setor="Fiscal"] #cForm.fisopen>.cedit{margin-top:10px;padding-top:0;border-top:0}

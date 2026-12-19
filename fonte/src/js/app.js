@@ -2602,7 +2602,7 @@ $("cFotoIn").onchange = () => { const f = $("cFotoIn").files && $("cFotoIn").fil
 $("cFotoBox").onclick = e => { const b = e.target.closest("[data-ocr]"); if (b) { $("cNome").value = ocrNome(b.dataset.ocr); $("cNome").dispatchEvent(new Event("input")); } };
 const CAD_FOTO_TXT = "📷 Foto do produto (lê o nome do rótulo)";
 function cadFotoZera() { cFotoFile = null; const b = $("cFotoBox"); if (b) { b.hidden = true; b.innerHTML = ""; } const bt = $("cFotoBtn"); if (bt) bt.textContent = SETOR === FIS ? "📷 Tirar foto" : CAD_FOTO_TXT; }
-function cFormMostra(v) { $("cForm").classList.toggle("aberto", v); if (SETOR === FIS) $("cForm").classList.toggle("fisopen", v); }   // v903 (FLV): o formulário só aparece ao tocar em «＋ Novo» ou ao editar
+function cFormMostra(v) { $("cForm").classList.toggle("aberto", v); if (SETOR === FIS) { $("cForm").classList.toggle("fisopen", v); if (v) $("cMais").open = true; } }   // v954: no Fiscal o PLU fica sempre visível (sem caixa vazia)   // v903 (FLV): o formulário só aparece ao tocar em «＋ Novo» ou ao editar
 $("cNovo").onclick = () => { cFormMostra(true); $("cMais").open = true; $("cCancela").hidden = false; $("cNome").focus(); window.scrollTo(0, 0); };
 $("cRevBtn").onclick = () => { const x = cadGroups().find(y => y.k === cadEdit); if (!x) return; const on = !revOn(x.name); revSet(x.name, on); $("cRevBtn").textContent = on ? "🚩 Tirar marca de revisar" : "🚩 Marcar para revisar"; cadPaint(); toast(on ? "Marcado para revisar." : "Marca de revisão removida."); };
 $("cExcluir").onclick = () => { const x = cadGroups().find(y => y.k === cadEdit); if (x) cadExcluir(x); };

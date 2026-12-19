@@ -24,11 +24,12 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v953)
+## Estado atual (v954)
 - Validades: modos Normal/Compacto/Grade; compacto com etiquetas em colunas fixas, foto inteira, vencimento miúdo.
 - ⋮ → **Personalização**: Padrão, 1 · OLED minimal, 2 · Café & cobre, 3 · Calendário da semana (chave `validamais-estilo`, `html[data-estilo]`).
 - ⋮ → **Histórico** (único): usuários veem só o próprio setor e só os tipos liberados; Admin vê tudo ("visão Admin"), pode escolher o que os usuários veem (⚙️), copiar para colar no chat, editar/apagar linhas (lápis ✏️, inclusive linhas 🚀 de versão publicada). Tipos só-Admin por padrão: `hist`, `modo`, `perso`. Atualização do app de um usuário vira **aviso (toast)** só para o Admin, não entra no histórico.
 - Ao bipar: nome do produto em cartão dourado grande (`bipBanner`).
+- Fiscal (v954): no formulário de editar/cadastrar (`#cForm.fisopen`) o «Mais códigos» (PLU) abre sozinho (`cFormMostra`) e os botões Salvar/Cancelar ficam abaixo dos campos, com divisória tracejada; o quadro tem borda dourada e margem antes da busca. A regra antiga `#cMais:not([open])+.toolbar{margin-top:-40px}` (FLV/Perecíveis) não vale no Fiscal.
 - Plantas: cartão com resumo de como regar; padrão do Admin = Perecíveis.
 - Fotos: "Tirar fundo" (varinha), Refazer contorno (IA) com contorno manual de reserva.
 

@@ -590,3 +590,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v951 (2026.12.18): Fiscal busca: cada resultado em cartão separado (borda, fundo, sombra, espaço).
 - v952 (2026.12.18): Fiscal: Etiquetas compartilhadas entre aparelhos via sh_cfg/etq-fiscal (campo i={id:item}, merge; sem regra nova). 1ª vez junta a lista local com a da nuvem.
 - v953 (2026.12.18): leitor/busca: código longo (15–30 dígitos, ex.: EAN+preço da etiqueta da balança) fica só com o EAN de 13 dígitos do começo (limpaCodigo; também nos campos de busca do Fiscal e Etiquetas).
+- v954 (2026-12-19): Fiscal: quadro de editar/cadastrar mais destacado e separado da busca (borda dourada, divisória no título e acima dos botões); Salvar/Cancelar não cobrem mais o EAN (anulado o margin-top:-40px no Fiscal); «Mais códigos» (PLU) abre sozinho no Fiscal, sem caixa vazia. Testado só com dados simulados (sem acesso ao Firebase).
