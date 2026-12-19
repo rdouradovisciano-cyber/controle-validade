@@ -24,7 +24,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v964)
+## Estado atual (v965)
 - Validades: modos Normal/Compacto/Grade; compacto com etiquetas em colunas fixas, foto inteira, vencimento miúdo.
 - ⋮ → **Personalização**: Padrão, 1 · OLED minimal, 2 · Café & cobre, 3 · Calendário da semana (chave `validamais-estilo`, `html[data-estilo]`).
 - ⋮ → **Histórico** (único): usuários veem só o próprio setor e só os tipos liberados; Admin vê tudo ("visão Admin"), pode escolher o que os usuários veem (⚙️), copiar para colar no chat, editar/apagar linhas (lápis ✏️, inclusive linhas 🚀 de versão publicada). Tipos só-Admin por padrão: `hist`, `modo`, `perso`. Atualização do app de um usuário vira **aviso (toast)** só para o Admin, não entra no histórico.
@@ -40,6 +40,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - Fiscal (v962): código gerado para o caixa com margem branca de 10 módulos (`ean13Svg(code, q)`) e largura em pixels inteiros por módulo (`ean13Fit`), antes eram 4 módulos de margem e 8,34 px por módulo (borrão). Botão «Tela cheia para o caixa» (`fisCodTela`: fundo branco, wake lock, toque fecha). Etiqueta real 2 01111 02953 3 (QUEIJO ESTRADEIRO, R$ 29,53) confere com a conta. Decodificado com zxing em teste; laser antigo pode não ler tela de celular — o número fica à mostra para digitar.
 - Busca (v963): na ordenação dos resultados (`render`, ramo `q && !retView`) o desempate agora é nota → VALIDADE (mais próxima primeiro) → nome. Antes era nota → nome, e lotes de mesmo nome (ex.: dois «Sanduíche Fgo. Temperado») ficavam na ordem de lançamento, mostrando 26/12 antes de 19/12. Erro de digitação («sansuich») dá a mesma nota (30) a todos, por isso o desempate manda. «Últimos lançados» continua ordenando pela hora do lançamento (de propósito).
 - Alça amarela (v964, `#scrubAlca`, fim do app.js): arrasto RELATIVO com ganho limitado — `gan = nat <= 4 ? nat : clamp(nat*0.25, 4, 8)` (nat = rolagem total ÷ trilho). Antes a lista ia direto para a posição proporcional ao dedo: com 200 itens eram ~52 px de lista por px de dedo (≈2,5 cartões); agora 8 px (≈16 px de dedo por cartão). Listas curtas seguem naturais. Medido no Chrome com toque simulado; não testado em iPhone real.
+- Alça amarela (v965): `nav.js` (troca de aba por deslize) e o puxar-para-atualizar passam a ignorar toques em `#scrubAlca` (antes só `#scrub`, que é invisível e sem toque desde a v746): com o dedo escorregando ≥70 px para o lado o app trocava de aba (Loja→Pesáveis) e voltava o scroll a 0. Alça também só rola depois de 6 px de movimento (zona morta; segurar parado não faz nada), aceita só o dedo que começou o toque (`pidA`) e ignora coordenadas inválidas. Regra: toda nova peça fixa tocável deve entrar na lista `blocked` do nav.js.
 - Plantas: cartão com resumo de como regar; padrão do Admin = Perecíveis.
 - Fotos: "Tirar fundo" (varinha), Refazer contorno (IA) com contorno manual de reserva.
 

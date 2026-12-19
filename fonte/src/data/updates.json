@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-19T19:32:46.262Z",
+  "itens": [
+   "Corrigido: ao segurar a alça amarela da rolagem rápida, o app não troca mais de aba nem puxa para atualizar",
+   "A alça só começa a rolar depois que o dedo se mexe um pouco"
+  ]
+ },
+ {
   "t": "2026-12-19T15:49:55.131Z",
   "itens": [
    "A alça amarela da rolagem rápida ficou mais lenta e precisa: a lista acompanha o dedo sem disparar"
