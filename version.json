@@ -1,1 +1,1 @@
-{"versao":"2026.12.19-962","nota":"• Fiscal: o código de barras gerado para o caixa ficou mais fácil de ler (margem branca maior e barras nítidas)\n• Fiscal: novo botão «Tela cheia para o caixa», com o código grande e a tela acesa\n• Fiscal: se o caixa não ler, o número fica à mostra para digitar"}
+{"versao":"2026.12.19-963","nota":"• Perecíveis: na busca, o produto que vence primeiro aparece primeiro (antes, lotes do mesmo nome ficavam fora da ordem de validade)"}
