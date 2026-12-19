@@ -3951,3 +3951,18 @@ body[data-setor="Fiscal"] #tabEtiquetas .crw{cursor:pointer}
 .etqpf img{width:100%;height:100%;object-fit:cover;display:block;border-radius:11px}
 .etqpf .etqem{font-style:normal;font-size:26px}
 .etqpf .etqcam{position:absolute;right:-6px;bottom:-6px;font-style:normal;font-size:12px;line-height:1;padding:3px;border-radius:50%;background:#f3d87a;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+
+/* v959: Fiscal — ocorrências (relatar problema) */
+html:root body[data-setor="Fiscal"][data-perfil="Admin"] #mnOcorr{display:flex!important}
+.ocbtn{width:100%;margin:0 0 8px;min-height:48px;font-weight:700;border-color:rgba(229,83,75,.65)!important;color:#ff8a82!important}
+.ocgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ocopt{min-height:52px;font-weight:700;font-size:14px}
+.ocopt.sel{border:2px solid #f3d87a!important;color:#f3d87a;background:rgba(243,216,122,.1)}
+.ocfoto{display:flex;align-items:center;gap:12px}.ocfoto button{min-height:48px}
+.ocmini{width:56px;height:56px;object-fit:cover;border-radius:12px;border:1px solid rgba(243,216,122,.45);display:block}
+.ocfil{display:flex;gap:8px;margin:6px 0 10px}.ocfil button{flex:1;min-height:40px;font-weight:700}.ocfil button.sel{border:2px solid #f3d87a;color:#f3d87a}
+.ocrow{border:1px solid var(--ln,rgba(255,255,255,.14));border-radius:14px;padding:10px;margin:0 0 10px;background:rgba(255,255,255,.03)}
+.ocrow.ok{opacity:.72}
+.ocmain{display:flex;gap:10px;align-items:flex-start}.ocmain .etqfo{width:56px;height:56px}
+.oct{min-width:0;display:flex;flex-direction:column;gap:2px}.oct b{font-size:15px}.oct small{font-size:12px;color:var(--mut,#a9a38f)}.oct .ocnt{color:var(--tx,#eee);font-style:italic}
+.ocac{display:flex;gap:6px;margin-top:8px}.ocac button{flex:1;min-height:40px;font-size:13px;font-weight:700;padding:0 6px}

@@ -595,3 +595,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v956 (2026-12-19): Fiscal: menu ⋮ ganha «Saúde do app» (só Admin). Só verificado por build; sem teste no celular nem acesso ao Firebase.
 - v957 (2026-12-19): Fiscal: em Etiquetas, tocar no produto abre o cartão dele (códigos, código de barras, Editar); Editar vai para a aba Cadastros. Só verificado por build; sem teste no celular nem acesso ao Firebase.
 - v958 (2026-12-19): Fiscal Etiquetas: foto do produto ao lado do item; no cartão do produto, botão «Ver foto da etiqueta» (ou «Tirar foto da etiqueta» se não houver). Só verificado por build; sem teste no celular nem acesso ao Firebase.
+- v959 (2026-12-19): Fiscal: «Relatar problema» no cartão do produto (não passa no caixa / etiqueta errada / sem código / outro, com foto e nota) e «Ocorrências» no menu ⋮ do Admin (abertas/todas, resolver, reabrir, apagar). Só verificado por build; sem teste no celular nem acesso ao Firebase.

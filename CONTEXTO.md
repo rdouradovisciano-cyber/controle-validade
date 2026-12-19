@@ -24,7 +24,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v958)
+## Estado atual (v959)
 - Validades: modos Normal/Compacto/Grade; compacto com etiquetas em colunas fixas, foto inteira, vencimento miúdo.
 - ⋮ → **Personalização**: Padrão, 1 · OLED minimal, 2 · Café & cobre, 3 · Calendário da semana (chave `validamais-estilo`, `html[data-estilo]`).
 - ⋮ → **Histórico** (único): usuários veem só o próprio setor e só os tipos liberados; Admin vê tudo ("visão Admin"), pode escolher o que os usuários veem (⚙️), copiar para colar no chat, editar/apagar linhas (lápis ✏️, inclusive linhas 🚀 de versão publicada). Tipos só-Admin por padrão: `hist`, `modo`, `perso`. Atualização do app de um usuário vira **aviso (toast)** só para o Admin, não entra no histórico.
@@ -34,6 +34,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - Fiscal (v956): menu ⋮ mostra «Saúde do app» (`#mnSaude`) só para o Admin (regra no fim do app.css; antes escondido na v911).
 - Fiscal (v957): em Etiquetas, tocar na linha abre o cartão do produto (`etqAbreCartao` → `cadCodigos`); «Editar» do cartão troca para a aba Cadastros antes de abrir o formulário.
 - Fiscal (v958): linha de Etiquetas mostra a foto do PRODUTO (`etqProdFoto`, com 📷 amarelo se há foto da etiqueta); a foto da etiqueta abre pelo botão «Ver foto da etiqueta» no cartão (`cadCodigos(x, li)` → `etqFotoVer`).
+- Fiscal (v959): ocorrências. Cartão do produto tem «Relatar problema» (`ocReportar`: tipo, foto opcional, nota) → grava em `sh_cfg/ocorr-fiscal` (campo `i` = {id: {n,e,tp,nt,em,por,st a/r,fo,rEm,rPor}}); foto em `sh_cfg/ocorrf-<id>` (campo `img`). Admin vê no menu ⋮ «Ocorrências (n)» (`ocAbrir`: abertas/todas, ver foto, abrir cartão, resolvida/reabrir, apagar). Sem regra nova no Firebase.
 - Plantas: cartão com resumo de como regar; padrão do Admin = Perecíveis.
 - Fotos: "Tirar fundo" (varinha), Refazer contorno (IA) com contorno manual de reserva.
 

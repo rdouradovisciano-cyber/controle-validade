@@ -2693,6 +2693,7 @@ function cadCodigos(x, li) {   // v915 — Fiscal: cartão do produto (foto, có
     <div class="fcfoto" id="fcFoto"></div>
     <div class="fcod">${chip("bal", "CÓD. BALANÇA", fc.plu ? ultVm(fc.plu) : "")}${x.don ? chip("itn", "INTERNO", esc(x.don)) : ""}${chip("ean", "EAN", fc.ean ? esc(fc.ean) : "")}</div>
     <div class="fcbtns"><button type="button" class="secondary" data-fbar>▥ Abrir código de barras</button><button type="button" class="secondary" data-fed>✏️ Editar</button></div>
+    ${SETOR === FIS ? '<button type="button" class="secondary ocbtn" data-fprob>⚠ Relatar problema</button>' : ""}
     ${li != null && labels[li] ? `<button type="button" class="secondary" data-fet style="width:100%;margin:0 0 8px;min-height:48px;font-weight:700">${labels[li].fo ? "🏷 Ver foto da etiqueta" : "📷 Tirar foto da etiqueta"}</button>` : ""}
     <div id="fcBar" hidden>${e0 ? `<div class="codbar">${svg ? `<div class="codsvg">${svg}</div>` : ""}<b class="codnum">${esc(e0)}</b>${gerado ? "<small>Código gerado do cód. de balança (sem peso). Se o caixa pedir o peso, use a etiqueta da balança.</small>" : ""}${svg ? "" : "<small>Sem desenho (não é EAN-13): digite no caixa.</small>"}</div>` : '<p class="note">Sem código de barras nem cód. de balança para gerar.</p>'}</div></section>`;
   const pintaFoto = () => { const d = foto(); bg.querySelector("#fcFoto").innerHTML = d ? `<img src="${d}" alt="Foto do produto">` : ""; }; pintaFoto();
@@ -2700,6 +2701,7 @@ function cadCodigos(x, li) {   // v915 — Fiscal: cartão do produto (foto, có
   bg.querySelector(".sheet").appendChild(bp);
   bg.onclick = ev => { if (ev.target === bg || ev.target.closest("[data-x]")) { bg.remove(); return; }
     if (ev.target.closest("[data-fbar]")) { const b = bg.querySelector("#fcBar"); b.hidden = !b.hidden; ev.target.closest("[data-fbar]").textContent = b.hidden ? "▥ Abrir código de barras" : "▥ Esconder código de barras"; if (!b.hidden) b.scrollIntoView({ block: "nearest" }); return; }
+    if (ev.target.closest("[data-fprob]")) { ocReportar(x); return; }   // v959: relatar problema ao Admin
     if (ev.target.closest("[data-fet]")) { etqFotoVer(li); return; }   // v958: foto da etiqueta tirada no bip
     if (ev.target.closest("[data-fed]")) { bg.remove(); if (curTab !== "Cadastros") { go("Cadastros"); setTimeout(() => cadAbrir(x), 60); } else cadAbrir(x); return; }   // v957: vindo da aba Etiquetas, troca para Cadastros antes de editar
     const im = ev.target.closest("#fcFoto img"); if (im) fotoZoom(im.src, x.name); };
@@ -4359,6 +4361,56 @@ function etqFotoVer(i) {
     if (ev.target.closest("[data-ft]")) { inp.click(); return; }
     if (ev.target.closest("[data-fr]")) { etqImgApaga([l]); if (l.id) delete etqImg[l.id]; delete l.fo; store.set(EK, labels); renderLabels(); bg.remove(); toast("Foto removida."); } };
   document.body.appendChild(bg); }
+// ---------- v959: Fiscal — ocorrências (problema com um produto, com foto). Lista compartilhada em sh_cfg/ocorr-fiscal (campo i = { id: ocorrência }); foto em sh_cfg/ocorrf-<id> (campo img) ----------
+const OC_TIPOS = { caixa: "Não passa no caixa", etq: "Etiqueta errada", sem: "Sem código", outro: "Outro" }, OC_K = "validamais-ocorr-fis";
+let ocMapa = {}, ocRedesenha = null; const ocImg = {}, ocBusy = {};
+const ocFalha = e => { console.error(e); toast("Não consegui enviar à nuvem. Tente de novo."); };
+function ocLista() { return Object.entries(ocMapa).filter(([, o]) => o && typeof o === "object" && o.st !== "x").map(([id, o]) => ({ ...o, id })).sort((a, b) => (b.em || 0) - (a.em || 0)); }
+function ocConta() { const n = ocLista().filter(o => o.st !== "r").length, t = $("mnOcT"); if (t) t.textContent = "Ocorrências" + (n ? " (" + n + ")" : ""); }
+function ocSalva(id, o) { ocMapa[id] = o; if (db) V.setDoc(V.doc(db, "sh_cfg", "ocorr-fiscal"), { i: { [id]: o } }, { merge: true }).catch(ocFalha); else store.set(OC_K, ocMapa); ocConta(); }
+function ocApaga(id) { const o = ocMapa[id]; delete ocMapa[id]; delete ocImg[id];
+  if (db) { V.setDoc(V.doc(db, "sh_cfg", "ocorr-fiscal"), { i: { [id]: V.deleteField ? V.deleteField() : { st: "x" } } }, { merge: true }).catch(ocFalha); if (o && o.fo) V.deleteDoc(V.doc(db, "sh_cfg", "ocorrf-" + id)).catch(e => console.warn(e)); }
+  else { store.set(OC_K, ocMapa); try { localStorage.removeItem("validamais-ocorrf-" + id); } catch (e) {} } ocConta(); }
+function ocImgSalva(id, d) { ocImg[id] = d; if (db) V.setDoc(V.doc(db, "sh_cfg", "ocorrf-" + id), { img: d, em: Date.now() }).catch(e => { console.warn(e); toast("Foto salva só neste aparelho (a nuvem recusou)."); }); else { try { localStorage.setItem("validamais-ocorrf-" + id, d); } catch (e) {} } }
+function ocImgLoad(id) {
+  if (!id || ocImg[id] || ocBusy[id]) return;
+  if (!db) { try { const d = localStorage.getItem("validamais-ocorrf-" + id); if (d) ocImg[id] = d; } catch (e) {} return; }
+  ocBusy[id] = 1; let un = null, tm = null, feito = false;
+  const fim = () => { if (feito) return; feito = true; clearTimeout(tm); delete ocBusy[id]; try { un && un(); } catch (e) {} };
+  try { un = V.onSnapshot(V.doc(db, "sh_cfg", "ocorrf-" + id), sn => { if (sn.exists() && sn.data().img) { ocImg[id] = sn.data().img; if (ocRedesenha) ocRedesenha(); fim(); } }, fim); tm = setTimeout(fim, 30000); if (feito) { try { un && un(); } catch (e) {} } } catch (e) { fim(); } }
+function ocAchaCartao(o) { const n = norm(o.n || ""), eq = o.e || "", g = cadGroups(); const x = g.find(y => norm(y.name) === n && (!eq || y.barcode === eq)) || g.find(y => norm(y.name) === n) || (eq && g.find(y => y.barcode === eq)); if (!x) return toast("Não achei esse produto nos cadastros."); cadCodigos(x); }
+function ocReportar(x) {
+  let tipo = "", foto = "";
+  const bg = document.createElement("div"); bg.className = "modal"; bg.id = "ocRep";
+  bg.innerHTML = `<section class="sheet fcard" role="dialog" aria-modal="true" aria-label="Relatar problema"><div class="sheethead"><h2>⚠ Relatar problema</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note"><b>${esc(x.name)}</b></p><div class="ocgrid">${Object.entries(OC_TIPOS).map(([k, t]) => `<button type="button" class="secondary ocopt" data-ot="${k}">${t}</button>`).join("")}</div><div class="ocfoto"><button type="button" class="secondary" data-ofo>📷 Foto (opcional)</button><span id="ocFt"></span></div><input id="ocNota" maxlength="120" placeholder="Nota curta (opcional)" autocomplete="off" style="margin-top:10px"><button type="button" class="primary big" data-os style="width:100%;margin-top:12px;min-height:48px">Enviar ao Admin</button></section>`;
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*"; inp.setAttribute("capture", "environment"); inp.hidden = true; bg.appendChild(inp);
+  inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; etqArq(f, d => { foto = d; bg.querySelector("#ocFt").innerHTML = `<img class="ocmini" src="${d}" alt="Foto do problema">`; }); };
+  bg.onclick = ev => { const t = ev.target;
+    if (t === bg || t.closest("[data-x]")) { bg.remove(); return; }
+    const o = t.closest("[data-ot]"); if (o) { tipo = o.dataset.ot; bg.querySelectorAll(".ocopt").forEach(b => b.classList.toggle("sel", b === o)); return; }
+    if (t.closest("[data-ofo]")) { inp.click(); return; }
+    if (t.closest("[data-os]")) { if (!tipo) return toast("Escolha o que aconteceu.");
+      const id = etqIdNovo(), c = fisCod(x), rec = { n: x.name, e: c.ean || x.barcode || "", tp: tipo, nt: bg.querySelector("#ocNota").value.trim().slice(0, 120), em: Date.now(), por: myName().slice(0, 40), st: "a", fo: foto ? 1 : 0 };
+      if (foto) ocImgSalva(id, foto); ocSalva(id, rec); bg.remove(); toast("Problema enviado ao Admin."); } };
+  document.body.appendChild(bg); }
+function ocAbrir() {
+  { const m = $("moreMenu"); if (m) { m.classList.add("hidden"); $("moreBg").classList.add("hidden"); } }
+  let filtro = "a";
+  const bg = document.createElement("div"); bg.className = "modal"; bg.id = "ocModal";
+  bg.innerHTML = `<section class="sheet fcard" role="dialog" aria-modal="true" aria-label="Ocorrências"><div class="sheethead"><h2>⚠ Ocorrências</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><div class="ocfil"><button type="button" class="secondary sel" data-of="a">Abertas</button><button type="button" class="secondary" data-of="t">Todas</button></div><div id="ocRows"></div><button type="button" class="secondary" data-x style="width:100%;margin-top:10px;min-height:48px;font-weight:700">← Retornar</button></section>`;
+  const desenha = ocRedesenha = () => { const l = ocLista().filter(o => filtro === "t" || o.st !== "r");
+    bg.querySelector("#ocRows").innerHTML = l.length ? l.map(o => { if (o.fo) ocImgLoad(o.id); const d = o.fo && ocImg[o.id], id = esc(o.id);
+      return `<div class="ocrow${o.st === "r" ? " ok" : ""}"><div class="ocmain">${o.fo ? `<button type="button" class="etqfo${d ? "" : " vz"}" data-oz="${id}" aria-label="Ver foto do problema">${d ? `<img src="${d}" alt="">` : "📷"}</button>` : ""}<div class="oct"><b>${esc(o.n)}</b><small>${esc(OC_TIPOS[o.tp] || "Outro")}${o.e ? " · EAN " + esc(o.e) : ""}</small><small>${phWhen(o.em)} · ${esc(o.por || "")}${o.st === "r" ? " · ✓ resolvida" + (o.rPor ? " por " + esc(o.rPor) : "") : ""}</small>${o.nt ? `<small class="ocnt">“${esc(o.nt)}”</small>` : ""}</div></div><div class="ocac"><button type="button" class="secondary" data-oc="${id}">Abrir cartão</button><button type="button" class="secondary" data-or="${id}">${o.st === "r" ? "Reabrir" : "✓ Resolvida"}</button><button type="button" class="secondary" data-od="${id}">Apagar</button></div></div>`; }).join("") : `<p class="empty">Nenhuma ocorrência ${filtro === "a" ? "aberta" : "registrada"}.</p>`; };
+  bg.onclick = async ev => { const t = ev.target;
+    if (t === bg || t.closest("[data-x]")) { ocRedesenha = null; bg.remove(); return; }
+    const f = t.closest("[data-of]"); if (f) { filtro = f.dataset.of; bg.querySelectorAll(".ocfil button").forEach(b => b.classList.toggle("sel", b === f)); desenha(); return; }
+    const z = t.closest("[data-oz]"); if (z) { const d = ocImg[z.dataset.oz]; if (d) fotoZoom(d, (ocMapa[z.dataset.oz] || {}).n); return; }
+    const c = t.closest("[data-oc]"); if (c) { const o = ocMapa[c.dataset.oc]; if (o) ocAchaCartao(o); return; }
+    const r = t.closest("[data-or]"); if (r) { const o = ocMapa[r.dataset.or]; if (o) { ocSalva(r.dataset.or, o.st === "r" ? { ...o, st: "a", rEm: 0, rPor: "" } : { ...o, st: "r", rEm: Date.now(), rPor: myName().slice(0, 40) }); desenha(); } return; }
+    const d = t.closest("[data-od]"); if (d) { const o = ocMapa[d.dataset.od]; if (o && await askConfirm({ icon: "🗑", title: "Apagar esta ocorrência?", text: o.n, ok: "Apagar" })) { ocApaga(d.dataset.od); desenha(); } } };
+  document.body.appendChild(bg); desenha(); }
+$("mnOcorr").onclick = ocAbrir;
+if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "ocorr-fiscal"), sn => { ocMapa = (sn.exists() && sn.data().i) || {}; ocConta(); if (ocRedesenha) ocRedesenha(); }, e => console.warn("ocorr", e)); } catch (e) { console.warn(e); } } else { ocMapa = store.get(OC_K, {}) || {}; ocConta(); }
 async function labelScan(code, foto) {
   stopScanner(); closeModal();
   const scale = isScale(code), item = scale ? Number(parseScale(code).item) : 0;
