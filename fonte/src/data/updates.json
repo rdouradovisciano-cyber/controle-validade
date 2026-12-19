@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-19T09:55:35.573Z",
+  "itens": [
+   "Fiscal: em Etiquetas aparece a foto do produto ao lado de cada item",
+   "Fiscal: no cartão do produto, botão para ver a foto da etiqueta (quando foi tirada no bip)"
+  ]
+ },
+ {
   "t": "2026-12-19T09:51:57.028Z",
   "itens": [
    "Fiscal: em Etiquetas, tocar no produto abre o cartão dele, com os códigos, o código de barras e o botão Editar"
