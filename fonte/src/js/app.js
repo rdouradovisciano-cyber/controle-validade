@@ -3743,10 +3743,14 @@ function plGaranteNovas() { plAjusta(); plInicio(); if (store.get(PL_NOVAS_K, fa
   PL_NOVAS.forEach(e => { if (plL.some(p => plMesmaEsp(p.e, e))) return;
     const c = plEspec(e); plL.push({ id: uid().slice(0, 8), n: "", e, loc: "", q: 1, i: c ? c[1] : 7, u: "", o: "", f: 0 }); add++; });
   if (add) { plSalva(); plPaint(); plBadge(); plAvisaCache(); toast(add + " plantas adicionadas à lista."); } }
-function plFotosInicia() { if (plFotosOuve || !db) return; plFotosOuve = true;
-  try { V.onSnapshot(V.query(V.collection(db, "sh_cfg"), V.where("pl", "==", 1)), sn => { const m = {}; sn.forEach(x => { const o = x.data(); if (o && o.id && o.img) m[o.id] = o.img; }); plFt = m; plPaint(); }, e => console.warn("plantas-fotos", e)); } catch (e) { console.warn(e); } }
-async function plFotoGrava(id, img) { plFt[id] = img; if (db) await V.setDoc(V.doc(db, "sh_cfg", "planta-" + id), { pl: 1, id, img, em: Date.now() }); else store.set(PL_FK, plFt); }
-function plFotoApaga(id) { delete plFt[id]; if (db) V.deleteDoc(V.doc(db, "sh_cfg", "planta-" + id)).catch(e => console.warn(e)); else store.set(PL_FK, plFt); }
+function plFotosInicia() { if (plFotosOuve || !db) return; plFotosOuve = true;   // v967: a cópia guardada no aparelho (PL_FK) não se perde se a consulta vier vazia/parcial; foto só local volta para a nuvem
+  try { V.onSnapshot(V.query(V.collection(db, "sh_cfg"), V.where("pl", "==", 1)), sn => { const m = {}; sn.forEach(x => { const o = x.data(); if (o && o.id && o.img) m[o.id] = o.img; });
+      const loc = Object.assign({}, store.get(PL_FK, {}), plFt), vivo = k => !plL.length || plL.some(x => x.id === k);
+      Object.keys(loc).forEach(k => { if (!m[k] && loc[k] && vivo(k)) { m[k] = loc[k]; if (!sn.metadata.fromCache) V.setDoc(V.doc(db, "sh_cfg", "planta-" + k), { pl: 1, id: k, img: loc[k], em: Date.now() }).catch(e => console.warn("planta-foto-repara", e)); } });
+      plFt = m; store.set(PL_FK, m); plPaint(); }, e => { console.warn("plantas-fotos", e); if (!plFotoErro) { plFotoErro = true; toast("Não consegui carregar as fotos das plantas (" + ((e && e.code) || "erro") + ")."); } }); } catch (e) { console.warn(e); } }
+let plFotoErro = false;
+async function plFotoGrava(id, img) { plFt[id] = img; store.set(PL_FK, plFt); if (db) await V.setDoc(V.doc(db, "sh_cfg", "planta-" + id), { pl: 1, id, img, em: Date.now() }); }
+function plFotoApaga(id) { delete plFt[id]; store.set(PL_FK, plFt); if (db) V.deleteDoc(V.doc(db, "sh_cfg", "planta-" + id)).catch(e => console.warn(e)); }
 function plBadge() { try { const ren = ehRenato(), b = $("mnPlantas"), n = ren ? plDevidas().length : 0;
   if (b) b.classList.toggle("hidden", !ren);
   const c = $("mnPlN"); if (c) { c.textContent = n || ""; c.classList.toggle("hidden", !n); }
@@ -3897,7 +3901,7 @@ function plForm(id) { const p = id ? plL.find(x => x.id === id) : null; if (id &
     $("plMs").disabled = true;
     Object.assign(d, { e, n, loc: $("plLc").value.trim().slice(0, 40), q: Number($("plQ").value) || 1, v: vaso, z: vz || 0, i: Number($("plI").value) || 7, u: plData($("plU").value) ? $("plU").value : "", o: $("plO").value.trim().slice(0, 300), cb: $("plCb").value.replace(/\D/g, "").slice(0, 14) });
     if (d.u && !plHist(d).includes(d.u)) d.h = plHist(d).concat(d.u).sort().slice(-12);   // a data digitada entra no histórico de regas
-    if (pend) { try { await plFotoGrava(d.id, pend); d.f = 1; } catch (er) { console.warn(er); toast("Salvei a planta, mas não consegui salvar a foto."); } }
+    if (pend) { try { await plFotoGrava(d.id, pend); d.f = 1; } catch (er) { console.warn(er); toast("Salvei a planta, mas não consegui salvar a foto na nuvem (" + ((er && er.code) || "erro") + "). Ela fica neste aparelho."); } }
     const cur = plL.find(x => x.id === d.id); if (cur) Object.assign(cur, d); else plL.push(d);   // procura de novo: a lista pode ter vindo da nuvem com a janela aberta
     plSalva(); plFecha(); plPaint(); plBadge(); plAvisaCache();
     if (cur) toast("Planta salva."); else toast("Planta salva." + (d.f ? "" : " Falta a foto."), "Cadastrar outra", () => plForm(null)); };   // v615: cadastro aos poucos — «Cadastrar outra» abre o formulário limpo
