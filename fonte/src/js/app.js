@@ -5076,15 +5076,14 @@ window.addEventListener("scroll", () => { if (window.scrollX > 0) window.scrollT
   bar.addEventListener("pointerup", fim); bar.addEventListener("pointercancel", fim); bar.addEventListener("lostpointercapture", fim);
   // v746: alça grande e visível na borda direita, sempre na posição em que a lista está; só ela é tocável (o resto da borda não faz nada)
   const alca = document.createElement("div"); alca.id = "scrubAlca"; alca.setAttribute("aria-hidden", "true"); document.body.appendChild(alca);
-  const AH = 72; let off = 0, seg = false, tSome = 0;
+  const AH = 72; let off = 0, seg = false, tSome = 0, y0 = 0, s0 = 0, gan = 1;   // v964: arrasto relativo com ganho limitado (antes a lista pulava ~50 px por px de dedo)
   const trilho = () => bar.getBoundingClientRect();
   const posAlca = () => { const r = trilho(), t = Math.max(0, r.height - AH), f = Math.min(1, Math.max(0, window.scrollY / maxScroll())); alca.style.top = Math.round(r.top + f * t) + "px"; };
-  const vaiAlca = ev => { const r = trilho(), t = Math.max(1, r.height - AH), f = Math.min(1, Math.max(0, (ev.clientY - off - r.top) / t));
-    window.scrollTo({ top: f * maxScroll(), behavior: "instant" }); posAlca();
+  const vaiAlca = ev => { const r = trilho(); window.scrollTo({ top: Math.min(maxScroll(), Math.max(0, s0 + (ev.clientY - y0) * gan)), behavior: "instant" }); posAlca();
     const nm = nomeNo(), gp = grupoNo(); bolha.innerHTML = (gp ? `<small>${esc(gp)}</small>` : "") + `<b>${esc(nm)}</b>`; const at = parseFloat(alca.style.top) || r.top; bolha.style.top = Math.min(window.innerHeight - 70, Math.max(r.top, at + AH / 2 - 28)) + "px"; bolha.classList.add("on");
     if (nm !== ultimo) { ultimo = nm; try { navigator.vibrate && navigator.vibrate(4); } catch (e) {} } };
   const solta = () => { if (!seg) return; seg = false; ultimo = null; alca.classList.remove("drag"); clearTimeout(tSome); tSome = setTimeout(() => bolha.classList.remove("on"), 400); };
-  alca.addEventListener("pointerdown", ev => { seg = true; off = ev.clientY - alca.getBoundingClientRect().top; alca.classList.add("drag"); try { alca.setPointerCapture(ev.pointerId); } catch (e) {} ev.preventDefault(); vaiAlca(ev); });
+  alca.addEventListener("pointerdown", ev => { seg = true; off = ev.clientY - alca.getBoundingClientRect().top; { const r = trilho(), nat = maxScroll() / Math.max(1, r.height - AH); gan = nat <= 4 ? nat : Math.max(4, Math.min(8, nat * 0.25)); y0 = ev.clientY; s0 = window.scrollY; } alca.classList.add("drag"); try { alca.setPointerCapture(ev.pointerId); } catch (e) {} ev.preventDefault(); vaiAlca(ev); });
   alca.addEventListener("pointermove", ev => { if (seg) { ev.preventDefault(); vaiAlca(ev); } });
   ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => alca.addEventListener(n, solta));
   alca.addEventListener("contextmenu", e => e.preventDefault());
