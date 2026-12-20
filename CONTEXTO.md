@@ -24,7 +24,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v968)
+## Estado atual (v969)
 - Validades: modos Normal/Compacto/Grade; compacto com etiquetas em colunas fixas, foto inteira, vencimento miúdo.
 - ⋮ → **Personalização**: Padrão, 1 · OLED minimal, 2 · Café & cobre, 3 · Calendário da semana (chave `validamais-estilo`, `html[data-estilo]`).
 - ⋮ → **Histórico** (único): usuários veem só o próprio setor e só os tipos liberados; Admin vê tudo ("visão Admin"), pode escolher o que os usuários veem (⚙️), copiar para colar no chat, editar/apagar linhas (lápis ✏️, inclusive linhas 🚀 de versão publicada). Tipos só-Admin por padrão: `hist`, `modo`, `perso`. Atualização do app de um usuário vira **aviso (toast)** só para o Admin, não entra no histórico.
@@ -53,3 +53,4 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 
 - v967: fotos de plantas (`sh_cfg/planta-<id>`): `plFotosInicia` mescla com a cópia local `PL_FK`, reenvia à nuvem o que faltar; erros mostram `er.code`.
 - v968: `dupOk` (sh_cfg/dup-ok, chave = nomes normalizados ordenados); `dupGroups(todos)` filtra os marcados.
+- v969: `data-scok="todos"` marca todos da lista em SCI_OK.
