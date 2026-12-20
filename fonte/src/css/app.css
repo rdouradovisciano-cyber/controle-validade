@@ -3996,3 +3996,21 @@ html:root body:has(#codModal) .fabwrap,html:root body:has(#etqVer) .fabwrap,html
 #fcTela .fctc{font-size:30px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}
 #fcTela .fcth{font-size:13px;color:#666;margin-top:6px}
 .codsvg svg{background:#fff}
+
+/* v970: Saúde do app em cartões recolhíveis */
+#saudeModal .shsum{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;font-size:18px}
+#saudeModal .shsum small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px}
+#saudeModal .shsi{width:40px;height:40px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.12)}
+#saudeModal .shgt{margin:16px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#f3d87a}
+#saudeModal .shgt.ok{color:#7fe0a3}
+#saudeModal .shc{margin:0 0 8px;border:1px solid var(--ln);border-radius:16px;background:rgba(127,127,127,.07);overflow:hidden}
+#saudeModal .shc.aten{border-left:4px solid #f3d87a}
+#saudeModal .shc.ok{border-color:rgba(70,180,110,.28)}
+#saudeModal .shch{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;background:transparent;border:0;color:inherit;text-align:left;font:inherit}
+#saudeModal .shch b{flex:1;min-width:0;font-size:15px}
+#saudeModal .shc.ok .shch b{font-weight:600;opacity:.85}
+#saudeModal .shch small{opacity:.6}
+#saudeModal .shchev{font-style:normal;font-size:22px;line-height:1;opacity:.55;transition:transform .2s}
+#saudeModal .shc.open .shchev{transform:rotate(90deg)}
+#saudeModal .shbody{display:none;padding:0 12px 12px}
+#saudeModal .shc.open .shbody{display:block}

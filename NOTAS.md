@@ -606,3 +606,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v967 (2026-12-19): Plantas: fotos guardadas também no aparelho (cópia de reserva), reparo automático na nuvem se a consulta vier sem elas, aviso de erro mostra o código.
 - v968 (2026-12-20): Saúde do app › Cadastros parecidos: botão «Está tudo certo» (lista compartilhada em sh_cfg/dup-ok) e «Mostrar de novo»; contagem da Saúde ignora os marcados.
 - v969 (2026-12-20): FLV: Saúde do app › FLV sem código interno: botão «OK em todos» (com confirmação).
+- v970 (2026-12-20): Saúde do app em cartões recolhíveis: com problema no topo e abertos, «Em ordem» recolhidos; estado guardado no aparelho.
