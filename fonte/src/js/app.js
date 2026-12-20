@@ -1107,13 +1107,19 @@ function similarNames(name, ignoreName = "") {   // nomes já cadastrados pareci
   products.forEach(p => { const nm = (p.name || "").trim(), nn = norm(nm); if (!nm || nn === me || nn === norm(ignoreName)) return; if (similarKeys(k, nameKey(nm))) out.set(nn, nm); });
   return [...out.values()];
 }
-function dupGroups() {   // grupos de nomes parecidos entre si
+// v968: «Está tudo certo» — grupos de nomes parecidos que o Admin marcou como produtos diferentes; lista compartilhada em sh_cfg/dup-ok
+const DUPOK_K = "validamais-dup-ok";
+let dupOk = store.get(DUPOK_K, []), dupOkOuve = false, dupOkCb = null;
+const dupKey = a => a.map(x => norm(x.nome)).sort().join("|");
+function dupOkSalva() { store.set(DUPOK_K, dupOk); if (db) V.setDoc(V.doc(db, "sh_cfg", "dup-ok"), { l: dupOk, em: Date.now(), por: myName().slice(0, 40) }).catch(e => { console.warn(e); toast("Não consegui salvar na nuvem (" + ((e && e.code) || "erro") + ")."); }); }
+function dupOkInicia() { if (dupOkOuve || !db) return; dupOkOuve = true; try { V.onSnapshot(V.doc(db, "sh_cfg", "dup-ok"), sn => { if (sn.exists() && Array.isArray(sn.data().l)) { dupOk = sn.data().l; store.set(DUPOK_K, dupOk); if (dupOkCb) dupOkCb(); } }, e => console.warn("dup-ok", e)); } catch (e) { console.warn(e); } }
+function dupGroups(todos) {   // grupos de nomes parecidos entre si
   const cnt = new Map(); products.forEach(p => { const nm = (p.name || "").trim(); if (!nm) return; const nn = norm(nm), o = cnt.get(nn) || { nome: nm, n: 0, ean: new Set(), plu: new Set(), doa: new Set(), lots: [] }; o.n++; if (p.barcode) o.ean.add(p.barcode); if (p.codigo_balanca) o.plu.add(p.codigo_balanca); if (p.codigo_doacao) o.doa.add(p.codigo_doacao); if (p.expiry) o.lots.push({ q: p.quantity, e: p.expiry, ret: !!p.retirado }); cnt.set(nn, o); });
   const items = [...cnt.values()], par = items.map((_, i) => i), find = i => par[i] === i ? i : (par[i] = find(par[i]));
   for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) if (similarKeys(nameKey(items[i].nome), nameKey(items[j].nome))) par[find(j)] = find(i);
   const g = new Map(); items.forEach((it, i) => { const r = find(i); (g.get(r) || g.set(r, []).get(r)).push(it); });
   const tem = a => a.some(x => (x.lots || []).some(l => !l.ret)), prox = a => a.flatMap(x => (x.lots || []).filter(l => !l.ret).map(l => String(l.e))).sort()[0] || "";
-  return [...g.values()].filter(a => a.length > 1).sort((A, B) => (tem(B) - tem(A)) || (tem(A) ? prox(A).localeCompare(prox(B)) : String(A[0].nome).localeCompare(String(B[0].nome), "pt")));   // com validade na loja primeiro (o que vence antes no topo)
+  return [...g.values()].filter(a => a.length > 1 && (todos || !dupOk.includes(dupKey(a)))).sort((A, B) => (tem(B) - tem(A)) || (tem(A) ? prox(A).localeCompare(prox(B)) : String(A[0].nome).localeCompare(String(B[0].nome), "pt")));   // com validade na loja primeiro (o que vence antes no topo)
 }
 const dupTem = a => a.some(x => (x.lots || []).some(l => !l.ret));
 function dupInfo(x) {   // EAN, códigos e o que há na loja (lotes com quantidade e validade), para decidir qual nome é o certo
@@ -1145,14 +1151,17 @@ function dupReview() {
     const nTem = gs.filter(dupTem).length; let h1 = false, h2 = false;
     const grp = (a, gi) => { const ini = !dupTem(a) ? (h2 ? "" : (h2 = true, `<div class="duph">Sem lote na loja (${gs.length - nTem})</div>`)) : (h1 ? "" : (h1 = true, `<div class="duph">${ico("caixa")}Com validade na loja (${nTem})</div>`));
       const sk = norm(a.map(x => x.nome + " " + [...x.ean, ...x.plu, ...x.doa].join(" ")).join(" "));
-      return ini + `<div class="dupg" data-s="${esc(sk)}">${a.map((x, ni) => `<div class="dupr"><span><b>${esc(x.nome)}</b> <small>${x.n} cadastro(s)</small>${dupInfo(x)}</span><span style="display:flex;flex-direction:column;gap:6px"><button type="button" data-g="${gi}" data-n="${ni}">Usar este</button><button type="button" class="secondary" data-u="1" data-g="${gi}" data-n="${ni}">Unir neste</button></span></div>`).join("")}</div>`; };
+      return ini + `<div class="dupg" data-s="${esc(sk)}">${a.map((x, ni) => `<div class="dupr"><span><b>${esc(x.nome)}</b> <small>${x.n} cadastro(s)</small>${dupInfo(x)}</span><span style="display:flex;flex-direction:column;gap:6px"><button type="button" data-g="${gi}" data-n="${ni}">Usar este</button><button type="button" class="secondary" data-u="1" data-g="${gi}" data-n="${ni}">Unir neste</button></span></div>`).join("")}<div class="dupr" style="justify-content:center"><button type="button" class="secondary" data-ok="${gi}">✓ Está tudo certo (são produtos diferentes)</button></div></div>`; };
     bg.innerHTML = `<div class="ask" style="max-height:86dvh;overflow:auto;text-align:left"><div class="dupbar"><div style="display:flex;align-items:center;gap:10px;justify-content:space-between"><h3 style="margin:0">${ico("bus")}Cadastros parecidos</h3><b id="dupCount" class="dupc"></b></div>` +
       (gs.length ? `<input type="search" id="dupQ" placeholder="Buscar nome ou código…" autocomplete="off" value="${esc(q)}"><p class="note" style="margin:6px 0 0">Escolha o nome certo de cada grupo. Os outros serão renomeados.</p>` : "") + `</div>` +
       (gs.length ? gs.map(grp).join("") + `<p id="dupVazio" class="note" style="text-align:center" hidden>Nenhum grupo com esse nome ou código.</p>`
         : `<p style="text-align:center"><b>Nenhum nome parecido encontrado ✓</b></p>`) +
-      `<div class="arow"><button type="button" class="ok" data-x="1">Fechar</button></div></div>`; aplica(); };
+      `${dupOk.length ? `<p class="note" style="text-align:center"><button type="button" class="secondary" data-okreset="1">Mostrar de novo os ${dupOk.length} marcado(s) como certos</button></p>` : ""}<div class="arow"><button type="button" class="ok" data-x="1">Fechar</button></div></div>`; aplica(); };
   bg.oninput = e => { if (e.target.id === "dupQ") { q = e.target.value; aplica(); } };
-  bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) return bg.remove();
+  dupOkInicia(); dupOkCb = () => { if (bg.isConnected) paint(); };
+  bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) { dupOkCb = null; return bg.remove(); }
+    const ok = e.target.closest("[data-ok]"); if (ok) { const a = dupGroups()[+ok.dataset.ok]; if (a) { dupOk.push(dupKey(a)); dupOkSalva(); toast("Marcado como certo."); paint(); } return; }
+    if (e.target.closest("[data-okreset]")) { dupOk = []; dupOkSalva(); return paint(); }
     const b = e.target.closest("[data-g]"); if (!b) return;
     if (b.dataset.u) return dupUnir(+b.dataset.g, +b.dataset.n, paint);
     const gs = JSON.parse(bg.dataset.g), alvo = gs[b.dataset.g][b.dataset.n], set = new Set(gs[b.dataset.g].map(norm)); let n = 0;
