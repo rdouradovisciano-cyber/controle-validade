@@ -4253,12 +4253,13 @@ function notifAbrir() {
 $("mnNotif").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } notifAbrir(); };
 const mnFecha = () => { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); };
 // ---------- v974: Filtrar (menu ⋮): vence em / lançado / quantidade / outros, combináveis; favoritos por setor (compartilhados em sh_cfg/filtros-fav) ----------
+function fmVs(f) { return f.v ? String(f.v).split(",").filter(Boolean) : []; }
+function fmVsSet(a) { a = [...new Set(a)].sort((x, y) => (x === "x" ? -1 : y === "x" ? 1 : Number(x) - Number(y))); if (a.length) fmF.v = a.join(","); else delete fmF.v; }
 function fmAtivo() { return Object.keys(fmF).some(k => fmF[k]); }
 function fmOk(p) {
   if (!fmAtivo()) return true;
   const dl = daysLeft(p.expiry), v = fmF.v;
-  if (v === "x" && !(dl !== null && dl < 0)) return false;
-  if (v && v !== "x" && dl !== Number(v)) return false;   // v977: só o dia escolhido (3 = só quem vence daqui a 3 dias)
+  if (v && !fmVs(fmF).some(n => n === "x" ? (dl !== null && dl < 0) : dl === Number(n))) return false;   // v977/v978: só os dias escolhidos (podem ser vários)
   if (fmF.l) { const t = lancMs(p), d0 = new Date(); d0.setHours(0, 0, 0, 0); const h = d0.getTime(), dia = 86400000; if (!(t > 0)) return false;
     if (fmF.l[0] === "d" && t < h - (Math.max(1, Number(fmF.l.slice(1))) - 1) * dia) return false; if (fmF.l === "h" && t < h) return false; if (fmF.l === "o" && !(t >= h - dia && t < h)) return false; if (fmF.l === "s" && t < h - 6 * dia) return false; }
   if (fmF.q) { const n = Number(String(p.quantity).replace(",", ".")); if (!isFinite(n)) return false; if (fmF.q === "b" && n > (Number(fmF.qn) || FM_BAIXA)) return false; if (fmF.q === "a" && n < (Number(fmF.qn) || FM_ALTA)) return false; }
@@ -4267,8 +4268,8 @@ function fmOk(p) {
   if (fmF.c && (p.barcode || p.codigo_balanca || p.codigo_doacao)) return false;
   return true;
 }
-function fmRotulo(f) { const r = []; FM_G.forEach(g => { const o = g.o.find(x => x[0] === f[g.k]); if (o) r.push(g.k === "v" ? (o[0] === "x" ? "Vencidos" : o[0] === "0" ? "Vence hoje" : "Vence em " + o[1]) : g.k === "l" ? "Lançado " + o[1].toLowerCase() : "Qtd " + (f.qn ? (o[0] === "b" ? "até " : "de ") + f.qn + (o[0] === "b" ? "" : " ou mais") : o[1].split(" (")[0].toLowerCase())); });
-  if (f.v && !FM_G[0].o.some(x => x[0] === f.v)) r.push("Vence em " + f.v + " dias"); if (f.l && !FM_G[1].o.some(x => x[0] === f.l)) r.push(f.l.slice(1) === "1" ? "Lançado hoje" : "Lançado nos últimos " + f.l.slice(1) + " dias"); FM_B.forEach(b => { if (f[b[0]]) r.push(b[1]); }); return r.join(" + "); }
+function fmRotulo(f) { const r = []; FM_G.forEach(g => { const o = g.o.find(x => x[0] === f[g.k]); if (o) r.push(g.k === "v" ? "" : g.k === "l" ? "Lançado " + o[1].toLowerCase() : "Qtd " + (f.qn ? (o[0] === "b" ? "até " : "de ") + f.qn + (o[0] === "b" ? "" : " ou mais") : o[1].split(" (")[0].toLowerCase())); });
+  { const vs = fmVs(f); if (vs.length === 1 && vs[0] === "x") r.push("Vencidos"); else if (vs.length === 1 && vs[0] === "0") r.push("Vence hoje"); else if (vs.length) r.push("Vence em " + vs.map(n => n === "x" ? "vencidos" : n === "0" ? "hoje" : n + " dias").join(" ou ")); } if (f.l && !FM_G[1].o.some(x => x[0] === f.l)) r.push(f.l.slice(1) === "1" ? "Lançado hoje" : "Lançado nos últimos " + f.l.slice(1) + " dias"); FM_B.forEach(b => { if (f[b[0]]) r.push(b[1]); }); return r.filter(Boolean).join(" + "); }
 function fmIgual(a, b) { return ["v", "l", "q", "qn", "m", "f", "c"].every(k => (a[k] || "") === (b[k] || "")); }
 function fmLog(t) { try { if (!ehRenatoReal() && t) logAtv("filtro", t); } catch (e) {} }
 function fmPergunta(k, v) {   // v975: segurar um botão = digitar outro valor
@@ -4276,7 +4277,7 @@ function fmPergunta(k, v) {   // v975: segurar um botão = digitar outro valor
   const bg = document.createElement("div"); bg.className = "askbg"; bg.style.zIndex = 400;
   bg.innerHTML = `<div class="ask" style="text-align:left"><h3 style="margin:0 0 8px">${esc(T[0])}</h3><input type="text" id="fmIn" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Número" style="width:100%;font-size:22px;text-align:center"><p class="note" id="fmErr" style="color:#f08a8a;min-height:18px;margin:6px 0 0"></p><div class="arow"><button type="button" class="secondary" data-c="1">Cancelar</button><button type="button" class="ok" data-o="1">Usar</button></div></div>`;
   const fecha = () => bg.remove(), usa = () => { const n = Math.round(Number(String(bg.querySelector("#fmIn").value).replace(",", "."))); if (!isFinite(n) || n < (k === "v" ? 0 : 1) || n > T[2]) { bg.querySelector("#fmErr").textContent = "Digite um número de " + (k === "v" ? 0 : 1) + " a " + T[2] + "."; return; }
-    if (k === "v") fmF.v = n === 0 ? "0" : String(n); else if (k === "l") fmF.l = "d" + n; else { fmF.q = v === "a" ? "a" : "b"; fmF.qn = n; }
+    if (k === "v") fmVsSet(fmVs(fmF).concat(String(n))); else if (k === "l") fmF.l = "d" + n; else { fmF.q = v === "a" ? "a" : "b"; fmF.qn = n; }
     fmUsou = "1"; fecha(); render(); if (fmSheet && fmSheet.isConnected) fmSheetPinta(); };
   bg.onclick = e => { if (e.target === bg || e.target.closest("[data-c]")) return fecha(); if (e.target.closest("[data-o]")) usa(); };
   bg.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); usa(); } };
@@ -4294,9 +4295,9 @@ function fmBarra() {
 }
 function fmSheetPinta() {
   const bg = fmSheet, y = bg.querySelector(".sheet") ? bg.querySelector(".sheet").scrollTop : 0, fav = fmFavs(), jaFav = fav.some(x => fmIgual(x.f, fmF));
-  const btn = (k, v, t) => `<button type="button" class="fmopt${fmF[k] === v ? " on" : ""}" data-fk="${k}" data-fv="${v}" aria-pressed="${fmF[k] === v}">${esc(t)}</button>`;
+  const on = (k, v) => k === "v" ? fmVs(fmF).includes(v) : fmF[k] === v, btn = (k, v, t) => `<button type="button" class="fmopt${on(k, v) ? " on" : ""}" data-fk="${k}" data-fv="${v}" aria-pressed="${on(k, v)}">${esc(t)}</button>`;
   bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Filtrar"><div class="sheethead"><h2>Filtrar</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note">Setor <b>${esc(SETOR)}</b> · escolha um ou mais; vale na tela de validades. <b>Segure um botão</b> de «Vence em», «Lançado» ou «Quantidade» para digitar outro valor.</p>` +
-    FM_G.map(g => { const ex = g.k === "v" && fmF.v && !g.o.some(x => x[0] === fmF.v) ? btn("v", fmF.v, fmF.v + " dias") : g.k === "l" && fmF.l && !g.o.some(x => x[0] === fmF.l) ? btn("l", fmF.l, "Últimos " + fmF.l.slice(1) + " dias") : "";
+    FM_G.map(g => { const ex = g.k === "v" ? fmVs(fmF).filter(n => !g.o.some(x => x[0] === n)).map(n => btn("v", n, n + " dias")).join("") : g.k === "l" && fmF.l && !g.o.some(x => x[0] === fmF.l) ? btn("l", fmF.l, "Últimos " + fmF.l.slice(1) + " dias") : "";
       return `<div class="fmg"><div class="fmt">${g.t}</div><div class="fmrow">${g.o.map(o => g.k === "q" && fmF.q === o[0] && fmF.qn ? btn("q", o[0], o[0] === "b" ? "Baixa (até " + fmF.qn + ")" : "Alta (" + fmF.qn + " ou mais)") : btn(g.k, o[0], o[1])).join("")}${ex}</div></div>`; }).join("") +
     `<div class="fmg"><div class="fmt">Outros</div><div class="fmrow">${FM_B.map(o => btn(o[0], "1", o[1])).join("")}</div></div>` +
     (fav.length ? `<div class="fmg"><div class="fmt">Favoritos deste setor</div><div class="fmrow">${fav.map((x, i) => `<span class="fmfv"><button type="button" class="fmopt" data-fmusa="${i}">★ ${esc(x.n)}</button><button type="button" class="fmdel" data-fmdel="${i}" aria-label="Remover favorito">✕</button></span>`).join("")}</div></div>` : "") +
@@ -4314,7 +4315,7 @@ function fmAbrir() {
   bg.addEventListener("click", e => { if (lpFeito && e.target.closest("[data-fk]")) { e.stopImmediatePropagation(); e.preventDefault(); lpFeito = false; } }, true);
   bg.onclick = e => {
     if (e.target === bg || e.target.closest("[data-x]")) { bg.remove(); fmSheet = null; if (fmUsou) { fmLog(fmAtivo() ? fmRotulo(fmF) : "limpou o filtro"); fmUsou = ""; } return; }
-    const o = e.target.closest("[data-fk]"); if (o) { const k = o.dataset.fk, v = o.dataset.fv; if (fmF[k] === v) { delete fmF[k]; if (k === "q") delete fmF.qn; } else { fmF[k] = v; if (k === "q") delete fmF.qn; } fmUsou = "abriu o Filtrar"; render(); fmSheetPinta(); return; }
+    const o = e.target.closest("[data-fk]"); if (o) { const k = o.dataset.fk, v = o.dataset.fv; if (k === "v") { const a = fmVs(fmF), i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); fmVsSet(a); } else if (fmF[k] === v) { delete fmF[k]; if (k === "q") delete fmF.qn; } else { fmF[k] = v; if (k === "q") delete fmF.qn; } fmUsou = "abriu o Filtrar"; render(); fmSheetPinta(); return; }
     if (e.target.closest("[data-fmlimpa]")) { fmF = {}; render(); fmSheetPinta(); return; }
     if (e.target.closest("[data-fmfavsalva]")) { const l = fmFavs().slice(); l.push({ n: fmRotulo(fmF).slice(0, 60), f: { ...fmF } }); fmFav[SETOR] = l; fmFavSalva(); toast("Favorito salvo."); fmLog("salvou favorito «" + fmRotulo(fmF) + "»"); fmBarra(); fmSheetPinta(); return; }
     const u = e.target.closest("[data-fmusa]"); if (u) { const x = fmFavs()[+u.dataset.fmusa]; if (x) { fmF = { ...x.f }; render(); fmSheetPinta(); } return; }

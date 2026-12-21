@@ -614,3 +614,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v975 (2026-12-21): Admin vê no histórico de atividade (🔎 «usou o filtro») quando outro usuário usa o Filtrar ou um favorito; oculto do histórico do setor (histOc) e não registra o próprio Renato.
 - v976 (2026-12-21): Filtrar: segurar «Vence em», «Lançado» ou «Quantidade» abre campo para digitar outro valor (dias / limite de unidades); vale também nos favoritos.
 - v977 (2026-12-21): Filtrar › Vence em: só o dia escolhido (3, 7, 14 ou N dias exatos); vencidos só em «Vencidos».
+- v978 (2026-12-21): Filtrar › Vence em aceita vários ao mesmo tempo (3 e 7 dias etc.); fmF.v vira lista separada por vírgula.
