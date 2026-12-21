@@ -4029,3 +4029,5 @@ body[data-setor="Fiscal"] #mnFiltro{display:none!important}
 .fmopt.on{background:#f3d87a;color:#1a1405;border-color:#f3d87a}
 .fmfv{display:inline-flex;gap:2px}.fmdel{min-height:42px;width:36px;border:0;background:transparent;color:inherit;opacity:.6}
 .fmact{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.fmact .primary{flex:1}
+
+#fmModal .fmopt{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
