@@ -4014,3 +4014,6 @@ html:root body:has(#codModal) .fabwrap,html:root body:has(#etqVer) .fabwrap,html
 #saudeModal .shc.open .shchev{transform:rotate(90deg)}
 #saudeModal .shbody{display:none;padding:0 12px 12px}
 #saudeModal .shc.open .shbody{display:block}
+
+/* v973: data de lançamento discreta dentro do cartão */
+.pitem .pi-lanc{display:block;margin-top:2px;font-size:10.5px;font-weight:300;letter-spacing:.01em;opacity:.55}
