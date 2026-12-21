@@ -4258,7 +4258,7 @@ function fmOk(p) {
   if (!fmAtivo()) return true;
   const dl = daysLeft(p.expiry), v = fmF.v;
   if (v === "x" && !(dl !== null && dl < 0)) return false;
-  if (v && v !== "x" && !(dl !== null && dl >= 0 && dl <= Number(v))) return false;
+  if (v && v !== "x" && dl !== Number(v)) return false;   // v977: só o dia escolhido (3 = só quem vence daqui a 3 dias)
   if (fmF.l) { const t = lancMs(p), d0 = new Date(); d0.setHours(0, 0, 0, 0); const h = d0.getTime(), dia = 86400000; if (!(t > 0)) return false;
     if (fmF.l[0] === "d" && t < h - (Math.max(1, Number(fmF.l.slice(1))) - 1) * dia) return false; if (fmF.l === "h" && t < h) return false; if (fmF.l === "o" && !(t >= h - dia && t < h)) return false; if (fmF.l === "s" && t < h - 6 * dia) return false; }
   if (fmF.q) { const n = Number(String(p.quantity).replace(",", ".")); if (!isFinite(n)) return false; if (fmF.q === "b" && n > (Number(fmF.qn) || FM_BAIXA)) return false; if (fmF.q === "a" && n < (Number(fmF.qn) || FM_ALTA)) return false; }

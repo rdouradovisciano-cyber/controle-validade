@@ -613,3 +613,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v974 (2026-12-21): Perecíveis: «Filtrar» no menu ⋮ (vence em, lançado, quantidade baixa ≤10/alta ≥50, meus lançamentos, sem foto, sem código), combináveis; faixa «Filtro: … ✕» na tela; favoritos por setor em sh_cfg/filtros-fav como atalhos.
 - v975 (2026-12-21): Admin vê no histórico de atividade (🔎 «usou o filtro») quando outro usuário usa o Filtrar ou um favorito; oculto do histórico do setor (histOc) e não registra o próprio Renato.
 - v976 (2026-12-21): Filtrar: segurar «Vence em», «Lançado» ou «Quantidade» abre campo para digitar outro valor (dias / limite de unidades); vale também nos favoritos.
+- v977 (2026-12-21): Filtrar › Vence em: só o dia escolhido (3, 7, 14 ou N dias exatos); vencidos só em «Vencidos».
