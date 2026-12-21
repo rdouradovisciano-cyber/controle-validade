@@ -90,6 +90,7 @@ const FM_G = [
   { k: "l", t: "Lançado", o: [["h", "Hoje"], ["o", "Ontem"], ["s", "Esta semana"]] },
   { k: "q", t: "Quantidade", o: [["b", "Baixa (até " + FM_BAIXA + ")"], ["a", "Alta (" + FM_ALTA + " ou mais)"]] }
 ], FM_B = [["m", "Meus lançamentos"], ["f", "Sem foto"], ["c", "Sem código"]];
+let fmUsou = "";   // v975: o que a pessoa fez no Filtrar (vai para o histórico do Admin ao fechar)
 let fmFav = (() => { try { return JSON.parse(localStorage.getItem(FM_K)) || {}; } catch (e) { return {}; } })(), fmOuve = false, fmSheet = null;
 //    // tierF: filtro por faixa de urgência (v/h/a/y); openId: linha de validade aberta
 const LOJA = C.loja || "Sam's Club Radial Leste";
@@ -4034,8 +4035,8 @@ function erroAbrir() {
     bg.remove(); };
 }
 $("mnErro").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } erroAbrir(); };
-const ATV_ICO = { release: "🚀", versao: "🔄", hist: "🕵️", modo: "👁‍🗨", perso: "🎨", entrou: "🚪", cadastrou: "➕", editou: "✏️", retirou: "📦", devolveu: "↩️", removeu: "🗑️", "doação": "🎁", etiqueta: "🏷️", acessou: "👁️", importou: "📥", oferta: "🔥", foto: "🖼️", erro: "🐞" };
-const ATV_VERBO = { release: "versão publicada", versao: "atualizou o app", hist: "abriu o histórico de ações", modo: "mudou o modo da lista", perso: "mudou a personalização", entrou: "entrou no app", cadastrou: "lançou uma validade", editou: "corrigiu um lançamento", retirou: "retirou da loja", devolveu: "devolveu à loja", removeu: "apagou da lista", "doação": "fez doação", etiqueta: "lançou etiqueta", acessou: "acessou", importou: "importou", oferta: "criou oferta", foto: "mudou a foto de um produto", erro: "reportou um erro" };
+const ATV_ICO = { release: "🚀", versao: "🔄", hist: "🕵️", modo: "👁‍🗨", perso: "🎨", filtro: "🔎", entrou: "🚪", cadastrou: "➕", editou: "✏️", retirou: "📦", devolveu: "↩️", removeu: "🗑️", "doação": "🎁", etiqueta: "🏷️", acessou: "👁️", importou: "📥", oferta: "🔥", foto: "🖼️", erro: "🐞" };
+const ATV_VERBO = { release: "versão publicada", versao: "atualizou o app", hist: "abriu o histórico de ações", modo: "mudou o modo da lista", perso: "mudou a personalização", filtro: "usou o filtro", entrou: "entrou no app", cadastrou: "lançou uma validade", editou: "corrigiu um lançamento", retirou: "retirou da loja", devolveu: "devolveu à loja", removeu: "apagou da lista", "doação": "fez doação", etiqueta: "lançou etiqueta", acessou: "acessou", importou: "importou", oferta: "criou oferta", foto: "mudou a foto de um produto", erro: "reportou um erro" };
 // v521: detalhe claro de cada ação (nome, validade com dias, quantidade, motivo) + foto do item
 function atvItem(r) {
   if (r.ed) return `<small>${esc(r.txt || "")}</small>`;   // v862: texto editado pelo Admin
@@ -4051,6 +4052,7 @@ const PVK = "validamais-atv-vis-per", ehPerAtv = r => r.setor === PER || r.perfi
 // v861: o Admin escolhe quais tipos de ação os usuários enxergam no histórico (sh_cfg/histvis); o Admin sempre vê tudo
 const HV_TIPOS = [["cadastrou", "➕ Lançou validade"], ["editou", "✏️ Corrigiu lançamento"], ["retirou", "📦 Retirou da loja"], ["devolveu", "↩️ Devolveu"], ["removeu", "🗑️ Apagou da lista"], ["doação", "🎁 Doação"], ["etiqueta", "🏷️ Etiqueta"], ["oferta", "🔥 Oferta"], ["foto", "🖼️ Foto"], ["importou", "📥 Importou"], ["entrou", "🚪 Entradas no app"], ["acessou", "👁️ Telas acessadas"], ["hist", "🕵️ Abriu o histórico"], ["modo", "👁‍🗨 Mudou o modo da lista"], ["perso", "🎨 Mudou a personalização"], ["release", "🚀 Versões publicadas"]];
 let histOc = new Set(store.get("validamais-histoc", ["hist", "modo", "perso"])); if (!store.get("validamais-histoc-v2", 0)) { histOc.add("perso"); store.set("validamais-histoc-v2", 1); }
+if (!store.get("validamais-histoc-v3", 0)) { histOc.add("filtro"); store.set("validamais-histoc-v3", 1); store.set("validamais-histoc", [...histOc]); }   // v975: «usou o filtro» só o Admin vê (como «modo» e «perso»)
 const histOcSalva = () => { store.set("validamais-histoc", [...histOc]); if (db) V.setDoc(V.doc(db, "sh_cfg", "histvis"), { oc: [...histOc], v: 2, em: Date.now() }).catch(e => { console.warn(e); toast("Salvo só neste aparelho (a nuvem recusou)."); }); };
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "histvis"), sn => { if (sn.exists() && Array.isArray(sn.data().oc)) { histOc = new Set(sn.data().oc); if (sn.data().v !== 2) histOc.add("perso"); store.set("validamais-histoc", [...histOc]); if ($("atvModal") && window.__atvRedesenha) window.__atvRedesenha(); } }, e => console.warn(e)); } catch (e) {} }
 let histRel = store.get("validamais-histrel", {});   // v864: Admin edita/apaga as linhas de versão publicada (sh_cfg/histrel)
@@ -4267,12 +4269,13 @@ function fmOk(p) {
 }
 function fmRotulo(f) { const r = []; FM_G.forEach(g => { const o = g.o.find(x => x[0] === f[g.k]); if (o) r.push(g.k === "v" ? (o[0] === "x" ? "Vencidos" : o[0] === "0" ? "Vence hoje" : "Vence em " + o[1]) : g.k === "l" ? "Lançado " + o[1].toLowerCase() : "Qtd " + o[1].split(" (")[0].toLowerCase()); }); FM_B.forEach(b => { if (f[b[0]]) r.push(b[1]); }); return r.join(" + "); }
 function fmIgual(a, b) { return ["v", "l", "q", "m", "f", "c"].every(k => (a[k] || "") === (b[k] || "")); }
+function fmLog(t) { try { if (!ehRenatoReal() && t) logAtv("filtro", t); } catch (e) {} }
 function fmFavs() { return fmFav[SETOR] || []; }
 function fmFavSalva() { store.set(FM_K, fmFav); if (db) V.setDoc(V.doc(db, "sh_cfg", "filtros-fav"), { m: fmFav, em: Date.now(), por: myName().slice(0, 40) }).catch(e => { console.warn(e); toast("Não consegui salvar na nuvem (" + ((e && e.code) || "erro") + ")."); }); }
 function fmInicia() { if (fmOuve || !db) return; fmOuve = true; try { V.onSnapshot(V.doc(db, "sh_cfg", "filtros-fav"), sn => { if (sn.exists() && sn.data().m) { fmFav = sn.data().m; store.set(FM_K, fmFav); fmBarra(); if (fmSheet && fmSheet.isConnected) fmSheetPinta(); } }, e => console.warn("filtros-fav", e)); } catch (e) { console.warn(e); } }
 function fmBarra() {
   fmInicia(); const L = $("list"); if (!L || !L.parentNode) return; let b = $("fmBar");
-  if (!b) { b = document.createElement("div"); b.id = "fmBar"; L.parentNode.insertBefore(b, L); b.onclick = e => { if (e.target.closest("[data-fmx]")) { fmF = {}; render(); return; } const f = e.target.closest("[data-fmfav]"); if (f) { const x = fmFavs()[+f.dataset.fmfav]; if (x) { fmF = { ...x.f }; render(); } } }; }
+  if (!b) { b = document.createElement("div"); b.id = "fmBar"; L.parentNode.insertBefore(b, L); b.onclick = e => { if (e.target.closest("[data-fmx]")) { fmF = {}; render(); return; } const f = e.target.closest("[data-fmfav]"); if (f) { const x = fmFavs()[+f.dataset.fmfav]; if (x) { fmF = { ...x.f }; fmLog("usou favorito «" + x.n + "»"); render(); } } }; }
   const fav = fmFavs(), na = fmAtivo();
   b.hidden = curTab !== "Loja" || !(na || fav.length);
   b.innerHTML = na ? `<button type="button" class="fmchip on" data-fmx="1">Filtro: ${esc(fmRotulo(fmF))} <i>✕</i></button>` : fav.map((x, i) => `<button type="button" class="fmchip" data-fmfav="${i}">★ ${esc(x.n)}</button>`).join("");
@@ -4290,10 +4293,10 @@ function fmSheetPinta() {
 function fmAbrir() {
   fmInicia(); const bg = document.createElement("div"); bg.className = "modal"; bg.id = "fmModal"; fmSheet = bg;
   bg.onclick = e => {
-    if (e.target === bg || e.target.closest("[data-x]")) { bg.remove(); fmSheet = null; return; }
-    const o = e.target.closest("[data-fk]"); if (o) { const k = o.dataset.fk, v = o.dataset.fv; if (fmF[k] === v) delete fmF[k]; else fmF[k] = v; render(); fmSheetPinta(); return; }
+    if (e.target === bg || e.target.closest("[data-x]")) { bg.remove(); fmSheet = null; if (fmUsou) { fmLog(fmAtivo() ? fmRotulo(fmF) : "limpou o filtro"); fmUsou = ""; } return; }
+    const o = e.target.closest("[data-fk]"); if (o) { const k = o.dataset.fk, v = o.dataset.fv; if (fmF[k] === v) delete fmF[k]; else fmF[k] = v; fmUsou = "abriu o Filtrar"; render(); fmSheetPinta(); return; }
     if (e.target.closest("[data-fmlimpa]")) { fmF = {}; render(); fmSheetPinta(); return; }
-    if (e.target.closest("[data-fmfavsalva]")) { const l = fmFavs().slice(); l.push({ n: fmRotulo(fmF).slice(0, 60), f: { ...fmF } }); fmFav[SETOR] = l; fmFavSalva(); toast("Favorito salvo."); fmBarra(); fmSheetPinta(); return; }
+    if (e.target.closest("[data-fmfavsalva]")) { const l = fmFavs().slice(); l.push({ n: fmRotulo(fmF).slice(0, 60), f: { ...fmF } }); fmFav[SETOR] = l; fmFavSalva(); toast("Favorito salvo."); fmLog("salvou favorito «" + fmRotulo(fmF) + "»"); fmBarra(); fmSheetPinta(); return; }
     const u = e.target.closest("[data-fmusa]"); if (u) { const x = fmFavs()[+u.dataset.fmusa]; if (x) { fmF = { ...x.f }; render(); fmSheetPinta(); } return; }
     const d = e.target.closest("[data-fmdel]"); if (d) { const l = fmFavs().slice(); l.splice(+d.dataset.fmdel, 1); fmFav[SETOR] = l; fmFavSalva(); fmBarra(); fmSheetPinta(); }
   };
