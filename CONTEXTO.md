@@ -24,7 +24,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v973)
+## Estado atual (v974)
 - Validades: modos Normal/Compacto/Grade; compacto com etiquetas em colunas fixas, foto inteira, vencimento miúdo.
 - ⋮ → **Personalização**: Padrão, 1 · OLED minimal, 2 · Café & cobre, 3 · Calendário da semana (chave `validamais-estilo`, `html[data-estilo]`).
 - ⋮ → **Histórico** (único): usuários veem só o próprio setor e só os tipos liberados; Admin vê tudo ("visão Admin"), pode escolher o que os usuários veem (⚙️), copiar para colar no chat, editar/apagar linhas (lápis ✏️, inclusive linhas 🚀 de versão publicada). Tipos só-Admin por padrão: `hist`, `modo`, `perso`. Atualização do app de um usuário vira **aviso (toast)** só para o Admin, não entra no histórico.
@@ -58,3 +58,4 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - v971: memCalc lista as 5 maiores chaves; `data-liberar` limpa validamais-atv (+ fotos locais se há nuvem); PL_FK só guarda fotos não confirmadas.
 - v972: `#qChips` soma; flag `#quantity.dataset.mexeu` marca que a pessoa já mexeu.
 - v973: `.pi-lanc` no cartão (createdAt + `por`).
+- v974: `fmF` (filtro ativo), `fmOk(p)` no render, `fmBarra()`, `fmAbrir()`; favoritos `fmFav[SETOR]` em sh_cfg/filtros-fav. Funções/consts do filtro ficam no topo (TDZ no minificado se declarados depois do render).

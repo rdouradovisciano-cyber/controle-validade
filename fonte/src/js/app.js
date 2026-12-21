@@ -83,7 +83,14 @@ let novoF = false, novoVisto = new Set(), novoIni = false, meuNovo = 0;   // «�
 let catInicial = true;   // v622: o 1º desenho já filtra pelo setor da loja — antes ele pintava "todos" e refazia a lista logo em seguida
 const NOVO_MS = 30 * 60 * 1000, NOVO_N = 15;   // «NOVO» fica 30 min no item; o filtro mostra os 15 últimos
 const lancMs = p => { const v = p.createdAt; if (v === null) return Date.now(); const n = v && v.toMillis ? v.toMillis() : Number(v); return n > 0 ? n : 0; };   // quando o lote foi lançado (createdAt null = acabou de ser enviado, a nuvem ainda não carimbou)
-let curTab = "Loja", tierF = "", openId = "", pesOpen = "", acaoF = "";   // pesOpen: pesável aberta (só ela mostra «Lançar etiqueta» e «Editar»); pesTipo: atalho de tipo escolhido na aba Pesáveis
+let fmF = {}, curTab = "Loja", tierF = "", openId = "", pesOpen = "", acaoF = "";   // pesOpen: pesável aberta (só ela mostra «Lançar etiqueta» e «Editar»); pesTipo: atalho de tipo escolhido na aba Pesáveis
+const FM_K = "validamais-fm-fav", FM_BAIXA = 10, FM_ALTA = 50;
+const FM_G = [
+  { k: "v", t: "Vence em", o: [["x", "Vencidos"], ["0", "Hoje"], ["3", "3 dias"], ["7", "7 dias"], ["14", "14 dias"]] },
+  { k: "l", t: "Lançado", o: [["h", "Hoje"], ["o", "Ontem"], ["s", "Esta semana"]] },
+  { k: "q", t: "Quantidade", o: [["b", "Baixa (até " + FM_BAIXA + ")"], ["a", "Alta (" + FM_ALTA + " ou mais)"]] }
+], FM_B = [["m", "Meus lançamentos"], ["f", "Sem foto"], ["c", "Sem código"]];
+let fmFav = (() => { try { return JSON.parse(localStorage.getItem(FM_K)) || {}; } catch (e) { return {}; } })(), fmOuve = false, fmSheet = null;
 //    // tierF: filtro por faixa de urgência (v/h/a/y); openId: linha de validade aberta
 const LOJA = C.loja || "Sam's Club Radial Leste";
 const EMPTY_FLV = '<div class="empty"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#9db8a4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 28h44l-5 22a4 4 0 0 1-4 3H19a4 4 0 0 1-4-3z"/><path d="M22 28c0-9 4-16 10-16s10 7 10 16"/><path d="M32 12c0-4 3-7 8-7 0 5-3 8-8 7z"/></svg><p>Nenhum produto do FLV com validade para vencer no momento.</p></div>';
@@ -937,23 +944,23 @@ function render() {
   const nvF = novoF && !q && !retView;
   const agr = cat !== PER || gruposOn();   // Perecíveis: por padrão a lista inteira, só com a cor; o agrupamento por urgência é opção no menu ⋮
   { const mg = $("mnGrupos"); if (mg) { mg.classList.toggle("hidden", CATSET !== PER); $("mnGruposT").textContent = gruposOn() ? "Mostrar lista inteira (só cores)" : "Agrupar por urgência"; } }
-  const recOn = agr && !(document.documentElement.dataset.estilo === "cal" && calDia !== "") && !!cat && !q && qtSel < 0 && !tierF && !nvF && !st && !acaoF && !retView;   // v463: só recolhe quando os títulos de grupo aparecem   // «Últimos lançados» ligado (buscando ou vendo retirados, o filtro fica de lado)
+  const recOn = agr && !(document.documentElement.dataset.estilo === "cal" && calDia !== "") && !!cat && !q && qtSel < 0 && !tierF && !nvF && !fmAtivo() && !st && !acaoF && !retView;   // v463: só recolhe quando os títulos de grupo aparecem   // «Últimos lançados» ligado (buscando ou vendo retirados, o filtro fica de lado)
   // v879: «sem validade» lista só lançamentos sem data (cadastro automático nasce com quantidade 1 e fica escondido) (pode juntar um nome: «sem validade queijo»)
   const sv = /^\s*sem\s+validade\b(.*)$/.exec(norm(q));
   const svOk = p => { if (p.retirado || daysLeft(p.expiry) !== null || Number(p.quantity) === 1 || (sv[1].trim() && !(buscaScore(p, sv[1]) > 0))) return false; p._bs = 1; return true; };
   // v881: visual «Calendário da semana» — semana no topo filtra a lista pelo dia; busca e filtros passam por cima
-  const calAtivo = document.documentElement.dataset.estilo === "cal" && cat !== "FLV" && !q && !retView && !st && !tierF && !etSel && !acaoF && !nvF && qtSel < 0;
+  const calAtivo = document.documentElement.dataset.estilo === "cal" && cat !== "FLV" && !q && !retView && !st && !tierF && !etSel && !acaoF && !nvF && !fmAtivo() && qtSel < 0;
   const calHoje = calIso(0), calSel = calDia === null ? calHoje : calDia, calFiltra = calAtivo && calSel !== "";
   const calOk = p => !calFiltra || p.id === openId || (calSel === "v" ? daysLeft(p.expiry) < 0 : p.expiry === calSel);
   calPinta(calAtivo, calSel, cat);
   const rows = retView ? products.filter(p => p.retirado).sort((a, b) => (Number(b.retEm) || 0) - (Number(a.retEm) || 0)) : products.filter(p => sv ? svOk(p) : q ? (!p.retirado && (p._bs = buscaScore(p, q)) > 0)   // v670: busca não traz retirados; buscando: procura em TODOS os setores, com ou sem validade
-      : (!p.retirado && (!cat || p.category === cat) && !((cat === "FLV" || cat === PER) && daysLeft(p.expiry) === null) && (!st || status(p) === st) && (!tierF || prioDe(p) === tierF) && (!acaoF || (daysLeft(p.expiry) ?? 9) <= 0) && (!nvF || lancMs(p) > 0) && ntOk(p) && calOk(p)))
+      : (!p.retirado && (!cat || p.category === cat) && !((cat === "FLV" || cat === PER) && daysLeft(p.expiry) === null) && (!st || status(p) === st) && (!tierF || prioDe(p) === tierF) && (!acaoF || (daysLeft(p.expiry) ?? 9) <= 0) && (!nvF || lancMs(p) > 0) && fmOk(p) && ntOk(p) && calOk(p)))
     .sort((a, b) => q && !retView ? (b._bs - a._bs) || (a.expiry || "9999").localeCompare(b.expiry || "9999") || (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" })   /* v963: mesma nota de busca → vence antes aparece primeiro (antes: só pelo nome, e lotes do mesmo nome ficavam na ordem de lançamento) */ : etSel ? (a.expiry || "9999").localeCompare(b.expiry || "9999") || (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }) : nvF ? lancMs(b) - lancMs(a) : cat ? (a.expiry || "9999").localeCompare(b.expiry || "9999")
       : (a.name || "").localeCompare(b.name || "", "pt-BR", { sensitivity: "base" }) || (a.expiry || "9999").localeCompare(b.expiry || "9999"))
     .slice(0, nvF && !etSel ? NOVO_N : 9e9);
   let lastG = ""; const gcnt = {}; rows.forEach(p => { const k = retView ? "x" : (prioDe(p) || "ok"); gcnt[k] = (gcnt[k] || 0) + 1; });
   // v489: prévia dentro da barra do grupo (fechado): até 4 itens mais urgentes com foto e dias
-  const gprev = {}; if (agr && cat && !q && !tierF && !nvF && !retView) rows.forEach(p => { if (p.retirado) return; const k = prioDe(p) || "ok"; if (k === "ok") return; (gprev[k] = gprev[k] || []).push(p); });
+  const gprev = {}; if (agr && cat && !q && !tierF && !nvF && !fmAtivo() && !retView) rows.forEach(p => { if (p.retirado) return; const k = prioDe(p) || "ok"; if (k === "ok") return; (gprev[k] = gprev[k] || []).push(p); });
   const prevHtml = g => { const l = gprev[g]; if (!l || !l.length) return ""; const fo = iconesOn();
     const base = { v: 72, h: 72, a: 60, y: 48 }[g] || 46;
     const th = l.slice(0, 4).map((p, i) => { const sz = base - i * 5, dl = daysLeft(p.expiry), tag = dl === null ? "" : dl < 0 ? "venc." : dl === 0 ? "hoje" : dl + "d", d0 = fo ? fotoVal(fotoK(p.name)) : "", d = d0 ? silPronto(d0) : "", sl = d && d !== d0, sw = d0 && d === d0 && silEspera(d0);
@@ -963,7 +970,7 @@ function render() {
   const listaHtml = rows.length ? rows.map(p => { const dl = daysLeft(p.expiry), cls = dl === null ? "none" : dl <= 0 ? "expired" : status(p), lo = lotes[p.id];
     if (p.retirado) return `<article class="pitem prret"><div class="pi-main">${fotoLado(p) || icoLado(p)}<div class="pi-txt"><b class="pi-nome">${esc(nomeBonito(p.name))}</b><small class="pi-sub">Qtd ${esc(p.quantity)} · venceria ${fmtCurto(p.expiry)}${p.retPor ? " · " + esc(p.retPor) : ""}</small></div><div class="pi-badge"><b>RETIRADO</b><span>${p.retEm ? new Date(Number(p.retEm)).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "—"}</span></div></div><div class="pi-act"><button class="secondary" data-volta="${esc(p.id)}">${ico("voltar")}Voltar para a loja</button>${PERFIL === "Admin" && ehRenato() ? `<button class="secondary" data-edit="${esc(p.id)}">Editar</button>` : ""}</div></article>`;
     const pr = prioDe(p), g = pr || "ok", lim = limit(cat || CATSET); let hd = "";
-    if (agr && cat && !q && !tierF && !nvF && g !== lastG) { lastG = g; const GN = { v: ico("s-v") + "Vencidos", h: ico("s-h") + "Vence hoje", a: ico("s-a") + "1 a " + visCfg().red + " dia" + (visCfg().red > 1 ? "s" : "") + " · agir já", y: ico("s-y") + "De " + (visCfg().red + 1) + " a " + lim + " dias", ok: ico("s-ok") + "Dentro do prazo" }; hd = `<div class="pgh g${g}${recOn && gRec.has(g) ? " rec" : ""}" data-g="${g}" role="button" tabindex="0" aria-expanded="${!(recOn && gRec.has(g))}"><span>${GN[g]}</span><i>${gcnt[g]}</i><em class="pgc" aria-hidden="true"></em>${prevHtml(g)}</div>`; }
+    if (agr && cat && !q && !tierF && !nvF && !fmAtivo() && g !== lastG) { lastG = g; const GN = { v: ico("s-v") + "Vencidos", h: ico("s-h") + "Vence hoje", a: ico("s-a") + "1 a " + visCfg().red + " dia" + (visCfg().red > 1 ? "s" : "") + " · agir já", y: ico("s-y") + "De " + (visCfg().red + 1) + " a " + lim + " dias", ok: ico("s-ok") + "Dentro do prazo" }; hd = `<div class="pgh g${g}${recOn && gRec.has(g) ? " rec" : ""}" data-g="${g}" role="button" tabindex="0" aria-expanded="${!(recOn && gRec.has(g))}"><span>${GN[g]}</span><i>${gcnt[g]}</i><em class="pgc" aria-hidden="true"></em>${prevHtml(g)}</div>`; }
     const big = dl === null ? "—" : dl < 0 ? "VENCIDO" : dl === 0 ? "HOJE" : dl === 1 ? "AMANHÃ" : String(dl), small = dl === null ? "sem validade" : dl < 0 ? (-dl) + "d" : dl <= 1 ? "" : "dias";
     const tl = lancMs(p), novo = tl > 0 && Date.now() - tl < NOVO_MS;   // lançado há menos de 30 min
     return hd + `<article class="pitem${pr ? " pr" + pr : " prok"}${pr && daysLeft(p.expiry) >= 1 && daysLeft(p.expiry) <= 3 ? " pd" + daysLeft(p.expiry) : ""}${novo ? " pnovo" : ""}${openId === p.id ? " open" : ""}" data-id="${esc(p.id)}" data-lt="${tl}"><div class="pi-main"><div class="pi-toprow">${(() => { const ts = notasDe(p.id).sort(ntOrdem); const SL = [/rebaixa/, /ja na promocao/, /area/, /camara/, /manual/, /conferir/], usados = new Set(), slots = SL.map((r, i) => { const x = ts.find(t => !usados.has(t) && r.test(norm(t.t))); if (x) usados.add(x); return x ? ntTag(x) : `<span class="pi-tag pi-slot s${i}" aria-hidden="true"></span>`; }), extras = ts.filter(t => !usados.has(t)).map(x => ntTag(x)); return `<span class="pi-tags" role="note" title="Notas">${slots.join("")}${extras.join("")}</span>`; })()}${p.expiry ? `<span class="pi-dt" title="Vence em ${esc(fmtCurto(p.expiry))}"><i aria-hidden="true">📅</i>${esc(fmtCurto(p.expiry))}</span>` : ""}</div>${leadNota(p)}<div class="pi-txt"><b class="pi-nome"><span class="pi-nt">${esc(nomeBonito(p.name))}</span></b><small class="pi-sub"><span class="pi-qt" title="Quantidade" aria-label="Quantidade ${esc(p.quantity)}"><b>${esc(p.quantity)}</b>${/^\d+([.,]\d+)?$/.test(String(p.quantity).trim()) ? "<i>un</i>" : ""}</span>${(() => { const ts = notasDe(p.id).sort(ntOrdem); return ts.length ? `<span class="pi-ctags">${ts.map(x => ntTag(x)).join("")}</span>` : ""; })()}${lo ? `<span class="pi-lotes" aria-label="Lote ${lo.i} de ${lo.n}"><b>${lo.i}/${lo.n}</b><span class="plb">${Array.from({ length: lo.n }, (_, j) => j < lo.i ? '<i class="on"></i>' : "<i></i>").join("")}</span></span>` : ""}${novo ? '<i class="pi-novo">NOVO</i>' : ""}${p.expiry && (openId === p.id || dl === null) ? " · vence " + fmtCurto(p.expiry) : ""}${semAdmin(p.por) ? `<span class="pi-op" title="Lançado por ${esc(semAdmin(p.por))}">${porHtml(p.por)}</span>` : ""}</small><small class="pi-sub2">${p.expiry ? `<span class="pi-vc">vence ${esc(fmtCurto(p.expiry))}${(()=>{const pa=notasDe(p.id).find(x=>/ja na promocao/.test(norm(x.t)));return pa&&/^\d{4}-\d\d-\d\d$/.test(pa.ate||"")?` · promo até ${esc(fmtCurto(pa.ate))}`:pa?" · promo":""})()}</span>` : ""}${p.codigo_doacao || p.codigo_balanca ? `<span class="pi-cintw">${p.codigo_doacao ? `<span class="pi-cint" title="Código interno" aria-label="Código interno ${esc(p.codigo_doacao)}"><i>INT</i>${esc(p.codigo_doacao)}</span>` : ""}${p.codigo_balanca ? `<span class="pi-cint pi-cbal" title="Código da balança" aria-label="Código da balança ${esc(p.codigo_balanca)}"><i>BAL</i>${esc(p.codigo_balanca)}</span>` : ""}</span>` : ""}</small></div><div class="pi-badge${dl === null ? " sv" : ""}"${dl !== null && dl < 0 ? ' data-venc="1"' : ""}><b>${big}</b>${small ? `<span>${small}</span>` : ""}</div></div><div class="pi-act"><div class="pi-foto" data-id="${esc(p.id)}"></div><button type="button" class="pi-novolote" data-novolote="${esc(p.id)}">＋ Novo lote deste produto</button><input type="file" accept="image/*" capture="environment" hidden data-fin="${esc(p.id)}"><input type="file" accept="image/*" hidden data-fin="${esc(p.id)}">${(() => { const ls = notasDe(p.id), ed = ntEd && ntEd.id === p.id ? ntEd : null, tem = t => ls.some(x => norm(x.t) === norm(t)), fav = NT_FAV.map(norm), outras = ls.filter(x => !fav.includes(norm(x.t)));
@@ -979,7 +986,8 @@ function render() {
     if (!fotosConhecidas()) { if (!Ls.dataset.pre && (Ls._h !== null || Ls.innerHTML !== SKEL)) { Ls.innerHTML = SKEL; Ls._h = null; } }
     else if (Ls.dataset.pre && listaHtml === SKEL) { /* v819: dados ainda chegando: mantém a lista guardada na tela */ }
     else if (Ls._h !== listaHtml) { Ls.innerHTML = listaHtml; Ls._h = listaHtml; delete Ls.dataset.pre; } }
-  snapSalva(listaHtml, rows.length, !!(calFiltra || q || st || etSel || tierF || retView || openId || nvF || acaoF || qtSel >= 0 || cat !== CATSET));   // v608: HTML igual ao que já está na tela = não mexe
+  snapSalva(listaHtml, rows.length, !!(calFiltra || q || st || etSel || tierF || retView || openId || nvF || acaoF || fmAtivo() || qtSel >= 0 || cat !== CATSET));   // v608: HTML igual ao que já está na tela = não mexe
+  fmBarra();
   $("list").dataset.visao = visaoDe();
   $("list").dataset.rec = recOn ? [...gRec].join(" ") : "";   // com busca/filtro ligado não há títulos de grupo: nada fica escondido
   $("acaoBar").classList.toggle("hidden", !acaoF);
@@ -1376,7 +1384,7 @@ function loteLista(id, fora = new Set()) {   // toque no selo "1/3": lista todos
 function loteAbre(id) {   // v875: toque no lote: abre o cartão dele na lista, mesmo com filtro, busca ou grupo recolhido
   const p = products.find(x => x.id === id); if (!p) return; selSai();
   if (curTab !== "Loja") { try { document.getElementById("tbLoja").click(); } catch (x) {} }
-  $("search").value = ""; $("statusFilter").value = ""; tierF = ""; etSel = ""; acaoF = ""; novoF = false; retView = false; qtSel = -1; calDia = "";
+  $("search").value = ""; $("statusFilter").value = ""; tierF = ""; etSel = ""; acaoF = ""; fmF = {}; novoF = false; retView = false; qtSel = -1; calDia = "";
   { const cf = $("categoryFilter"); if (cf.value && cf.value !== p.category) cf.value = [...cf.options].some(o => o.value === p.category) ? p.category : ""; }
   openId = id; render();
   const acha = () => $("list").querySelector('.pitem[data-id="' + CSS.escape(id) + '"]'), it = acha(); if (!it) return;
@@ -4242,6 +4250,56 @@ function notifAbrir() {
 }
 $("mnNotif").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } notifAbrir(); };
 const mnFecha = () => { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); };
+// ---------- v974: Filtrar (menu ⋮): vence em / lançado / quantidade / outros, combináveis; favoritos por setor (compartilhados em sh_cfg/filtros-fav) ----------
+function fmAtivo() { return Object.keys(fmF).some(k => fmF[k]); }
+function fmOk(p) {
+  if (!fmAtivo()) return true;
+  const dl = daysLeft(p.expiry), v = fmF.v;
+  if (v === "x" && !(dl !== null && dl < 0)) return false;
+  if (v && v !== "x" && !(dl !== null && dl >= 0 && dl <= Number(v))) return false;
+  if (fmF.l) { const t = lancMs(p), d0 = new Date(); d0.setHours(0, 0, 0, 0); const h = d0.getTime(), dia = 86400000; if (!(t > 0)) return false;
+    if (fmF.l === "h" && t < h) return false; if (fmF.l === "o" && !(t >= h - dia && t < h)) return false; if (fmF.l === "s" && t < h - 6 * dia) return false; }
+  if (fmF.q) { const n = Number(String(p.quantity).replace(",", ".")); if (!isFinite(n)) return false; if (fmF.q === "b" && n > FM_BAIXA) return false; if (fmF.q === "a" && n < FM_ALTA) return false; }
+  if (fmF.m && norm(p.por || "") !== norm(myName())) return false;
+  if (fmF.f && fotoDe(p)) return false;
+  if (fmF.c && (p.barcode || p.codigo_balanca || p.codigo_doacao)) return false;
+  return true;
+}
+function fmRotulo(f) { const r = []; FM_G.forEach(g => { const o = g.o.find(x => x[0] === f[g.k]); if (o) r.push(g.k === "v" ? (o[0] === "x" ? "Vencidos" : o[0] === "0" ? "Vence hoje" : "Vence em " + o[1]) : g.k === "l" ? "Lançado " + o[1].toLowerCase() : "Qtd " + o[1].split(" (")[0].toLowerCase()); }); FM_B.forEach(b => { if (f[b[0]]) r.push(b[1]); }); return r.join(" + "); }
+function fmIgual(a, b) { return ["v", "l", "q", "m", "f", "c"].every(k => (a[k] || "") === (b[k] || "")); }
+function fmFavs() { return fmFav[SETOR] || []; }
+function fmFavSalva() { store.set(FM_K, fmFav); if (db) V.setDoc(V.doc(db, "sh_cfg", "filtros-fav"), { m: fmFav, em: Date.now(), por: myName().slice(0, 40) }).catch(e => { console.warn(e); toast("Não consegui salvar na nuvem (" + ((e && e.code) || "erro") + ")."); }); }
+function fmInicia() { if (fmOuve || !db) return; fmOuve = true; try { V.onSnapshot(V.doc(db, "sh_cfg", "filtros-fav"), sn => { if (sn.exists() && sn.data().m) { fmFav = sn.data().m; store.set(FM_K, fmFav); fmBarra(); if (fmSheet && fmSheet.isConnected) fmSheetPinta(); } }, e => console.warn("filtros-fav", e)); } catch (e) { console.warn(e); } }
+function fmBarra() {
+  fmInicia(); const L = $("list"); if (!L || !L.parentNode) return; let b = $("fmBar");
+  if (!b) { b = document.createElement("div"); b.id = "fmBar"; L.parentNode.insertBefore(b, L); b.onclick = e => { if (e.target.closest("[data-fmx]")) { fmF = {}; render(); return; } const f = e.target.closest("[data-fmfav]"); if (f) { const x = fmFavs()[+f.dataset.fmfav]; if (x) { fmF = { ...x.f }; render(); } } }; }
+  const fav = fmFavs(), na = fmAtivo();
+  b.hidden = curTab !== "Loja" || !(na || fav.length);
+  b.innerHTML = na ? `<button type="button" class="fmchip on" data-fmx="1">Filtro: ${esc(fmRotulo(fmF))} <i>✕</i></button>` : fav.map((x, i) => `<button type="button" class="fmchip" data-fmfav="${i}">★ ${esc(x.n)}</button>`).join("");
+}
+function fmSheetPinta() {
+  const bg = fmSheet, y = bg.querySelector(".sheet") ? bg.querySelector(".sheet").scrollTop : 0, fav = fmFavs(), jaFav = fav.some(x => fmIgual(x.f, fmF));
+  const btn = (k, v, t) => `<button type="button" class="fmopt${fmF[k] === v ? " on" : ""}" data-fk="${k}" data-fv="${v}" aria-pressed="${fmF[k] === v}">${esc(t)}</button>`;
+  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Filtrar"><div class="sheethead"><h2>Filtrar</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><p class="note">Setor <b>${esc(SETOR)}</b> · escolha um ou mais; vale na tela de validades.</p>` +
+    FM_G.map(g => `<div class="fmg"><div class="fmt">${g.t}</div><div class="fmrow">${g.o.map(o => btn(g.k, o[0], o[1])).join("")}</div></div>`).join("") +
+    `<div class="fmg"><div class="fmt">Outros</div><div class="fmrow">${FM_B.map(o => btn(o[0], "1", o[1])).join("")}</div></div>` +
+    (fav.length ? `<div class="fmg"><div class="fmt">Favoritos deste setor</div><div class="fmrow">${fav.map((x, i) => `<span class="fmfv"><button type="button" class="fmopt" data-fmusa="${i}">★ ${esc(x.n)}</button><button type="button" class="fmdel" data-fmdel="${i}" aria-label="Remover favorito">✕</button></span>`).join("")}</div></div>` : "") +
+    `<div class="fmact"><button type="button" class="secondary" data-fmlimpa="1">Limpar</button>${fmAtivo() && !jaFav ? `<button type="button" class="secondary" data-fmfavsalva="1">☆ Salvar como favorito</button>` : ""}<button type="button" class="primary" data-x>Ver lista</button></div></section>`;
+  bg.querySelector(".sheet").scrollTop = y;
+}
+function fmAbrir() {
+  fmInicia(); const bg = document.createElement("div"); bg.className = "modal"; bg.id = "fmModal"; fmSheet = bg;
+  bg.onclick = e => {
+    if (e.target === bg || e.target.closest("[data-x]")) { bg.remove(); fmSheet = null; return; }
+    const o = e.target.closest("[data-fk]"); if (o) { const k = o.dataset.fk, v = o.dataset.fv; if (fmF[k] === v) delete fmF[k]; else fmF[k] = v; render(); fmSheetPinta(); return; }
+    if (e.target.closest("[data-fmlimpa]")) { fmF = {}; render(); fmSheetPinta(); return; }
+    if (e.target.closest("[data-fmfavsalva]")) { const l = fmFavs().slice(); l.push({ n: fmRotulo(fmF).slice(0, 60), f: { ...fmF } }); fmFav[SETOR] = l; fmFavSalva(); toast("Favorito salvo."); fmBarra(); fmSheetPinta(); return; }
+    const u = e.target.closest("[data-fmusa]"); if (u) { const x = fmFavs()[+u.dataset.fmusa]; if (x) { fmF = { ...x.f }; render(); fmSheetPinta(); } return; }
+    const d = e.target.closest("[data-fmdel]"); if (d) { const l = fmFavs().slice(); l.splice(+d.dataset.fmdel, 1); fmFav[SETOR] = l; fmFavSalva(); fmBarra(); fmSheetPinta(); }
+  };
+  fmSheetPinta(); document.body.appendChild(bg);
+}
+$("mnFiltro").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } go("Loja"); fmAbrir(); };
 $("mnSaude").onclick = () => { if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } saudeAbrir(); };
 const tabInicial = () => SETOR === FIS ? "Cadastros" : SETOR === PER ? "Loja" : "Doacao";
 function trocaSetor(alvo) {   // troca FLV / Perecíveis / Fiscal sem recarregar a página

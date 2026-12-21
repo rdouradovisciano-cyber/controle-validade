@@ -4017,3 +4017,15 @@ html:root body:has(#codModal) .fabwrap,html:root body:has(#etqVer) .fabwrap,html
 
 /* v973: data de lançamento discreta dentro do cartão */
 .pitem .pi-lanc{display:block;margin-top:2px;font-size:10.5px;font-weight:300;letter-spacing:.01em;opacity:.55}
+
+/* v974: Filtrar */
+body[data-setor="Fiscal"] #mnFiltro{display:none!important}
+#fmBar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}#fmBar[hidden]{display:none}
+.fmchip{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:inherit;font-size:13px;font-weight:700}
+.fmchip.on{background:rgba(243,190,70,.16);border-color:rgba(243,190,70,.5);color:#f3d87a}
+#fmModal .fmg{margin:12px 0}#fmModal .fmt{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+#fmModal .fmrow{display:flex;flex-wrap:wrap;gap:6px}
+.fmopt{min-height:42px;padding:6px 14px;border-radius:12px;border:1px solid var(--ln);background:transparent;color:inherit;font-weight:700;font-size:14px}
+.fmopt.on{background:#f3d87a;color:#1a1405;border-color:#f3d87a}
+.fmfv{display:inline-flex;gap:2px}.fmdel{min-height:42px;width:36px;border:0;background:transparent;color:inherit;opacity:.6}
+.fmact{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.fmact .primary{flex:1}
