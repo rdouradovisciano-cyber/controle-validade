@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-21T00:13:51.947Z",
+  "itens": [
+   "Perecíveis: nos botões de quantidade (10, 20, 30…) cada toque agora soma; a primeira vez parte de zero."
+  ]
+ },
+ {
   "t": "2026-12-21T00:05:33.978Z",
   "itens": [
    "Perecíveis: Saúde do app mostra o que mais ocupa o armazenamento do aparelho e ganhou o botão «Liberar espaço»; a cópia das fotos das plantas agora ocupa bem menos."

@@ -1060,7 +1060,7 @@ function fnVis() {   // só para produto novo que ainda não tem foto cadastrada
 function fnLimpa() { fnFile = null; fnPaint(); fnVis(); }
 var semValObrig = false;   // v585: «Cadastrar pesável» não exige validade
 function resetForm() { semValObrig = false; formBip = false; { const fe = $("fotoEd"); if (fe) fe.classList.add("hidden"); } fnFile = null; fnPaint();
-  $("productForm").reset(); $("docId").value = ""; $("quantity").value = 1;
+  $("productForm").reset(); $("docId").value = ""; $("quantity").value = 1; delete $("quantity").dataset.mexeu;
   $("category").value = CATSET; $("saveNext").classList.remove("hidden"); $("saveLote").classList.remove("hidden"); toggleCodes();
   $("productForm").classList.remove("lote"); $("loteInfo").classList.add("hidden"); $("loteEdit").classList.add("hidden");
 }
@@ -1093,7 +1093,7 @@ function edit(id) {
   const p = products.find(x => x.id === id); if (!p) return;
   resetForm(); show("Editar produto"); $("saveNext").classList.add("hidden"); $("saveLote").classList.add("hidden");
   $("docId").value = id; $("barcode").value = p.barcode || ""; $("name").value = p.name || "";
-  $("category").value = p.category || ""; $("quantity").value = p.quantity; $("expiry").value = p.expiry || "";
+  $("category").value = p.category || ""; $("quantity").value = p.quantity; delete $("quantity").dataset.mexeu; $("expiry").value = p.expiry || "";
   $("cBalanca").value = p.codigo_balanca || ""; $("cDoacao").value = p.codigo_doacao || ""; toggleCodes();
   { const fe = $("fotoEd"), per = true; fe.classList.toggle("hidden", !per); $("fotoEdBox").dataset.id = per ? id : ""; $("fotoEdBox").innerHTML = ""; $("fotoEdCam").dataset.fin = id; $("fotoEdGal").dataset.fin = id; if (per) fotoCarrega(id); }
 }
@@ -1665,9 +1665,10 @@ $("fotoNovo").onchange = e => { const f = e.target.files && e.target.files[0]; e
 $("name").addEventListener("input", fnVis);
 $("barcode").oninput = toggleCodes; $("category").onchange = toggleCodes; $("barcode").onchange = () => { fillKnown($("barcode").value.trim()); codConfere("codigo"); }; $("name").addEventListener("change", () => codConfere("nome")); $("cBalanca").addEventListener("change", () => codConfere("codigo")); $("cDoacao").addEventListener("change", () => codConfere("codigo"));
 // v849: atalhos de quantidade (10, 20, 30, 40, 50, 100) — o Ronaldo lança quase sempre quantidades redondas
-$("qChips").addEventListener("click", e => { const b = e.target.closest("[data-qv]"); if (!b) return; $("quantity").value = b.dataset.qv; $("quantity").dispatchEvent(new Event("input", { bubbles: true })); });
-$("qMinus").onclick = () => { const q = Number(String($("quantity").value).replace(",", ".")) || 1; $("quantity").value = Math.max(1, Math.round(q) - 1); };
-$("qPlus").onclick = () => { $("quantity").value = Math.round(Number(String($("quantity").value).replace(",", ".")) || 0) + 1; };
+$("qChips").addEventListener("click", e => { const b = e.target.closest("[data-qv]"); if (!b) return; const qi = $("quantity"), at = Number(String(qi.value).replace(",", ".")) || 0, base = String(qi.value) === "1" && !qi.dataset.mexeu ? 0 : at; qi.value = Math.round((base + Number(b.dataset.qv)) * 1000) / 1000; $("quantity").dispatchEvent(new Event("input", { bubbles: true })); });
+$("quantity").addEventListener("input", () => { $("quantity").dataset.mexeu = "1"; });
+$("qMinus").onclick = () => { $("quantity").dataset.mexeu = "1"; const q = Number(String($("quantity").value).replace(",", ".")) || 1; $("quantity").value = Math.max(1, Math.round(q) - 1); };
+$("qPlus").onclick = () => { $("quantity").dataset.mexeu = "1"; $("quantity").value = Math.round(Number(String($("quantity").value).replace(",", ".")) || 0) + 1; };
 $("exportScope").onchange = () => $("exportCategory").classList.toggle("hidden", $("exportScope").value !== "category");
 $("csvBtn").onclick = () => { const r = exportRows(); if (r) download(new Blob([csvContent(r)], { type: "text/csv;charset=utf-8" }), `${fname()}.csv`); };
 $("pdfBtn").onclick = () => { const r = exportRows(); if (!r) return; try { download(makePdf(r), `${fname()}.pdf`); } catch (e) { console.error(e); toast("Não foi possível gerar o PDF."); } };
