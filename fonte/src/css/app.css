@@ -4031,3 +4031,6 @@ body[data-setor="Fiscal"] #mnFiltro{display:none!important}
 .fmact{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.fmact .primary{flex:1}
 
 #fmModal .fmopt{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+
+/* v979: Fiscal não lança lote */
+body[data-setor="Fiscal"] :is(#saveLote,#saveNext,#manualOpen){display:none!important}

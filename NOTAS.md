@@ -615,3 +615,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v976 (2026-12-21): Filtrar: segurar «Vence em», «Lançado» ou «Quantidade» abre campo para digitar outro valor (dias / limite de unidades); vale também nos favoritos.
 - v977 (2026-12-21): Filtrar › Vence em: só o dia escolhido (3, 7, 14 ou N dias exatos); vencidos só em «Vencidos».
 - v978 (2026-12-21): Filtrar › Vence em aceita vários ao mesmo tempo (3 e 7 dias etc.); fmF.v vira lista separada por vírgula.
+- v979 (2026-12-21): Fiscal: corrigido bug da v955 (leitor usava modo inexistente «fiscal» e caía em «novo lote»); agora bipar abre o cadastro; onCode/save bloqueiam lote no Fiscal; botões de lote escondidos; Saúde ganhou «Fiscal: lotes criados por engano» com botão de apagar.
