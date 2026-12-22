@@ -4067,3 +4067,8 @@ html:root body .bi.bq i.bqf.silw .bi-img{opacity:0}
 /* v990: «voltar» dos atalhos em destaque (dourado, sólido, por cima dos itens) */
 html:root body .dt6 .dback{background:linear-gradient(180deg,#f6de86,#e2b93b);border:0;color:#1b1500;font-weight:800;font-size:16px;min-height:46px;border-radius:14px;box-shadow:0 -8px 14px 4px #05060b,0 3px 10px rgba(0,0,0,.45);z-index:5}
 html:root body #dDock #dT6.var .dback{position:sticky;bottom:0}
+/* v991: −5 / −10 nos lotes (compactos para caber) */
+.lcq button[data-lqd$="5"],.lcq button[data-lqd$="10"],.ltq button[data-lqd$="5"],.ltq button[data-lqd$="10"],.pitem .cq button[data-cqd$="5"],.pitem .cq button[data-cqd$="10"]{min-width:30px!important;font-size:12px!important;padding:0 2px!important}
+html:root body .lcw .lcq,html:root body .pitem .cq,html:root body .lt .ltq{gap:3px}
+html:root body .pitem .cq input,html:root body .lcw .lcq input{width:44px}
+html:root body .pitem .cq>span{display:none}

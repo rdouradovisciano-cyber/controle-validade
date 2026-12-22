@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 990.
+> Última atualização: 22/12/2026 · versão 991.
+
+## v991 (2026-12-22)
+- Perecíveis: −5 e −10 nos lotes (`data-lqd`/`data-cqd` negativos) na janela dos lotes, cartão aberto e Novo lote; botões compactos no CSS v991.
 
 ## v990 (2026-12-22)
 - FLV: «voltar» dos atalhos (`.dt6 .dback`) dourado e sólido, sticky por cima dos itens.
