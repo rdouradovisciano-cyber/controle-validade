@@ -4072,3 +4072,21 @@ html:root body #dDock #dT6.var .dback{position:sticky;bottom:0}
 html:root body .lcw .lcq,html:root body .pitem .cq,html:root body .lt .ltq{gap:3px}
 html:root body .pitem .cq input,html:root body .lcw .lcq input{width:44px}
 html:root body .pitem .cq>span{display:none}
+/* v992: ranking da semana */
+.atvrank{border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:linear-gradient(180deg,rgba(243,216,122,.08),transparent)}
+.atvrank .rkh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.atvrank .rkh>b{font-size:14px}
+.atvrank .rkh span{display:inline-flex;gap:4px}
+.atvrank .rkh button{min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--ln,rgba(255,255,255,.25));background:transparent;color:inherit;font-size:12px;font-weight:700}
+.atvrank .rkh button.on{background:#e6c35a;color:#1b1500;border-color:#e6c35a}
+.atvrank .rkr{display:flex;gap:10px;align-items:center;padding:6px 0}
+.atvrank .rkr+.rkr{border-top:1px solid var(--ln)}
+.atvrank .rkm{flex:none;width:30px;text-align:center;font-size:22px;font-weight:800}
+.atvrank .rkc{flex:1;min-width:0}
+.atvrank .rkn{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.atvrank .rkn b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atvrank .rkn em{font-style:normal;font-weight:800;font-size:13px;color:#f3d87a;white-space:nowrap}
+.atvrank .rkb{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin:4px 0 3px;overflow:hidden}
+.atvrank .rkb u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e6c35a,#3f9f6f);text-decoration:none}
+.atvrank small{opacity:.7;font-size:12px}
+.atvrank .rkv{margin:4px 0}

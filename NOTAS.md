@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 991.
+> Última atualização: 22/12/2026 · versão 992.
+
+## v992 (2026-12-22)
+- Ranking da semana (`#atvRank`, dentro de `atvAbrir`/`desenha`): top 5 por setor atual, visível para todos; conta cadastrou, editou, retirou, devolveu, removeu, doação, etiqueta, oferta, foto, importou; exclui Admin/Renato; segunda a domingo + «Passada»; leitura do histórico agora 800 docs para todos.
 
 ## v991 (2026-12-22)
 - Perecíveis: −5 e −10 nos lotes (`data-lqd`/`data-cqd` negativos) na janela dos lotes, cartão aberto e Novo lote; botões compactos no CSS v991.
