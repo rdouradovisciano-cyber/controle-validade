@@ -4059,8 +4059,8 @@ body[data-setor="Fiscal"] :is(#saveLote,#saveNext,#manualOpen){display:none!impo
 .lcw .lcq>span:first-child{font-size:13px;white-space:nowrap}
 
 /* v988: fotos reais nas 3 posições dos atalhos (Tropical, Melão, Exóticos, Tomate, Legumes, Cítricos) */
-html:root body .bi.bq i.bqf{width:30px;height:30px;font-size:0;line-height:0;top:8px;overflow:hidden;border-radius:50%;background:#1b2030;border:1px solid rgba(255,255,255,.18)}
-html:root body .bi.bq i.bqf.bqc{width:38px;height:38px;top:5px;left:50%;transform:translateX(-50%);font-size:0;z-index:2;border-width:2px;border-color:rgba(243,216,122,.55)}
-html:root body .bi.bq i.bqf .bi-img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-html:root body .bi.bq i.bqf .bi-img.sil{object-fit:contain;border-radius:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
-html:root body .bi.bq i.bqf .bi-img.silw{opacity:0}
+html:root body .bi.bq i.bqf{width:32px;height:32px;font-size:0;line-height:0;top:7px;background:none;border:0}
+html:root body .bi.bq i.bqf.bqc{width:40px;height:40px;top:3px;left:50%;transform:translateX(-50%);z-index:2}
+html:root body .bi.bq i.bqf .bi-img{width:100%;height:100%;object-fit:contain;display:block;border-radius:7px;border:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+html:root body .bi.bq i.bqf.sil .bi-img{border-radius:0}
+html:root body .bi.bq i.bqf.silw .bi-img{opacity:0}

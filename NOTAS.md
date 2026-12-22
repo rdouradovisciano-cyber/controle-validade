@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 18/12/2026 · versão 931.
+> Última atualização: 22/12/2026 · versão 989.
+
+## v989 (2026-12-22)
+- FLV: fotos dos 6 atalhos sem círculo em volta (recorte via silPronto; classes sil/silw em `.bqf`).
 
 ## v931 (2026-12-18)
 - Fiscal: `#cadVoltar` (seta «Voltar» fixa no topo) escondido — no Fiscal a tela principal já é Cadastros e não há tela anterior para voltar (o botão levava à aba Loja).
