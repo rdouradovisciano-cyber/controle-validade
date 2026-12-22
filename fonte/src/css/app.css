@@ -4035,3 +4035,10 @@ body[data-setor="Fiscal"] :is(#saveLote,#saveNext,#manualOpen){display:none!impo
 .lt .ltq button{min-width:36px;min-height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font-size:18px;font-weight:800;padding:0}
 .lt .ltq input{width:52px;min-height:36px;text-align:center;font-size:16px;font-weight:800;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;padding:0}
 .lt .ltq span{font-size:12px;opacity:.7}
+
+/* v983: quantidade editável em cada lote da janela de lotes */
+.lcw{flex-wrap:wrap}
+.lcw .lcq{flex:0 0 100%;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:6px 4px 2px}
+.lcw .lcq>span:first-child{margin-right:auto;font-size:12px;opacity:.7}
+.lcw .lcq button{min-width:40px;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font-size:20px;font-weight:800;padding:0}
+.lcw .lcq input{width:60px;min-height:40px;text-align:center;font-size:18px;font-weight:800;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;padding:0}
