@@ -4029,3 +4029,9 @@ body[data-setor="Fiscal"] :is(#saveLote,#saveNext,#manualOpen){display:none!impo
 .fcdois small{display:block;font-size:12px;opacity:.7;margin:0 0 3px}
 .fcdois input{width:100%;font-size:20px;font-weight:800;min-height:48px}
 .fcprec .fctl{margin:4px 0 6px;font-size:12px;font-weight:600;opacity:.8}
+
+/* v982: alterar quantidade do lote existente na tela de novo lote */
+.lt .ltq{display:inline-flex;align-items:center;gap:4px;font-style:normal;white-space:nowrap}
+.lt .ltq button{min-width:36px;min-height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font-size:18px;font-weight:800;padding:0}
+.lt .ltq input{width:52px;min-height:36px;text-align:center;font-size:16px;font-weight:800;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;padding:0}
+.lt .ltq span{font-size:12px;opacity:.7}

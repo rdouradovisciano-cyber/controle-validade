@@ -1456,13 +1456,23 @@ function lotePinta(k, n = 0) {
   if (n === 0) { const ref = products.find(x => x.id && norm(x.name || "") === norm(k.name || "")); if (ref) fotoCarrega(ref.id); }
   if (n < 6) setTimeout(() => lotePinta(k, n + 1), 600);
 }
+function loteQtd(id, n) {   // v982: altera a quantidade de um lote já lançado direto da tela de «Novo lote»
+  const p = products.find(x => String(x.id) === String(id)); n = Math.round(Number(String(n).replace(",", ".")) * 1000) / 1000; if (!p || !isFinite(n) || n < 1) return false; if (n === Number(p.quantity)) return true;
+  const antes = p.quantity; logAtv("editou", `${p.name} · lote ${fmtCurto(p.expiry)} · qtd ${antes} → ${n}`);
+  if (db) V.updateDoc(V.doc(db, "products", p.id), { quantity: n, updatedAt: V.serverTimestamp() }).catch(e => { console.error(e); toast("Não consegui salvar a quantidade (" + ((e && e.code) || "erro") + ")."); });
+  else { p.quantity = n; persist(); render(); }
+  p.quantity = n; toast("Quantidade do lote: " + n + " un."); return true; }
+{ const li = document.getElementById("loteInfo"); if (li) {
+  li.addEventListener("click", e => { const b = e.target.closest("[data-lqd]"); if (!b) return; const w = b.closest(".ltq"), inp = w.querySelector("input"), n = Math.max(1, (Number(String(inp.value).replace(",", ".")) || 1) + Number(b.dataset.lqd)); if (loteQtd(w.dataset.lid, n)) inp.value = n; });
+  li.addEventListener("change", e => { const inp = e.target.closest(".ltq input"); if (!inp) return; const w = inp.closest(".ltq"), p0 = products.find(x => String(x.id) === String(w.dataset.lid)); if (!loteQtd(w.dataset.lid, inp.value)) { inp.value = p0 ? p0.quantity : 1; toast("Digite uma quantidade de 1 em diante."); } });
+} }
 function loteMode(k) {          // produto já cadastrado: só pede validade e quantidade deste lote
   if (!k || !k.name) return;
   $("productForm").classList.add("lote");
   const ls = lotesDe(k), cod = k.barcode ? " · cód. " + k.barcode : "";
   if (ls.length) {   // avisa na hora: já existe validade deste produto na loja
     const linha = (p, i) => { const d = daysLeft(p.expiry), cor = d === null ? "ok" : d < 0 ? "v" : d <= 3 ? "a" : d <= 7 ? "y" : "ok";
-      return `<div class="lt ${cor}"><b>Lote ${i + 1}/${ls.length}</b><span>${p.expiry ? "vence " + fmtCurto(p.expiry) : "sem validade"}${d === null ? "" : d < 0 ? " · vencido" : d === 0 ? " · hoje" : " · " + d + (d === 1 ? " dia" : " dias")}</span><em>${esc(p.quantity)} un.</em></div>`; };
+      return `<div class="lt ${cor}"><b>Lote ${i + 1}/${ls.length}</b><span>${p.expiry ? "vence " + fmtCurto(p.expiry) : "sem validade"}${d === null ? "" : d < 0 ? " · vencido" : d === 0 ? " · hoje" : " · " + d + (d === 1 ? " dia" : " dias")}</span><em class="ltq" data-lid="${esc(p.id)}"><button type="button" data-lqd="-1" aria-label="Menos 1">−</button><input type="text" inputmode="numeric" maxlength="5" value="${esc(p.quantity)}" aria-label="Quantidade do lote ${i + 1}"><button type="button" data-lqd="1" aria-label="Mais 1">＋</button><span>un.</span></em></div>`; };
     $("loteInfo").innerHTML = `<div class="lhead">${loteFoto(k)}<div class="lhtx"><span class="ltt">⚠️ Já tem validade deste produto na loja (${ls.length} ${ls.length === 1 ? "lote" : "lotes"})</span><span class="ltn">${esc(k.name)}${esc(cod)}</span></div></div><div class="ltl">${ls.map(linha).join("")}<div class="lt novo"><b>Lote ${ls.length + 1}/${ls.length + 1}</b><span>este que você vai lançar agora</span></div></div>`;
     $("loteInfo").classList.add("lotebox");
     try { sinal("ok"); } catch (e) {} try { if (navigator.vibrate) navigator.vibrate([60, 40, 60]); } catch (e) {}
