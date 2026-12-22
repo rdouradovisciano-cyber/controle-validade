@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-22T01:09:17.919Z",
+  "itens": [
+   "Fiscal: a barra de baixo voltou ao mesmo layout do FLV e Perecíveis — «Buscar produto» à esquerda, leitor no meio e «Etiquetas» à direita."
+  ]
+ },
+ {
   "t": "2026-12-21T17:02:16.621Z",
   "itens": [
    "Fiscal: o leitor da tela de cadastros voltou a abrir o cadastro do produto e não cria mais lote com validade; a Saúde do app mostra e apaga os lotes criados por engano."
