@@ -4023,3 +4023,9 @@ body[data-setor="Fiscal"] #mnFiltro{display:none!important}
 
 /* v979: Fiscal não lança lote */
 body[data-setor="Fiscal"] :is(#saveLote,#saveNext,#manualOpen){display:none!important}
+
+/* v981: Fiscal — preço e peso na etiqueta */
+.fcdois{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.fcdois small{display:block;font-size:12px;opacity:.7;margin:0 0 3px}
+.fcdois input{width:100%;font-size:20px;font-weight:800;min-height:48px}
+.fcprec .fctl{margin:4px 0 6px;font-size:12px;font-weight:600;opacity:.8}

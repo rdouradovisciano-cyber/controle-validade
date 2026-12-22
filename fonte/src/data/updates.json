@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-22T01:19:11.971Z",
+  "itens": [
+   "Fiscal: no cartão do produto de balança, digite o preço por kg e o peso; o total é calculado e o botão «Gerar etiqueta» cria o código para o caixa ler."
+  ]
+ },
+ {
   "t": "2026-12-22T01:09:17.919Z",
   "itens": [
    "Fiscal: a barra de baixo voltou ao mesmo layout do FLV e Perecíveis — «Buscar produto» à esquerda, leitor no meio e «Etiquetas» à direita."

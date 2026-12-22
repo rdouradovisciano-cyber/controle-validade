@@ -617,3 +617,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v978 (2026-12-21): Filtrar › Vence em aceita vários ao mesmo tempo (3 e 7 dias etc.); fmF.v vira lista separada por vírgula.
 - v979 (2026-12-21): Fiscal: corrigido bug da v955 (leitor usava modo inexistente «fiscal» e caía em «novo lote»); agora bipar abre o cadastro; onCode/save bloqueiam lote no Fiscal; botões de lote escondidos; Saúde ganhou «Fiscal: lotes criados por engano» com botão de apagar.
 - v980 (2026-12-21): Fiscal: barra inferior no mesmo layout do FLV/Perecíveis (aba · leitor no meio · aba); removido o bloco em grade da v960.
+- v981 (2026-12-21): Fiscal: cartão do produto de balança ganhou Preço R$/kg e Peso (kg); o total é calculado (editável) e «Gerar etiqueta» cria o código; resumo mostra peso × preço = total.
