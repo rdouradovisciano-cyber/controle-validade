@@ -1,14 +1,20 @@
 [
  {
+  "t": "2026-12-22T08:24:50.492Z",
+  "itens": [
+   "Corrigido: as novidades de quantidade nos lotes agora aparecem só em Perecíveis, não mais no FLV."
+  ]
+ },
+ {
   "t": "2026-12-22T08:22:41.978Z",
   "itens": [
-   "Perecíveis/FLV: na janela dos lotes e na tela de «Novo lote» também há ＋5 e ＋10 para mudar a quantidade de cada lote."
+   "Perecíveis: na janela dos lotes e na tela de «Novo lote» também há ＋5 e ＋10 para mudar a quantidade de cada lote."
   ]
  },
  {
   "t": "2026-12-22T08:18:16.673Z",
   "itens": [
-   "Perecíveis/FLV: no cartão aberto de cada lote há − / número / ＋ / ＋5 / ＋10 para mudar a quantidade ali mesmo."
+   "Perecíveis: no cartão aberto de cada lote há − / número / ＋ / ＋5 / ＋10 para mudar a quantidade ali mesmo."
   ]
  },
  {
@@ -20,7 +26,7 @@
  {
   "t": "2026-12-22T01:32:06.827Z",
   "itens": [
-   "Perecíveis/FLV: na janela dos lotes (toque no selo 1/3 do cartão) cada lote tem − / número / ＋ para alterar a quantidade na hora."
+   "Perecíveis: na janela dos lotes (toque no selo 1/3 do cartão) cada lote tem − / número / ＋ para alterar a quantidade na hora."
   ]
  },
  {
