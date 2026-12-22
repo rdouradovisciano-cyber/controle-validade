@@ -4051,3 +4051,9 @@ body[data-setor="Fiscal"] :is(#saveLote,#saveNext,#manualOpen){display:none!impo
 .pitem .cq>span{margin-right:auto;font-size:11px;font-weight:700;opacity:.7;min-width:0}
 .pitem .cq button{min-width:38px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font-size:15px;font-weight:800;padding:0 5px;white-space:nowrap}
 .pitem .cq input{width:52px;min-height:44px;text-align:center;font-size:20px;font-weight:800;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;padding:0}
+
+/* v986: ＋5 e ＋10 na janela dos lotes e na tela de novo lote */
+.lcw .lcq{gap:4px;flex-wrap:nowrap}.lcw .lcq button{min-width:38px;font-size:16px;padding:0 5px;white-space:nowrap}.lcw .lcq input{width:52px}
+.lt .ltq button{white-space:nowrap;padding:0 6px}
+.lcw .lcq>span:last-child{display:none}
+.lcw .lcq>span:first-child{font-size:13px;white-space:nowrap}

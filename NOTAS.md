@@ -622,3 +622,4 @@ Setor novo, pedido para uso pessoal do Renato (substitui a antiga área Flores).
 - v983 (2026-12-21): janela dos lotes (selo 1/3 do cartão): cada lote ganhou − / número / ＋ para alterar a quantidade na hora; total da janela atualiza.
 - v984 (2026-12-21): Quantidade do formulário: botões ＋5 e ＋10 ao lado do ＋.
 - v985 (2026-12-22): cartão aberto do lote (lista de validades): − / número / ＋ / ＋5 / ＋10 para alterar a quantidade ali mesmo (loteQtd; atualiza o cartão sem fechar).
+- v986 (2026-12-22): janela dos lotes e tela de «Novo lote»: ＋5 e ＋10 em cada lote (rótulo «Qtd.» para caber em 360 px).
