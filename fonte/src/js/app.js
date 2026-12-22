@@ -1693,6 +1693,7 @@ $("barcode").oninput = toggleCodes; $("category").onchange = toggleCodes; $("bar
 $("qChips").addEventListener("click", e => { const b = e.target.closest("[data-qv]"); if (!b) return; const qi = $("quantity"), at = Number(String(qi.value).replace(",", ".")) || 0, base = String(qi.value) === "1" && !qi.dataset.mexeu ? 0 : at; qi.value = Math.round((base + Number(b.dataset.qv)) * 1000) / 1000; $("quantity").dispatchEvent(new Event("input", { bubbles: true })); });
 $("quantity").addEventListener("input", () => { $("quantity").dataset.mexeu = "1"; });
 $("qMinus").onclick = () => { $("quantity").dataset.mexeu = "1"; const q = Number(String($("quantity").value).replace(",", ".")) || 1; $("quantity").value = Math.max(1, Math.round(q) - 1); };
+[["qPlus5", 5], ["qPlus10", 10]].forEach(([i, n]) => { $(i).onclick = () => { $("quantity").dataset.mexeu = "1"; $("quantity").value = Math.round((Number(String($("quantity").value).replace(",", ".")) || 0) + n); }; });   // v984
 $("qPlus").onclick = () => { $("quantity").dataset.mexeu = "1"; $("quantity").value = Math.round(Number(String($("quantity").value).replace(",", ".")) || 0) + 1; };
 $("exportScope").onchange = () => $("exportCategory").classList.toggle("hidden", $("exportScope").value !== "category");
 $("csvBtn").onclick = () => { const r = exportRows(); if (r) download(new Blob([csvContent(r)], { type: "text/csv;charset=utf-8" }), `${fname()}.csv`); };
