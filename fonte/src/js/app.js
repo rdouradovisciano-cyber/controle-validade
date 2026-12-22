@@ -2041,7 +2041,7 @@ function dTop6Render(){ const box=$("dTop6"); if(!box) return; let rank=[]; try{
     $("dT6").classList.add("var");
     $("dT6").innerHTML=f.list.map((o,i)=>{ const same=dFamKey(o.n)===f.k, rest=(same?dBase(o.n).split(/\s+/).slice(1).join(" "):dBase(o.n)); return `<button type="button" data-tv="${i}">${balIco(o.n, f.w)}${pkTag(o.n)}${esc(rest?dTitle(rest.split(" ")[0])+(rest.includes(" ")?" "+rest.split(" ").slice(1).join(" ").toLowerCase():""):"Comum")}<small>${uDe(o)}</small></button>`; }).join("")+`<button type="button" class="dback" data-tback="1">← voltar</button>`;
   } else { box._open=-1; { const tg=!ed; $("dT6L").textContent=ed?"✎ TOQUE NUM ATALHO PARA EDITAR":"⭐ ATALHOS "+(colp?"▴":"▾"); $("dT6L").classList.toggle("tg",tg); if(tg){ $("dT6L").setAttribute("role","button"); $("dT6L").tabIndex=0; $("dT6L").setAttribute("aria-label",colp?"Mostrar atalhos":"Recolher atalhos"); } else { $("dT6L").removeAttribute("role"); $("dT6L").removeAttribute("tabindex"); $("dT6L").removeAttribute("aria-label"); } } $("dT6").classList.remove("var");
-    $("dT6").innerHTML=top.map((f,i)=>`<button type="button" class="${ed?"ed":""}" data-t6="${i}">${balIcoTop(f.w)}${esc(dTitle(f.w))}<small>${f.list.length>1?f.list.length+" tipos"+(ed?"":" ›"):(f.list[0]?f.list[0].u:"")}</small></button>`).join("")+(ed&&top.length<9?'<button type="button" class="dnew" data-tnew="1">＋ Novo</button>':""); } }
+    $("dT6").innerHTML=top.map((f,i)=>`<button type="button" class="${ed?"ed":""}" data-t6="${i}">${balIcoTop(f.w, f.list)}${esc(dTitle(f.w))}<small>${f.list.length>1?f.list.length+" tipos"+(ed?"":" ›"):(f.list[0]?f.list[0].u:"")}</small></button>`).join("")+(ed&&top.length<9?'<button type="button" class="dnew" data-tnew="1">＋ Novo</button>':""); } }
 function dPickVar(o){ const box=$("dTop6"); box._open=-1; buzz(); const p=products.find(x=>norm(dBase(x.name))===norm(dBase(o.n)))||prodFor(o.n); selectProd(p?p.name:o.n,o.c||"",uDe(o)); }
 $("dT6").onclick=e=>{ const box=$("dTop6"), f=box._f||[];
   if(window.dEditBal){ if(e.target.closest("[data-tnew]")) return dBalOpen(-1); const b=e.target.closest("[data-t6]"); if(b) dBalOpen(Number(b.dataset.t6)); return; }
@@ -2063,13 +2063,21 @@ function pkTag(n) { const s = String(n || ""), m = s.match(/(\d+(?:[.,]\d+)?)\s*
   if (m) return `<span class="pk">📦 ${m[1].replace(".", ",")}${m[2].toLowerCase()}</span>`;
   return /\b(pacote|pct|bandeja|saco|caixa|embalad[oa]s?|unid(ade)?s?)\b/i.test(s) ? '<span class="pk">📦</span>' : ""; }
 // v882: desenhos das bancas (pelo nome do balão) e troca única dos nomes antigos
-function balBanca(w) { const e = (a, b, c) => `<span class="bi bq"><i>${a}</i><i>${c}</i><i>${b}</i></span>`, pitaya = '<svg width="1em" height="1em" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l3 5 6-3-2 7 5 3-5 2c0 7-3 10-7 10s-7-3-7-10l-5-2 5-3-2-7 6 3z" fill="#e0297e"/><path d="M6 7l3 7M26 7l-3 7M16 5v7M4 17l6 1M28 17l-6 1" stroke="#7cbf4a" stroke-width="2" stroke-linecap="round"/></svg>';
+const BQ_SLOTS = { tropical: [/banana/, /abacaxi/, /manga/], melao: [/melao/, /melancia/, /melao/], meloes: [/melao/, /melancia/, /melao/], exoticos: [/kiwi/, /pitaya|pera|uva/, /coco/], tomate: [/tomate/, /tomate/, /tomate/], tomates: [/tomate/, /tomate/, /tomate/], legumes: [/batata/, /cenoura|beterraba|abobrinha/, /cebola/], citricos: [/laranja/, /limao|limoes/, /lima\b|tangerina|mexerica|ponkan/] };
+function bqFoto(ph) { return `<img class="bi-img" src="${ph}" alt="" decoding="async">`; }   // foto como está (círculo), sem esperar o recorte
+function bqFotos(w, itens) {   // v988: fotos que já existem de cada item do atalho, no lugar dos emojis (esquerda, centro, direita); vazio = fica o emoji
+  const sl = BQ_SLOTS[norm(String(w || "")).trim()]; if (!sl || !Array.isArray(itens)) return [null, null, null];
+  const com = itens.map(o => ({ n: norm(String(o.n || "")), f: balFoto(o.n) })).filter(o => o.f), usado = new Set(), out = [null, null, null];
+  sl.forEach((re, i) => { const o = com.find(x => re.test(x.n) && !usado.has(x.f)); if (o) { usado.add(o.f); out[i] = o.f; } });
+  out.forEach((v, i) => { if (!v) { const o = com.find(x => !usado.has(x.f)); if (o) { usado.add(o.f); out[i] = o.f; } } });
+  return out; }
+function balBanca(w, itens) { const ft = bqFotos(w, itens), e = (a, b, c) => { const m = [a, b, c].map((x, i) => ft[i] ? `<i class="bqf${i === 1 ? " bqc" : ""}">${bqFoto(ft[i])}</i>` : `<i>${x}</i>`); return `<span class="bi bq">${m[0]}${m[2]}${m[1]}</span>`; }, pitaya = '<svg width="1em" height="1em" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l3 5 6-3-2 7 5 3-5 2c0 7-3 10-7 10s-7-3-7-10l-5-2 5-3-2-7 6 3z" fill="#e0297e"/><path d="M6 7l3 7M26 7l-3 7M16 5v7M4 17l6 1M28 17l-6 1" stroke="#7cbf4a" stroke-width="2" stroke-linecap="round"/></svg>';
   switch (norm(String(w || "")).trim()) { case "tropical": return e("🍌", "🍍", "🥭"); case "melao": case "meloes": return e("🍈", "🍉", "🍈"); case "exoticos": return e("🥝", pitaya, "🥥"); case "tomate": case "tomates": return e("🍅", "🍅", "🍅"); case "legumes": return e("🥔", "🥕", "🧅"); case "citricos": return e("🍊", "🍋", "🍋‍🟩"); }
   return ""; }
 // v884: os nomes antigos viram os das bancas direto na tela e no editor, sem depender da nuvem
 function balNome(w) { const N = { "banana": "Tropical", "bananas": "Tropical", "pera": "Exóticos", "pera willians": "Exóticos", "pera williams": "Exóticos", "cebola": "Legumes", "limao": "Cítricos", "limoes": "Cítricos", "limao taiti": "Cítricos" };
   return N[norm(String(w || "")).replace(/\s+/g, " ")] || w; }
-function balIcoTop(w) { const q = balBanca(w); if (q) return q; if (balFoto(w)) return balIco(w); return norm(String(w || "")) === "tomate" ? `<span class="bi">🍅</span>` : balIco(w); }   // balão Tomate: ícone de tomate
+function balIcoTop(w, itens) { const q = balBanca(w, itens); if (q) return q; if (balFoto(w)) return balIco(w); return norm(String(w || "")) === "tomate" ? `<span class="bi">🍅</span>` : balIco(w); }   // balão Tomate: ícone de tomate
 function balIco(w, fb, soft) { const ph = balFoto(w) || (fb ? balFoto(fb) : ""); if (ph) { const s = silPronto(ph), sl = s !== ph, sw = !sl && silEspera(ph); return `<span class="bi bf${sl ? " sil" : ""}${sw ? " silw" : ""}"><img class="bi-img" src="${s}" alt="" decoding="async"></span>`; }
   const n = norm(String(w || "")); for (const [re, e] of BICO) if (re.test(n)) return `<span class="bi">${e}</span>`;
   if (fb) return balIco(fb);
