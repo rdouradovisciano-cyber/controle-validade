@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 999.
+> Última atualização: 22/12/2026 · versão 1000.
+
+## v1000 (2026-12-23)
+- Piscar do cartão refeito: camada `.pisca-ov` (i dentro do `.pitem`) com animação `vm-pisca-ov` 3x, criada 750 ms depois da rolagem, procurando o cartão de novo. Substitui a classe `pisca3` da v999 (CSS do cartão a anulava).
 
 ## v999 (2026-12-23)
 - `loteAbre`: cartão do lote pisca 3x (classe `pisca3`, keyframes `vm-pisca3`) depois do scroll.

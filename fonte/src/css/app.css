@@ -4108,3 +4108,6 @@ html:root body .lcw>.lcq .lcok{height:52px}
 /* v999: cartão do lote pisca 3 vezes ao ser aberto pela janela dos lotes */
 @keyframes vm-pisca3{0%,100%{box-shadow:0 0 0 0 rgba(243,216,122,0);filter:none}35%{box-shadow:0 0 0 3px #f3d87a,0 0 26px 6px rgba(243,216,122,.75);filter:brightness(1.35)}}
 .pitem.pisca3{animation:vm-pisca3 .75s ease-in-out 3;position:relative;z-index:2}
+/* v1000: camada que pisca 3 vezes por cima do cartão */
+@keyframes vm-pisca-ov{0%,100%{opacity:0}40%{opacity:1}}
+.pitem>.pisca-ov{position:absolute;inset:-3px;border-radius:inherit;border:3px solid #f3d87a;background:rgba(243,216,122,.22);box-shadow:0 0 24px 6px rgba(243,216,122,.8);pointer-events:none;z-index:30;opacity:0;animation:vm-pisca-ov .8s ease-in-out 3}
