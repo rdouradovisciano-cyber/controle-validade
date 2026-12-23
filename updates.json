@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-23T03:31:18.285Z",
+  "itens": [
+   "Corrigido: segurar − ou ＋ nos lotes agora funciona no celular (antes parava na hora)."
+  ]
+ },
+ {
   "t": "2026-12-23T03:28:13.007Z",
   "itens": [
    "Perecíveis: no cartão aberto saíram os botões − e ＋ da quantidade (toque no número para digitar). Nos lotes, segurar − ou ＋ agora acelera de verdade: 5, 10, 25 e até 50 por vez."
