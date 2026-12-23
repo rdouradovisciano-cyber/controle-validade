@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 995.
+> Última atualização: 22/12/2026 · versão 996.
+
+## v996 (2026-12-23)
+- Cartão aberto: `.cq` sem botões, só o campo de quantidade. Janela dos lotes: segurar −/＋ acelera em degraus (5, 10, 25, 50) com intervalo caindo de 260 para 70 ms.
 
 ## v995 (2026-12-23)
 - Correção: repetição ao segurar −/＋ nos lotes podia ficar presa (soltar fora, toque cancelado). Agora para em pointerup/cancel/touchend/scroll/blur e confere `:active` e se a janela ainda existe.
