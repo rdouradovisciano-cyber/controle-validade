@@ -1,9 +1,12 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 993.
+> Última atualização: 22/12/2026 · versão 994.
 
-## v993 (2026-12-23)
+## v994 (2026-12-23)
+- Janela dos lotes: sem arrastar. Toque em `.lc-qt` abre editor `.lcq` («− input + OK»); segurar −/+ repete de 5 em 5 (10 após ~2 s). Removidos −10/−5/＋5/＋10 só desta janela.
+
+## v993 (2026-12-23) (arrastar, substituído pela v994)
 - Janela dos lotes limpa: `.lcq` escondido (abre com `.lcw.open`); número `.lc-qt` arrastável (pointer events, curva (dx/16)^1.5, grava no soltar via `loteQtd`); toque no número ou segurar 520 ms abre teclado e −10…＋10. Cartão aberto e Novo lote seguem como antes.
 
 ## v992 (2026-12-22)

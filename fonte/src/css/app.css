@@ -4090,13 +4090,13 @@ html:root body .pitem .cq>span{display:none}
 .atvrank .rkb u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e6c35a,#3f9f6f);text-decoration:none}
 .atvrank small{opacity:.7;font-size:12px}
 .atvrank .rkv{margin:4px 0}
-/* v993: lotes limpos — controles escondidos; número arrastável */
+/* v994: lotes limpos — editor «− 44 + OK» só ao tocar na quantidade */
 .lcw>.lcq{display:none!important}
-.lcw.open>.lcq{display:flex!important}
-.lc .lc-qt{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border-radius:99px;padding:6px 10px;position:relative}
-.lc .lc-qt::before{content:"◀";font-size:11px;opacity:.35}
-.lc .lc-qt::after{content:"▶";font-size:11px;opacity:.35;order:5}
-.lc .lc-qt small{order:4}
-.lc .lc-qt.arr{background:#e6c35a;color:#1b1500;transform:scale(1.08);box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.lc .lc-qt.arr small{color:#1b1500}
-.lc .lc-qt{padding:4px 8px;gap:4px}.lc .lc-qt b{font-size:22px}.lc .lc-qt small,.lc .lc-go{display:none!important}
+.lcw.open>.lcq{display:flex!important;align-items:center;gap:6px;background:#15161c;border-radius:16px;padding:8px 10px;margin:4px 0 8px}
+.lcw>.lcq button[data-lqd]{flex:none;width:64px;height:48px;border-radius:99px;font-size:26px!important;padding:0!important;min-width:0!important}
+.lcw>.lcq input{flex:1;min-width:0;width:auto!important;height:48px;text-align:center;font-size:24px;font-weight:800}
+.lcw>.lcq .lcok{flex:none;height:48px;padding:0 18px;border-radius:99px;border:0;background:#e6c35a;color:#1b1500;font-weight:800;font-size:16px}
+.lc .lc-qt{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+html:root body .lcw.open>.lcq{box-sizing:border-box;width:100%;overflow:hidden}
+html:root body .lcw>.lcq input{width:0!important;flex:1 1 0!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+html:root body .lcw>.lcq button[data-lqd]{width:60px!important}
