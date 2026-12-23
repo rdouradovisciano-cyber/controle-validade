@@ -1380,10 +1380,11 @@ function loteLista(id, fora = new Set()) {   // toque no selo "1/3": lista todos
   bg.addEventListener("click", e => { const b = e.target.closest("[data-lqd]"); if (!b) return; e.stopPropagation(); const w = b.closest(".lcq"), inp = w.querySelector("input"), n = Math.max(1, (Number(String(inp.value).replace(",", ".")) || 1) + Number(b.dataset.lqd)); if (loteQtd(w.dataset.lid, n)) { inp.value = n; qAtual(w, n); } }, true);
   // v994: toque na quantidade abre o editor «− 44 +  OK»; segurar − ou + anda de 5 em 5 (acelera)
   { let sw = false, rep = null, lp = null;
-    const para = () => { clearTimeout(lp); clearInterval(rep); lp = rep = null; };
+    let dn = false; const para = () => { clearTimeout(lp); clearInterval(rep); lp = rep = null; dn = false; };
+    ["pointerup", "pointercancel", "touchend", "touchcancel", "mouseup", "contextmenu", "dragstart", "scroll", "blur", "visibilitychange"].forEach(ev => window.addEventListener(ev, () => { if (lp || rep) para(); }, true));
     const passo = (w, d) => { const inp = w.querySelector("input"), n = Math.max(1, (Number(String(inp.value).replace(",", ".")) || 1) + d); if (n !== (Number(inp.value) || 0) && loteQtd(w.dataset.lid, n)) { inp.value = n; qAtual(w, n); try { navigator.vibrate && navigator.vibrate(6); } catch (e) {} } };
-    bg.addEventListener("pointerdown", e => { const b = e.target.closest("[data-lqd]"); if (!b || !b.closest(".lcw")) return; const w = b.closest(".lcq"), sinal = Number(b.dataset.lqd) < 0 ? -1 : 1; para();
-      lp = setTimeout(() => { sw = true; let k = 0; passo(w, 5 * sinal); rep = setInterval(() => { k++; passo(w, (k > 8 ? 10 : 5) * sinal); }, 280); }, 450); });
+    bg.addEventListener("pointerdown", e => { const b = e.target.closest("[data-lqd]"); if (!b || !b.closest(".lcw")) return; const w = b.closest(".lcq"), sinal = Number(b.dataset.lqd) < 0 ? -1 : 1; para(); dn = true;
+      lp = setTimeout(() => { if (!dn || !bg.isConnected || !b.matches(":active")) return para(); sw = true; let k = 0; passo(w, 5 * sinal); rep = setInterval(() => { if (!dn || !bg.isConnected || !b.matches(":active")) return para(); k++; passo(w, (k > 8 ? 10 : 5) * sinal); }, 280); }, 450); });
     ["pointerup", "pointercancel", "pointerleave"].forEach(ev => bg.addEventListener(ev, e => { if (lp || rep) para(); }, true));
     bg.addEventListener("click", e => { if (e.target.closest("[data-lqd]") && sw) { sw = false; e.stopPropagation(); e.preventDefault(); return; }
       const ok = e.target.closest("[data-lqok]"); if (ok) { e.stopPropagation(); ok.closest(".lcw").classList.remove("open"); return; }
