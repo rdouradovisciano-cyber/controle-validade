@@ -4103,3 +4103,5 @@ html:root body .lcw>.lcq button[data-lqd]{width:60px!important}
 .lcw>.lcq button{touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .pitem .cq{justify-content:space-between}.pitem .cq input{width:90px;text-align:center}
 .lcw>.lcq button{-webkit-tap-highlight-color:transparent;touch-action:none}
+html:root body .lcw>.lcq input{height:52px;font-size:28px;text-align:center}
+html:root body .lcw>.lcq .lcok{height:52px}

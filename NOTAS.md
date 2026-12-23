@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 997.
+> Última atualização: 22/12/2026 · versão 998.
+
+## v998 (2026-12-23)
+- Janela dos lotes: tocar na quantidade abre o teclado numérico direto (campo + OK, Enter salva). Removidos −/＋ e o segurar.
 
 ## v997 (2026-12-23)
 - Segurar −/＋ (lotes) no celular: removida a checagem `:active` (não vale no toque), contextmenu do botão bloqueado, touch-action:none. Testado com toque emulado.
