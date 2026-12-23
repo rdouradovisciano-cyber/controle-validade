@@ -4111,3 +4111,37 @@ html:root body .lcw>.lcq .lcok{height:52px}
 /* v1000: camada que pisca 3 vezes por cima do cartão */
 @keyframes vm-pisca-ov{0%,100%{opacity:0}40%{opacity:1}}
 .pitem>.pisca-ov{position:absolute;inset:-3px;border-radius:inherit;border:3px solid #f3d87a;background:rgba(243,216,122,.22);box-shadow:0 0 24px 6px rgba(243,216,122,.8);pointer-events:none;z-index:30;opacity:0;animation:vm-pisca-ov .8s ease-in-out 3}
+/* v1001: tela Ranking */
+#rankModal .rkbar{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}
+#rankModal .rkbar button{flex:1;min-height:38px;border-radius:999px;border:1px solid var(--ln,rgba(255,255,255,.22));background:transparent;color:inherit;font-weight:700;font-size:14px}
+#rankModal .rkbar button.on{background:#e6c35a;color:#1b1500;border-color:#e6c35a}
+#rankModal .rkbody{padding-bottom:18px}
+#rankModal .rkh3{margin:10px 0 8px;font-size:17px;color:#f3d87a}
+#rankModal .rkh4{margin:18px 0 6px;font-size:14px;opacity:.85}
+#rankModal .rkkpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#rankModal .rkkpi>div,#rankModal .rkdest>div{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px}
+#rankModal .rkkpi b{display:block;font-size:26px;font-weight:800}
+#rankModal .rkkpi b.up{color:#7be0a8}#rankModal .rkkpi b.dn{color:#ff8b7a}
+#rankModal small{display:block;opacity:.7;font-size:12px}
+#rankModal .rkdest{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#rankModal .rkdest span{display:block;font-size:12px;opacity:.75}
+#rankModal .rkdest b{display:block;font-size:16px;margin:2px 0;text-transform:capitalize}
+#rankModal .rkgr{display:flex;align-items:flex-end;gap:4px;height:120px;background:rgba(255,255,255,.04);border-radius:14px;padding:18px 8px 6px}
+#rankModal .rkgr.d30,#rankModal .rkgr.hh{gap:2px}
+#rankModal .rkcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-width:0}
+#rankModal .rkcol u{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:#5b6178;text-decoration:none}
+#rankModal .rkcol.top u{background:linear-gradient(180deg,#f3d87a,#e2b93b)}
+#rankModal .rkcol.fut u{opacity:.25}
+#rankModal .rkcol em{font-style:normal;font-size:11px;font-weight:700;position:absolute;top:-14px}
+#rankModal .rkgr.d30 em,#rankModal .rkgr.hh em{font-size:9px;top:-12px}
+#rankModal .rkcol small{position:absolute;bottom:-4px;transform:translateY(100%);font-size:10px}
+#rankModal .rkgr{margin-bottom:16px}
+#rankModal .rkr{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--ln,rgba(255,255,255,.12))}
+#rankModal .rkm{flex:none;width:34px;text-align:center;font-size:24px;font-weight:800}
+#rankModal .rkc{flex:1;min-width:0}
+#rankModal .rkn{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#rankModal .rkn b{font-size:16px}#rankModal .rkn em{font-style:normal;font-weight:800;font-size:13px;color:#f3d87a;white-space:nowrap}
+#rankModal .rkb{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin:5px 0;overflow:hidden;flex:1}
+#rankModal .rkb u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e6c35a,#3f9f6f);text-decoration:none}
+#rankModal .rkt{display:flex;align-items:center;gap:8px;padding:3px 0}#rankModal .rkt span{width:84px;font-size:13px}#rankModal .rkt b{width:32px;text-align:right}
+#rankModal .rkv{margin-top:14px}
