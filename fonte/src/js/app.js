@@ -1400,7 +1400,7 @@ function loteAbre(id) {   // v875: toque no lote: abre o cartão dele na lista, 
   openId = id; render();
   const acha = () => $("list").querySelector('.pitem[data-id="' + CSS.escape(id) + '"]'), it = acha(); if (!it) return;
   const g = (/ pr(v|h|a|y)\b/.exec(it.className) || [0, "ok"])[1]; if (gRec.has(g)) { gRec.delete(g); render(); }
-  setTimeout(() => { const el = acha(); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); }, 120);
+  setTimeout(() => { const el = acha(); if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(() => { el.classList.remove("pisca3"); void el.offsetWidth; el.classList.add("pisca3"); setTimeout(() => el.classList.remove("pisca3"), 2300); }, 350); } }, 120);   // v999: pisca 3 vezes
 }
 // v875: modo compacto — marcar vários produtos e retirar da loja de uma vez
 function selSai() { if (!selOn) return; selOn = false; selIds.clear(); selPinta(); }

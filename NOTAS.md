@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 998.
+> Última atualização: 22/12/2026 · versão 999.
+
+## v999 (2026-12-23)
+- `loteAbre`: cartão do lote pisca 3x (classe `pisca3`, keyframes `vm-pisca3`) depois do scroll.
 
 ## v998 (2026-12-23)
 - Janela dos lotes: tocar na quantidade abre o teclado numérico direto (campo + OK, Enter salva). Removidos −/＋ e o segurar.
