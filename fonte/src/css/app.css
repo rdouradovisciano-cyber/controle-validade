@@ -4090,3 +4090,13 @@ html:root body .pitem .cq>span{display:none}
 .atvrank .rkb u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e6c35a,#3f9f6f);text-decoration:none}
 .atvrank small{opacity:.7;font-size:12px}
 .atvrank .rkv{margin:4px 0}
+/* v993: lotes limpos — controles escondidos; número arrastável */
+.lcw>.lcq{display:none!important}
+.lcw.open>.lcq{display:flex!important}
+.lc .lc-qt{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border-radius:99px;padding:6px 10px;position:relative}
+.lc .lc-qt::before{content:"◀";font-size:11px;opacity:.35}
+.lc .lc-qt::after{content:"▶";font-size:11px;opacity:.35;order:5}
+.lc .lc-qt small{order:4}
+.lc .lc-qt.arr{background:#e6c35a;color:#1b1500;transform:scale(1.08);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.lc .lc-qt.arr small{color:#1b1500}
+.lc .lc-qt{padding:4px 8px;gap:4px}.lc .lc-qt b{font-size:22px}.lc .lc-qt small,.lc .lc-go{display:none!important}
