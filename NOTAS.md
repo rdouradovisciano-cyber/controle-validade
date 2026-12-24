@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 1006.
+> Última atualização: 22/12/2026 · versão 1007.
+
+## v1007 (2026-12-24)
+- Fiscal: removida a legenda «o mais comum» do botão Preço divergente.
 
 ## v1006 (2026-12-24)
 - Cartão aberto (Perecíveis): removido o campo `.cq` «Quantidade» (duplicava o número ao lado da foto). Quantidade se edita na janela dos lotes.
