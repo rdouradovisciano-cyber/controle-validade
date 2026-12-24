@@ -4157,3 +4157,10 @@ html:root body #eLista .cqty .cq-n{font-size:22px!important}
 html:root body #eLista .cqty .cq-l{font-size:9px!important;letter-spacing:0!important}
 html:root body #eLista .crw .cname{font-size:16px!important}
 html:root body #eLista .crw .ccode{font-size:15px!important}
+/* v1003: código volta grande; quantidade pequena em cápsula para não confundir */
+html:root body #eLista .crw .ccode{font-size:27px!important;font-weight:800!important;opacity:1!important;letter-spacing:0!important;color:#f2efe6}
+html:root body #eLista .crw .cname{font-size:15px!important;font-weight:600!important;opacity:.8!important}
+html:root body #eLista .crw .cqty{min-width:42px!important;padding:4px 5px!important;border-radius:12px!important}
+html:root body #eLista .cqty .cq-n{font-size:17px!important}
+html:root body #eLista .cqty .cq-x{font-size:10px!important}
+html:root body #eLista .cqty .cq-l{font-size:8px!important}
