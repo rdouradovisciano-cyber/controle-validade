@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 1007.
+> Última atualização: 22/12/2026 · versão 1008.
+
+## v1008 (2026-12-24)
+- Busca do Cadastros/Fiscal (`#cBusca`) dentro de `.cbwrap` sticky (top 64px), botão ✕ `#cBuscaX` limpa, foca e rola ao topo; foco seleciona o texto; ✕ nativo do navegador escondido.
 
 ## v1007 (2026-12-24)
 - Fiscal: removida a legenda «o mais comum» do botão Preço divergente.

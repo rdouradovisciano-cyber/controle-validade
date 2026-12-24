@@ -2698,6 +2698,13 @@ const cMaisAuto = () => { const d = $("cMais"); if (d && ($("cPlu").value || $("
 $("cPlu").oninput = () => { $("cPlu").value = $("cPlu").value.replace(/\D/g, "").slice(0, 6); };
 $("cDon").oninput = () => { $("cDon").value = $("cDon").value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12); };
 $("cBusca").oninput = cadPaint; $("cCancela").onclick = cadReset;
+// v1008: busca sempre à vista (fica no topo ao rolar) com ✕ para limpar e começar outra; tocar no campo seleciona o texto para trocar na hora
+{ const i = $("cBusca"), w = document.createElement("div"); w.className = "cbwrap"; i.parentNode.insertBefore(w, i); w.appendChild(i);
+  const x = document.createElement("button"); x.type = "button"; x.id = "cBuscaX"; x.className = "cbx hidden"; x.setAttribute("aria-label", "Limpar a busca e pesquisar outro"); x.textContent = "✕"; w.appendChild(x);
+  const mostra = () => x.classList.toggle("hidden", !i.value);
+  i.addEventListener("input", mostra); i.addEventListener("focus", () => { setTimeout(() => { try { i.select(); } catch (e) {} }, 0); });
+  x.onclick = () => { i.value = ""; mostra(); cadPaint(); window.scrollTo({ top: 0, behavior: "smooth" }); try { i.focus(); } catch (e) {} };
+  new MutationObserver(mostra).observe(i, { attributes: true, attributeFilter: ["value"] }); setInterval(mostra, 700); }
 $("cSalvar").onclick = async () => {
   const name = $("cNome").value.trim().replace(/\s+/g, " "), ean = $("cEan").value.trim(), plu = $("cPlu").value.trim(), don = $("cDon").value.trim().toUpperCase();
   if (!name) { toast("Digite o nome do produto."); return $("cNome").focus(); }
