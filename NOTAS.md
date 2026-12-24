@@ -2,6 +2,9 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
+> Última atualização: 24/12/2026 · versão 1012.
+## v1012 (24/12/2026)
+- Fiscal: bipar etiqueta de balança (código começa com 2) abre o cartão do produto pelo PLU (`pluIgual`) em `cadScan`; se não achar, avisa e pesquisa pelo código. Antes só preenchia o campo PLU escondido. Teste só com build (dados simulados).
 
 ## v1011 (2026-12-24)
 - `pluBase` e `pluH` só tiram o último dígito no setor Fiscal (`SETOR === FIS`); FLV e Perecíveis voltam ao código completo com o último dígito em vermelho (aba Etiquetas pede esse número). Exceção queijo minas frescal segue completo no Fiscal.

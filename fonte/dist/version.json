@@ -1,1 +1,1 @@
-{"versao":"2026.12.24-1011","nota":"• Código de balança: o último número só é tirado no setor Fiscal, ao gerar etiquetas. No FLV e nos Perecíveis o código volta completo, com o último número em vermelho para a etiqueta."}
+{"versao":"2026.12.24-1012","nota":"• Fiscal: ao bipar etiqueta de balança (código que começa com 2), o app abre o produto pelo código de balança."}

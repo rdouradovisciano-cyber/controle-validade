@@ -2905,6 +2905,13 @@ async function cadScan(code) {
   const d = String(code).replace(/\D/g, "");
   sinal(!d || (!isScale(d) && d.length > 13) || (!isScale(d) && !cadEdit && products.some(p => p.barcode === d)) ? "erro" : "ok");
   if (!d) return toast("Esse código não é só de números. Digite-o no campo.");
+  if (isScale(d) && SETOR === FIS) {   // v1012 — Fiscal: etiqueta de balança abre o produto pelo código (PLU)
+    const it = Number(parseScale(d).item);
+    const ja = products.find(p => pluIgual(p, it));
+    if (ja) { toast("Etiqueta de balança: abri «" + ja.name + "»."); $("cBusca").value = ""; cadPaint(); const b = document.querySelector('[data-ced="' + cadKey(ja).replace(/"/g, '\\"') + '"]'); if (b) b.click(); return; }
+    $("cBusca").value = String(it); cadPaint();
+    return toast("Não achei o código de balança " + it + " nos cadastros.");
+  }
   if (isScale(d)) { $("cPlu").value = String(Number(parseScale(d).item)).slice(0, 6); cMaisAuto(); toast("Etiqueta de balança: preenchi o código de balança (PLU)."); }
   else if (d.length > 13) return toast("Código com mais de 13 dígitos. Digite manualmente o que for válido.");
   else {
