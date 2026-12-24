@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 1005.
+> Última atualização: 22/12/2026 · versão 1006.
+
+## v1006 (2026-12-24)
+- Cartão aberto (Perecíveis): removido o campo `.cq` «Quantidade» (duplicava o número ao lado da foto). Quantidade se edita na janela dos lotes.
 
 ## v1005 (2026-12-24)
 - Ocorrências do Fiscal chegam ao setor: tipos preco/venc(GRAVE)/etr/psem + campo `sa` (FLV ou Perecíveis), `pg`/`pc` opcionais; `ocLista` filtra por setor (Admin e Fiscal veem tudo); vencido sempre no topo, atrasa após 30 min; botão de resolver por tipo (`OC_OK`); filtro 📊 Semana; bolinha vermelha (`body.ocab`). Mesmo doc `sh_cfg/ocorr-fiscal` e fotos `sh_cfg/ocorrf-ID`. Antigos tipos mantidos para registros velhos. `__t.ocReportar` exposto só em teste.
