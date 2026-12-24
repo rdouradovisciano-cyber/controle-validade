@@ -4170,3 +4170,20 @@ html:root body #plLista .pitem.plneu .pi-badge{background:rgba(255,255,255,.07)!
 html:root body #plLista .pitem.plneu .pi-nome::before{display:none!important}
 html:root body #plLista .pitem.plneu .pi-act .primary{background:transparent!important;color:inherit!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:none!important}
 html:root body #plLista .pitem.plneu .pi-badge,html:root body #plLista .pitem.plneu .pi-badge *{color:#c9cdda!important}
+/* v1005: ocorrências do Fiscal chegam ao setor; vencido é GRAVE */
+body.ocab #moreBtn{position:relative}
+body.ocab #moreBtn::after{content:"";position:absolute;top:5px;right:5px;width:10px;height:10px;border-radius:50%;background:#e11d2e;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.ocgrid.oc4{grid-template-columns:1fr 1fr}
+.ocgrid.oc4 .ocbig,.ocgrid.oc4 .ocgrv{grid-column:1/-1;min-height:64px;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.ocopt small{display:block;font-size:12px;font-weight:600;opacity:.75}
+.ocgrv{position:relative;background:#3a0c12!important;border:2px solid #ff2d3f!important}
+.ocgtag{background:#ff2d3f;color:#fff;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px}
+.ocgrv .ocgtag{position:absolute;top:-10px;right:12px}
+.ocgtag.in{display:inline-block;margin-bottom:3px}
+.ocpr{display:flex;gap:8px;margin:10px 0}.ocpr.hidden{display:none}.ocpr input{flex:1;min-width:0}
+.ocsa{display:flex;align-items:center;gap:8px;margin:10px 0}.ocsa span{flex:1;font-size:13px;opacity:.8}.ocsa button{min-height:44px;padding:0 14px;font-weight:700}.ocsa button.sel{border:2px solid #f3d87a!important;color:#f3d87a;background:rgba(243,216,122,.1)}
+.ocrow.grave{border:2px solid #ff2d3f;background:rgba(255,45,63,.12)}
+.ocrow.grave .ocres{background:#ff2d3f!important;color:#fff!important}
+.ocrow.late{box-shadow:0 0 0 3px rgba(255,45,63,.35)}
+.ocat{color:#ff8b7a;font-weight:800}.ocpv{color:#f3d87a;font-weight:700}
+.ocrow .ocres{flex:1}
