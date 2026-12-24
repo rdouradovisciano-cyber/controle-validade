@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-24T21:29:48.623Z",
+  "itens": [
+   "Código de balança: sem o número vermelho. O código aparece normal e sem o último dígito em todas as telas (exceto queijo minas frescal)."
+  ]
+ },
+ {
   "t": "2026-12-24T21:26:16.043Z",
   "itens": [
    "Código de balança: o último número (o vermelho) não entra mais no código da etiqueta, nem na etiqueta de balança gerada no Fiscal. Exceção: queijo minas frescal. A leitura de etiquetas antigas continua funcionando."

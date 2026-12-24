@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 1009.
+> Última atualização: 22/12/2026 · versão 1010.
+
+## v1010 (2026-12-24)
+- PLU sem vermelho: `pluH(v, nome)` agora devolve texto normal via `pluBase` (sem o último dígito; queijo minas frescal completo) em cadastros, Fiscal, Pesáveis, Saúde; cartão do Fiscal idem. Dados do cadastro continuam completos (o campo de edição mostra o PLU inteiro). Reverter: `PLU_SEM_VM = false` + `pluH` antigo.
 
 ## v1009 (2026-12-24)
 - Código de balança sem o último dígito (o vermelho) ao gerar etiquetas: `pluBase(plu, nome)` em `labelCode` (aba Etiquetas) e `fisPrix` (etiqueta de balança do Fiscal); exceção queijo minas frescal (`pluExc`). Leitura de etiqueta usa `pluIgual` (aceita o código completo ou sem o dígito). Dados NÃO foram alterados: o cadastro mantém o PLU completo e o vermelho continua na tela. Para desfazer: `PLU_SEM_VM = false`.
