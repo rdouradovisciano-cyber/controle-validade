@@ -107,7 +107,11 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 // código de etiqueta usado também pela aba Pesáveis: declarado aqui em cima porque a lista pode ser desenhada já na abertura
-const labelCode = p => p.barcode ? { code: String(p.barcode), kg: false } : p.codigo_balanca ? { code: String(p.codigo_balanca), kg: true } : { code: "", kg: false };   // etiqueta: EAN se o produto tem; senão o código de balança; nunca o de doação
+// v1009: o último dígito (o vermelho) do código de balança NÃO entra no código da etiqueta; exceção: queijo minas frescal. Para desfazer: PLU_SEM_VM = false.
+const PLU_SEM_VM = true, pluExc = n => /queijo/.test(norm(n || "")) && /minas/.test(norm(n || "")) && /frescal/.test(norm(n || ""));
+const pluBase = (plu, nome) => { const t = String(plu == null ? "" : plu); return PLU_SEM_VM && t.length > 1 && !pluExc(nome) ? t.slice(0, -1) : t; };
+const pluIgual = (p, item) => !!(p && p.codigo_balanca) && (Number(p.codigo_balanca) === item || Number(pluBase(p.codigo_balanca, p.name)) === item);   // etiqueta lida: vale o código completo ou sem o dígito vermelho
+const labelCode = p => p.barcode ? { code: String(p.barcode), kg: false } : p.codigo_balanca ? { code: pluBase(p.codigo_balanca, p.name), kg: true } : { code: "", kg: false };   // etiqueta: EAN se o produto tem; senão o código de balança; nunca o de doação
 // aba Pesáveis: o cadastro abrevia o nome (QJ/QJO = queijo, MUSS = mussarela, PC = peça, FRAC = fracionado…), então a busca entende as duas formas
 const PES_ABREV = { qj: "queijo", qjo: "queijo", queijos: "queijo", muss: "mussarela", mussarelas: "mussarela", pc: "peca", peca: "peca", pecas: "peca", frac: "fracionado", fracao: "fracionado", fracionado: "fracionado", fracionada: "fracionado", fracionados: "fracionado", fracionadas: "fracionado", def: "defumado", defumado: "defumado", defumada: "defumado", defumados: "defumado", defumadas: "defumado", fat: "fatiado", fatiado: "fatiado", fatiada: "fatiado", fatiados: "fatiado", fatiadas: "fatiado", cond: "condimentado", condimentado: "condimentado", condimentada: "condimentado", condimentados: "condimentado", condimentadas: "condimentado" };
 const pesCanon = t => PES_ABREV[t] || t;   // palavra do nome na forma “cheia”
@@ -1513,11 +1517,11 @@ async function onCode(code) {
   if (scanMode === "etiqueta") return labelScan(code, SETOR === FIS ? etqFrame() : "");   // v955: no Fiscal guarda o quadro da câmera (a etiqueta) antes de o leitor parar
   if (scanMode === "cadastro") return cadScan(code);
   if (scanMode === "planta" || scanMode === "plantabusca") return plCode(code);   // v823: código de barras das plantas
-  sinal((isScale(code) ? products.some(p => p.codigo_balanca && Number(p.codigo_balanca) === Number(String(Number(parseScale(code).item)))) : products.some(p => p.barcode === code)) ? "ok" : "novo");
+  sinal((isScale(code) ? products.some(p => pluIgual(p, Number(parseScale(code).item))) : products.some(p => p.barcode === code)) ? "ok" : "novo");
   if (scanMode === "form") return formCode(code);
   stopScanner(); resetForm(); formBip = true;
   if (isScale(code)) {                                   // etiqueta de balança: o código de balança identifica o produto
-    const plu = String(Number(parseScale(code).item)), k = products.find(p => p.codigo_balanca && Number(p.codigo_balanca) === Number(plu));
+    const plu = String(Number(parseScale(code).item)), k = products.find(p => pluIgual(p, Number(plu)));
     if (k) bipBanner(k.name, "Novo lote de"); logScan(code, k); show(k ? `Novo lote de «${k.name}»` : "Produto novo: cadastre agora");
     $("barcode").value = (k && k.barcode) || ""; $("name").value = (k && k.name) || ""; $("category").value = (k && k.category) || CATSET;
     $("cBalanca").value = plu; $("cDoacao").value = (k && k.codigo_doacao) || ""; toggleCodes(); loteMode(k); (k ? $("expiry") : $("name")).focus(); return;
@@ -1929,7 +1933,7 @@ function registerProduct({ name, category = CATSET, barcode = "", codigo_balanca
 
 // ---------- Doação: lançar por EAN digitado (botão +) ----------
 function eanFind(v) {
-  if (isScale(v)) { const it = Number(parseScale(v).item); return products.find(p => p.codigo_balanca && Number(p.codigo_balanca) === it); }
+  if (isScale(v)) { const it = Number(parseScale(v).item); return products.find(p => pluIgual(p, it)); }
   return achaEan(v);
 }
 function eanPreview() {                              // assim que o código é digitado, mostra o produto e o código interno
@@ -2226,10 +2230,10 @@ async function donationScanRun(code) {
   if (isScale(code)) { const s = parseScale(code); key = "B" + s.item; unidade = "kg"; qtd = s.kg; precoTot = s.total || 0;
     if (!(qtd > 0) && !(precoTot > 0)) { sinal("erro"); toast("Etiqueta de balança sem peso legível. Ajuste a configuração 'balanca' no config.js."); return; } }
   else { key = code; unidade = "un"; qtd = 1; }
-  let nome = (unidade === "un" && (products.find(p => p.barcode === code) || {}).name) || (unidade === "kg" && (products.find(p => p.codigo_balanca && Number(p.codigo_balanca) === Number(key.slice(1))) || {}).name) || names[key];
+  let nome = (unidade === "un" && (products.find(p => p.barcode === code) || {}).name) || (unidade === "kg" && (products.find(p => pluIgual(p, Number(key.slice(1)))) || {}).name) || names[key];
   sinal(nome ? "ok" : "novo");
   if (nome && products.length && !adopted.has(key)) { adopted.add(key);       // nome que só existia neste aparelho passa para o cadastro compartilhado
-    const inBase = unidade === "kg" ? products.some(p => p.codigo_balanca && Number(p.codigo_balanca) === Number(key.slice(1))) : products.some(p => p.barcode === code);
+    const inBase = unidade === "kg" ? products.some(p => pluIgual(p, Number(key.slice(1)))) : products.some(p => p.barcode === code);
     if (!inBase) registerProduct({ name: nome, barcode: unidade === "kg" ? "" : code, codigo_balanca: unidade === "kg" ? String(Number(key.slice(1))) : "" }); }
   if (!nome) { const sc = unidade === "kg", plu = sc ? String(Number(key.slice(1))) : "", r = await askNewProduct(code, sc, plu, true);
     if (!r) { lastScan.t = Date.now(); return; }
@@ -2752,7 +2756,7 @@ function fisCodTela(c, nome) {   // v962: tela branca, código no maior tamanho 
   let wl = null; try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(w => { wl = w; }).catch(() => {}); } catch (e) {}
   ov.onclick = () => { try { wl && wl.release(); } catch (e) {} ov.remove(); }; }
 const fisPrixOk = plu => /^\d{1,5}$/.test(String(plu || "")) && Number(plu) > 0;
-function fisPrix(plu, txt) {
+function fisPrix(plu0, txt, nome) { const plu = pluBase(plu0, nome);
   const v = parseFloat(String(txt || "").replace(/[^\d,.]/g, "").replace(/\.(?=\d{3}\b)/g, "").replace(",", ".")), c = Math.round(v * 100);
   if (!isFinite(v) || c < 1 || c > 99999) return { err: "Digite o total da etiqueta (de R$ 0,01 até R$ 999,99)." };
   const d = "2" + String(Number(plu)).padStart(5, "0") + String(c).padStart(5, "0");
@@ -2782,7 +2786,7 @@ function cadCodigos(x, li) {   // v915 — Fiscal: cartão do produto (foto, có
       if (isFinite(pr) && isFinite(pe) && pr > 0 && pe > 0) bg.querySelector("#fcTot").value = (Math.round(pr * pe * 100) / 100).toFixed(2).replace(".", ","); });
   bg.onclick = ev => { if (ev.target === bg || ev.target.closest("[data-x]")) { bg.remove(); return; }
     if (ev.target.closest("[data-fbar]")) { const b = bg.querySelector("#fcBar"); b.hidden = !b.hidden; ev.target.closest("[data-fbar]").textContent = b.hidden ? "▥ Abrir código de barras" : "▥ Esconder código de barras"; if (!b.hidden) b.scrollIntoView({ block: "nearest" }); return; }
-    if (ev.target.closest("[data-fgerar]")) { const r = fisPrix(fc.plu, bg.querySelector("#fcTot").value), out = bg.querySelector("#fcGer"); out.hidden = false;
+    if (ev.target.closest("[data-fgerar]")) { const r = fisPrix(fc.plu, bg.querySelector("#fcTot").value, x.name), out = bg.querySelector("#fcGer"); out.hidden = false;
       if (r.err) { out.innerHTML = `<p class="note">${esc(r.err)}</p>`; return; }
       const c = r.code; fisPrixFull = c;
       out.innerHTML = `<div class="codbar"><div class="codsvg" style="display:flex;justify-content:center">${ean13Svg("0" + c, 10)}</div><b class="codnum">${c[0]} ${c.slice(1, 6)} ${c.slice(6, 11)} ${c[11]}</b><small>${(() => { const nz = id => parseFloat(String(bg.querySelector(id).value).replace(/[^\d,.]/g, "").replace(",", ".")), pr = nz("#fcPrc"), pe = nz("#fcPeso"); return isFinite(pr) && isFinite(pe) && pr > 0 && pe > 0 ? `${pe.toLocaleString("pt-BR", { maximumFractionDigits: 3 })} kg × R$ ${brl(pr)}/kg = ` : ""; })()}Total R$ ${brl(r.total)} · item ${r.plu}. Se o caixa não ler, digite: <b>${c}</b></small></div><button type="button" class="secondary" data-ffull style="width:100%;min-height:52px;font-weight:800;margin-top:8px">🔆 Tela cheia para o caixa</button>`;
@@ -3342,7 +3346,7 @@ function flvAplica(sn) { try {
 } catch (e) { console.warn("flv-cfg", e); } }
 function flvIniciar() { try { V.onSnapshot(V.doc(db, "sh_cfg", "flv-cfg"), flvAplica, e => console.warn("flv-cfg", e)); } catch (e) { console.warn(e); } }
 if (db) flvIniciar();
-if (window.__VM_TESTE) window.__t = { ocReportar: x => ocReportar(x), fotoContorna, mlRemoveFundo, fotoCorrige, fotoCache, fotoK, get products() { return products; }, render: () => render(), setDb: v => { db = v; }, V, flvIniciar, flvAplica, flvAdmin, info: () => [PERFIL, SETOR], est: () => [flvVisto, flvTm, flvEm, !!db] };   // só para testes automáticos
+if (window.__VM_TESTE) window.__t = { ocReportar: x => ocReportar(x), pluBase, fisPrix, labelCode, pluIgual, fotoContorna, mlRemoveFundo, fotoCorrige, fotoCache, fotoK, get products() { return products; }, render: () => render(), setDb: v => { db = v; }, V, flvIniciar, flvAplica, flvAdmin, info: () => [PERFIL, SETOR], est: () => [flvVisto, flvTm, flvEm, !!db] };   // só para testes automáticos
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "visual"), sn => { visCloud = sn.exists() && sn.data().cores ? sn.data() : null; visAplica(); render(); }, e => console.warn("visual", e)); } catch (e) { console.warn(e); } }
 // v567: estilo «vidro» (cartões translúcidos, foto saltando); cada aparelho pode desligar em Mudar layout
 function vidroOn() { return store.get("validamais-vidro", 1) !== 0; }
@@ -4655,7 +4659,7 @@ if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "ocorr-fiscal"), sn => { ocMapa
 async function labelScan(code, foto) {
   stopScanner(); closeModal();
   const scale = isScale(code), item = scale ? Number(parseScale(code).item) : 0;
-  let p = scale ? products.find(x => x.codigo_balanca && Number(x.codigo_balanca) === item) : products.find(x => x.barcode === code);
+  let p = scale ? products.find(x => pluIgual(x, item)) : products.find(x => x.barcode === code);
   sinal(p ? "ok" : "novo");
   if (!p) { const r = await askNewProduct(code, scale, scale ? String(item) : ""); if (!r) return;
     p = registerProduct({ name: r.nome, barcode: scale ? "" : code, codigo_balanca: scale ? String(item) : "" }); }

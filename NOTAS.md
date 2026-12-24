@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 1008.
+> Última atualização: 22/12/2026 · versão 1009.
+
+## v1009 (2026-12-24)
+- Código de balança sem o último dígito (o vermelho) ao gerar etiquetas: `pluBase(plu, nome)` em `labelCode` (aba Etiquetas) e `fisPrix` (etiqueta de balança do Fiscal); exceção queijo minas frescal (`pluExc`). Leitura de etiqueta usa `pluIgual` (aceita o código completo ou sem o dígito). Dados NÃO foram alterados: o cadastro mantém o PLU completo e o vermelho continua na tela. Para desfazer: `PLU_SEM_VM = false`.
 
 ## v1008 (2026-12-24)
 - Busca do Cadastros/Fiscal (`#cBusca`) dentro de `.cbwrap` sticky (top 64px), botão ✕ `#cBuscaX` limpa, foca e rola ao topo; foco seleciona o texto; ✕ nativo do navegador escondido.
