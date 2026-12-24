@@ -1,8 +1,8 @@
 [
  {
-  "t": "2026-12-24T21:29:48.623Z",
+  "t": "2026-12-24T21:33:04.555Z",
   "itens": [
-   "Código de balança: sem o número vermelho. O código aparece normal e sem o último dígito em todas as telas (exceto queijo minas frescal)."
+   "Código de balança: o último número só é tirado no setor Fiscal, ao gerar etiquetas. No FLV e nos Perecíveis o código volta completo, com o último número em vermelho para a etiqueta."
   ]
  },
  {

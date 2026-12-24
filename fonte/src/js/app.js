@@ -109,7 +109,7 @@ const store = {
 // código de etiqueta usado também pela aba Pesáveis: declarado aqui em cima porque a lista pode ser desenhada já na abertura
 // v1009: o último dígito (o vermelho) do código de balança NÃO entra no código da etiqueta; exceção: queijo minas frescal. Para desfazer: PLU_SEM_VM = false.
 const PLU_SEM_VM = true, pluExc = n => /queijo/.test(norm(n || "")) && /minas/.test(norm(n || "")) && /frescal/.test(norm(n || ""));
-const pluBase = (plu, nome) => { const t = String(plu == null ? "" : plu); return PLU_SEM_VM && t.length > 1 && !pluExc(nome) ? t.slice(0, -1) : t; };
+const pluBase = (plu, nome) => { const t = String(plu == null ? "" : plu); return PLU_SEM_VM && SETOR === FIS && t.length > 1 && !pluExc(nome) ? t.slice(0, -1) : t; };   // v1011: só no Fiscal; FLV e Perecíveis mantêm o código completo
 const pluIgual = (p, item) => !!(p && p.codigo_balanca) && (Number(p.codigo_balanca) === item || Number(pluBase(p.codigo_balanca, p.name)) === item);   // etiqueta lida: vale o código completo ou sem o dígito vermelho
 const labelCode = p => p.barcode ? { code: String(p.barcode), kg: false } : p.codigo_balanca ? { code: pluBase(p.codigo_balanca, p.name), kg: true } : { code: "", kg: false };   // etiqueta: EAN se o produto tem; senão o código de balança; nunca o de doação
 // aba Pesáveis: o cadastro abrevia o nome (QJ/QJO = queijo, MUSS = mussarela, PC = peça, FRAC = fracionado…), então a busca entende as duas formas
@@ -1191,7 +1191,7 @@ const ACS_NOMES = { Loja: "Validades (Loja)", Doacao: "Doação", Pesaveis: "Pes
 function logAcesso(nome) {   // «acessou X»: no máximo 1× a cada 5 min por tela neste aparelho (para não encher o histórico)
   try { const m = store.get("validamais-acs", {}) || {}, agora = Date.now(); if (agora - (m[nome] || 0) < 5 * 60 * 1000) return; m[nome] = agora; store.set("validamais-acs", m); logAtv("acessou", nome); } catch (e) { /* sem registro */ } }
 // v522: PLU com o último dígito em vermelho (ajuda a conferir a digitação na balança)
-const pluH = (v, nome) => esc(pluBase(v, nome));   // v1010: sem o último dígito e sem vermelho (queijo minas frescal fica completo)
+const pluH = (v, nome) => { if (SETOR === FIS) return esc(pluBase(v, nome)); const t = String(v == null ? "" : v); return t ? esc(t.slice(0, -1)) + `<span class="plu-u">${esc(t.slice(-1))}</span>` : ""; };   // Fiscal: sem o último dígito e sem vermelho (queijo minas frescal completo); FLV e Perecíveis: completo, último dígito em vermelho
 function logAtv(a, txt, extra) {
   try { const rec = { tipo: "atv", t: Date.now(), quem: myName().slice(0, 40), perfil: PERFIL || "", setor: SETOR || "", dev: myId, a, txt: String(txt || "").slice(0, a === "versao" ? 420 : 140), ...(extra || {}) };
     if (db) V.addDoc(V.collection(db, "acessos"), rec).catch(e => console.warn("atividade:", e && (e.code || e.message)));

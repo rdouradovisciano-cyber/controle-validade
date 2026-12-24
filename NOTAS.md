@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 1010.
+> Última atualização: 22/12/2026 · versão 1011.
+
+## v1011 (2026-12-24)
+- `pluBase` e `pluH` só tiram o último dígito no setor Fiscal (`SETOR === FIS`); FLV e Perecíveis voltam ao código completo com o último dígito em vermelho (aba Etiquetas pede esse número). Exceção queijo minas frescal segue completo no Fiscal.
 
 ## v1010 (2026-12-24)
 - PLU sem vermelho: `pluH(v, nome)` agora devolve texto normal via `pluBase` (sem o último dígito; queijo minas frescal completo) em cadastros, Fiscal, Pesáveis, Saúde; cartão do Fiscal idem. Dados do cadastro continuam completos (o campo de edição mostra o PLU inteiro). Reverter: `PLU_SEM_VM = false` + `pluH` antigo.
