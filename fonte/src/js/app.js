@@ -3861,7 +3861,7 @@ function plCard(d, p) { const [big, small] = plBadgePar(d), qt = plAguaTxt(plAgu
   const sub = [p.n && p.e && norm(p.n) !== norm(p.e) ? p.e : "", p.loc].filter(Boolean).map(esc).join(" · ");
   const chips = [(Number(p.q) || 1) > 1 ? `${p.q} vasos` : "", adia ? "Adiada: terra úmida" : p.u ? "Regou " + plHaDias(p.u) : "Ainda não regada", qt].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")
     + (!ft ? `<span class="plch-f">Falta foto</span>` : "");
-  return `<article class="pitem ${plPrCls(d)} ${plCls(d)}" data-pid="${esc(p.id)}">
+  return `<article class="pitem ${d > 0 ? "plneu" : plPrCls(d)} ${plCls(d)}" data-pid="${esc(p.id)}">
     <div class="pi-main"><span class="pi-lead">${plFotoLado(p)}</span>
       <div class="pi-txt"><b class="pi-nome">${esc(plNome(p))}</b>
         ${sub ? `<small class="pi-sub"><b>${sub}</b></small>` : ""}

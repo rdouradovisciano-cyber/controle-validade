@@ -4164,3 +4164,9 @@ html:root body #eLista .crw .cqty{min-width:42px!important;padding:4px 5px!impor
 html:root body #eLista .cqty .cq-n{font-size:17px!important}
 html:root body #eLista .cqty .cq-x{font-size:10px!important}
 html:root body #eLista .cqty .cq-l{font-size:8px!important}
+/* v1004: planta regada fica sem cor (neutra e mais discreta) até o dia de regar de novo */
+html:root body #plLista .pitem.plneu{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.1)!important;border-left-width:1px!important;box-shadow:none!important;opacity:.78}
+html:root body #plLista .pitem.plneu .pi-badge{background:rgba(255,255,255,.07)!important;color:inherit!important;border:0!important;box-shadow:none!important}
+html:root body #plLista .pitem.plneu .pi-nome::before{display:none!important}
+html:root body #plLista .pitem.plneu .pi-act .primary{background:transparent!important;color:inherit!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:none!important}
+html:root body #plLista .pitem.plneu .pi-badge,html:root body #plLista .pitem.plneu .pi-badge *{color:#c9cdda!important}

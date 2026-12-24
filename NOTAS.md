@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 1003.
+> Última atualização: 22/12/2026 · versão 1004.
+
+## v1004 (2026-12-24)
+- Plantas: com dias para regar > 0 o cartão usa a classe `plneu` (cinza, sem cor, badge discreto) em vez de `plPrCls`; atrasada/hoje continuam coloridas.
 
 ## v1003 (2026-12-24)
 - Etiquetas: código `.ccode` volta grande (27px, branco), nome menor, cápsula da quantidade pequena (CSS v1003). Substitui o código pequeno da v1002.
