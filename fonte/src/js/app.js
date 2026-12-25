@@ -4455,11 +4455,20 @@ function renderLabels() {
   fitCodigos(); setTimeout(fitCodigos, 350);   // v523: o código nunca fica cortado
 }
 // v1014 — Fiscal: com a lista de etiquetas vazia, a tela mostra atalhos (Bipar, Buscar, Ocorrência, Etiquetas) e os produtos vistos por último
-function fisHomeHtml(all) {   // v1015 — só informativo: quantos cadastros há em cada setor (some ao pesquisar)
+function fisHomeHtml(all) {   // v1017 — leitura fácil: tópicos do que o Fiscal faz no app (some ao pesquisar)
   const n = { FLV: 0, PER: 0, OUT: 0 };
   all.forEach(x => { const c = x.p && x.p.category; if (c === PER) n.PER++; else if (c === FIS) n.OUT++; else n.FLV++; });
-  const it = (t, v) => `<div class="fhi2"><b>${v}</b><span>${t}</span></div>`;
-  return `<div class="fishome"><p class="fht">Cadastros no app</p><div class="fhinfo">${it("FLV", n.FLV)}${it("Perecíveis", n.PER)}${it("Outros setores", n.OUT)}</div><p class="fhs">Digite o nome ou o código acima, ou bipe a etiqueta.</p></div>`;
+  const ic = { bus: "i-bus", bip: "BAR", ver: "i-img", etq: "i-etq", oco: "i-alerta", cad: "i-mais" };
+  const r = (k, t, d) => `<div class="fhr"><span class="fhi">${ic[k] === "BAR" ? '<svg class="ic ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14"/></svg>' : `<svg class="ic ti" aria-hidden="true"><use href="#${ic[k]}"/></svg>`}</span><div><b>${t}</b><small>${d}</small></div></div>`;
+  return `<div class="fishome"><p class="fht">O que você pode fazer aqui</p>`
+    + r("bus", "Buscar produto", "Por nome, código de barras ou código de balança.")
+    + r("bip", "Bipar", "Leia o código ou a etiqueta da balança e abra o produto.")
+    + r("ver", "Ver o cadastro", "Foto, códigos e o código de barras na tela.")
+    + r("etq", "Gerar etiqueta", "Informe preço e peso e gere o código da etiqueta.")
+    + r("oco", "Registrar ocorrência", "Preço divergente, produto vencido, etiqueta rasurada ou sem pesar. <u>O setor é avisado na hora.</u>")
+    + r("cad", "Cadastrar produto", "Não achou? Cadastre ou deixe pendente.")
+    + `<p class="fhsim"><b>Tudo é simultâneo.</b> O que você faz no app aparece para os outros setores na mesma hora.</p>`
+    + `<p class="fhs">${n.FLV} FLV · ${n.PER} Perecíveis · ${n.OUT} outros setores</p></div>`;
 }
 function fisHomeDesenha() { const h = $("fisHome"); if (h) h.innerHTML = ""; }
 // v523: encolhe o código da etiqueta até caber inteiro na linha (13+ dígitos + quantidade)

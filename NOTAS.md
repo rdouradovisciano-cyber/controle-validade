@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 25/12/2026 · versão 1016.
+> Última atualização: 25/12/2026 · versão 1017.
+## v1017 (25/12/2026)
+- Fiscal: busca vazia mostra tópicos de leitura fácil (`fisHomeHtml`): buscar, bipar, ver cadastro, gerar etiqueta, ocorrência (setor avisado na hora), cadastrar, aviso «Tudo é simultâneo» e contagem FLV/Perecíveis/Outros em linha pequena. Só leitura; some ao pesquisar. Teste com dados simulados.
+
 ## v1016 (25/12/2026)
 - Tela de bipar (câmera): removida a linha vermelha (`#reader::before`) e câmera maior (`max-height:68dvh`). Só CSS; câmera não testável sem aparelho. Opção «A» escolhida pelo usuário.
 
