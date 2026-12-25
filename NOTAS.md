@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 25/12/2026 · versão 1017.
+> Última atualização: 25/12/2026 · versão 1018.
+## v1018 (25/12/2026)
+- Fiscal: tópicos da tela principal separados em «Na aba Buscar produto» e «Na aba Etiquetas» (guardar etiqueta com foto, ver foto). Aviso «Funciona ao vivo»: lista de etiquetas/fotos compartilhada entre fiscais; ocorrências chegam na hora ao setor responsável. Texto «Tudo é simultâneo» removido (confuso).
+
 ## v1017 (25/12/2026)
 - Fiscal: busca vazia mostra tópicos de leitura fácil (`fisHomeHtml`): buscar, bipar, ver cadastro, gerar etiqueta, ocorrência (setor avisado na hora), cadastrar, aviso «Tudo é simultâneo» e contagem FLV/Perecíveis/Outros em linha pequena. Só leitura; some ao pesquisar. Teste com dados simulados.
 

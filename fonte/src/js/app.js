@@ -4460,14 +4460,16 @@ function fisHomeHtml(all) {   // v1017 — leitura fácil: tópicos do que o Fis
   all.forEach(x => { const c = x.p && x.p.category; if (c === PER) n.PER++; else if (c === FIS) n.OUT++; else n.FLV++; });
   const ic = { bus: "i-bus", bip: "BAR", ver: "i-img", etq: "i-etq", oco: "i-alerta", cad: "i-mais" };
   const r = (k, t, d) => `<div class="fhr"><span class="fhi">${ic[k] === "BAR" ? '<svg class="ic ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14"/></svg>' : `<svg class="ic ti" aria-hidden="true"><use href="#${ic[k]}"/></svg>`}</span><div><b>${t}</b><small>${d}</small></div></div>`;
-  return `<div class="fishome"><p class="fht">O que você pode fazer aqui</p>`
+  return `<div class="fishome"><p class="fht">Na aba Buscar produto</p>`
     + r("bus", "Buscar produto", "Por nome, código de barras ou código de balança.")
     + r("bip", "Bipar", "Leia o código ou a etiqueta da balança e abra o produto.")
     + r("ver", "Ver o cadastro", "Foto, códigos e o código de barras na tela.")
-    + r("etq", "Gerar etiqueta", "Informe preço e peso e gere o código da etiqueta.")
-    + r("oco", "Registrar ocorrência", "Preço divergente, produto vencido, etiqueta rasurada ou sem pesar. <u>O setor é avisado na hora.</u>")
+    + r("oco", "Registrar ocorrência", "Preço divergente, produto vencido, etiqueta rasurada ou sem pesar. <u>Aparece na hora no setor responsável (FLV ou Perecíveis).</u>")
     + r("cad", "Cadastrar produto", "Não achou? Cadastre ou deixe pendente.")
-    + `<p class="fhsim"><b>Tudo é simultâneo.</b> O que você faz no app aparece para os outros setores na mesma hora.</p>`
+    + `<p class="fht" style="margin-top:18px">Na aba Etiquetas</p>`
+    + r("etq", "Guardar etiquetas", "Bipe a etiqueta ou pesquise o produto. O app guarda o código e uma foto da etiqueta, com preço, peso e datas.")
+    + r("ver", "Ver a foto da etiqueta", "Toque no produto: aparecem os códigos, o código de barras e a foto da etiqueta (o 📷 amarelo mostra quem tem).")
+    + `<p class="fhsim"><b>Funciona ao vivo.</b> A lista de etiquetas e as fotos são compartilhadas: o que um fiscal guarda, os outros fiscais veem na hora. As ocorrências chegam na hora no setor responsável.</p>`
     + `<p class="fhs">${n.FLV} FLV · ${n.PER} Perecíveis · ${n.OUT} outros setores</p></div>`;
 }
 function fisHomeDesenha() { const h = $("fisHome"); if (h) h.innerHTML = ""; }
