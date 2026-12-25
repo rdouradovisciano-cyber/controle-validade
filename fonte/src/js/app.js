@@ -2567,7 +2567,7 @@ function cadPaint() {
   if (fis && !q && !fisTodos) { const pendes = fisPendList(all);
     const pendH = pendes.length ? `<div class="fpend"><b>⏳ Pendentes <span>${pendes.length}</span></b>${pendes.map(t => `<div class="fpr"><span>${esc(t.t)}</span><button type="button" class="secondary" data-fpcad="${esc(t.id)}">Cadastrar</button><button type="button" class="fpx" data-fpdel="${esc(t.id)}" aria-label="Remover pendente">✕</button></div>`).join("")}</div>` : "";
     const uso = store.get(FIS_USO, {}), fix = store.get(FIS_FIX, []), ordem = [...fix, ...Object.keys(uso).filter(k => !fix.includes(k)).sort((a, b) => uso[b] - uso[a])], ch = ordem.map(k => all.find(x => x.k === k)).filter(Boolean).slice(0, 12);
-    $("cLista").innerHTML = ch.length ? `<div class="fatal${!fisAtAberto ? " rec" : ""}"><button type="button" class="fath" data-fatog="1" aria-expanded="${!fisAtAberto ? "false" : "true"}">🔥 Mais buscados <span>${ch.length}</span><i>▾</i></button><div class="fatb"><div class="fatc">${ch.map(x => `<span class="fatw"><button type="button" class="fat${fix.includes(x.k) ? " fx" : ""}" data-cdet="${esc(x.k)}">${setEmo(x.p.category, x.name)} ${esc(x.name)}</button><button type="button" class="fatx" data-fatdel="${esc(x.k)}" aria-label="Remover dos mais buscados">✕</button></span>`).join("")}</div><small>Toque no ✕ para tirar da lista.</small></div></div>` : '<p class="empty">Digite o nome ou o código do produto para buscar.</p>'; $("cLista").innerHTML = pendH + $("cLista").innerHTML + fisHomeHtml(); $("cIdx").hidden = true; $("cLista").classList.remove("cadidx"); return; }
+    $("cLista").innerHTML = ch.length ? `<div class="fatal${!fisAtAberto ? " rec" : ""}"><button type="button" class="fath" data-fatog="1" aria-expanded="${!fisAtAberto ? "false" : "true"}">🔥 Mais buscados <span>${ch.length}</span><i>▾</i></button><div class="fatb"><div class="fatc">${ch.map(x => `<span class="fatw"><button type="button" class="fat${fix.includes(x.k) ? " fx" : ""}" data-cdet="${esc(x.k)}">${setEmo(x.p.category, x.name)} ${esc(x.name)}</button><button type="button" class="fatx" data-fatdel="${esc(x.k)}" aria-label="Remover dos mais buscados">✕</button></span>`).join("")}</div><small>Toque no ✕ para tirar da lista.</small></div></div>` : '<p class="empty">Digite o nome ou o código do produto para buscar.</p>'; $("cLista").innerHTML = pendH + $("cLista").innerHTML + fisHomeHtml(all); $("cIdx").hidden = true; $("cLista").classList.remove("cadidx"); return; }
   const rowPl = x => `<div class="cadrow"><div class="ci"><b class="fnome" style="color:inherit">🪴 ${esc(x.name)}</b><small>${esc([x.pl.e, x.pl.loc, x.pl.q ? x.pl.q + (x.pl.q > 1 ? " vasos" : " vaso") : ""].filter(Boolean).join(" · "))}</small></div></div>`;
   const row = x => x.pl ? rowPl(x) : (fis ? rowF : flv ? rowT : row0)(x);
   const rowX = fis ? rowF : flv ? rowT : row0;
@@ -4452,30 +4452,16 @@ function renderLabels() {
   filtBar($("eFilt"), eFiltro, infoE.filter(o => o.rev).length, infoE.filter(o => o.dup.length).length);
   const ord = { P: 0, M: 1, G: 2 };   // lista única: primeiro os P, depois M, depois G (mantém a ordem de inclusão dentro de cada tamanho)
   $("eLista").innerHTML = labels.length ? labels.map((l, i) => ({ l, i })).sort((a, b) => SETOR === FIS ? b.i - a.i : (ord[a.l.tam || "M"] - ord[b.l.tam || "M"]) || (a.i - b.i)).filter(({ i }) => !eFiltro || (eFiltro === "rev" ? infoE[i].rev : infoE[i].dup.length)).map(({ l, i }) => `<div class="crwrap"><div class="crw${l.ok ? " done" : ""}${infoE[i].rev ? " rv" : ""}" data-li="${i}"><button type="button" class="lchk" data-lchk="${i}" role="checkbox" aria-checked="${l.ok ? "true" : "false"}" aria-label="Já colocada para impressão: ${esc(l.nome)}">${l.ok ? "✓" : ""}</button>${etqFoto(l)}${etqProdFoto(l)}<div class="crl"><div class="ccode${(l.code || "").length > 14 ? " long" : ""}">${l.code ? esc(l.code) : "SEM CÓDIGO"}${l.orig && l.orig !== l.code ? ` <span class="unib">unificado</span>` : ""}${infoE[i].rev ? ` <span class="rvtag">🚩 revisar</span>` : ""}${infoE[i].dup.length ? ` <span class="duptag" data-dupi="${i}">⚠ repetido</span>` : ""}</div><div class="cname">${esc(l.nome)}</div>${flvLike() && SETOR !== FIS ? `<div class="ctam"><span class="tbadge">${(l.tam || "P") === "P" ? "P serrilhado" : l.tam}</span></div>` : ""}</div>${SETOR === FIS ? "" : `<div class="crr"><div class="cqty"><span class="cq-x">×</span><b class="cq-n">${l.qtd}</b><small class="cq-l">${l.qtd === 1 ? "etiqueta" : "etiquetas"}</small>${SETOR !== "FLV" && (l.tam || "M") !== "M" ? `<span class="tbadge">${l.tam}</span>` : ""}</div></div>`}<button type="button" class="crx" data-ldrop="${i}" aria-label="Remover etiqueta: ${esc(l.nome)}">✕</button></div></div>`).join("") : '<p class="empty">Nenhum item na lista.</p>';
-  fisHomeDesenha();
   fitCodigos(); setTimeout(fitCodigos, 350);   // v523: o código nunca fica cortado
 }
 // v1014 — Fiscal: com a lista de etiquetas vazia, a tela mostra atalhos (Bipar, Buscar, Ocorrência, Etiquetas) e os produtos vistos por último
-function fisHomeHtml() {
-  const vv = store.get("validamais-fis-vistos", []);
-  const bt = (k, ic, t) => `<button type="button" class="fhb" data-fh="${k}"><span class="fhi">${ic === "BAR" ? '<svg class="ic ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14" stroke-width="1.6"/><path d="M3 12h18" stroke="#e5484d" stroke-width="2"/></svg>' : `<svg class="ic ti" aria-hidden="true"><use href="#${ic}"/></svg>`}</span>${t}</button>`;
-  return `<div class="fishome"><p class="fht">O que vamos fazer?</p><div class="fhg">${bt("bip", "BAR", "Bipar")}${bt("bus", "i-bus", "Buscar")}${bt("oco", "i-alerta", "Ocorrência")}${bt("etq", "i-etq", "Etiqueta")}</div>`
-    + (vv.length ? `<p class="fht fht2">Vistos por último</p>` + vv.map(n => `<button type="button" class="fhv" data-fv="${esc(n)}"><svg class="ic ti" aria-hidden="true"><use href="#i-his"/></svg><span>${esc(n)}</span></button>`).join("") : "") + `</div>`;
+function fisHomeHtml(all) {   // v1015 — só informativo: quantos cadastros há em cada setor (some ao pesquisar)
+  const n = { FLV: 0, PER: 0, OUT: 0 };
+  all.forEach(x => { const c = x.p && x.p.category; if (c === PER) n.PER++; else if (c === FIS) n.OUT++; else n.FLV++; });
+  const it = (t, v) => `<div class="fhi2"><b>${v}</b><span>${t}</span></div>`;
+  return `<div class="fishome"><p class="fht">Cadastros no app</p><div class="fhinfo">${it("FLV", n.FLV)}${it("Perecíveis", n.PER)}${it("Outros setores", n.OUT)}</div><p class="fhs">Digite o nome ou o código acima, ou bipe a etiqueta.</p></div>`;
 }
-function fisHomeDesenha() {
-  let h = $("fisHome");
-  if (!h) { h = document.createElement("div"); h.id = "fisHome"; $("eLista").parentNode.insertBefore(h, $("eLista").nextSibling); }
-  h.innerHTML = SETOR === FIS && !labels.length ? fisHomeHtml() : "";
-}
-document.addEventListener("click", e => {
-  const b = e.target.closest(".fishome [data-fh]"), v = e.target.closest(".fishome [data-fv]");
-  if (v) { $("navCadastros").click(); $("cBusca").value = v.dataset.fv; cadPaint(); window.scrollTo(0, 0); return; }
-  if (!b) return; const k = b.dataset.fh;
-  if (k === "bip") openScan("cadastro");
-  else if (k === "bus") { $("navCadastros").click(); setTimeout(() => { try { $("cBusca").focus(); } catch (x) {} }, 60); window.scrollTo(0, 0); }
-  else if (k === "oco") ocAbrir();
-  else if (k === "etq") { window.scrollTo(0, 0); try { $("eBusca").focus(); } catch (x) {} }
-});
+function fisHomeDesenha() { const h = $("fisHome"); if (h) h.innerHTML = ""; }
 // v523: encolhe o código da etiqueta até caber inteiro na linha (13+ dígitos + quantidade)
 try { if (window.ResizeObserver && $("eLista")) new ResizeObserver(() => fitCodigos()).observe($("eLista")); } catch (e) {}   // a aba pode estar escondida ao desenhar: refaz quando aparece
 function fitCodigos() {
