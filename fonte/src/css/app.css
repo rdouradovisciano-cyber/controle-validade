@@ -4196,3 +4196,16 @@ html:root body[data-setor="Fiscal"] .cbwrap{margin-bottom:14px}
 #cBusca::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .cbwrap{top:64px!important;background:#0b0c12;border-radius:20px;padding:0}
 .cbwrap::after{content:"";position:absolute;left:-20px;right:-20px;bottom:-8px;height:8px;background:linear-gradient(#0b0c12,transparent);z-index:-1;pointer-events:none}
+
+/* v1014 — Fiscal: atalhos na aba Etiquetas vazia */
+.fishome{margin-top:14px}
+.fishome .fht{font-size:15px;font-weight:700;margin:6px 2px 10px}
+.fishome .fht2{margin-top:18px;font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+.fishome .fhg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fishome .fhb{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px;border-radius:16px;font-size:15px;font-weight:700;min-height:0}
+.fishome .fhi{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(228,190,80,.16)}
+.fishome .fhi .ic{width:24px;height:24px;color:#e8c55a}
+.fishome .fhv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border-radius:14px;font-weight:600}
+.fishome .fhv .ic{width:18px;height:18px;opacity:.7;flex:none}
+html:root body .fishome .fhb,html:root body .fishome .fhv{background:#0e0f16;border:1px solid #262838;color:#f1eee4;box-shadow:none}
+html:root body .fishome .fhb:active,html:root body .fishome .fhv:active{background:#171925}

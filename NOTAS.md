@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 25/12/2026 · versão 1013.
+> Última atualização: 25/12/2026 · versão 1014.
+## v1014 (25/12/2026)
+- Fiscal: espaço vazio da Busca (`cLista` sem pesquisa) e da aba Etiquetas (lista vazia) ganha `.fishome`: 4 atalhos (Bipar, Buscar, Ocorrência, Etiqueta) + «Vistos por último» (`validamais-fis-vistos`, até 4, gravado em `cadCodigos`). Fiscal não cuida de validade, então nada de vencimento. Funções `fisHomeHtml`/`fisHomeDesenha`. Teste com dados simulados.
+
 ## v1013 (25/12/2026)
 - Ranking (v1001) removido a pedido: função `rankAbrir`, botão `#mnRank` e handler. Histórico segue igual. CSS `.rk*` ficou (o filtro Semana das ocorrências reaproveita `rkh4`).
 
