@@ -4205,3 +4205,6 @@ html:root body[data-setor="Fiscal"] .cbwrap{margin-bottom:14px}
 .fishome .fhi2 b{display:block;font-size:22px;color:#e8c55a;line-height:1.1}
 .fishome .fhi2 span{font-size:11px;opacity:.75}
 .fishome .fhs{text-align:center;font-size:12px;opacity:.55;margin:12px 0 0}
+/* v1016 — tela de bipar: só a câmera, sem linha vermelha, maior */
+#reader::before,#reader.lido::before{display:none!important;animation:none!important}
+html:root body #modal.scanning #reader{max-height:68dvh;min-height:52dvh}

@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 25/12/2026 · versão 1015.
+> Última atualização: 25/12/2026 · versão 1016.
+## v1016 (25/12/2026)
+- Tela de bipar (câmera): removida a linha vermelha (`#reader::before`) e câmera maior (`max-height:68dvh`). Só CSS; câmera não testável sem aparelho. Opção «A» escolhida pelo usuário.
+
 ## v1015 (25/12/2026)
 - Fiscal: o bloco de botões da v1014 saiu (usuário não gostou). Busca vazia agora mostra só informativo «Cadastros no app» (contagem FLV / Perecíveis / Outros setores, `fisHomeHtml(all)`), somente leitura, some ao pesquisar. Aba Etiquetas volta ao original. Perecíveis = salsicharia (sem carne). Teste com dados simulados.
 
