@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 25/12/2026 · versão 1018.
+> Última atualização: 25/12/2026 · versão 1019.
+## v1019 (25/12/2026)
+- Fiscal: tópicos da aba Etiquetas saíram da Busca e aparecem na própria aba Etiquetas quando a lista está vazia (`fisHomeHtml(all, "etq")`, `fisHomeDesenha` em `renderLabels`). Busca fica só com tópicos da busca.
+
 ## v1018 (25/12/2026)
 - Fiscal: tópicos da tela principal separados em «Na aba Buscar produto» e «Na aba Etiquetas» (guardar etiqueta com foto, ver foto). Aviso «Funciona ao vivo»: lista de etiquetas/fotos compartilhada entre fiscais; ocorrências chegam na hora ao setor responsável. Texto «Tudo é simultâneo» removido (confuso).
 

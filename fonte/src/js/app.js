@@ -4452,27 +4452,32 @@ function renderLabels() {
   filtBar($("eFilt"), eFiltro, infoE.filter(o => o.rev).length, infoE.filter(o => o.dup.length).length);
   const ord = { P: 0, M: 1, G: 2 };   // lista única: primeiro os P, depois M, depois G (mantém a ordem de inclusão dentro de cada tamanho)
   $("eLista").innerHTML = labels.length ? labels.map((l, i) => ({ l, i })).sort((a, b) => SETOR === FIS ? b.i - a.i : (ord[a.l.tam || "M"] - ord[b.l.tam || "M"]) || (a.i - b.i)).filter(({ i }) => !eFiltro || (eFiltro === "rev" ? infoE[i].rev : infoE[i].dup.length)).map(({ l, i }) => `<div class="crwrap"><div class="crw${l.ok ? " done" : ""}${infoE[i].rev ? " rv" : ""}" data-li="${i}"><button type="button" class="lchk" data-lchk="${i}" role="checkbox" aria-checked="${l.ok ? "true" : "false"}" aria-label="Já colocada para impressão: ${esc(l.nome)}">${l.ok ? "✓" : ""}</button>${etqFoto(l)}${etqProdFoto(l)}<div class="crl"><div class="ccode${(l.code || "").length > 14 ? " long" : ""}">${l.code ? esc(l.code) : "SEM CÓDIGO"}${l.orig && l.orig !== l.code ? ` <span class="unib">unificado</span>` : ""}${infoE[i].rev ? ` <span class="rvtag">🚩 revisar</span>` : ""}${infoE[i].dup.length ? ` <span class="duptag" data-dupi="${i}">⚠ repetido</span>` : ""}</div><div class="cname">${esc(l.nome)}</div>${flvLike() && SETOR !== FIS ? `<div class="ctam"><span class="tbadge">${(l.tam || "P") === "P" ? "P serrilhado" : l.tam}</span></div>` : ""}</div>${SETOR === FIS ? "" : `<div class="crr"><div class="cqty"><span class="cq-x">×</span><b class="cq-n">${l.qtd}</b><small class="cq-l">${l.qtd === 1 ? "etiqueta" : "etiquetas"}</small>${SETOR !== "FLV" && (l.tam || "M") !== "M" ? `<span class="tbadge">${l.tam}</span>` : ""}</div></div>`}<button type="button" class="crx" data-ldrop="${i}" aria-label="Remover etiqueta: ${esc(l.nome)}">✕</button></div></div>`).join("") : '<p class="empty">Nenhum item na lista.</p>';
+  fisHomeDesenha();
   fitCodigos(); setTimeout(fitCodigos, 350);   // v523: o código nunca fica cortado
 }
 // v1014 — Fiscal: com a lista de etiquetas vazia, a tela mostra atalhos (Bipar, Buscar, Ocorrência, Etiquetas) e os produtos vistos por último
-function fisHomeHtml(all) {   // v1017 — leitura fácil: tópicos do que o Fiscal faz no app (some ao pesquisar)
+function fisHomeHtml(all, aba) {   // v1017 — leitura fácil: tópicos do que o Fiscal faz no app (some ao pesquisar)
   const n = { FLV: 0, PER: 0, OUT: 0 };
   all.forEach(x => { const c = x.p && x.p.category; if (c === PER) n.PER++; else if (c === FIS) n.OUT++; else n.FLV++; });
   const ic = { bus: "i-bus", bip: "BAR", ver: "i-img", etq: "i-etq", oco: "i-alerta", cad: "i-mais" };
   const r = (k, t, d) => `<div class="fhr"><span class="fhi">${ic[k] === "BAR" ? '<svg class="ic ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14"/></svg>' : `<svg class="ic ti" aria-hidden="true"><use href="#${ic[k]}"/></svg>`}</span><div><b>${t}</b><small>${d}</small></div></div>`;
-  return `<div class="fishome"><p class="fht">Na aba Buscar produto</p>`
+  if (aba === "etq") return `<div class="fishome"><p class="fht">O que se faz na aba Etiquetas</p>`
+    + r("etq", "Guardar etiquetas", "Bipe a etiqueta ou pesquise o produto. O app guarda o código e uma foto da etiqueta, com preço, peso e datas.")
+    + r("ver", "Ver a foto da etiqueta", "Toque no produto: aparecem os códigos, o código de barras e a foto da etiqueta (o 📷 amarelo mostra quem tem).")
+    + `<p class="fhsim"><b>Funciona ao vivo.</b> A lista de etiquetas e as fotos são compartilhadas: o que um fiscal guarda, os outros fiscais veem na hora.</p></div>`;
+  return `<div class="fishome"><p class="fht">O que se faz na aba Buscar produto</p>`
     + r("bus", "Buscar produto", "Por nome, código de barras ou código de balança.")
     + r("bip", "Bipar", "Leia o código ou a etiqueta da balança e abra o produto.")
     + r("ver", "Ver o cadastro", "Foto, códigos e o código de barras na tela.")
     + r("oco", "Registrar ocorrência", "Preço divergente, produto vencido, etiqueta rasurada ou sem pesar. <u>Aparece na hora no setor responsável (FLV ou Perecíveis).</u>")
     + r("cad", "Cadastrar produto", "Não achou? Cadastre ou deixe pendente.")
-    + `<p class="fht" style="margin-top:18px">Na aba Etiquetas</p>`
-    + r("etq", "Guardar etiquetas", "Bipe a etiqueta ou pesquise o produto. O app guarda o código e uma foto da etiqueta, com preço, peso e datas.")
-    + r("ver", "Ver a foto da etiqueta", "Toque no produto: aparecem os códigos, o código de barras e a foto da etiqueta (o 📷 amarelo mostra quem tem).")
-    + `<p class="fhsim"><b>Funciona ao vivo.</b> A lista de etiquetas e as fotos são compartilhadas: o que um fiscal guarda, os outros fiscais veem na hora. As ocorrências chegam na hora no setor responsável.</p>`
     + `<p class="fhs">${n.FLV} FLV · ${n.PER} Perecíveis · ${n.OUT} outros setores</p></div>`;
 }
-function fisHomeDesenha() { const h = $("fisHome"); if (h) h.innerHTML = ""; }
+function fisHomeDesenha() {
+  let h = $("fisHome");
+  if (!h) { h = document.createElement("div"); h.id = "fisHome"; $("eLista").parentNode.insertBefore(h, $("eLista").nextSibling); }
+  h.innerHTML = SETOR === FIS && !labels.length ? fisHomeHtml(cadGroups(), "etq") : "";
+}
 // v523: encolhe o código da etiqueta até caber inteiro na linha (13+ dígitos + quantidade)
 try { if (window.ResizeObserver && $("eLista")) new ResizeObserver(() => fitCodigos()).observe($("eLista")); } catch (e) {}   // a aba pode estar escondida ao desenhar: refaz quando aparece
 function fitCodigos() {
