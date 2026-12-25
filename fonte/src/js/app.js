@@ -4185,55 +4185,6 @@ ${adminV ? `<p class="note atvnota">👑 Visão Admin: você vê tudo, inclusive
   else { dados = store.get(ATK, []); desenha(); }
 }
 $("mnAtvPer").onclick = () => { if (!ehRenatoReal()) logAtv("hist", "abriu o histórico de ações (" + SETOR + ")"); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } atvAbrir(true); const b = $("mnAtvPerN"); if (b) b.classList.add("hidden"); };
-// v1001: tela própria «Ranking» (⋮): semana/passada/30 dias, por setor, com dia e hora de pico, gráficos e ranking completo
-function rankAbrir() {
-  const TR = { cadastrou: "lançou", editou: "corrigiu", retirou: "retirou", devolveu: "devolveu", removeu: "apagou", "doação": "doou", etiqueta: "etiquetou", oferta: "oferta", foto: "foto", importou: "importou" };
-  const bg = document.createElement("div"); bg.className = "modal"; bg.id = "rankModal";
-  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Ranking"><div class="sheethead"><h2>🏆 Ranking</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div><div class="rkbar" id="rkSet"></div><div class="rkbar" id="rkPer"></div><div id="rkBody" class="rkbody"><p class="note">Carregando…</p></div></section>`;
-  document.body.appendChild(bg);
-  let un = null, dados = [], set = SETOR, per = "sem";
-  const fecha = () => { if (un) { try { un(); } catch (e) {} } bg.remove(); };
-  bg.addEventListener("click", e => { if (e.target === bg || e.target.closest("[data-x]")) return fecha(); const a = e.target.closest("[data-rs]"), b = e.target.closest("[data-rp]"); if (a) { set = a.dataset.rs; desenha(); } if (b) { per = b.dataset.rp; desenha(); } });
-  const DS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"], DL = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], d2 = n => String(n).padStart(2, "0");
-  const hm = t => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-  const ddmm = t => { const d = new Date(t); return d2(d.getDate()) + "/" + d2(d.getMonth() + 1); };
-  function janela() { const h = new Date(); h.setHours(0, 0, 0, 0); const seg = new Date(h); seg.setDate(seg.getDate() - ((seg.getDay() + 6) % 7)), S = 7 * 864e5;
-    if (per === "sem") return { ini: seg.getTime(), fim: seg.getTime() + S, ant: [seg.getTime() - S, seg.getTime()], nome: "Esta semana", dias: 7 };
-    if (per === "pas") return { ini: seg.getTime() - S, fim: seg.getTime(), ant: [seg.getTime() - 2 * S, seg.getTime() - S], nome: "Semana passada", dias: 7 };
-    const fim = h.getTime() + 864e5; return { ini: fim - 30 * 864e5, fim, ant: [fim - 60 * 864e5, fim - 30 * 864e5], nome: "Últimos 30 dias", dias: 30 }; }
-  const filtra = (ini, fim) => dados.filter(r => TR[r.a] && r.t >= ini && r.t < fim && (r.setor || r.perfil) === set && r.perfil !== "Admin" && !/renato/i.test(r.quem || ""));
-  function desenha() {
-    const J = janela(), L = filtra(J.ini, J.fim), A = filtra(J.ant[0], J.ant[1]), hoje = Date.now(), pass = Math.max(1, Math.min(J.dias, Math.ceil((Math.min(hoje, J.fim) - J.ini) / 864e5)));
-    bg.querySelector("#rkSet").innerHTML = ["FLV", "Perecíveis", "Fiscal"].map(x => `<button type="button" data-rs="${x}" class="${x === set ? "on" : ""}">${x}</button>`).join("");
-    bg.querySelector("#rkPer").innerHTML = [["sem", "Esta semana"], ["pas", "Passada"], ["30", "30 dias"]].map(([k, n]) => `<button type="button" data-rp="${k}" class="${k === per ? "on" : ""}">${n}</button>`).join("");
-    const body = bg.querySelector("#rkBody");
-    if (!L.length) { body.innerHTML = `<p class="note rkv">Sem ações de ${esc(set)} em «${J.nome.toLowerCase()}» ainda.</p>`; return; }
-    const pes = {}, dia = {}, hora = new Array(24).fill(0), tip = {}, dsem = new Array(7).fill(0);
-    L.forEach(r => { const n = semAdmin(porBase(r.quem)) || "?", o = pes[n] || (pes[n] = { n, tot: 0, t: {}, dias: {}, hr: new Array(24).fill(0), ult: 0 }), d = new Date(r.t), k = d.getFullYear() + "-" + d2(d.getMonth() + 1) + "-" + d2(d.getDate());
-      o.tot++; o.t[r.a] = (o.t[r.a] || 0) + 1; o.dias[k] = (o.dias[k] || 0) + 1; o.hr[d.getHours()]++; o.ult = Math.max(o.ult, r.t); dia[k] = (dia[k] || 0) + 1; hora[d.getHours()]++; tip[r.a] = (tip[r.a] || 0) + 1; dsem[d.getDay()]++; });
-    const lista = Object.values(pes).sort((x, y) => y.tot - x.tot || x.n.localeCompare(y.n, "pt-BR")), tot = L.length, mx = lista[0].tot;
-    const diaTop = Object.entries(dia).sort((x, y) => y[1] - x[1])[0], hTop = hora.indexOf(Math.max(...hora)), dsTop = dsem.indexOf(Math.max(...dsem));
-    const [dy, dm, dd] = diaTop[0].split("-").map(Number), dTopData = new Date(dy, dm - 1, dd);
-    const var1 = A.length ? Math.round((tot - A.length) / A.length * 100) : null;
-    const med = ["🥇", "🥈", "🥉"], pico = a => { const m = Math.max(...a); return m ? a.indexOf(m) : -1; };
-    // gráfico por dia (semana: 7 barras; 30 dias: 30 barras finas)
-    const barras = []; for (let i = 0; i < J.dias; i++) { const d = new Date(J.ini + i * 864e5), k = d.getFullYear() + "-" + d2(d.getMonth() + 1) + "-" + d2(d.getDate()); barras.push({ k, d, v: dia[k] || 0, fut: d.getTime() > hoje }); }
-    const bmx = Math.max(1, ...barras.map(b => b.v));
-    const gDia = `<div class="rkgr d${J.dias}">${barras.map(b => `<div class="rkcol${b.fut ? " fut" : ""}${b.k === diaTop[0] ? " top" : ""}"><em>${b.v || ""}</em><u style="height:${Math.max(b.v ? 6 : 2, Math.round(b.v / bmx * 100))}%"></u><small>${J.dias === 7 ? DS[b.d.getDay()] : (b.d.getDate() % 5 === 0 ? b.d.getDate() : "")}</small></div>`).join("")}</div>`;
-    const h0 = 6, h1 = 22, hmx = Math.max(1, ...hora.slice(h0, h1 + 1));
-    const gHora = `<div class="rkgr hh">${hora.slice(h0, h1 + 1).map((v, i) => `<div class="rkcol${i + h0 === hTop ? " top" : ""}"><em>${v || ""}</em><u style="height:${Math.max(v ? 6 : 2, Math.round(v / hmx * 100))}%"></u><small>${(i + h0) % 2 === 0 ? i + h0 : ""}</small></div>`).join("")}</div>`;
-    const resumo = `<div class="rkkpi"><div><b>${tot}</b><small>ações no total</small></div><div><b>${lista.length}</b><small>${lista.length === 1 ? "pessoa" : "pessoas"} ativas</small></div><div><b>${(tot / pass).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}</b><small>por dia</small></div><div><b class="${var1 == null ? "" : var1 >= 0 ? "up" : "dn"}">${var1 == null ? "—" : (var1 >= 0 ? "▲ " : "▼ ") + Math.abs(var1) + "%"}</b><small>${J.dias === 7 ? "vs. semana anterior" : "vs. 30 dias antes"}</small></div></div>`;
-    const dest = `<div class="rkdest"><div><span>📅 Dia mais atuado</span><b>${DL[dTopData.getDay()]} ${ddmm(dTopData.getTime())}</b><small>${diaTop[1]} ações</small></div><div><span>⏰ Hora de pico</span><b>${hTop}h–${hTop + 1}h</b><small>${hora[hTop]} ações</small></div>${J.dias > 7 ? `<div><span>📆 Dia da semana mais forte</span><b>${DL[dsTop]}</b><small>${dsem[dsTop]} ações</small></div>` : ""}<div><span>🏆 Líder</span><b>${esc(lista[0].n)}</b><small>${lista[0].tot} ações</small></div></div>`;
-    const rank = lista.map((o, i) => { const ph = pico(o.hr), pd = Object.entries(o.dias).sort((x, y) => y[1] - x[1])[0], [yy, mm, d3] = pd[0].split("-").map(Number), pdt = new Date(yy, mm - 1, d3);
-      return `<div class="rkr"><span class="rkm">${med[i] || (i + 1) + "º"}</span><div class="rkc"><div class="rkn"><b>${esc(o.n)}</b><em>${o.tot} · ${Math.round(o.tot / tot * 100)}%</em></div><i class="rkb"><u style="width:${Math.max(6, Math.round(o.tot / mx * 100))}%"></u></i><small>${Object.entries(o.t).sort((x, y) => y[1] - x[1]).map(([k, v]) => v + " " + TR[k]).join(" · ")}</small><small>mais ativo: ${DL[pdt.getDay()]} ${ddmm(pdt.getTime())} (${pd[1]})${ph >= 0 ? " · pico às " + ph + "h" : ""}</small><small>última ação: ${ddmm(o.ult)} às ${hm(o.ult)}</small></div></div>`; }).join("");
-    const tipos = Object.entries(tip).sort((x, y) => y[1] - x[1]).map(([k, v]) => `<div class="rkt"><span>${TR[k]}</span><i class="rkb"><u style="width:${Math.max(6, Math.round(v / Math.max(...Object.values(tip)) * 100))}%"></u></i><b>${v}</b></div>`).join("");
-    body.innerHTML = `<h3 class="rkh3">${esc(set)} · ${J.nome}</h3>${resumo}${dest}<h4 class="rkh4">Ações por dia</h4>${gDia}<h4 class="rkh4">Ações por hora do dia</h4>${gHora}<h4 class="rkh4">Ranking de todos</h4>${rank}<h4 class="rkh4">O que mais foi feito</h4>${tipos}<p class="note rkv">Conta lançar, corrigir, retirar, devolver, apagar, doação, etiqueta, oferta, foto e importar. Não entra o Admin.</p>`;
-  }
-  desenha();
-  if (db) { try { un = V.onSnapshot(V.query(V.collection(db, "acessos"), V.orderBy("t", "desc"), V.limit(2500)), sn => { dados = sn.docs.map(d => d.data() || {}).filter(r => r.tipo === "atv" && r.t); desenha(); }, e => { console.warn(e); bg.querySelector("#rkBody").innerHTML = '<p class="note">Não consegui ler o histórico na nuvem.</p>'; }); } catch (e) { console.warn(e); } }
-  else { dados = store.get(ATK, []); desenha(); }
-}
-$("mnRank").onclick = () => { if (!ehRenatoReal()) logAtv("hist", "abriu o ranking (" + SETOR + ")"); if ($("moreMenu")) { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } rankAbrir(); };
 // v835: Admin no setor Perecíveis: item «Histórico de todas as ações» no ⋮ + aviso de ações novas dos usuários desde a última vez que abriu
 let atvPerUn = null, atvPerToast = false;
 function atvPerAtualiza() {
