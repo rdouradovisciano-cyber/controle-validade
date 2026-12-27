@@ -4249,3 +4249,6 @@ html:root body .pesbar .pesfield #pesBusca{padding:0 4px 0 40px!important;backgr
 #pesTools{display:none!important}
 html:root body .pesbar{position:relative!important}
 html:root body .pesbar .pessug{position:absolute!important;top:64px!important;left:0!important;right:0!important;z-index:33}
+
+#mnPesNovo{display:none!important}
+html:root body[data-setor="Perecíveis"] #mnPesNovo{display:flex!important}

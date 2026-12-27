@@ -4645,6 +4645,7 @@ function ocAbrir() {
     const d = t.closest("[data-od]"); if (d) { const o = ocMapa[d.dataset.od]; if (o && await askConfirm({ icon: "🗑", title: "Apagar esta ocorrência?", text: o.n, ok: "Apagar" })) { ocApaga(d.dataset.od); desenha(); } } };
   document.body.appendChild(bg); desenha(); }
 $("mnOcorr").onclick = ocAbrir;
+$("mnPesNovo").onclick = () => { try { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } catch (e) {} tab("Pesaveis"); $("pesNovo").click(); };   // v1028: Cadastrar pesável no menu ⋮ (Perecíveis)
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "ocorr-fiscal"), sn => { ocMapa = (sn.exists() && sn.data().i) || {}; ocConta(); if (ocRedesenha) ocRedesenha(); }, e => console.warn("ocorr", e)); } catch (e) { console.warn(e); } } else { ocMapa = store.get(OC_K, {}) || {}; ocConta(); }
 async function labelScan(code, foto) {
   stopScanner(); closeModal();

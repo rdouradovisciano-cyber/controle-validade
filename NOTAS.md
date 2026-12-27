@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1027.
+> Última atualização: 27/12/2026 · versão 1028.
+## v1028 (27/12/2026)
+- Menu ⋮ (só Perecíveis): item `#mnPesNovo` «Cadastrar pesável» (vai à aba Pesáveis e aciona `#pesNovo`, escondido).
+
 ## v1027 (27/12/2026)
 - Pesáveis: botões «Bipar etiqueta» e «Cadastrar pesável» escondidos (`#pesTools`, handlers mantidos); sugestões `#pesSug` agora `absolute` logo abaixo da barra (antes `fixed` e cobria a barra grande); bolha com lupa grossa (o usuário trocou a balança pela lupa). Cadastrar pesável fica sem atalho na aba — avisar o usuário.
 
