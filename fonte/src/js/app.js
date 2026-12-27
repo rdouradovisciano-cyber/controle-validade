@@ -109,6 +109,7 @@ const store = {
 // código de etiqueta usado também pela aba Pesáveis: declarado aqui em cima porque a lista pode ser desenhada já na abertura
 // v1009: o último dígito (o vermelho) do código de balança NÃO entra no código da etiqueta; exceção: queijo minas frescal. Para desfazer: PLU_SEM_VM = false.
 const PLU_SEM_VM = true, pluExc = n => /queijo/.test(norm(n || "")) && /minas/.test(norm(n || "")) && /frescal/.test(norm(n || ""));
+const pluSem = (plu, nome) => { const t = String(plu == null ? "" : plu); return t.length > 1 && !pluExc(nome) ? t.slice(0, -1) : t; };   // v1023: código de balança sem o último dígito (Pesáveis)
 const pluBase = (plu, nome) => { const t = String(plu == null ? "" : plu); return PLU_SEM_VM && SETOR === FIS && t.length > 1 && !pluExc(nome) ? t.slice(0, -1) : t; };   // v1011: só no Fiscal; FLV e Perecíveis mantêm o código completo
 const pluIgual = (p, item) => !!(p && p.codigo_balanca) && (Number(p.codigo_balanca) === item || Number(pluBase(p.codigo_balanca, p.name)) === item);   // etiqueta lida: vale o código completo ou sem o dígito vermelho
 const labelCode = p => p.barcode ? { code: String(p.barcode), kg: false } : p.codigo_balanca ? { code: pluBase(p.codigo_balanca, p.name), kg: true } : { code: "", kg: false };   // etiqueta: EAN se o produto tem; senão o código de balança; nunca o de doação
@@ -4724,8 +4725,9 @@ function renderPesaveis() {
   if ($("pesInfo")) $("pesInfo").textContent = q ? `${rows.length} de ${todos.length} pesáveis` : `${todos.length} pesáveis`;
   const linha = p => {
     const plu = p.codigo_balanca || "", itn = p.codigo_doacao || "";
-    const bc = String(p.barcode || ""), esq = plu ? `<span class="pesc plu"><i>PLU</i><b>${pluH(plu, p.name)}</b></span>` : bc ? `<span class="pesc cod"><i>CÓD</i><b>${esc(bc)}</b></span>` : `<span class="pesc plu vz"><i>PLU</i><b>—</b></span>`;
-    const cods = esq + `<span class="pesc itn${itn ? "" : " vz"}"><i>INTERNO</i><b>${itn ? esc(itn) : "—"}</b></span>`;
+    const bc = String(p.barcode || ""), esq = plu ? `<span class="pesc plu"><i>CÓD. BALANÇA</i><b>${esc(pluSem(plu, p.name))}</b></span>` : bc ? `<span class="pesc cod"><i>CÓD</i><b>${esc(bc)}</b></span>` : `<span class="pesc plu vz"><i>PLU</i><b>—</b></span>`;
+    const cmp = plu && String(plu) !== pluSem(plu, p.name) ? String(plu) : "";   // v1023: código completo separado, sem vermelho
+    const cods = esq + (cmp || itn || plu ? `<span class="pesub">${cmp ? `<span>Completo <b>${esc(cmp)}</b></span>` : ""}<span class="${itn ? "" : "vz"}">Interno <b>${itn ? esc(itn) : "—"}</b></span></span>` : `<span class="pesc itn vz"><i>INTERNO</i><b>—</b></span>`);
     const etq = !!labelCode(p).code, lead = icoHtml(p);
     return `<div class="pesrow${pesOpen === p.id ? " open" : ""}" data-pes="${esc(p.id)}"><div class="pes-main">${lead ? `<span class="pes-lead">${lead}</span>` : ""}<div class="pesn"><div class="pesl"><b class="pesnome">${pesHl(p.name, toks)}</b></div><span class="pescods">${cods}</span></div></div><div class="pesact">${etq ? `<button type="button" class="pesb primary" data-etq="${esc(p.id)}">${ico("etq")}Lançar etiqueta</button>` : ""}<button type="button" class="pesb secondary" data-pedit="${esc(p.id)}">${ico("lapis")}Editar</button><button type="button" class="pesb secondary" data-ptira="${esc(p.id)}">Não é pesável</button></div></div>`;
   };

@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1022.
+> Última atualização: 27/12/2026 · versão 1023.
+## v1023 (27/12/2026)
+- Perecíveis > Pesáveis (`linha` em app.js): código de balança grande/fino à direita via `pluSem` (sem o último dígito, exceto queijo minas frescal), «Completo» e «Interno» pequenos no meio, sem vermelho (`.pesub`). Só a aba Pesáveis; Etiquetas/Cadastros de Perecíveis e FLV seguem com o dígito vermelho (`pluH`). Teste simulado.
+
 ## v1022 (27/12/2026)
 - Fiscal (opção D): código de balança grande, dourado e fino (sem último dígito, `pluBase`); abaixo, pequenos: «Completo» (com o último dígito, sem cor, só se for diferente) e «Interno». Função `fisSub`, usada na lista (`rowF`) e no cartão (`cadCodigos`). Interno antes só aparecia na lista para Perecíveis; mantido. Teste simulado.
 
