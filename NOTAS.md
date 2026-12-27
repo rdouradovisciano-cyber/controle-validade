@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1024.
+> Última atualização: 27/12/2026 · versão 1025.
+## v1025 (27/12/2026)
+- Pesáveis (Perecíveis): só duas linhas recolhíveis no alto — «Mais consultados» e «Por nome» (`data-g="★nomes"`, abre a lista de nomes Bacon/Queijo/Outros, cada um ainda recolhe). Ambas começam recolhidas. Busca digitada segue com lista direta.
+
 ## v1024 (27/12/2026)
 - Pesáveis (Perecíveis): «Mais consultados» virou grupo recolhível (`data-g="★top"` em `pesAb`), começa recolhido como os outros grupos.
 

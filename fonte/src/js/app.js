@@ -4737,7 +4737,9 @@ function renderPesaveis() {
     const gs = pesAgrupa(rows); pesUsoOuve(); const top = pesTop(todos, 6);
     const tAb = pesAb.has("★top");   // v1024: «Mais consultados» também recolhe e começa recolhido
     const topo = top.length ? `<div class="pgtop pgh gp${tAb ? "" : " rec"}" data-g="★top" role="button" tabindex="0" aria-expanded="${tAb}"><span>🔥 Mais consultados</span><i>${top.length}</i><em class="pgc" aria-hidden="true"></em></div>` + (tAb ? top.map(linha).join("") : "") : "";
-    box.innerHTML = topo + gs.map(([w, l]) => { const ab = pesAb.has(w); return `<div class="pgh gp${ab ? "" : " rec"}" data-g="${esc(w)}" role="button" tabindex="0" aria-expanded="${ab}"><span>${esc(w)}</span><i>${l.length}</i><em class="pgc" aria-hidden="true"></em></div>` + (ab ? l.map(linha).join("") : ""); }).join("");
+    const nAb = pesAb.has("★nomes");   // v1025: só duas linhas no alto — «Mais consultados» e «Por nome» (que abre a lista de nomes: Bacon, Queijo…)
+    const porNome = `<div class="pgtop pgh gp pgnom${nAb ? "" : " rec"}" data-g="★nomes" role="button" tabindex="0" aria-expanded="${nAb}"><span>🔤 Por nome</span><i>${gs.length}</i><em class="pgc" aria-hidden="true"></em></div>`;
+    box.innerHTML = topo + porNome + (!nAb ? "" : gs.map(([w, l]) => { const ab = pesAb.has(w); return `<div class="pgh gp${ab ? "" : " rec"}" data-g="${esc(w)}" role="button" tabindex="0" aria-expanded="${ab}"><span>${esc(w)}</span><i>${l.length}</i><em class="pgc" aria-hidden="true"></em></div>` + (ab ? l.map(linha).join("") : ""); }).join(""));
   }
 }
 // ----- buscas dos Pesáveis: histórico de cada usuário («na conta», vale em qualquer aparelho) + os mais pesquisados -----

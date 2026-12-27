@@ -4226,3 +4226,5 @@ html:root body #pesLista .pesc.plu b{font-weight:300!important;font-size:32px!im
 html:root body #pesLista .pesub{grid-area:2/2;display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 html:root body #pesLista .pesub b{font-size:16px;font-weight:300;letter-spacing:.05em;text-transform:none;color:rgba(255,255,255,.88);margin-left:5px}
 html:root body #pesLista .pesub .vz{opacity:.45}
+/* v1025 — Pesáveis: grupos de nome ficam um nível abaixo de «Por nome» */
+html:root body #pesLista .pgnom~.pgh:not(.pgtop){margin-left:12px!important}
