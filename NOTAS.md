@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1032.
+> Última atualização: 27/12/2026 · versão 1033.
+## v1033 (27/12/2026)
+- Pesáveis: `pesaveis()` agrupa por nome+PLU+interno+EAN, então produto com vários lotes/validades aparece uma vez (antes uma linha por lote). «Não é pesável» em qualquer lote tira o grupo todo. Mantém o registro que tem foto.
+
 ## v1032 (27/12/2026)
 - Pesáveis: contagem `#pesInfo` («N pesáveis / X de Y») escondida (atrapalhava a busca); `#pesLista` com margem de 38px abaixo da barra e 18px entre as linhas Mais consultados / Por nome.
 

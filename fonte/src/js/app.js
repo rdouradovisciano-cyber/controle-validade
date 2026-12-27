@@ -4661,7 +4661,12 @@ $("eScan").onclick = () => openScan("etiqueta");
 
 // ---------- aba Pesáveis (Perecíveis): consulta pelo nome, com o PLU e o código interno à vista ----------
 function pesaveis() {   // inclui quem só tem código interno, porque alguns produtos são consultados por ele
-  return products.filter(p => !p.retirado && !pesForaTem(p.id) && p.category === PER && (p.codigo_balanca || p.codigo_doacao || (/^\d+$/.test(String(p.barcode || "")) && String(p.barcode).length < 8)));
+  const g = new Map();   // v1033: o mesmo produto com vários lotes/validades aparece uma vez só
+  products.filter(p => !p.retirado && p.category === PER && (p.codigo_balanca || p.codigo_doacao || (/^\d+$/.test(String(p.barcode || "")) && String(p.barcode).length < 8))).forEach(p => {
+    const k = [norm(p.name || ""), p.codigo_balanca || "", p.codigo_doacao || "", p.barcode || ""].join("|"), a = g.get(k);
+    if (!a) g.set(k, { p, fora: pesForaTem(p.id) }); else { a.fora = a.fora || pesForaTem(p.id); if (!fotoDe(a.p) && fotoDe(p)) a.p = p; }
+  });
+  return [...g.values()].filter(x => !x.fora).map(x => x.p);
 }
 // busca inteligente: ignora acento e maiúscula, aceita várias palavras em qualquer ordem, início de palavra, trecho do PLU/código interno/EAN (começo, fim ou meio), pequenos erros de digitação e as abreviações do cadastro (QJ → queijo, MUSS → mussarela, PC → peça…)
 function pesBusca(all, qraw) {
