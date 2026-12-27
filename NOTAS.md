@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1020.
+> Última atualização: 27/12/2026 · versão 1021.
+## v1021 (27/12/2026)
+- Correção da v1020: o chip CÓD. BALANÇA do cartão do Fiscal agora usa de fato `pluBase` (sem o último dígito e sem cor); a v1020 só tinha tirado a cor.
+
 ## v1020 (27/12/2026)
 - Fiscal: cartão do produto (chip CÓD. BALANÇA) ainda usava `ultVm` (último dígito vermelho); agora mostra `pluBase` sem cor. Teste só de build.
 

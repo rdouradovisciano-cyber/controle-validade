@@ -2774,7 +2774,7 @@ function cadCodigos(x, li) {   // v915 — Fiscal: cartão do produto (foto, có
   bg.innerHTML = `<section class="sheet fcard" role="dialog" aria-modal="true" aria-label="Produto"><div class="sheethead"><h2>${setEmo(cat, x.name)} ${esc(x.name)}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
     <p class="note">${esc(cat === PER ? "Perecíveis" : cat === FIS ? "Cadastrado pelo Fiscal" : cat)}</p>
     <div class="fcfoto" id="fcFoto"></div>
-    <div class="fcod">${chip("bal", "CÓD. BALANÇA", fc.plu ? ultVm(fc.plu) : "")}${x.don ? chip("itn", "INTERNO", esc(x.don)) : ""}${chip("ean", "EAN", fc.ean ? esc(fc.ean) : "")}</div>
+    <div class="fcod">${chip("bal", "CÓD. BALANÇA", fc.plu ? esc(pluBase(fc.plu, x.name)) : "")}${x.don ? chip("itn", "INTERNO", esc(x.don)) : ""}${chip("ean", "EAN", fc.ean ? esc(fc.ean) : "")}</div>
     <div class="fcbtns"><button type="button" class="secondary" data-fbar>▥ Abrir código de barras</button><button type="button" class="secondary" data-fed>✏️ Editar</button></div>
     ${SETOR === FIS ? '<button type="button" class="secondary ocbtn" data-fprob>⚠ Relatar problema</button>' : ""}
     ${li != null && labels[li] ? `<button type="button" class="secondary" data-fet style="width:100%;margin:0 0 8px;min-height:48px;font-weight:700">${labels[li].fo ? "🏷 Ver foto da etiqueta" : "📷 Tirar foto da etiqueta"}</button>` : ""}
