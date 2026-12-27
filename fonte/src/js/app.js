@@ -4735,7 +4735,8 @@ function renderPesaveis() {
   else if (q) box.innerHTML = rows.map(linha).join("");   // buscando: lista direta, sem grupos
   else {   // v465: agrupa pela 1ª palavra do nome (BACON, QUEIJO…); grupos de 1 item vão para «Outros»; abre sempre recolhido
     const gs = pesAgrupa(rows); pesUsoOuve(); const top = pesTop(todos, 6);
-    const topo = top.length ? `<div class="pgtop" role="heading" aria-level="2"><span>🔥 Mais consultados</span><i>${top.length}</i></div>` + top.map(linha).join("") : "";
+    const tAb = pesAb.has("★top");   // v1024: «Mais consultados» também recolhe e começa recolhido
+    const topo = top.length ? `<div class="pgtop pgh gp${tAb ? "" : " rec"}" data-g="★top" role="button" tabindex="0" aria-expanded="${tAb}"><span>🔥 Mais consultados</span><i>${top.length}</i><em class="pgc" aria-hidden="true"></em></div>` + (tAb ? top.map(linha).join("") : "") : "";
     box.innerHTML = topo + gs.map(([w, l]) => { const ab = pesAb.has(w); return `<div class="pgh gp${ab ? "" : " rec"}" data-g="${esc(w)}" role="button" tabindex="0" aria-expanded="${ab}"><span>${esc(w)}</span><i>${l.length}</i><em class="pgc" aria-hidden="true"></em></div>` + (ab ? l.map(linha).join("") : ""); }).join("");
   }
 }

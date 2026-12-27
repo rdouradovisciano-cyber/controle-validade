@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1023.
+> Última atualização: 27/12/2026 · versão 1024.
+## v1024 (27/12/2026)
+- Pesáveis (Perecíveis): «Mais consultados» virou grupo recolhível (`data-g="★top"` em `pesAb`), começa recolhido como os outros grupos.
+
 ## v1023 (27/12/2026)
 - Perecíveis > Pesáveis (`linha` em app.js): código de balança grande/fino à direita via `pluSem` (sem o último dígito, exceto queijo minas frescal), «Completo» e «Interno» pequenos no meio, sem vermelho (`.pesub`). Só a aba Pesáveis; Etiquetas/Cadastros de Perecíveis e FLV seguem com o dígito vermelho (`pluH`). Teste simulado.
 
