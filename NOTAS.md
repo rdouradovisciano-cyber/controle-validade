@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 25/12/2026 · versão 1019.
+> Última atualização: 27/12/2026 · versão 1020.
+## v1020 (27/12/2026)
+- Fiscal: cartão do produto (chip CÓD. BALANÇA) ainda usava `ultVm` (último dígito vermelho); agora mostra `pluBase` sem cor. Teste só de build.
+
 ## v1019 (25/12/2026)
 - Fiscal: tópicos da aba Etiquetas saíram da Busca e aparecem na própria aba Etiquetas quando a lista está vazia (`fisHomeHtml(all, "etq")`, `fisHomeDesenha` em `renderLabels`). Busca fica só com tópicos da busca.
 

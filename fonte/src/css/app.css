@@ -1493,6 +1493,7 @@ body[data-setor="Fiscal"] .cadrow .ci small[hidden]{display:none!important}
 .fch.ean{flex:1 1 100%;background:#d9c7f5;color:#2a0f55}html[data-tema=dark] .fch.ean{background:#5b3e99;color:#fff}
 .fch.vz{opacity:.45}
 em.ult{font-style:normal;color:#d1121f}.fch.bal em.ult{color:#c1121f}
+.fcod em.ult{color:inherit}
 html[data-tema=dark] .codgrid em.ult{color:#ff5a5f}
 body[data-setor="Fiscal"] .cadrow .fnome{display:block;font-size:13.5px;font-weight:600;color:var(--mut,#a9a38f);white-space:normal}
 body[data-setor="Fiscal"] #cForm:not(.perSel) label[for="cDon"],body[data-setor="Fiscal"] #cForm:not(.perSel) #cDon{display:none!important}
