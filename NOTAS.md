@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1033.
+> Última atualização: 27/12/2026 · versão 1034.
+## v1034 (27/12/2026)
+- Admin (`ehRenato()`): botão `#excluirProd` no formulário de edição de produto de Perecíveis; apaga todos os registros iguais (nome+PLU+interno+EAN), com confirmação e «Desfazer»; registra `logAtv("excluiu")`. Outros usuários não veem o botão. Regra do Firestore `products` precisa permitir delete (já é usada por `remover`).
+
 ## v1033 (27/12/2026)
 - Pesáveis: `pesaveis()` agrupa por nome+PLU+interno+EAN, então produto com vários lotes/validades aparece uma vez (antes uma linha por lote). «Não é pesável» em qualquer lote tira o grupo todo. Mantém o registro que tem foto.
 

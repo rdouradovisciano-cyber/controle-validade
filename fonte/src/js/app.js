@@ -1073,7 +1073,7 @@ function fnVis() {   // só para produto novo que ainda não tem foto cadastrada
   el.classList.toggle("hidden", !(!$("docId").value && !ja)); }
 function fnLimpa() { fnFile = null; fnPaint(); fnVis(); }
 var semValObrig = false;   // v585: «Cadastrar pesável» não exige validade
-function resetForm() { semValObrig = false; formBip = false; { const fe = $("fotoEd"); if (fe) fe.classList.add("hidden"); } fnFile = null; fnPaint();
+function resetForm() { semValObrig = false; formBip = false; { const xb = $("excluirProd"); if (xb) xb.classList.add("hidden"); } { const fe = $("fotoEd"); if (fe) fe.classList.add("hidden"); } fnFile = null; fnPaint();
   $("productForm").reset(); $("docId").value = ""; $("quantity").value = 1; delete $("quantity").dataset.mexeu;
   $("category").value = CATSET; $("saveNext").classList.remove("hidden"); $("saveLote").classList.remove("hidden"); toggleCodes();
   $("productForm").classList.remove("lote"); $("loteInfo").classList.add("hidden"); $("loteEdit").classList.add("hidden");
@@ -1107,10 +1107,26 @@ function edit(id) {
   const p = products.find(x => x.id === id); if (!p) return;
   resetForm(); show("Editar produto"); $("saveNext").classList.add("hidden"); $("saveLote").classList.add("hidden");
   $("docId").value = id; $("barcode").value = p.barcode || ""; $("name").value = p.name || "";
+  { const xb = $("excluirProd"); if (xb) xb.classList.toggle("hidden", !(ehRenato() && p.category === PER)); }   // v1034: só o Admin exclui o produto (Pesáveis)
   $("category").value = p.category || ""; $("quantity").value = p.quantity; delete $("quantity").dataset.mexeu; $("expiry").value = p.expiry || "";
   $("cBalanca").value = p.codigo_balanca || ""; $("cDoacao").value = p.codigo_doacao || ""; toggleCodes();
   { const fe = $("fotoEd"), per = true; fe.classList.toggle("hidden", !per); $("fotoEdBox").dataset.id = per ? id : ""; $("fotoEdBox").innerHTML = ""; $("fotoEdCam").dataset.fin = id; $("fotoEdGal").dataset.fin = id; if (per) fotoCarrega(id); }
 }
+// v1034 — Admin: excluir o produto de vez (todos os cadastros/lotes iguais), com confirmação e «Desfazer»
+$("excluirProd").onclick = async () => {
+  const id = $("docId").value, p = products.find(x => x.id === id); if (!p || !ehRenato()) return;
+  const k = x => [norm(x.name || ""), x.codigo_balanca || "", x.codigo_doacao || "", x.barcode || ""].join("|");
+  const todos = products.filter(x => x.category === p.category && k(x) === k(p));
+  if (!confirm("Excluir «" + p.name + "» de vez?\n\nApaga " + todos.length + " cadastro" + (todos.length > 1 ? "s" : "") + " (todos os lotes). Não aparece mais para ninguém.")) return;
+  const campos = ["barcode", "name", "category", "expiry", "quantity", "por", "codigo_balanca", "codigo_doacao"];
+  const copias = todos.map(x => { const c = {}; campos.forEach(f => { if (x[f] !== undefined) c[f] = x[f]; }); return c; });
+  try {
+    if (db) await Promise.all(todos.map(x => V.deleteDoc(V.doc(db, "products", x.id)))); else { const ids = new Set(todos.map(x => x.id)); products = products.filter(x => !ids.has(x.id)); persist(); render(); }
+  } catch (e) { console.error(e); return toast("Não foi possível excluir."); }
+  logAtv("excluiu", p.name + " (produto inteiro)");
+  $("cancelForm").click(); try { renderPesaveis(); } catch (e) {}
+  toast("«" + p.name + "» excluído.", "Desfazer", () => { copias.forEach(c => { if (db) { const ts = V.serverTimestamp(); V.addDoc(V.collection(db, "products"), { ...c, createdAt: ts, updatedAt: ts }).catch(console.error); } else { products.push({ ...c, id: uid() }); } }); if (!db) { persist(); render(); } toast("Produto restaurado."); });
+};
 // ----- nomes parecidos / duplicados -----
 const nameKey = n => norm(n || "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w && !/^(kg|un|und|unid|unidade|unidades|g|gr|grs|kilo|quilo)$/.test(w)).map(w => w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w).sort().join(" ");
 function lev(a, b) { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 3; let p = Array.from({ length: n + 1 }, (_, j) => j);
