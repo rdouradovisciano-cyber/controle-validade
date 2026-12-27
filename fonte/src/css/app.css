@@ -4244,3 +4244,8 @@ html:root body .pesbar .pesfield .pes-lupa{position:static!important;flex:none;m
 html:root body .pesbar .pesfield #pesBusca{padding:0 4px!important;flex:1;min-width:0}
 html:root body .pesbar .pesfield .pes-lupa{display:none!important}
 html:root body .pesbar .pesfield #pesBusca{padding:0 4px 0 40px!important;background-position:10px 50%!important;background-size:22px!important}
+
+/* v1027 — só a barra de busca no alto; sugestões logo abaixo da barra */
+#pesTools{display:none!important}
+html:root body .pesbar{position:relative!important}
+html:root body .pesbar .pessug{position:absolute!important;top:64px!important;left:0!important;right:0!important;z-index:33}

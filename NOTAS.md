@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1026.
+> Última atualização: 27/12/2026 · versão 1027.
+## v1027 (27/12/2026)
+- Pesáveis: botões «Bipar etiqueta» e «Cadastrar pesável» escondidos (`#pesTools`, handlers mantidos); sugestões `#pesSug` agora `absolute` logo abaixo da barra (antes `fixed` e cobria a barra grande); bolha com lupa grossa (o usuário trocou a balança pela lupa). Cadastrar pesável fica sem atalho na aba — avisar o usuário.
+
 ## v1026 (27/12/2026)
 - Pesáveis (Perecíveis): busca grande (58px) dentro da página (não mais fixa no cabeçalho) e bolha `#pesBolha` com ícone de balança no canto direito, acima das abas (visível só com `body.tab-pes` + setor Perecíveis); toque rola ao topo e foca a busca. Escolhido pelo usuário: ícone 2 (balança).
 
