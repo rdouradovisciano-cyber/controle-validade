@@ -1976,7 +1976,8 @@ const FERR = ["Etiquetas", "Inventario", "Cadastros"], FK = "validamais-ferr";
 function tab(t) {
   if (t !== curTab && ACS_NOMES[t]) logAcesso(ACS_NOMES[t]);
   curTab = t; if (t !== "Loja") selSai();
-  document.body.classList.toggle("tab-pes", t === "Pesaveis");   // v1026: bolha de busca só nos Pesáveis
+  document.body.classList.toggle("tab-pes", t === "Pesaveis");
+  dicaLupa(t === "Pesaveis");   // v1026: bolha de busca só nos Pesáveis
   ["Loja", "Doacao", "Pesaveis", "Etiquetas", "Inventario", "Cadastros"].forEach(n => { const p = $("tab" + n); if (p) p.classList.toggle("hidden", n !== t); const nb = $("nav" + n); if (nb) nb.classList.toggle("active", n === t); });
   [["Loja", t === "Loja"], ["Doacao", t === "Doacao"], ["Pesaveis", t === "Pesaveis"], ["Etiquetas", t === "Etiquetas"], ["Cadastros", t === "Cadastros"]].forEach(([n, on]) => { const b = $("tb" + n); if (b) b.classList.toggle("active", on); });
   // v930: no Fiscal as duas abas inferiores representam «Buscar produto»/«Cadastros» da mesma tela;
@@ -4749,6 +4750,18 @@ document.addEventListener("click", e => {
   document.documentElement.classList.remove("busca-oculta"); window.scrollTo({ top: 0, behavior: "smooth" });
   setTimeout(() => { try { $("pesBusca").focus(); } catch (x) {} }, 280);
 });
+// v1030 — primeira vez nos Pesáveis (Perecíveis): seta apontando a lupa; «OK» e não aparece mais neste aparelho
+function dicaLupa(mostrar) {
+  let d = $("dicaLupa"), vista = false; try { vista = localStorage.getItem("validamais-dica-lupa") === "1"; } catch (e) {}
+  if (!mostrar || vista || SETOR !== PER) { if (d) d.hidden = true; return; }
+  if (!d) {
+    d = document.createElement("div"); d.id = "dicaLupa"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Dica da busca");
+    d.innerHTML = '<p>Agora você não precisa subir até a barra. É só tocar na <b>lupa</b> aqui embaixo para pesquisar.</p><button type="button" id="dicaLupaOk">OK</button><i class="seta" aria-hidden="true"></i>';
+    document.body.appendChild(d);
+    $("dicaLupaOk").onclick = () => { try { localStorage.setItem("validamais-dica-lupa", "1"); } catch (e) {} d.hidden = true; };
+  }
+  d.hidden = false;
+}
 // ----- buscas dos Pesáveis: histórico de cada usuário («na conta», vale em qualquer aparelho) + os mais pesquisados -----
 const PES_SUG0 = ["mussarela", "minas", "bacon", "salame", "fracionado", "parmesão"];   // só enquanto o histórico ainda é pequeno
 let pesHist = [], pesHKey = "", pesHTimer = 0, pesHSnap = false;   // [[termo, vezes, última]]

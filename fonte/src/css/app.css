@@ -4264,3 +4264,11 @@ html:root body .pesbar .pessug{order:5}
 html:root body .pesbar .pessug:not(.hidden) ~ .pesinfo{display:none!important}
 html:root body #pesLista{margin-top:10px}
 html:root body #pesLista{margin-top:26px!important}
+
+/* v1030 — dica da lupa (primeira vez) */
+#dicaLupa{position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));width:min(260px,calc(100vw - 24px));z-index:60;background:#1b1830;color:#f1eee4;border:1.5px solid #e8c55a;border-radius:16px;padding:14px 14px 12px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+#dicaLupa[hidden]{display:none}
+#dicaLupa p{margin:0 0 10px;font-size:14px;line-height:1.4}
+#dicaLupa b{color:#e8c55a}
+#dicaLupa button{display:block;margin-left:auto;min-height:0;padding:8px 26px;border-radius:12px;border:0;background:linear-gradient(#f6dc84,#c9a23a);color:#1a1405;font-weight:800;font-size:14px}
+#dicaLupa .seta{position:absolute;right:26px;bottom:-11px;width:18px;height:18px;background:#1b1830;border-right:1.5px solid #e8c55a;border-bottom:1.5px solid #e8c55a;transform:rotate(45deg)}

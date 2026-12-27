@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1029.
+> Última atualização: 27/12/2026 · versão 1030.
+## v1030 (27/12/2026)
+- Dica de primeira vez nos Pesáveis (Perecíveis): balão `#dicaLupa` com seta para a bolha da lupa; «OK» grava `validamais-dica-lupa=1` no aparelho e não volta (`dicaLupa()` chamada em `tab()`). Para rever: apagar essa chave do localStorage.
+
 ## v1029 (27/12/2026)
 - Pesáveis: sugestões da busca (`pesSugRender`) refeitas — nada ao tocar; só ao digitar, lista curta (até 4) de buscas parecidas (histórico, globais e PES_SUG0) em linhas simples (`.pslin`), no fluxo da página (não cobre os resultados). Removidos chips grandes com × e «limpar» (funções de apagar histórico ficam no código, sem UI). Opção 4 escolhida pelo usuário.
 
