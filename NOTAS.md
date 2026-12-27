@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1021.
+> Última atualização: 27/12/2026 · versão 1022.
+## v1022 (27/12/2026)
+- Fiscal (opção D): código de balança grande, dourado e fino (sem último dígito, `pluBase`); abaixo, pequenos: «Completo» (com o último dígito, sem cor, só se for diferente) e «Interno». Função `fisSub`, usada na lista (`rowF`) e no cartão (`cadCodigos`). Interno antes só aparecia na lista para Perecíveis; mantido. Teste simulado.
+
 ## v1021 (27/12/2026)
 - Correção da v1020: o chip CÓD. BALANÇA do cartão do Fiscal agora usa de fato `pluBase` (sem o último dígito e sem cor); a v1020 só tinha tirado a cor.
 
