@@ -4779,18 +4779,15 @@ function pesHRegistra(termo) {
   if (o) { if (Date.now() - o[2] > 30000) { o[1]++; pesGlobSoma(t); } o[2] = Date.now(); o[0] = t; } else { pesGlobSoma(t); pesHist.unshift([t, 1, Date.now()]); if (pesHist.length > 60) { pesHist.sort((a, b) => b[1] - a[1] || b[2] - a[2]); pesHist.length = 60; } }
   pesHist.sort((a, b) => b[2] - a[2]); pesHSalva();
 }
-function pesSugRender() {
+function pesSugRender() {   // v1029: nada ao tocar na busca; só depois de digitar aparece uma lista curta de buscas parecidas
   const box = $("pesSug"), inp = $("pesBusca"); if (!box || !inp) return;
-  if (inp.value.trim() || document.activeElement !== inp) { box.classList.add("hidden"); return; }
-  pesHCarrega();
-  const rec = [...pesHist].sort((a, b) => b[2] - a[2]).slice(0, 8);
-  pesGlobOuve();
-  const top = (db ? pesGlob.filter(x => x[1] >= 2).slice(0, 6).map(x => [x[0], x[1], x[2]]) : [...pesHist].filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, 6).map(x => [x[0], x[1]]));
-  const tem = new Set(top.map(x => norm(x[0]))); PES_SUG0.forEach(w => { if (top.length < 6 && !tem.has(norm(w))) { top.push([w, 0]); tem.add(norm(w)); } });
-  const chip = (t, extra) => `<button type="button" class="pschip" data-pst="${esc(t)}">${esc(t)}${extra || ""}</button>`;
-  const adm = PERFIL === "Admin" && db;   // o Admin pode tirar uma busca sem sentido (ex.: teclou errado) da lista geral
-  box.innerHTML = `<div class="pssec"><b>🔥 Mais pesquisados <small>(todos os usuários)</small></b><div class="pschips">${top.map(([t, n, k]) => adm && k ? `<span class="pschip2">${chip(t, ` <i>${n}×</i>`)}<button type="button" class="psx" data-psg="${esc(k)}" aria-label="Tirar ${esc(t)} da lista geral">×</button></span>` : chip(t, n ? ` <i>${n}×</i>` : "")).join("")}</div></div>` +
-    (rec.length ? `<div class="pssec"><b>🕘 Suas últimas buscas</b><button type="button" class="pslimpa" data-psclr>limpar</button><div class="pschips">${rec.map(x => `<span class="pschip2">${chip(x[0])}<button type="button" class="psx" data-psx="${esc(x[0])}" aria-label="Apagar ${esc(x[0])}">×</button></span>`).join("")}</div></div>` : "");
+  const q = norm(inp.value.trim());
+  if (!q || document.activeElement !== inp) { box.classList.add("hidden"); return; }
+  pesHCarrega(); pesGlobOuve();
+  const vistos = new Set([q]), out = [];
+  [...pesHist].sort((a, b) => b[2] - a[2]).map(x => x[0]).concat(pesGlob.map(x => x[0]), PES_SUG0).forEach(t => { const n = norm(t); if (out.length < 4 && n.includes(q) && !vistos.has(n)) { vistos.add(n); out.push(t); } });
+  if (!out.length) { box.classList.add("hidden"); return; }
+  box.innerHTML = out.map(t => `<button type="button" class="pschip pslin" data-pst="${esc(t)}"><svg class="ic" aria-hidden="true"><use href="#i-bus"/></svg><span>${esc(t)}</span></button>`).join("");
   box.classList.remove("hidden");
 }
 const pesX = () => { $("pesX").classList.toggle("hidden", !$("pesBusca").value); $("pesMic").classList.toggle("hidden", !!$("pesBusca").value || !(window.SpeechRecognition || window.webkitSpeechRecognition)); };

@@ -4252,3 +4252,15 @@ html:root body .pesbar .pessug{position:absolute!important;top:64px!important;le
 
 #mnPesNovo{display:none!important}
 html:root body[data-setor="Perecíveis"] #mnPesNovo{display:flex!important}
+
+/* v1029 — sugestões da busca dos Pesáveis: lista curta e limpa, só depois de digitar */
+html:root body .pesbar .pessug{padding:4px 6px!important}
+html:root body .pesbar .pessug .pslin{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none!important;border:0!important;border-radius:10px!important;padding:12px 8px!important;font-size:15px;font-weight:500;color:inherit;min-height:0;box-shadow:none}
+html:root body .pesbar .pessug .pslin .ic{width:16px;height:16px;opacity:.55;flex:none}
+html:root body .pesbar .pessug .pslin+.pslin{border-top:1px solid rgba(255,255,255,.07)!important;border-radius:0!important}
+html:root body .pesbar .pessug{position:static!important;margin:6px 0 0!important;box-shadow:none!important}
+html:root body .pesbar .pesinfo{position:static!important;display:block;margin:8px 2px 4px!important;height:auto!important}
+html:root body .pesbar .pessug{order:5}
+html:root body .pesbar .pessug:not(.hidden) ~ .pesinfo{display:none!important}
+html:root body #pesLista{margin-top:10px}
+html:root body #pesLista{margin-top:26px!important}
