@@ -4228,3 +4228,19 @@ html:root body #pesLista .pesub b{font-size:16px;font-weight:300;letter-spacing:
 html:root body #pesLista .pesub .vz{opacity:.45}
 /* v1025 — Pesáveis: grupos de nome ficam um nível abaixo de «Por nome» */
 html:root body #pesLista .pgnom~.pgh:not(.pgtop){margin-left:12px!important}
+
+/* v1026 — Pesáveis: busca grande no alto + bolha com balança perto das abas de baixo */
+html:root body .pesbar .pesfield{min-height:58px;border-radius:18px!important;border:1.5px solid rgba(201,162,39,.7)!important;padding:0 6px!important}
+html:root body .pesbar .pesfield #pesBusca{height:54px!important;font-size:17px!important;padding:0 72px 0 36px!important}
+html:root body .pesbar .pesfield .pes-lupa{width:22px;height:22px}
+html:root body .pesbar .pesfield .pesbtn{width:38px;height:38px;min-height:38px!important}
+#pesBolha{display:none}
+body.tab-pes[data-setor="Perecíveis"] #pesBolha{display:flex;position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));width:56px;height:56px;min-height:0;padding:0;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(#f6dc84,#c9a23a);color:#1a1405;border:3px solid #0b0b14;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:30}
+body.tab-pes[data-setor="Perecíveis"] #pesBolha:active{transform:scale(.94)}
+html:root body .pesbar{position:static!important;margin:6px 0 8px!important;padding:0!important}
+html:root body .pesbar .pesfield{position:relative!important;top:auto!important;left:auto!important;right:auto!important;width:100%;height:58px;box-sizing:border-box;background:rgba(0,0,0,.25)!important;box-shadow:none!important;padding:0 8px 0 14px!important}
+html.busca-oculta:root body .pesbar .pesfield{transform:none!important;opacity:1!important;pointer-events:auto!important}
+html:root body .pesbar .pesfield .pes-lupa{position:static!important;flex:none;margin-right:8px;color:#f3d77a}
+html:root body .pesbar .pesfield #pesBusca{padding:0 4px!important;flex:1;min-width:0}
+html:root body .pesbar .pesfield .pes-lupa{display:none!important}
+html:root body .pesbar .pesfield #pesBusca{padding:0 4px 0 40px!important;background-position:10px 50%!important;background-size:22px!important}
