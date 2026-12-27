@@ -4272,3 +4272,4 @@ html:root body #pesLista{margin-top:26px!important}
 #dicaLupa b{color:#e8c55a}
 #dicaLupa button{display:block;margin-left:auto;min-height:0;padding:8px 26px;border-radius:12px;border:0;background:linear-gradient(#f6dc84,#c9a23a);color:#1a1405;font-weight:800;font-size:14px}
 #dicaLupa .seta{position:absolute;right:26px;bottom:-11px;width:18px;height:18px;background:#1b1830;border-right:1.5px solid #e8c55a;border-bottom:1.5px solid #e8c55a;transform:rotate(45deg)}
+html:root body #pesLista{margin-top:10px!important}

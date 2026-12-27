@@ -4794,6 +4794,7 @@ function pesHRegistra(termo) {
 }
 function pesSugRender() {   // v1029: nada ao tocar na busca; só depois de digitar aparece uma lista curta de buscas parecidas
   const box = $("pesSug"), inp = $("pesBusca"); if (!box || !inp) return;
+  box.classList.add("hidden"); return;   // v1031: sem sugestões — só os produtos, direto
   const q = norm(inp.value.trim());
   if (!q || document.activeElement !== inp) { box.classList.add("hidden"); return; }
   pesHCarrega(); pesGlobOuve();
