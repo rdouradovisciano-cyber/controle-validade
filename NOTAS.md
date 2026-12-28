@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1041.
+> Última atualização: 28/12/2026 · versão 1042.
+## v1042 (28/12/2026)
+- Perecíveis › Inventário: lista do formulário «Estoque salsicharia» (109 itens, `INV_ITENS` no app.js) com Loja + Estoque = Total, busca, filtro «só os que faltam», copiar para planilha. Contagem por mês em `validamais-inv-cont` e na nuvem `sh_cfg/inv` (regra precisa permitir).
+
 ## v1041 (28/12/2026)
 - Perecíveis: item **Inventário** no menu ⋮ (balanço mensal). Tela inicial com mês atual e botão «Marcar como feito» (guardado no aparelho, `validamais-inv-feitos`). Tópico em construção.
 

@@ -1,1 +1,1 @@
-{"versao":"2026.12.28-1041","nota":"• Perecíveis: novo item «Inventário» no menu ⋮ — balanço feito 1 vez por mês, com marcação de «feito» no mês. Vamos construir esse tópico aos poucos."}
+{"versao":"2026.12.28-1042","nota":"• Perecíveis: «Inventário» agora tem a lista do formulário da salsicharia (109 itens). Em cada item digite Loja e Estoque, o Total é somado na hora. Tem busca, filtro «só os que faltam» e botão para copiar para planilha. A contagem é guardada por mês."}
