@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1039.
+> Última atualização: 28/12/2026 · versão 1040.
+## v1040 (28/12/2026)
+- Cadastros (`row0`): `codTxt` gera `.ccodes`, linha própria no fim do cartão com 3 colunas fixas Completo · Balança (`pluSem`) · Interno, «—» quando falta, sem vermelho; some se não há PLU nem interno.
+
 ## v1039 (28/12/2026)
 - Cadastros (`row0`): sob o nome só os códigos (`codTxt`, cada um em `.cdn` sem quebrar palavra); removidos o texto de código repetido, o botão «Resolver código repetido» e a linha do autor (Admin). Repetido virou botão ⚠ (`.cdupb`, mesmo `data-cres`).
 

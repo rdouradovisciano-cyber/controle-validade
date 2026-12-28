@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-28T11:38:59.035Z",
+  "itens": [
+   "Cadastros: os códigos ficam numa linha só, sempre na ordem Completo, Balança e Interno, sem vermelho. Quando falta um, aparece um traço."
+  ]
+ },
+ {
   "t": "2026-12-28T11:35:28.410Z",
   "itens": [
    "Cadastros: embaixo do nome ficam só os códigos (balança e interno), se houver. O aviso de código repetido virou um ⚠ pequeno ao lado do botão Editar."

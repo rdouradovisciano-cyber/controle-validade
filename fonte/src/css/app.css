@@ -4293,3 +4293,10 @@ html:root body:not([data-setor="Fiscal"]) #cForm:not(.cmin) #cTitulo{cursor:poin
 .cadrow .cfoto.ic .ico-img{width:100%;height:100%;object-fit:cover;border-radius:0}
 .cadrow .cdupb{flex:none;min-height:0;width:34px;height:34px;padding:0;border-radius:10px;border:1px solid rgba(255,120,120,.5);background:rgba(255,90,90,.1);color:#ff8f8f;font-size:16px}
 .cadrow .ci small .cdn{white-space:nowrap;margin-right:10px;display:inline-block;word-break:normal}
+
+/* v1040 — Cadastros: códigos numa linha própria, em sequência */
+.cadrow{flex-wrap:wrap}
+.cadrow .ccodes{flex:1 1 100%;order:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 0 52px;font-size:12px}
+.cadrow .ccodes span{display:flex;flex-direction:column;min-width:0}
+.cadrow .ccodes i{font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+.cadrow .ccodes b{font-size:15px;font-weight:400;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

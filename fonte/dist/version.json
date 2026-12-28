@@ -1,1 +1,1 @@
-{"versao":"2026.12.28-1039","nota":"• Cadastros: embaixo do nome ficam só os códigos (balança e interno), se houver. O aviso de código repetido virou um ⚠ pequeno ao lado do botão Editar."}
+{"versao":"2026.12.28-1040","nota":"• Cadastros: os códigos ficam numa linha só, sempre na ordem Completo, Balança e Interno, sem vermelho. Quando falta um, aparece um traço."}
