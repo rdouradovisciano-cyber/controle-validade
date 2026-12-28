@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-28T11:31:11.369Z",
+  "itens": [
+   "Cadastros: as fotos dos produtos agora aparecem na lista, mesmo as que chegam depois de abrir a aba."
+  ]
+ },
+ {
   "t": "2026-12-28T11:14:01.983Z",
   "itens": [
    "Cadastros: o formulário de novo cadastro vem recolhido em um botão dourado e abre ao tocar. A lista fica mais limpa."

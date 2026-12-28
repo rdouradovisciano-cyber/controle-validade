@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1037.
+> Última atualização: 28/12/2026 · versão 1038.
+## v1038 (28/12/2026)
+- Cadastros: miniatura usa `icoHtml` (foto/ícone/câmera vazia) e `fotoIcones()` agora repinta `cadPaint()` também com `curTab==="Cadastros"` (antes só no Fiscal), então as fotos que chegam da nuvem depois aparecem. Não repinta com campo em foco.
+
 ## v1037 (28/12/2026)
 - Cadastros (não-Fiscal): `#cForm` recolhido (`.cmin`) mostrando só o botão dourado «Novo cadastro»; `cadForm(abrir)` abre ao tocar no título, ao editar (`cadEdit`) e ao ler código (`cadScan`); `cadReset` recolhe (após salvar/cancelar). Fiscal inalterado.
 
