@@ -4668,6 +4668,27 @@ function ocAbrir() {
   document.body.appendChild(bg); desenha(); }
 $("mnOcorr").onclick = ocAbrir;
 $("mnPesNovo").onclick = () => { try { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } catch (e) {} tab("Pesaveis"); $("pesNovo").click(); };   // v1028: Cadastrar pesável no menu ⋮ (Perecíveis)
+
+// ---------- v1041: Inventário / balanço mensal (menu ⋮, só Perecíveis) — tela inicial, vai crescendo aos poucos ----------
+function invMesK() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }
+function invPaint() {
+  const v = $("invV"); if (!v) return; const feitos = store.get("validamais-inv-feitos", {}) || {}, k = invMesK(), f = feitos[k];
+  const mes = new Date().toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+  v.innerHTML = `<div class="eh0"><h2>📋 Inventário</h2><button type="button" id="invX" class="btn">Fechar</button></div>
+  <p class="invsub">Balanço da salsicharia · feito <b>1 vez por mês</b></p>
+  <div class="invcard"><i>Mês atual</i><b>${esc(mes)}</b>
+    <div class="invst ${f ? "ok" : ""}">${f ? "✅ Balanço feito em " + esc(f) : "⏳ Balanço ainda não feito"}</div>
+    <button type="button" id="invOk" class="btn">${f ? "Desfazer" : "Marcar como feito"}</button></div>
+  <div class="invcard inv-obra"><b>🚧 Em construção</b><span>Vamos montar este tópico aos poucos.</span></div>`;
+}
+function invAbrir() {
+  logAcesso("Inventário");
+  let v = $("invV"); if (!v) { v = document.createElement("div"); v.id = "invV"; v.className = "escv invv"; document.body.appendChild(v);
+    v.onclick = e => { if (e.target.closest("#invX")) return v.remove();
+      if (e.target.closest("#invOk")) { const o = store.get("validamais-inv-feitos", {}) || {}, k = invMesK(); if (o[k]) delete o[k]; else o[k] = new Date().toLocaleDateString("pt-BR"); store.set("validamais-inv-feitos", o); invPaint(); } }; }
+  invPaint();
+}
+$("mnInv").onclick = () => { try { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } catch (e) {} invAbrir(); };
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "ocorr-fiscal"), sn => { ocMapa = (sn.exists() && sn.data().i) || {}; ocConta(); if (ocRedesenha) ocRedesenha(); }, e => console.warn("ocorr", e)); } catch (e) { console.warn(e); } } else { ocMapa = store.get(OC_K, {}) || {}; ocConta(); }
 async function labelScan(code, foto) {
   stopScanner(); closeModal();

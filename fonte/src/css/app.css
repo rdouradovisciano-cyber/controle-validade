@@ -4300,3 +4300,12 @@ html:root body:not([data-setor="Fiscal"]) #cForm:not(.cmin) #cTitulo{cursor:poin
 .cadrow .ccodes span{display:flex;flex-direction:column;min-width:0}
 .cadrow .ccodes i{font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:.55}
 .cadrow .ccodes b{font-size:15px;font-weight:400;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+#mnInv{display:none!important}
+html:root body[data-setor="Perecíveis"] #mnInv{display:flex!important}
+.invv .invsub{margin:6px 2px 14px;opacity:.7;font-size:14px}
+.invv .invcard{border:1px solid var(--ln,#2a2f3a);border-radius:14px;padding:14px;margin:0 0 12px;display:flex;flex-direction:column;gap:8px}
+.invv .invcard i{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+.invv .invcard>b{font-size:20px;font-weight:500}.invv .invcard>b::first-letter{text-transform:uppercase}
+.invv .invst{font-size:15px}.invv .invst.ok{color:var(--gold2,#e5c158)}
+.invv .inv-obra span{opacity:.7;font-size:14px}

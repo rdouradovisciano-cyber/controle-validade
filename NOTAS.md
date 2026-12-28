@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1040.
+> Última atualização: 28/12/2026 · versão 1041.
+## v1041 (28/12/2026)
+- Perecíveis: item **Inventário** no menu ⋮ (balanço mensal). Tela inicial com mês atual e botão «Marcar como feito» (guardado no aparelho, `validamais-inv-feitos`). Tópico em construção.
+
 ## v1040 (28/12/2026)
 - Cadastros (`row0`): `codTxt` gera `.ccodes`, linha própria no fim do cartão com 3 colunas fixas Completo · Balança (`pluSem`) · Interno, «—» quando falta, sem vermelho; some se não há PLU nem interno.
 
