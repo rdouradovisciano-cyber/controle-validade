@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1038.
+> Última atualização: 28/12/2026 · versão 1039.
+## v1039 (28/12/2026)
+- Cadastros (`row0`): sob o nome só os códigos (`codTxt`, cada um em `.cdn` sem quebrar palavra); removidos o texto de código repetido, o botão «Resolver código repetido» e a linha do autor (Admin). Repetido virou botão ⚠ (`.cdupb`, mesmo `data-cres`).
+
 ## v1038 (28/12/2026)
 - Cadastros: miniatura usa `icoHtml` (foto/ícone/câmera vazia) e `fotoIcones()` agora repinta `cadPaint()` também com `curTab==="Cadastros"` (antes só no Fiscal), então as fotos que chegam da nuvem depois aparecem. Não repinta com campo em foco.
 
