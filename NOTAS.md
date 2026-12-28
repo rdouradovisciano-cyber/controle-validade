@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1035.
+> Última atualização: 28/12/2026 · versão 1036.
+## v1036 (28/12/2026)
+- Produtos cadastrados: o EAN não aparece mais na lista (`codTxt` vazio quando não há balança/interno); a busca ainda acha por EAN.
+
 ## v1035 (28/12/2026)
 - Produtos cadastrados (`row0`, Admin/FLV/Perecíveis): miniatura (foto ou ícone) + nome; com código de balança/interno mostra só «Balança N · Interno N» (função `codTxt`), sem EAN; sem eles mostra o EAN. Teste simulado.
 
