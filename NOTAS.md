@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1036.
+> Última atualização: 28/12/2026 · versão 1037.
+## v1037 (28/12/2026)
+- Cadastros (não-Fiscal): `#cForm` recolhido (`.cmin`) mostrando só o botão dourado «Novo cadastro»; `cadForm(abrir)` abre ao tocar no título, ao editar (`cadEdit`) e ao ler código (`cadScan`); `cadReset` recolhe (após salvar/cancelar). Fiscal inalterado.
+
 ## v1036 (28/12/2026)
 - Produtos cadastrados: o EAN não aparece mais na lista (`codTxt` vazio quando não há balança/interno); a busca ainda acha por EAN.
 

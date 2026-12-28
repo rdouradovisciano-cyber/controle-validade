@@ -4282,3 +4282,10 @@ html:root body #pesLista .pgh~.pgh{margin-top:18px!important}
 
 .cadrow .cfoto.vz{opacity:.35}
 .cadrow .cfoto.ic{display:flex;align-items:center;justify-content:center;font-size:24px}
+
+/* v1037 — Cadastros: formulário recolhido por padrão */
+html:root body:not([data-setor="Fiscal"]) #cForm.cmin>*:not(#cTitulo){display:none!important}
+html:root body:not([data-setor="Fiscal"]) #cForm.cmin{padding:0!important;border-left-width:1px!important;background:none!important}
+html:root body:not([data-setor="Fiscal"]) #cForm.cmin #cTitulo{margin:0;padding:16px 18px;border-radius:16px;background:linear-gradient(#f6dc84,#c9a23a);color:#1a1405;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer}
+html:root body:not([data-setor="Fiscal"]) #cForm.cmin #cTitulo::before{background:#1a1405;color:#f6dc84}
+html:root body:not([data-setor="Fiscal"]) #cForm:not(.cmin) #cTitulo{cursor:pointer}

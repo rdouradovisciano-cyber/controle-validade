@@ -2687,7 +2687,10 @@ function cFormMostra(v) { $("cForm").classList.toggle("aberto", v); if (SETOR ==
 $("cNovo").onclick = () => { cFormMostra(true); $("cMais").open = true; $("cCancela").hidden = false; $("cNome").focus(); window.scrollTo(0, 0); };
 $("cRevBtn").onclick = () => { const x = cadGroups().find(y => y.k === cadEdit); if (!x) return; const on = !revOn(x.name); revSet(x.name, on); $("cRevBtn").textContent = on ? "🚩 Tirar marca de revisar" : "🚩 Marcar para revisar"; cadPaint(); toast(on ? "Marcado para revisar." : "Marca de revisão removida."); };
 $("cExcluir").onclick = () => { const x = cadGroups().find(y => y.k === cadEdit); if (x) cadExcluir(x); };
-function cadReset() { cadFotoZera(); cadEdit = null; if ($("cEanAv")) { $("cEanAv").hidden = true; $("cEanAv").innerHTML = ""; } ["cNome", "cEan", "cPlu", "cDon"].forEach(i => $(i).value = ""); $("cTitulo").textContent = "Novo cadastro"; $("cSalvar").textContent = "Cadastrar"; $("cCancela").hidden = true; $("cEditAcoes").hidden = true; cFormMostra(false); $("cEanN").textContent = "0/13"; simOk = ""; if ($("cSim")) { $("cSim").hidden = true; $("cSim").innerHTML = ""; } }
+// v1037 — Cadastros: o formulário «Novo cadastro» fica recolhido (só um botão) e abre ao tocar; edição e leitura de código abrem sozinhas
+function cadForm(abrir) { const f = $("cForm"), t = $("cTitulo"); if (!f || !t) return; f.classList.toggle("cmin", !abrir); t.setAttribute("aria-expanded", abrir ? "true" : "false"); if (abrir) setTimeout(() => { try { if (!$("cNome").value) $("cNome").focus(); } catch (e) {} }, 60); }
+document.addEventListener("click", e => { const t = e.target.closest("#cTitulo"); if (t && $("cForm").classList.contains("cmin")) cadForm(true); else if (t && !cadEdit) cadForm(false); });
+function cadReset() { cadFotoZera(); cadEdit = null; cadForm(false); if ($("cEanAv")) { $("cEanAv").hidden = true; $("cEanAv").innerHTML = ""; } ["cNome", "cEan", "cPlu", "cDon"].forEach(i => $(i).value = ""); $("cTitulo").textContent = "Novo cadastro"; $("cSalvar").textContent = "Cadastrar"; $("cCancela").hidden = true; $("cEditAcoes").hidden = true; cFormMostra(false); $("cEanN").textContent = "0/13"; simOk = ""; if ($("cSim")) { $("cSim").hidden = true; $("cSim").innerHTML = ""; } }
 function cadSimList() {   // cadastros com nome igual ou parecido ao que está sendo digitado
   const nm = $("cNome").value.trim().replace(/\s+/g, " "); if (nm.length < 3) return [];
   const own = cadEdit ? (cadGroups().find(y => y.k === cadEdit) || {}).name || "" : "", me = norm(nm), ig = norm(own);
@@ -2853,7 +2856,7 @@ $("cLista").onclick = e => { { const fx = e.target.closest("[data-fatdel]"); if 
   const x = cadGroups().find(y => y.k === b.dataset.cdel); if (x) cadExcluir(x); };
 function cadAbrir(x) { cadEdit = x.k;
   cFormMostra(true); $("cNome").value = x.name; $("cEan").value = x.barcode; $("cPlu").value = x.plu; $("cDon").value = x.don; cMaisAuto(); $("cEanN").textContent = x.barcode.length + "/13";
-  $("cTitulo").textContent = "Editando cadastro"; $("cSalvar").textContent = "Salvar alterações"; $("cCancela").hidden = false; $("cEditAcoes").hidden = false; $("cRevBtn").textContent = revOn(x.name) ? "🚩 Tirar marca de revisar" : "🚩 Marcar para revisar";
+  cadForm(true); $("cTitulo").textContent = "Editando cadastro"; $("cSalvar").textContent = "Salvar alterações"; $("cCancela").hidden = false; $("cEditAcoes").hidden = false; $("cRevBtn").textContent = revOn(x.name) ? "🚩 Tirar marca de revisar" : "🚩 Marcar para revisar";
   { cFotoFile = null; const d = fotoCache[fotoK(x.name)] || "", box = $("cFotoBox"); box.hidden = !d; box.innerHTML = d ? `<img class="pf-img" src="${d}" alt="Foto atual do produto"><div class="cfi"><b>Foto atual do produto</b><small class="muted">Para trocar, toque em «Trocar foto» e depois em «Salvar alterações».</small></div>` : ""; $("cFotoBtn").textContent = d ? (SETOR === FIS ? "📷 Trocar foto" : "📷 Trocar foto do produto") : (SETOR === FIS ? "📷 Tirar foto" : CAD_FOTO_TXT); }   // mostra a foto que o produto já tem e deixa trocar
   window.scrollTo(0, 0); }
 function cadApagar(x) {   // manda o cadastro e todos os lotes para a lixeira (3 dias) e tira a marca de revisar
@@ -2928,6 +2931,7 @@ if ($("cLixo")) $("cLixo").onclick = lixoAbrir;
 // ---------- Cadastros: preencher o código lendo com a câmera ----------
 async function cadScan(code) {
   stopScanner(); closeModal();
+  cadForm(true);
   const d = String(code).replace(/\D/g, "");
   sinal(!d || (!isScale(d) && d.length > 13) || (!isScale(d) && !cadEdit && products.some(p => p.barcode === d)) ? "erro" : "ok");
   if (!d) return toast("Esse código não é só de números. Digite-o no campo.");
