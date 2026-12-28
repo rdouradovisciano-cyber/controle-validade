@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 27/12/2026 · versão 1034.
+> Última atualização: 28/12/2026 · versão 1035.
+## v1035 (28/12/2026)
+- Produtos cadastrados (`row0`, Admin/FLV/Perecíveis): miniatura (foto ou ícone) + nome; com código de balança/interno mostra só «Balança N · Interno N» (função `codTxt`), sem EAN; sem eles mostra o EAN. Teste simulado.
+
 ## v1034 (27/12/2026)
 - Admin (`ehRenato()`): botão `#excluirProd` no formulário de edição de produto de Perecíveis; apaga todos os registros iguais (nome+PLU+interno+EAN), com confirmação e «Desfazer»; registra `logAtv("excluiu")`. Outros usuários não veem o botão. Regra do Firestore `products` precisa permitir delete (já é usada por `remover`).
 
