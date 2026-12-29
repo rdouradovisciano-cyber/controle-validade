@@ -4709,7 +4709,7 @@ function invQuemPaint() { invIniPaint(); const el = $("invQuem"); if (!el) retur
 let invAberto = new Set();
 function invPessoas(entra) {
   const L = invPartes(); if (!L.length) return `<p class="invsub" style="text-align:center;padding:26px 10px">Ninguém contou ainda.<br>Quem contar aparece aqui.</p>`;
-  return L.map((x, i) => { const ab = invAberto.has(x.n); return `<div class="invpes${i === 0 ? " lider" : ""}"><button type="button" data-pessoa="${esc(x.n)}" aria-expanded="${ab}"><span class="nm">${["🥇", "🥈", "🥉"][i] || "👤"} <b>${esc(x.n)}</b></span><strong>${x.pc}%</strong><span class="barra"><i style="width:${Math.max(x.pc, 4)}%"></i></span><small>${x.itens.length} ${x.itens.length === 1 ? "item contado" : "itens contados"} · ${ab ? "esconder ▲" : "ver o que contou ▼"}</small></button>${ab ? `<ul>${x.itens.map(it => `<li><span>${esc(it.nome)}</span><em>${esc(it.qt)}</em></li>`).join("")}</ul>` : ""}</div>`; }).join("");
+  return L.map((x, i) => { const ab = invAberto.has(x.n); return `<div class="invpes${i === 0 ? " lider" : ""}"><button type="button" data-pessoa="${esc(x.n)}" aria-expanded="${ab}"><span class="nm"><b>${esc(x.n)}</b></span><strong>${x.pc}%</strong><span class="barra"><i style="width:${Math.max(x.pc, 4)}%"></i></span><small>${x.itens.length} ${x.itens.length === 1 ? "item contado" : "itens contados"} · ${ab ? "esconder ▲" : "ver o que contou ▼"}</small></button>${ab ? `<ul>${x.itens.map(it => `<li><span>${esc(it.nome)}</span><em>${esc(it.qt)}</em></li>`).join("")}</ul>` : ""}</div>`; }).join("");
 }
 let invAba = "todos";   // abas do Inventário: todos (Contar), faltam, contados, resumo
 const invMes = () => invC[invMesK()] || {};
@@ -4745,7 +4745,7 @@ function invCard(i, m) {
 function invLista() {
   const el = $("invV") && $("invV").querySelector("#list"); if (!el) return; const m = invMes(), q = norm(invQ).trim();
   const col = $("invCol"); if (col) col.style.display = invAba === "inventariantes" && !q ? "none" : "";
-  if (invAba === "inventariantes" && !q) { el.innerHTML = invPessoas(); const n = invPartes().length, lt = $("invV").querySelector(".listtotal"); if (lt) lt.textContent = n ? n + (n === 1 ? " inventariante" : " inventariantes") : ""; invProg(); return; }
+  if (invAba === "inventariantes" && !q) { el.innerHTML = invPessoas(); const n = invPartes().length, lt = $("invV").querySelector(".listtotal"); if (lt) lt.textContent = n ? n + (n === 1 ? " usuário" : " usuários") : ""; invProg(); return; }
   let L = invAtivos().filter(i => (!q || norm(i[1] + " " + i[0] + " " + i[2]).includes(q)) && (q ? true : invAba === "todos" ? invCont(m[i[0]]) : invAba === "faltam" ? !invCont(m[i[0]]) : invCont(m[i[0]])));
   if (invAba === "todos" && !q) L = L.sort((a, b) => ((m[b[0]] || {}).t || 0) - ((m[a[0]] || {}).t || 0));   // Contar: só o que já foi contado, o último em cima
   el.innerHTML = L.map(i => invCard(i, m)).join("") || `<p class="invsub" style="text-align:center;padding:26px 10px">${invAba === "faltam" ? "Tudo contado. 🎉" : invAba === "todos" ? "Nada contado ainda.<br>Toque no botão de bipar, ou busque o produto, para começar." : "Nada por aqui."}</p>`;
@@ -4835,7 +4835,7 @@ function invPaint() {
   <button type="button" id="moreBtn" aria-label="Sair do inventário">✕</button>
   <input id="search" type="search" placeholder="Buscar produto pelo nome ou código" autocomplete="off" aria-label="Buscar produto" value="${esc(invQ)}">
   <section class="panel"><div id="invIni" class="invini"></div><div class="invprog"><div class="invbar"><span></span></div><small><span id="invProgT"></span><span class="invpct"></span></small></div><div id="invQuem" class="invquem"></div>${invAba === "resumo" ? invResumo() : `<div class="invcol" id="invCol"><button type="button" data-col="l" class="${invCol === "l" ? "on" : ""}">Contando na loja</button><button type="button" data-col="e" class="${invCol === "e" ? "on" : ""}">Contando no estoque</button></div><div id="list"></div><p class="listtotal"></p>`}</section>
-  <div class="top"><nav class="tabbar invtabs">${tb("todos", "Contar", "i-inv")}${tb("faltam", "Faltam", "i-bus")}${tb("inventariantes", "Inventariantes", "i-pessoa")}${tb("resumo", "Resumo", "i-val")}</nav></div>${fab}`;
+  <div class="top"><nav class="tabbar invtabs">${tb("todos", "Contar", "i-inv")}${tb("faltam", "Faltam", "i-bus")}${tb("inventariantes", "Usuários", "i-pessoa")}${tb("resumo", "Resumo", "i-val")}</nav></div>${fab}`;
   invLista(); invIniPaint();
   invProg(); invOnPaint();
 }

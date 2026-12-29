@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1064.
+> Última atualização: 29/12/2026 · versão 1065.
+## v1065 (29/12/2026)
+- Inventário: aba «Inventariantes» renomeada para «Usuários», sem medalhas. Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1064 (29/12/2026)
 - Inventário: aba «Contados» virou «Inventariantes» (`invPartes`/`invPessoas`: posição, %, barra animada, itens de cada um). Testado com dados simulados; sem acesso ao Firebase.
 
