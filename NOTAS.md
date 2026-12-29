@@ -2,7 +2,13 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1047.
+> Última atualização: 29/12/2026 · versão 1049.
+## v1049 (29/12/2026)
+- Inventário em KG: selo do cartão «KG» (era «TOTAL»), folha de contagem/bip e campos Loja/Estoque em KG. Resumo e planilha mantêm os totais. Dica «deslize para retirar» não abre por cima do Inventário. Testado no Chrome com dados simulados; sem acesso ao Firebase.
+
+## v1048 (29/12/2026)
+- Inventário: bip soma +1, +1/-1, desfazer, contagem separada Loja/Estoque com nome de quem contou, lista atualizada.
+
 ## v1047 (28/12/2026)
 - Inventário, aba Contar: mostra só o que já foi contado (último em cima); com texto na busca mostra qualquer item para contar. A lista completa de pendentes fica em Faltam.
 

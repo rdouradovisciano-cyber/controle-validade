@@ -1,5 +1,19 @@
 [
  {
+  "t": "2026-12-29T04:00:10.554Z",
+  "itens": [
+   "Perecíveis: no Inventário, a contagem aparece em KG, no cartão e ao contar o item, no lugar de «Total»."
+  ]
+ },
+ {
+  "t": "2026-12-29T03:34:17.080Z",
+  "itens": [
+   "Perecíveis (Inventário): ao bipar um item, soma +1 automaticamente (bipar de novo soma mais). Botões +1/-1 e desfazer último lançamento.",
+   "Perecíveis (Inventário): contagem separada por Loja e Estoque, com nome de quem contou e aviso quando a mesma área já foi contada por outra pessoa.",
+   "Perecíveis (Inventário): lista da salsicharia atualizada (itens do inventário mensal)."
+  ]
+ },
+ {
   "t": "2026-12-29T01:52:14.402Z",
   "itens": [
    "Perecíveis: no Inventário, a aba Contar mostra só o que já foi contado, com o último em cima. A lista completa fica na aba Faltam. Buscando pelo nome ou código, aparece o produto para contar."
