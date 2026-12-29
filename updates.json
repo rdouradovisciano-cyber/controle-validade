@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-29T00:53:14.632Z",
+  "itens": [
+   "Perecíveis: o Inventário agora tem o mesmo visual da tela inicial, com busca em cima, cartões e barra de baixo. Abas: Contar, Faltam, Contados e Resumo, com o botão de bipar no meio. Toque no cartão para digitar Loja e Estoque."
+  ]
+ },
+ {
   "t": "2026-12-29T00:39:12.496Z",
   "itens": [
    "Perecíveis: no Inventário, ao bipar etiqueta de balança o app calcula o peso (total da etiqueta ÷ R$/kg) e soma na coluna escolhida. O R$/kg fica guardado para o próximo bip do mesmo produto."

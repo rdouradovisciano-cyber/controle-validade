@@ -1,1 +1,1 @@
-{"versao":"2026.12.28-1044","nota":"• Perecíveis: no Inventário, ao bipar etiqueta de balança o app calcula o peso (total da etiqueta ÷ R$/kg) e soma na coluna escolhida. O R$/kg fica guardado para o próximo bip do mesmo produto."}
+{"versao":"2026.12.28-1045","nota":"• Perecíveis: o Inventário agora tem o mesmo visual da tela inicial, com busca em cima, cartões e barra de baixo. Abas: Contar, Faltam, Contados e Resumo, com o botão de bipar no meio. Toque no cartão para digitar Loja e Estoque."}

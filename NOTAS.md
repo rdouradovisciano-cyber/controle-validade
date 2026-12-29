@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1044.
+> Última atualização: 28/12/2026 · versão 1045.
+## v1045 (28/12/2026)
+- Inventário com o visual da tela inicial: busca no topo, cartões `.pitem` (verde = contado, cinza = falta), barra de baixo própria (`.invtabs`) com abas Contar / Faltam / Contados / Resumo e o botão de bipar no meio. Toque no cartão abre Loja/Estoque (`invEditar`). Resumo: totais, copiar para planilha, marcar como feito. Usa ids repetidos de propósito (`#list`, `#search`, `#fab`, `#moreBtn`) só para herdar o CSS; os eventos ficam no `#invV`.
+
 ## v1044 (28/12/2026)
 - Inventário: etiqueta de balança (código traz o PREÇO, não o peso) → peso = total ÷ R$/kg digitado (guardado por item em `validamais-inv-preco`), soma na coluna Loja/Estoque (`invEtq`, `invEtqCalc`).
 

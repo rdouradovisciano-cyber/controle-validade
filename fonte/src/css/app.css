@@ -4332,3 +4332,36 @@ body.invOn #modal{z-index:5200}
 .invv .invf input{height:56px;font-size:24px;text-align:center;border-radius:12px;width:100%;box-sizing:border-box}
 .invv .invf .invbt .btn{flex:1;min-height:48px}
 .invv .invkg{font-size:20px;min-height:26px}.invv .invkg i{font-size:12px;opacity:.6;font-style:normal}.invv .invf #invFp{height:52px;font-size:20px}
+/* v1045: Inventário com o mesmo visual da tela inicial */
+.invL{background:radial-gradient(120% 55% at 12% 0%,#3a2f63,#17132e 42%,#0a0912)!important;padding:calc(52px + env(safe-area-inset-top)) 12px 110px!important;color:var(--ink)}
+.invL .topline{display:flex;gap:6px;align-items:center;margin:0 0 6px}
+.invL #moreBtn{position:fixed!important;top:calc(env(safe-area-inset-top) + 6px);right:10px;z-index:5400;font-size:18px!important}
+.invL #search{z-index:5400}
+.invL .invtabs{position:fixed;left:0;right:0;bottom:0;z-index:5350;display:flex;gap:4px;padding:5px 14px calc(4px + env(safe-area-inset-bottom));background:rgba(14,10,24,.96);border-top:1px solid rgba(255,255,255,.08)}
+.invL .invtabs button{flex:1 1 0;min-width:0;min-height:34px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.7);font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.invL .invtabs button:nth-child(3){margin-left:68px}
+.invL .invtabs button.on{background:linear-gradient(#f3d87a,#c9a227);color:#17130a}
+.invL .invtabs .ic{width:16px;height:16px}
+.invL .fabwrap{z-index:5360}
+.invL .pitem.prfal{background:linear-gradient(90deg,rgba(150,150,170,.22),rgba(150,150,170,.05) 62%,transparent);border-left-color:#7b7f91}
+.invL .pi-badge.sv{background:rgba(255,255,255,.1);color:inherit}
+.invL .invmet{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.invL .invmet div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px}
+.invL .invmet div.g{grid-column:1/3;background:rgba(229,193,88,.14)}
+.invL .invmet i{display:block;font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.invL .invmet b{font-size:22px;font-weight:500}
+.invL .invcol{display:flex;gap:6px;margin:4px 0 8px}.invL .invcol button{flex:1;min-height:40px;border-radius:12px;border:1px solid var(--ln,#2a2f3a);background:transparent;color:inherit;font-size:13px}
+.invL .invcol button.on{background:linear-gradient(#f3d87a,#c9a227);color:#17130a;border-color:transparent;font-weight:700}
+.invv .invq2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.invv .invq2 label i{display:block;font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.invv .invq2 input{width:100%;box-sizing:border-box;height:52px;font-size:22px;text-align:center;border-radius:12px}
+html body .invL .pitem.prfal{--tc:#8b8fa3}
+html body .invL .pitem.prfal .pi-badge{background:rgba(255,255,255,.12);color:#ecebe4;box-shadow:none}
+.invL .pi-nt{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;line-height:1.15}
+.invL .invtabs button{flex-direction:row!important;padding:0 2px!important;font-size:11.5px!important;overflow:visible!important}
+.invL .invtabs .ic{display:none}
+.invL .invtabs button:nth-child(3){margin-left:66px}
+html:root body .invL .top .tabbar.invtabs button{background:transparent!important;color:rgba(255,255,255,.75)!important;box-shadow:none!important;height:34px!important}
+html:root body .invL .top .tabbar.invtabs button.on{background:linear-gradient(#f3d87a,#c9a227)!important;color:#17130a!important}
+.invL .pi-sub2{display:block!important}.invL .pi-sub2 .pi-vc{display:inline!important;font-size:13px;opacity:.85}
+.invL .invcol button{font-size:12.5px!important;padding:0 4px!important;white-space:nowrap}
+.invL .pi-sub2 .pi-vc{white-space:nowrap;font-size:11.5px!important}
