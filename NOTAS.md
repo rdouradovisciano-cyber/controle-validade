@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1049.
+> Última atualização: 29/12/2026 · versão 1050.
+## v1050 (29/12/2026)
+- Inventário: 135258, 132092 e 137303 em UNID (`INV_UNID`); totais do Resumo só em KG; planilha com coluna «Medida»; busca em qualquer aba (inclusive Resumo) procura na lista inteira. Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1049 (29/12/2026)
 - Inventário em KG: selo do cartão «KG» (era «TOTAL»), folha de contagem/bip e campos Loja/Estoque em KG. Resumo e planilha mantêm os totais. Dica «deslize para retirar» não abre por cima do Inventário. Testado no Chrome com dados simulados; sem acesso ao Firebase.
 
