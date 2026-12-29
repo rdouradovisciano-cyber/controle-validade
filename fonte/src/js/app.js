@@ -4700,13 +4700,17 @@ function invFotoDe(code) {
 function invFotoMarca(code, t) { const o = invFo(); o[code] = t; store.set("validamais-inv-fo", o); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { fo: { [code]: t } }, { merge: true }).catch(e => console.warn("inv foto", e)); }
 function invFotoTirar(code) {   // câmera ou galeria
   const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
-  inp.onchange = async () => { const f = inp.files && inp.files[0]; if (!f) return;
+  inp.onchange = () => { const f = inp.files && inp.files[0]; if (f) invFotoSalva(code, f); };
+  inp.click();
+}
+const invNomeBusca = n => n.replace(/\b(QJO?|QJ)\b/g, "QUEIJO").replace(/\b(ENT|KG|PC|PECA|PECAKG|FRAC|FRACAO|FRACIONADO)\b|\/KG/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+function invFotoNet(code) { const it = INV_ITENS.find(i => i[0] === code); if (it) fotoNetPicker(invNomeBusca(it[1]), "", f => invFotoSalva(code, f)); }
+async function invFotoSalva(code, f) {
     try { const d = await fotoReduz(f), t = Date.now(); invImg[code] = { t, d };
       if (db) V.setDoc(V.doc(db, "sh_cfg", "invf-" + code), { img: d, em: t }).then(() => invFotoMarca(code, t), e => { console.warn(e); toast("Foto ficou só neste aparelho (a nuvem recusou)."); });
       const o = invFo(); o[code] = t; store.set("validamais-inv-fo", o);
       const fo = $("invF"); if (fo) fo.remove(); invLista(); toast("Foto salva.");
-    } catch (e) { console.warn(e); toast("Não consegui ler essa foto."); } };
-  inp.click();
+    } catch (e) { console.warn(e); toast("Não consegui ler essa foto."); }
 }
 function invCard(i, m) {
   const c = m[i[0]] || {}, ct = invCont(c), t = invNum(c.l) + invNum(c.e), nn = norm(i[1]), pr = products.find(x => x.name && norm(x.name) === nn), fl = pr ? fotoLado(pr) : "", fi = invFotoDe(i[0]), lead = fi ? `<span class="pi-lead" data-vfoto="${i[0]}"><img class="invfoto" src="${fi}" alt="Foto do produto"></span>` : fl ? `<span class="pi-lead">${fl}</span>` : `<span class="pi-lead" data-foto="${i[0]}" role="button" aria-label="Colocar foto"><span class="ico-tile ico-vazio" aria-hidden="true">${ico("cam", "ic")}</span></span>`;
@@ -4803,7 +4807,7 @@ function invPaint() {
 function invEditar(code) {   // tocar no cartão: digitar Loja e Estoque do item
   const it = INV_ITENS.find(i => i[0] === code); if (!it) return; const c = invMes()[code] || {}, by = c.by || {};
   const quem = (by.l && by.e && by.l !== by.e) ? `<small style="color:#a86b00;display:block;margin-top:4px">⚠️ Loja contado por ${esc(by.l)} · Estoque por ${esc(by.e)} (confira se cada área foi contada no lugar certo).</small>` : ((by.l || by.e) ? `<small style="display:block;margin-top:4px;opacity:.75">Contado por ${esc(by.l || by.e)}.</small>` : "");
-  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}</span>${quem}<div class="invq2"><label><i>Loja (${invMed(code)})</i><input id="invEl" inputmode="decimal" placeholder="0" value="${esc(c.l || "")}">${invChips(code, "l")}</label><label><i>Estoque (${invMed(code)})</i><input id="invEe" inputmode="decimal" placeholder="0" value="${esc(c.e || "")}">${invChips(code, "e")}</label></div><div class="invbt"><button type="button" class="btn" id="invEs" data-ic="${esc(code)}">Salvar</button><button type="button" class="btn" data-foto="${esc(code)}">📷 ${invFo()[code] ? "Trocar foto" : "Foto"}</button>${invFo()[code] ? `<button type="button" class="btn" data-semfoto="${esc(code)}">Remover foto</button>` : ""}${invCont(c) ? `<button type="button" class="btn" data-limpar="${esc(code)}">🗑 Apagar contagem</button>` : `<button type="button" class="btn" data-naotem="${esc(code)}">Não tem</button>`}<button type="button" class="btn" id="invFundo">Desfazer último</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}</span>${quem}<div class="invq2"><label><i>Loja (${invMed(code)})</i><input id="invEl" inputmode="decimal" placeholder="0" value="${esc(c.l || "")}">${invChips(code, "l")}</label><label><i>Estoque (${invMed(code)})</i><input id="invEe" inputmode="decimal" placeholder="0" value="${esc(c.e || "")}">${invChips(code, "e")}</label></div><div class="invbt"><button type="button" class="btn" id="invEs" data-ic="${esc(code)}">Salvar</button><button type="button" class="btn" data-foto="${esc(code)}">📷 ${invFo()[code] ? "Trocar foto" : "Foto"}</button><button type="button" class="btn" data-netfoto="${esc(code)}">🌐 Da internet</button>${invFo()[code] ? `<button type="button" class="btn" data-semfoto="${esc(code)}">Remover foto</button>` : ""}${invCont(c) ? `<button type="button" class="btn" data-limpar="${esc(code)}">🗑 Apagar contagem</button>` : `<button type="button" class="btn" data-naotem="${esc(code)}">Não tem</button>`}<button type="button" class="btn" id="invFundo">Desfazer último</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
 }
 let invOnl = [], invUn = null, invTm = null;
 function invOnPaint() { const c = $("invOnChip"); if (!c) return; const eu = myName(), outros = invOnl.filter(n => n && n !== eu), todos = [eu].concat(outros); c.classList.toggle("on", true); c.textContent = "● " + todos.length + " contando" + (outros.length ? ": " + todos.map(n => n === eu ? "você" : n).join(", ") : ""); }
@@ -4829,6 +4833,7 @@ function invAbrir() {
       if (g("#invComecar")) { if (!(invIni() || {}).t) invIniSalva({ t: Date.now(), por: myName().slice(0, 40) }); return toast("Inventário iniciado."); }
       if (g("#invZeraIni")) { invIniSalva({ t: 0, por: "" }); invPaint(); return toast("Horário de início apagado."); }
       if (g("#invFundo") || g("#invUndoTop")) { return invUndo(); }
+      const nf = g("[data-netfoto]"); if (nf) return invFotoNet(nf.dataset.netfoto);
       const ft = g("[data-foto]"); if (ft) return invFotoTirar(ft.dataset.foto);
       const vf = g("[data-vfoto]"); if (vf) { const d = invFotoDe(vf.dataset.vfoto); if (d) fotoZoom(d); return; }
       const sf = g("[data-semfoto]"); if (sf) { const code = sf.dataset.semfoto; delete invImg[code]; invFotoMarca(code, 0); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Foto removida."); }
