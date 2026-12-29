@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1058.
+> Última atualização: 29/12/2026 · versão 1059.
+## v1059 (29/12/2026)
+- Inventário: tocar no produto/foto abre a contagem (campo da área já em foco, Salvar em destaque); foto só muda segurando 500 ms (`invSegurar`, `invFotoMenu`). Testado com dados simulados e mouse; sem teste de toque no celular e sem acesso ao Firebase.
+
 ## v1058 (29/12/2026)
 - Inventário: removido «Desfazer último» (item e Resumo). Testado com dados simulados; sem acesso ao Firebase.
 

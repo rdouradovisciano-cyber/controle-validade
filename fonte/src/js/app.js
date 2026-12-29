@@ -4713,7 +4713,7 @@ async function invFotoSalva(code, f) {
     } catch (e) { console.warn(e); toast("Não consegui ler essa foto."); }
 }
 function invCard(i, m) {
-  const c = m[i[0]] || {}, ct = invCont(c), t = invNum(c.l) + invNum(c.e), nn = norm(i[1]), pr = products.find(x => x.name && norm(x.name) === nn), fl = pr ? fotoLado(pr) : "", fi = invFotoDe(i[0]), lead = fi ? `<span class="pi-lead" data-vfoto="${i[0]}"><img class="invfoto" src="${fi}" alt="Foto do produto"></span>` : fl ? `<span class="pi-lead">${fl}</span>` : `<span class="pi-lead" data-foto="${i[0]}" role="button" aria-label="Colocar foto"><span class="ico-tile ico-vazio" aria-hidden="true">${ico("cam", "ic")}</span></span>`;
+  const c = m[i[0]] || {}, ct = invCont(c), t = invNum(c.l) + invNum(c.e), nn = norm(i[1]), pr = products.find(x => x.name && norm(x.name) === nn), fl = pr ? fotoLado(pr) : "", fi = invFotoDe(i[0]), lead = `<span class="pi-lead" data-lead="${i[0]}">${fi ? `<img class="invfoto" src="${fi}" alt="Foto do produto">` : fl || `<span class="ico-tile ico-vazio" aria-hidden="true">${ico("cam", "ic")}</span>`}</span>`;
   return `<article class="pitem ${ct ? "prok" : "prfal"}" data-ic="${i[0]}"><div class="pi-main"><div class="pi-toprow"><span class="pi-tags"></span><span class="pi-dt" title="Número do item">${esc(i[0])}</span></div>${lead}<div class="pi-txt"><b class="pi-nome"><span class="pi-nt">${esc(nomeBonito(i[1]))}</span></b>${ct ? `<small class="pi-sub2"><span class="pi-vc">Loja ${esc(c.l || "0")} · Est. ${esc(c.e || "0")}</span></small>${c.p ? `<small class="invpor">por ${esc(c.p)}${c.t ? " · " + new Date(c.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : ""}</small>` : ""}` : ""}</div>${ct ? `<div class="pi-badge"><b>${invFmt(t)}</b><span>${invMed(i[0])}</span></div>` : ""}</div>${!ct && invAba === "faltam" ? `<button type="button" class="invnt" data-naotem="${i[0]}">Não tem</button>` : ""}</article>`;
 }
 function invLista() {
@@ -4805,7 +4805,20 @@ function invPaint() {
 function invEditar(code) {   // tocar no cartão: digitar Loja e Estoque do item
   const it = INV_ITENS.find(i => i[0] === code); if (!it) return; const c = invMes()[code] || {}, by = c.by || {};
   const quem = (by.l && by.e && by.l !== by.e) ? `<small style="color:#a86b00;display:block;margin-top:4px">⚠️ Loja contado por ${esc(by.l)} · Estoque por ${esc(by.e)} (confira se cada área foi contada no lugar certo).</small>` : ((by.l || by.e) ? `<small style="display:block;margin-top:4px;opacity:.75">Contado por ${esc(by.l || by.e)}.</small>` : "");
-  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}</span>${quem}<div class="invq2"><label><i>Loja (${invMed(code)})</i><input id="invEl" inputmode="decimal" placeholder="0" value="${esc(c.l || "")}">${invChips(code, "l")}</label><label><i>Estoque (${invMed(code)})</i><input id="invEe" inputmode="decimal" placeholder="0" value="${esc(c.e || "")}">${invChips(code, "e")}</label></div><div class="invbt"><button type="button" class="btn" id="invEs" data-ic="${esc(code)}">Salvar</button><button type="button" class="btn" data-foto="${esc(code)}">📷 ${invFo()[code] ? "Trocar foto" : "Foto"}</button><button type="button" class="btn" data-netfoto="${esc(code)}">🌐 Da internet</button>${invFo()[code] ? `<button type="button" class="btn" data-semfoto="${esc(code)}">Remover foto</button>` : ""}${invCont(c) ? `<button type="button" class="btn" data-limpar="${esc(code)}">🗑 Apagar contagem</button>` : `<button type="button" class="btn" data-naotem="${esc(code)}">Não tem</button>`}<button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}</span>${quem}<div class="invq2"><label><i>Loja (${invMed(code)})</i><input id="invEl" inputmode="decimal" placeholder="0" value="${esc(c.l || "")}">${invChips(code, "l")}</label><label><i>Estoque (${invMed(code)})</i><input id="invEe" inputmode="decimal" placeholder="0" value="${esc(c.e || "")}">${invChips(code, "e")}</label></div><div class="invbt"><button type="button" class="btn" id="invEs" data-ic="${esc(code)}">Salvar</button>${invCont(c) ? `<button type="button" class="btn" data-limpar="${esc(code)}">🗑 Apagar contagem</button>` : `<button type="button" class="btn" data-naotem="${esc(code)}">Não tem</button>`}<button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+  const inp = $(invCol === "l" ? "invEl" : "invEe"); if (inp) { inp.focus(); inp.select(); }
+}
+function invFotoMenu(code) {   // segurar na foto: trocar ou remover
+  const it = INV_ITENS.find(i => i[0] === code); if (!it) return;
+  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>Foto do produto</span><div class="invbt"><button type="button" class="btn" data-foto="${code}">📷 Câmera ou galeria</button><button type="button" class="btn" data-netfoto="${code}">🌐 Da internet</button>${invFo()[code] ? `<button type="button" class="btn" data-semfoto="${code}">Remover foto</button>` : ""}<button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+}
+function invSegurar(v) {
+  let tm = null, x = 0, y = 0, engole = 0; const para = () => { clearTimeout(tm); tm = null; };
+  v.addEventListener("pointerdown", e => { para(); engole = 0; const l = e.target.closest("[data-lead]"); if (!l) return; x = e.clientX; y = e.clientY; tm = setTimeout(() => { tm = null; engole = Date.now(); try { navigator.vibrate && navigator.vibrate(15); } catch (z) {} invFotoMenu(l.dataset.lead); }, 500); });
+  v.addEventListener("pointermove", e => { if (tm && Math.hypot(e.clientX - x, e.clientY - y) > 10) para(); });
+  v.addEventListener("pointerup", para); v.addEventListener("pointercancel", para);
+  v.addEventListener("contextmenu", e => { if (e.target.closest("[data-lead]")) e.preventDefault(); });
+  v.addEventListener("click", e => { if (engole && Date.now() - engole < 1500) { engole = 0; e.stopPropagation(); e.preventDefault(); } }, true);
 }
 let invOnl = [], invUn = null, invTm = null;
 function invOnPaint() { const c = $("invOnChip"); if (!c) return; const eu = myName(), outros = invOnl.filter(n => n && n !== eu), todos = [eu].concat(outros); c.classList.toggle("on", true); c.textContent = "● " + todos.length + " contando" + (outros.length ? ": " + todos.map(n => n === eu ? "você" : n).join(", ") : ""); }
@@ -4832,7 +4845,6 @@ function invAbrir() {
       if (g("#invZeraIni")) { invIniSalva({ t: 0, por: "" }); invPaint(); return toast("Horário de início apagado."); }
       const nf = g("[data-netfoto]"); if (nf) return invFotoNet(nf.dataset.netfoto);
       const ft = g("[data-foto]"); if (ft) return invFotoTirar(ft.dataset.foto);
-      const vf = g("[data-vfoto]"); if (vf) { const d = invFotoDe(vf.dataset.vfoto); if (d) fotoZoom(d); return; }
       const sf = g("[data-semfoto]"); if (sf) { const code = sf.dataset.semfoto; delete invImg[code]; invFotoMarca(code, 0); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Foto removida."); }
       const lp = g("[data-limpar]"); if (lp) { invLimpar(lp.dataset.limpar); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Contagem apagada."); }
       const nt = g("[data-naotem]"); if (nt) { invNaoTem(nt.dataset.naotem); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Marcado como zero. Para voltar, abra o item e apague a contagem."); }
@@ -4846,7 +4858,7 @@ function invAbrir() {
       if (g("#invCopia")) { const m = invMes(), tsv = ["Código\tDescrição\tLoja\tEstoque\tTotal\tContado por\tMedida"].concat(INV_ITENS.map(i => { const c = m[i[0]] || {}; return [i[0], i[1], c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "", c.p || "", invMed(i[0])].join("\t"); })).join("\n");
         return (navigator.clipboard ? navigator.clipboard.writeText(tsv) : Promise.reject()).then(() => toast("Copiado. Cole na planilha."), () => toast("Não consegui copiar.")); }
       if (g("#invOk")) { const o = store.get("validamais-inv-feitos", {}) || {}, k = invMesK(); if (o[k]) delete o[k]; else o[k] = new Date().toLocaleDateString("pt-BR"); store.set("validamais-inv-feitos", o); return invPaint(); }
-      const cd = g("article.pitem[data-ic]"); if (cd) return invEditar(cd.dataset.ic); }; }
+      const cd = g("article.pitem[data-ic]"); if (cd) return invEditar(cd.dataset.ic); }; invSegurar(v); }
   document.body.classList.add("invOn"); invPaint(); invPresenca(true);
 }
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "inv"), sn => { const c = (sn.exists() && sn.data().c) || {}; Object.keys(c).forEach(k => { invC[k] = { ...(invC[k] || {}), ...c[k] }; }); store.set("validamais-inv-cont", invC); const pr = sn.exists() && sn.data().pr; if (pr) store.set("validamais-inv-preco", { ...(store.get("validamais-inv-preco", {}) || {}), ...pr }); const fo = sn.exists() && sn.data().fo; if (fo) store.set("validamais-inv-fo", { ...invFo(), ...fo }); const ini = sn.exists() && sn.data().ini; if (ini) { store.set("validamais-inv-ini", { ...(store.get("validamais-inv-ini", {}) || {}), ...ini }); invIniPaint(); } const a = document.activeElement; if ($("invV") && !$("invF") && !(a && a.id === "search")) (invAba === "resumo" ? invPaint() : invLista()); }, e => console.warn("inv", e)); } catch (e) { console.warn(e); } }
