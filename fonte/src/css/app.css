@@ -4401,3 +4401,8 @@ html:root body.invOn #fnetModal{z-index:6000!important}
 html:root body .invv .pi-lead[data-lead]{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 html:root body .invv .pi-lead[data-lead] *{pointer-events:none}
 html:root body .invv .invf #invEs{flex:1 0 100%;min-height:56px;font-size:18px;background:var(--gold2,#e5c158)!important;color:var(--onGold,#17130a)!important;font-weight:700}
+
+/* v1060: cancelar contagem */
+html:root body .invv .invini .invcanc{display:inline-block;margin:8px 0 0;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ln,#2a2f3a);background:transparent;color:inherit;font-size:13px;opacity:.8}
+html:root body .invv .invini small{display:block}
+html:root body.invOn .askbg{z-index:6000!important}

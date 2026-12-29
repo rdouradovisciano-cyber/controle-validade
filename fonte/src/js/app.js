@@ -4680,7 +4680,7 @@ const invFmt = n => (Math.round(n * 1000) / 1000).toString().replace(".", ",");
 const invCont = c => !!(c && (c.l !== undefined && c.l !== "" || c.e !== undefined && c.e !== ""));
 function invCloud(code) { const k = invMesK(), c = (invC[k] || {})[code] || { l: "", e: "" }; store.set("validamais-inv-cont", invC); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { c: { [k]: { [code]: { l: c.l || "", e: c.e || "", p: c.p || "", t: c.t || 0, by: { l: (c.by || {}).l || "", e: (c.by || {}).e || "" }, ls: { l: (c.ls || {}).l || [], e: (c.ls || {}).e || [] } } } } }, { merge: true }).catch(e => { console.warn(e); toast("Contagem salva só neste aparelho (a nuvem recusou)."); }); }
 function invProg() { const m = invMes(), n = INV_ITENS.filter(i => invCont(m[i[0]])).length, pc = Math.round(n / INV_ITENS.length * 100); const el = $("invProg"); if (el) el.textContent = n + " de " + INV_ITENS.length + " contados"; const t2 = $("invProgT"); if (t2) t2.textContent = "Contagem de " + new Date().toLocaleDateString("pt-BR", { month: "short", year: "2-digit" }).replace(".", "").replace(" de ", "/"); const bar = $("invV") && $("invV").querySelector(".invbar span"), pt = $("invV") && $("invV").querySelector(".invpct"); if (bar) bar.style.width = pc + "%"; if (pt) pt.textContent = pc + "%"; invQuemPaint(); return n; }
-function invQuemPaint() {   // parte de cada um nos itens contados (Loja e Estoque por pessoas diferentes = meio item para cada)
+function invQuemPaint() { invIniPaint();   // parte de cada um nos itens contados (Loja e Estoque por pessoas diferentes = meio item para cada)
   const el = $("invQuem"); if (!el) return; const m = invMes(), pts = {}; let tot = 0;
   INV_ITENS.forEach(i => { const c = m[i[0]]; if (!invCont(c)) return; let q = [...new Set([(c.by || {}).l, (c.by || {}).e].filter(Boolean))]; if (!q.length) q = c.p ? [c.p] : []; if (!q.length) return; tot++; q.forEach(n => { pts[n] = (pts[n] || 0) + 1 / q.length; }); });
   el.innerHTML = Object.keys(pts).sort((a, b) => pts[b] - pts[a]).map(n => `<span><b>${esc(n)}</b> ${Math.round(pts[n] / tot * 100)}%</span>`).join("");
@@ -4727,7 +4727,16 @@ function invLista() {
 // início do balanço do mês, igual para todos (sh_cfg/inv.ini)
 const invIni = () => (store.get("validamais-inv-ini", {}) || {})[invMesK()];
 const invIniTxt = x => new Date(x.t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", " às");
-function invIniPaint() { const el = $("invIni"); if (!el) return; const x = invIni(); el.innerHTML = x && x.t ? `<small>▶ Início: <b>${invIniTxt(x)}</b> · ${esc(x.por || "")}</small>` : `<button type="button" id="invComecar" class="btn">▶ Começar inventário</button>`; }
+function invIniPaint() { const el = $("invIni"); if (!el) return; const x = invIni(), m = invMes(), tem = (x && x.t) || INV_ITENS.some(i => invCont(m[i[0]])); el.innerHTML = (x && x.t ? `<small>▶ Início: <b>${invIniTxt(x)}</b> · ${esc(x.por || "")}</small>` : `<button type="button" id="invComecar" class="btn">▶ Começar inventário</button>`) + (tem ? `<button type="button" id="invCancela" class="invcanc">✕ Cancelar contagem</button>` : ""); }
+async function invCancelar() {   // apaga início e contagens do mês (fotos e R$/kg ficam)
+  const k = invMesK(), m = invMes(), cods = INV_ITENS.map(i => i[0]).filter(c => invCont(m[c])), n = cods.length;
+  if (!(await askConfirm({ icon: "🗑", title: "Cancelar a contagem?", text: `Apaga o início e ${n} ${n === 1 ? "item contado" : "itens contados"}, para todos.`, ok: "Cancelar contagem", cancel: "Voltar" }))) return;
+  const vazio = {}; cods.forEach(c => { vazio[c] = { l: "", e: "", p: "", t: Date.now(), by: { l: "", e: "" }, ls: { l: [], e: [] } }; });
+  invC[k] = { ...(invC[k] || {}), ...vazio }; store.set("validamais-inv-cont", invC);
+  const feitos = store.get("validamais-inv-feitos", {}) || {}; delete feitos[k]; store.set("validamais-inv-feitos", feitos);
+  if (db && n) V.setDoc(V.doc(db, "sh_cfg", "inv"), { c: { [k]: vazio } }, { merge: true }).catch(e => { console.warn(e); toast("Apagado só neste aparelho (a nuvem recusou)."); });
+  invIniSalva({ t: 0, por: "" }); const f = $("invF"); if (f) f.remove(); invPaint(); toast("Contagem cancelada.");
+}
 function invIniSalva(x) { const k = invMesK(), o = store.get("validamais-inv-ini", {}) || {}; o[k] = x; store.set("validamais-inv-ini", o); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { ini: { [k]: x } }, { merge: true }).catch(e => { console.warn(e); toast("Início salvo só neste aparelho (a nuvem recusou)."); }); invIniPaint(); }
 let invCol = "l";   // coluna que está sendo contada: l = Loja, e = Estoque
 function invSnap(code) { const k = invMesK(); invC[k] = invC[k] || {}; const c = (invC[k][code] = invC[k][code] || { l: "", e: "" }); return { k, c }; }
@@ -4780,7 +4789,7 @@ function invResumo() {
   return `<div class="invmet"><div><i>Contados</i><b>${n} de ${INV_ITENS.length}</b></div><div><i>Faltam</i><b>${INV_ITENS.length - n}</b></div><div><i>Total loja (KG)</i><b>${invFmt(tl)}</b></div><div><i>Total estoque (KG)</i><b>${invFmt(te)}</b></div><div class="g"><i>Total geral (KG)</i><b>${invFmt(tl + te)}</b></div></div>
   <div class="invst ${f ? "ok" : ""}" style="margin:10px 2px">${f ? "✅ Balanço feito em " + esc(f) : "⏳ Balanço ainda não marcado como feito"}</div>
   <p class="invsub" style="margin:6px 2px 0">Cada bip pede o peso e soma. Toque numa pesagem (✕) para apagar. Quem contou fica registrado.</p>
-  <div class="invbt"><button type="button" id="invXls" class="btn">Enviar Excel</button>${(invIni() || {}).t ? `<button type="button" id="invZeraIni" class="btn">Apagar início</button>` : ""}<button type="button" id="invCopia" class="btn">Copiar para planilha</button><button type="button" id="invOk" class="btn">${f ? "Desfazer “feito”" : "Marcar como feito"}</button></div>`;
+  <div class="invbt"><button type="button" id="invXls" class="btn">Enviar Excel</button><button type="button" id="invCopia" class="btn">Copiar para planilha</button><button type="button" id="invOk" class="btn">${f ? "Desfazer “feito”" : "Marcar como feito"}</button></div>`;
 }
 async function invExcel() {
   const m = invMes(), cel = v => { let t = String(v == null ? "" : v); if (/^[=+@-]/.test(t)) t = "'" + t; return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
@@ -4842,7 +4851,7 @@ function invAbrir() {
       if (g("#invF0")) { const f = $("invF"); if (f) f.remove(); return; }
       if (g("#invF2")) { const f = $("invF"); if (f) f.remove(); const b = v.querySelector("#search"); if (b) b.focus(); return; }
       if (g("#invComecar")) { if (!(invIni() || {}).t) invIniSalva({ t: Date.now(), por: myName().slice(0, 40) }); return toast("Inventário iniciado."); }
-      if (g("#invZeraIni")) { invIniSalva({ t: 0, por: "" }); invPaint(); return toast("Horário de início apagado."); }
+      if (g("#invCancela")) return invCancelar();
       const nf = g("[data-netfoto]"); if (nf) return invFotoNet(nf.dataset.netfoto);
       const ft = g("[data-foto]"); if (ft) return invFotoTirar(ft.dataset.foto);
       const sf = g("[data-semfoto]"); if (sf) { const code = sf.dataset.semfoto; delete invImg[code]; invFotoMarca(code, 0); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Foto removida."); }
