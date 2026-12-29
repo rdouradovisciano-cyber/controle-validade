@@ -4378,3 +4378,8 @@ html:root body .invv .invchips i{font-style:normal;opacity:.55;font-size:12px}
 html:root body .invv .invq2 input{width:100%;box-sizing:border-box}
 html:root body .invv .invf{max-height:80vh;overflow:auto}
 html:root body .invv article.pitem .invnt{display:block;width:calc(100% - 16px);margin:0 8px 8px;min-height:40px;border-radius:12px;border:1px solid var(--ln,#2a2f3a);background:transparent;color:inherit;font-size:14px}
+
+/* v1053: início do inventário */
+html:root body .invv .invini{margin:0 0 8px;text-align:center}
+html:root body .invv .invini .btn{width:100%;min-height:48px;border-radius:12px;background:var(--gold2,#e5c158)!important;color:var(--onGold,#17130a)!important;font-weight:600}
+html:root body .invv .invini small{font-size:14px;opacity:.85}
