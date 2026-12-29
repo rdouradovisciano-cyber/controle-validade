@@ -4686,7 +4686,10 @@ const invFora = code => invRm()[code] > 0;
 const invAtivos = () => INV_ITENS.filter(i => !invFora(i[0]));
 const invLixo = () => (invIni() || {}).fim ? [] : INV_ITENS.filter(i => invFora(i[0]) && Date.now() - invRm()[i[0]] < 2 * 864e5);
 function invRmSalva(x) { const k = invMesK(), o = store.get("validamais-inv-rm", {}) || {}; o[k] = { ...(o[k] || {}), ...x }; store.set("validamais-inv-rm", o); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { rm: { [k]: x } }, { merge: true }).catch(e => { console.warn(e); toast("Removido só neste aparelho (a nuvem recusou)."); }); }
-function invTiraItem(code) { invRmSalva({ [code]: Date.now() }); invLista(); invAviso(code); }
+async function invTiraItem(code) {
+  const it = INV_ITENS.find(i => i[0] === code); if (!it) return;
+  if (!(await askConfirm({ icon: "🗑", title: "Tem certeza disso?", text: `${nomeBonito(it[1])} sairá do relatório de contagem e ficará na lixeira por até 2 dias ou até terminar o inventário.`, ok: "Sim, tirar", cancel: "Voltar" }))) return;
+  invRmSalva({ [code]: Date.now() }); invLista(); invAviso(code); }
 function invVolta(code) { invRmSalva({ [code]: 0 }); const a = $("invUndoBar"); if (a) a.remove(); invAba === "resumo" ? invPaint() : invLista(); }
 function invAviso(code) {   // barra «Desfazer» por alguns segundos
   const v = $("invV"); if (!v) return; let a = $("invUndoBar"); if (a) a.remove(); const it = INV_ITENS.find(i => i[0] === code);

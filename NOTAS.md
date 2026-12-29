@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1067.
+> Última atualização: 29/12/2026 · versão 1068.
+## v1068 (29/12/2026)
+- Inventário: confirmação «Tem certeza disso?» antes de tirar item (✕ em Faltam). Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1067 (29/12/2026)
 - Inventário: ✕ em Faltam tira o item da contagem (Lixeira); ✕ em Contar apaga só a contagem, com confirmação (`invZerar`). Testado com dados simulados; sem acesso ao Firebase.
 
