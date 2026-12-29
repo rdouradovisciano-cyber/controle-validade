@@ -4740,7 +4740,7 @@ async function invFotoSalva(code, f) {
 }
 function invCard(i, m) {
   const c = m[i[0]] || {}, ct = invCont(c), t = invNum(c.l) + invNum(c.e), nn = norm(i[1]), pr = products.find(x => x.name && norm(x.name) === nn), fl = pr ? fotoLado(pr) : "", fi = invFotoDe(i[0]), lead = `<span class="pi-lead" data-lead="${i[0]}">${fi ? `<img class="invfoto" src="${fi}" alt="Foto do produto">` : fl || `<span class="ico-tile ico-vazio" aria-hidden="true">${ico("cam", "ic")}</span>`}</span>`;
-  return `<article class="pitem ${ct ? "prok" : "prfal"}" data-ic="${i[0]}"><div class="pi-main"><div class="pi-toprow"><span class="pi-tags"></span><span class="pi-dt" title="Número do item">${esc(i[0])}</span></div>${lead}<div class="pi-txt"><b class="pi-nome"><span class="pi-nt">${esc(nomeBonito(i[1]))}</span></b>${ct ? `<small class="pi-sub2"><span class="pi-vc">Loja ${esc(c.l || "0")} · Est. ${esc(c.e || "0")}</span></small>${c.p ? `<small class="invpor">por ${esc(c.p)}${c.t ? " · " + new Date(c.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : ""}</small>` : ""}` : ""}</div>${ct ? `<div class="pi-badge"><b>${invFmt(t)}</b><span>${invMed(i[0])}</span></div>` : ""}</div>${!ct && invAba === "faltam" ? `<button type="button" class="invnt" data-naotem="${i[0]}">Não tem</button>` : ""}<button type="button" class="invx" data-tirar="${i[0]}" aria-label="Não precisa contar">✕</button></article>`;
+  return `<article class="pitem ${ct ? "prok" : "prfal"}" data-ic="${i[0]}"><div class="pi-main"><div class="pi-toprow"><span class="pi-tags"></span><span class="pi-dt" title="Número do item">${esc(i[0])}</span></div>${lead}<div class="pi-txt"><b class="pi-nome"><span class="pi-nt">${esc(nomeBonito(i[1]))}</span></b>${ct ? `<small class="pi-sub2"><span class="pi-vc">Loja ${esc(c.l || "0")} · Est. ${esc(c.e || "0")}</span></small>${c.p ? `<small class="invpor">por ${esc(c.p)}${c.t ? " · " + new Date(c.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : ""}</small>` : ""}` : ""}</div>${ct ? `<div class="pi-badge"><b>${invFmt(t)}</b><span>${invMed(i[0])}</span></div>` : ""}</div>${!ct && invAba === "faltam" ? `<button type="button" class="invnt" data-naotem="${i[0]}">Não tem</button>` : ""}${invAba === "faltam" && !ct ? `<button type="button" class="invx" data-tirar="${i[0]}" aria-label="Não precisa contar">✕</button>` : invAba === "todos" && ct ? `<button type="button" class="invx" data-zerar="${i[0]}" aria-label="Apagar contagem">✕</button>` : ""}</article>`;
 }
 function invLista() {
   const el = $("invV") && $("invV").querySelector("#list"); if (!el) return; const m = invMes(), q = norm(invQ).trim();
@@ -4771,6 +4771,11 @@ function invSnap(code) { const k = invMesK(); invC[k] = invC[k] || {}; const c =
 function invGuarda(code) { return invSnap(code).c; }
 function invPesagens(c, col) { const L = (c.ls || {})[col] || [], tot = invNum(c[col]); return Math.abs(L.reduce((a, v) => a + invNum(v), 0) - tot) < 0.001 ? L.slice() : (tot > 0 ? [c[col]] : []); }   // contagem antiga sem lista vira 1 pesagem
 function invGrava(code, c, col) { c.p = myName(); c.t = Date.now(); c.by = c.by || {}; c.by[col] = c.p; invCloud(code); }
+async function invZerar(code) {   // ✕ da aba Contar: apaga só a contagem (o item volta para Faltam)
+  const it = INV_ITENS.find(i => i[0] === code), c = invMes()[code] || {}; if (!it) return;
+  if (!(await askConfirm({ icon: "🗑", title: "Apagar a contagem?", text: `${nomeBonito(it[1])}: ${invFmt(invNum(c.l) + invNum(c.e))} ${invMed(code)}. O produto continua na lista, em Faltam.`, ok: "Apagar", cancel: "Voltar" }))) return;
+  invLimpar(code); invLista(); toast("Contagem apagada.");
+}
 function invPesar(code, col, v) { if (invFora(code)) invRmSalva({ [code]: 0 }); const c = invGuarda(code), L = invPesagens(c, col).concat(invFmt(v)); c.ls = c.ls || {}; c.ls[col] = L; c[col] = invFmt(L.reduce((a, x) => a + invNum(x), 0)); invGrava(code, c, col); }
 function invTirar(code, col, i) { const c = invGuarda(code), L = invPesagens(c, col); L.splice(i, 1); c.ls = c.ls || {}; c.ls[col] = L; c[col] = L.length ? invFmt(L.reduce((a, x) => a + invNum(x), 0)) : ""; invGrava(code, c, col); }
 function invNaoTem(code) { const c = invGuarda(code); c.l = "0"; c.e = "0"; c.ls = { l: [], e: [] }; c.p = myName(); c.t = Date.now(); c.by = { l: c.p, e: c.p }; invCloud(code); }
@@ -4885,6 +4890,7 @@ function invAbrir() {
       const ft = g("[data-foto]"); if (ft) return invFotoTirar(ft.dataset.foto);
       const sf = g("[data-semfoto]"); if (sf) { const code = sf.dataset.semfoto; delete invImg[code]; invFotoMarca(code, 0); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Foto removida."); }
       const lp = g("[data-limpar]"); if (lp) { invLimpar(lp.dataset.limpar); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Contagem apagada."); }
+      const zr = g("[data-zerar]"); if (zr) return invZerar(zr.dataset.zerar);
       const tr = g("[data-tirar]"); if (tr) return invTiraItem(tr.dataset.tirar);
       const vt = g("[data-volta]"); if (vt) { const naFolha = !!vt.closest("#invF"); invVolta(vt.dataset.volta); if (naFolha) invLixeira(); return toast("Voltou para a contagem."); }
       if (g("#invLix")) return invLixeira();
