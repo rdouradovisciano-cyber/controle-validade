@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1042.
+> Última atualização: 28/12/2026 · versão 1043.
+## v1043 (28/12/2026)
+- Inventário: botão «Bipar produto» (scanMode `inv`), escolha Loja/Estoque (`invCol`), `invAchar` acha o item por número do item, EAN ou cadastro (EAN/balança → código interno `codigo_doacao`, ou mesmo nome). Folha `#invF` para digitar a quantidade; item fora da lista avisa. Falta: somar peso da etiqueta de balança (depende de a etiqueta trazer peso).
+
 ## v1042 (28/12/2026)
 - Perecíveis › Inventário: lista do formulário «Estoque salsicharia» (109 itens, `INV_ITENS` no app.js) com Loja + Estoque = Total, busca, filtro «só os que faltam», copiar para planilha. Contagem por mês em `validamais-inv-cont` e na nuvem `sh_cfg/inv` (regra precisa permitir).
 

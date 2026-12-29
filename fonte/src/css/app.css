@@ -4322,3 +4322,12 @@ html:root body[data-setor="Perecíveis"] #mnInv{display:flex!important}
 .invv .invbusca{padding-left:46px!important}
 .invv .invso{justify-content:flex-start}.invv .invso input{width:22px!important;height:22px!important;min-height:0!important;flex:none;margin:0;padding:0}
 .invv .invso{font-size:14px}
+
+body.invOn #modal{z-index:5200}
+.invv .invcol{display:flex;gap:6px;margin:0 0 8px}.invv .invcol button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--ln,#2a2f3a);background:transparent;color:inherit;font-size:14px}
+.invv .invcol button.on{background:var(--gold2,#e5c158);color:var(--onGold,#17130a);border-color:transparent;font-weight:600}
+.invv .invbip{width:100%;min-height:52px;font-size:16px;margin:0 0 10px}
+.invv .invf{position:fixed;left:0;right:0;bottom:0;z-index:5300;background:var(--bg,#0b0d10);border-top:1px solid var(--gold2,#e5c158);padding:16px 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+.invv .invf>b{font-size:17px;font-weight:500}.invv .invf>span{font-size:13px;opacity:.7}
+.invv .invf input{height:56px;font-size:24px;text-align:center;border-radius:12px;width:100%;box-sizing:border-box}
+.invv .invf .invbt .btn{flex:1;min-height:48px}

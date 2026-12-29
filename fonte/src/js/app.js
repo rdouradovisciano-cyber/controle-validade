@@ -1533,6 +1533,7 @@ async function onCode(code) {
   if (scanMode === "doacao") return donationScan(code);
   if (scanMode === "etiqueta") return labelScan(code, SETOR === FIS ? etqFrame() : "");   // v955: no Fiscal guarda o quadro da câmera (a etiqueta) antes de o leitor parar
   if (scanMode === "cadastro") return cadScan(code);
+  if (scanMode === "inv") return invScan(code);
   if (scanMode === "planta" || scanMode === "plantabusca") return plCode(code);   // v823: código de barras das plantas
   sinal((isScale(code) ? products.some(p => pluIgual(p, Number(parseScale(code).item))) : products.some(p => p.barcode === code)) ? "ok" : "novo");
   if (scanMode === "form") return formCode(code);
@@ -1591,8 +1592,8 @@ function warmCam() { try { if (scanner || camWarm || !navigator.mediaDevices || 
 function soltaWarm() { clearTimeout(camWarmTm); const st = camWarm; camWarm = null; try { if (st && st.getTracks) st.getTracks().forEach(k => { try { k.stop(); } catch {} }); } catch {} }
 document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#fab, #dBarScan, #cBipar, #rAdd, #eScan, #pesBipar")) warmCam(); }, true);
 async function openScan(mode = "loja") {
-  scanMode = ["doacao", "etiqueta", "cadastro", "form", "planta", "plantabusca"].includes(mode) ? mode : "loja";
-  if (scanMode !== "form") resetForm(); show({ doacao: "Bipar itens da doação", etiqueta: "Bipar para etiqueta", cadastro: "Bipar para o cadastro", form: "Bipar o produto", planta: "Bipar a planta", plantabusca: "Bipar para achar a planta" }[scanMode] || "Ler código de barras", true);
+  scanMode = ["doacao", "etiqueta", "cadastro", "form", "planta", "plantabusca", "inv"].includes(mode) ? mode : "loja";
+  if (scanMode !== "form") resetForm(); show({ doacao: "Bipar itens da doação", etiqueta: "Bipar para etiqueta", cadastro: "Bipar para o cadastro", form: "Bipar o produto", planta: "Bipar a planta", plantabusca: "Bipar para achar a planta", inv: "Bipar para contar" }[scanMode] || "Ler código de barras", true);
   $("scanManual").textContent = scanMode === "loja" ? "Digitar código" : scanMode === "form" ? "Voltar ao formulário" : "Cancelar";
   ["retryScan", "torchBtn"].forEach(i => $(i).classList.add("hidden"));
   $("scanMsg").textContent = "Centralize o código de barras na moldura. Se não ler, digite o código abaixo."; $("manualCode").value = ""; $("nmBusca").value = ""; nmBusca();
@@ -4685,6 +4686,24 @@ function invLista() {
     return `<div class="invrow"><div class="invn"><b>${esc(i[1])}</b><i>${esc(i[0])}</i></div><div class="invq"><label><i>Loja</i><input inputmode="decimal" data-ic="${i[0]}" data-f="l" value="${esc(c.l || "")}" placeholder="0"></label><label><i>Estoque</i><input inputmode="decimal" data-ic="${i[0]}" data-f="e" value="${esc(c.e || "")}" placeholder="0"></label><div class="invt"><i>Total</i><b data-it="${i[0]}">${invCont(c) ? invFmt(t) : "—"}</b></div></div></div>`; }).join("") || '<p class="invsub">Nada encontrado.</p>';
   invProg();
 }
+let invCol = "l";   // coluna que está sendo contada: l = Loja, e = Estoque
+function invAchar(code) {   // acha o item do formulário pelo que foi bipado: número do item, EAN ou cadastro do app (EAN / código de balança → código interno)
+  const d = String(code).replace(/\D/g, ""); if (!d) return null;
+  const por = n => INV_ITENS.find(i => i[0] === String(n));
+  let r = por(Number(d)) || INV_ITENS.find(i => i[2] && i[2].replace(/\D/g, "") === d); if (r) return r;
+  const P = products.concat(rawAllAtivos()), pk = isScale(d) ? P.find(p => pluIgual(p, Number(parseScale(d).item))) : P.find(p => p.barcode === d);
+  if (pk) { r = por(pk.codigo_doacao) || INV_ITENS.find(i => i[2] && pk.barcode && i[2].replace(/\D/g, "") === String(pk.barcode)); if (r) return r;
+    const nn = norm(pk.name || ""); r = INV_ITENS.find(i => norm(i[1]) === nn); if (r) return r; }
+  return null;
+}
+function invFolha(h) { let f = $("invF"); if (!f) { f = document.createElement("div"); f.id = "invF"; f.className = "invf"; $("invV").appendChild(f); } f.innerHTML = h; return f; }
+function invScan(code) {
+  stopScanner(); closeModal(); const it = invAchar(code); sinal(it ? "ok" : "erro");
+  if (!it) { invFolha(`<b>Não está na lista do inventário</b><span>Código lido: ${esc(code)}</span><div class="invbt"><button type="button" class="btn" id="invF2">Procurar pelo nome</button><button type="button" class="btn" id="invF1">Bipar outro</button></div>`); return; }
+  const c = ((invC[invMesK()] = invC[invMesK()] || {})[it[0]] = (invC[invMesK()] || {})[it[0]] || { l: "", e: "" });
+  invFolha(`<b>${esc(it[1])}</b><span>${esc(it[0])} · contando em <b>${invCol === "l" ? "Loja" : "Estoque"}</b></span><input id="invFq" inputmode="decimal" placeholder="Quantidade" value="${esc(c[invCol] || "")}" data-ic="${it[0]}"><div class="invbt"><button type="button" class="btn" id="invFs" data-ic="${it[0]}">Salvar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+  const q = $("invFq"); q.focus(); q.select();
+}
 function invPaint() {
   const v = $("invV"); if (!v) return; const feitos = store.get("validamais-inv-feitos", {}) || {}, k = invMesK(), f = feitos[k];
   const mes = new Date().toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
@@ -4692,6 +4711,8 @@ function invPaint() {
   <p class="invsub">Salsicharia · contagem da <b>loja</b> + <b>estoque</b> · 1 vez por mês</p>
   <div class="invcard"><i>Mês atual</i><b>${esc(mes)}</b><div class="invst ${f ? "ok" : ""}"><span id="invProg"></span>${f ? " · ✅ feito em " + esc(f) : ""}</div>
     <div class="invbt"><button type="button" id="invCopia" class="btn">Copiar para planilha</button><button type="button" id="invOk" class="btn">${f ? "Desfazer “feito”" : "Marcar como feito"}</button></div></div>
+  <div class="invcol" id="invCol"><button type="button" data-col="l" class="${invCol === "l" ? "on" : ""}">Contando na loja</button><button type="button" data-col="e" class="${invCol === "e" ? "on" : ""}">Contando no estoque</button></div>
+  <button type="button" id="invBip" class="btn invbip">📷 Bipar produto</button>
   <input id="invBusca" class="invbusca" type="search" placeholder="Buscar produto ou código" value="${esc(invQ)}" autocomplete="off">
   <label class="invso"><input type="checkbox" id="invSo" ${invSo ? "checked" : ""}> Mostrar só os que faltam contar</label>
   <div id="invLista"></div>`;
@@ -4701,13 +4722,18 @@ function invAbrir() {
   logAcesso("Inventário");
   let v = $("invV"); if (!v) { v = document.createElement("div"); v.id = "invV"; v.className = "escv invv"; document.body.appendChild(v);
     v.oninput = e => { const t = e.target; if (t.id === "invBusca") { invQ = t.value; return invLista(); }
-      if (t.dataset.ic) { const k = invMesK(), c = ((invC[k] = invC[k] || {})[t.dataset.ic] = invC[k][t.dataset.ic] || { l: "", e: "" }); c[t.dataset.f] = t.value; const b = v.querySelector('[data-it="' + t.dataset.ic + '"]'); if (b) b.textContent = invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "—"; store.set("validamais-inv-cont", invC); invProg(); } };
-    v.onchange = e => { const t = e.target; if (t.id === "invSo") { invSo = t.checked; return invLista(); } if (t.dataset.ic) invCloud(t.dataset.ic); };
-    v.onclick = e => { if (e.target.closest("#invX")) return v.remove();
+      if (t.dataset.ic && t.dataset.f) { const k = invMesK(), c = ((invC[k] = invC[k] || {})[t.dataset.ic] = invC[k][t.dataset.ic] || { l: "", e: "" }); c[t.dataset.f] = t.value; const b = v.querySelector('[data-it="' + t.dataset.ic + '"]'); if (b) b.textContent = invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "—"; store.set("validamais-inv-cont", invC); invProg(); } };
+    v.onchange = e => { const t = e.target; if (t.id === "invSo") { invSo = t.checked; return invLista(); } if (t.dataset.ic && t.dataset.f) invCloud(t.dataset.ic); };
+    v.onclick = e => { if (e.target.closest("#invX")) { document.body.classList.remove("invOn"); return v.remove(); }
+      const cb = e.target.closest("[data-col]"); if (cb) { invCol = cb.dataset.col; return invPaint(); }
+      if (e.target.closest("#invBip") || e.target.closest("#invF1")) { const f = $("invF"); if (f) f.remove(); return openScan("inv"); }
+      if (e.target.closest("#invF0")) { const f = $("invF"); if (f) f.remove(); return; }
+      if (e.target.closest("#invF2")) { const f = $("invF"); if (f) f.remove(); const b = $("invBusca"); if (b) { b.focus(); b.scrollIntoView(); } return; }
+      const fs = e.target.closest("#invFs"); if (fs) { const k = invMesK(), c = ((invC[k] = invC[k] || {})[fs.dataset.ic] = invC[k][fs.dataset.ic] || { l: "", e: "" }); c[invCol] = $("invFq").value.trim(); invCloud(fs.dataset.ic); $("invF").remove(); invLista(); toast("Salvo."); return openScan("inv"); }
       if (e.target.closest("#invCopia")) { const m = invC[invMesK()] || {}, tsv = ["Código\tDescrição\tLoja\tEstoque\tTotal"].concat(INV_ITENS.map(i => { const c = m[i[0]] || {}; return [i[0], i[1], c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : ""].join("\t"); })).join("\n");
         return (navigator.clipboard ? navigator.clipboard.writeText(tsv) : Promise.reject()).then(() => toast("Copiado. Cole na planilha."), () => toast("Não consegui copiar.")); }
       if (e.target.closest("#invOk")) { const o = store.get("validamais-inv-feitos", {}) || {}, k = invMesK(); if (o[k]) delete o[k]; else o[k] = new Date().toLocaleDateString("pt-BR"); store.set("validamais-inv-feitos", o); invPaint(); } }; }
-  invPaint();
+  document.body.classList.add("invOn"); invPaint();
 }
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "inv"), sn => { const c = (sn.exists() && sn.data().c) || {}; Object.keys(c).forEach(k => { invC[k] = { ...(invC[k] || {}), ...c[k] }; }); store.set("validamais-inv-cont", invC); const a = document.activeElement; if ($("invV") && !(a && a.dataset && a.dataset.ic)) invLista(); }, e => console.warn("inv", e)); } catch (e) { console.warn(e); } }
 $("mnInv").onclick = () => { try { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } catch (e) {} invAbrir(); };

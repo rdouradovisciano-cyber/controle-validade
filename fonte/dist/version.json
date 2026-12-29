@@ -1,1 +1,1 @@
-{"versao":"2026.12.28-1042","nota":"• Perecíveis: «Inventário» agora tem a lista do formulário da salsicharia (109 itens). Em cada item digite Loja e Estoque, o Total é somado na hora. Tem busca, filtro «só os que faltam» e botão para copiar para planilha. A contagem é guardada por mês."}
+{"versao":"2026.12.28-1043","nota":"• Perecíveis: no Inventário dá para bipar o produto. Escolha «Contando na loja» ou «no estoque», bipe, digite a quantidade e já abre a câmera para o próximo. Se o código não estiver na lista, o app avisa."}
