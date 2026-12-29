@@ -4389,3 +4389,7 @@ html:root body .invv .invquem{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10p
 html:root body .invv .invquem:empty{display:none}
 html:root body .invv .invquem span{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--ln,#2a2f3a)}
 html:root body .invv .invquem b{font-weight:600}
+
+/* v1055: foto no inventário */
+html:root body .invv .pitem .pi-lead img.invfoto{display:block;width:82px!important;height:82px!important;max-width:82px!important;min-height:0;object-fit:cover;border-radius:12px}
+html:root body .askbg.fzv{z-index:6000!important}

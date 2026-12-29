@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1054.
+> Última atualização: 29/12/2026 · versão 1055.
+## v1055 (29/12/2026)
+- Inventário: foto por item (`sh_cfg/invf-<item>`, marcas em `sh_cfg/inv.fo`; câmera ou galeria; trocar/remover no item). Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1054 (29/12/2026)
 - Inventário: abaixo da barra, nome e % dos itens contados por pessoa (`invQuemPaint`; duas pessoas no item = meio cada). Testado com dados simulados; sem acesso ao Firebase.
 
