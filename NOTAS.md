@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1060.
+> Última atualização: 29/12/2026 · versão 1061.
+## v1061 (29/12/2026)
+- Inventário: uma contagem só, sem prazo (chave fixa «2026-12», preserva o que já foi contado; fim da virada do mês). «Salvar contagem» grava data e nome para todos (`ini.fim/fimPor`); depois vira «Nova contagem» (apaga a anterior). Datas vão no CSV. Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1060 (29/12/2026)
 - Inventário: «Cancelar contagem» no topo (confirma; apaga início e contagens do mês para todos; fotos e R$/kg ficam); substitui «Apagar início». Testado com dados simulados; sem acesso ao Firebase.
 
