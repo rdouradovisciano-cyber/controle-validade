@@ -4383,3 +4383,9 @@ html:root body .invv article.pitem .invnt{display:block;width:calc(100% - 16px);
 html:root body .invv .invini{margin:0 0 8px;text-align:center}
 html:root body .invv .invini .btn{width:100%;min-height:48px;border-radius:12px;background:var(--gold2,#e5c158)!important;color:var(--onGold,#17130a)!important;font-weight:600}
 html:root body .invv .invini small{font-size:14px;opacity:.85}
+
+/* v1054: parte de cada pessoa no inventário */
+html:root body .invv .invquem{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+html:root body .invv .invquem:empty{display:none}
+html:root body .invv .invquem span{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--ln,#2a2f3a)}
+html:root body .invv .invquem b{font-weight:600}
