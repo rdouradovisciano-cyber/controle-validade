@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1068.
+> Última atualização: 29/12/2026 · versão 1069.
+## v1069 (29/12/2026)
+- Inventário: valor acima de 50 KG ou 100 UNID pede confirmação (bip, etiqueta e edição; `invConfere`). Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1068 (29/12/2026)
 - Inventário: confirmação «Tem certeza disso?» antes de tirar item (✕ em Faltam). Testado com dados simulados; sem acesso ao Firebase.
 

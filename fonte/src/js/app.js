@@ -4779,6 +4779,12 @@ async function invZerar(code) {   // ✕ da aba Contar: apaga só a contagem (o 
   if (!(await askConfirm({ icon: "🗑", title: "Apagar a contagem?", text: `${nomeBonito(it[1])}: ${invFmt(invNum(c.l) + invNum(c.e))} ${invMed(code)}. O produto continua na lista, em Faltam.`, ok: "Apagar", cancel: "Voltar" }))) return;
   invLimpar(code); invLista(); toast("Contagem apagada.");
 }
+const invLimite = code => INV_UNID.has(code) ? 100 : 50;   // acima disso, pede confirmação
+async function invConfere(n, code) {
+  if (!(n > invLimite(code))) return true;
+  const it = INV_ITENS.find(i => i[0] === code);
+  return !!(await askConfirm({ icon: "⚠️", title: `Tem certeza? ${invFmt(n)} ${invMed(code)}`, text: `${it ? nomeBonito(it[1]) : code}: esse valor está alto. Confira antes de somar.`, ok: "Sim, está certo", cancel: "Corrigir" }));
+}
 function invPesar(code, col, v) { if (invFora(code)) invRmSalva({ [code]: 0 }); const c = invGuarda(code), L = invPesagens(c, col).concat(invFmt(v)); c.ls = c.ls || {}; c.ls[col] = L; c[col] = invFmt(L.reduce((a, x) => a + invNum(x), 0)); invGrava(code, c, col); }
 function invTirar(code, col, i) { const c = invGuarda(code), L = invPesagens(c, col); L.splice(i, 1); c.ls = c.ls || {}; c.ls[col] = L; c[col] = L.length ? invFmt(L.reduce((a, x) => a + invNum(x), 0)) : ""; invGrava(code, c, col); }
 function invNaoTem(code) { const c = invGuarda(code); c.l = "0"; c.e = "0"; c.ls = { l: [], e: [] }; c.p = myName(); c.t = Date.now(); c.by = { l: c.p, e: c.p }; invCloud(code); }
@@ -4879,7 +4885,7 @@ function invAbrir() {
   logAcesso("Inventário");
   let v = $("invV"); if (!v) { v = document.createElement("div"); v.id = "invV"; v.className = "escv invv invL"; document.body.appendChild(v);
     v.oninput = e => { const t = e.target; if (t.id === "invFp") return invEtqCalc(); if (t.id === "search") { invQ = t.value; if (invAba === "resumo") { invAba = "todos"; invPaint(); const b = v.querySelector("#search"); b.focus(); b.setSelectionRange(invQ.length, invQ.length); return; } return invLista(); } };
-    v.onclick = e => { const g = s => e.target.closest(s);
+    v.onclick = async e => { const g = s => e.target.closest(s);
       if (g("#moreBtn")) { document.body.classList.remove("invOn"); invPresenca(false); return v.remove(); }
       const pe = g("[data-pessoa]"); if (pe) { const n = pe.dataset.pessoa; invAberto.has(n) ? invAberto.delete(n) : invAberto.add(n); return invLista(); }
       const ab = g("[data-aba]"); if (ab) { invAba = ab.dataset.aba; return invPaint(); }
@@ -4899,11 +4905,11 @@ function invAbrir() {
       if (g("#invLix")) return invLixeira();
       const nt = g("[data-naotem]"); if (nt) { invNaoTem(nt.dataset.naotem); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Marcado como zero. Para voltar, abra o item e apague a contagem."); }
       const dl = g("[data-del]"); if (dl) { const [code, col, i] = dl.dataset.del.split("|"); invTirar(code, col, Number(i)); invLista(); if ($("invFq")) { const tv = $("invFq").value; invPesarFolha(code); $("invFq").value = tv; } else invEditar(code); return toast("Pesagem apagada."); }
-      const so = g("#invFsoma"); if (so) { invEtqCalc(); if (!invEtq || !(invEtq.pesoCalc > 0)) return toast("Falta o R$/kg da etiqueta."); invPesar(so.dataset.ic, invCol, invEtq.pesoCalc);
+      const so = g("#invFsoma"); if (so) { invEtqCalc(); if (!invEtq || !(invEtq.pesoCalc > 0)) return toast("Falta o R$/kg da etiqueta."); if (!(await invConfere(invEtq.pesoCalc, so.dataset.ic))) return; invPesar(so.dataset.ic, invCol, invEtq.pesoCalc);
         if (invEtq.kgPreco > 0) { const pr = store.get("validamais-inv-preco", {}) || {}; pr[so.dataset.ic] = invEtq.kgPreco; store.set("validamais-inv-preco", pr); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { pr: { [so.dataset.ic]: invEtq.kgPreco } }, { merge: true }).catch(e => console.warn("inv preço", e)); }
         $("invF").remove(); invLista(); toast("Somou " + invFmt(invEtq.pesoCalc) + " kg."); return openScan("inv"); }
-      const fs = g("#invFs"); if (fs) { const n = invNum($("invFq").value); if (!(n > 0)) return toast("Digite a quantidade."); invPesar(fs.dataset.ic, invCol, n); $("invF").remove(); invLista(); toast("Somou " + invFmt(n) + " " + invMed(fs.dataset.ic) + "."); return openScan("inv"); }
-      const es = g("#invEs"); if (es) { const code = es.dataset.ic, c = invGuarda(code); [["l", "invEl"], ["e", "invEe"]].forEach(([col, id]) => { const v = $(id).value.trim(); if (v === (c[col] || "")) return; c[col] = v; c.ls = c.ls || {}; c.ls[col] = invNum(v) > 0 ? [v] : []; c.by = c.by || {}; c.by[col] = v === "" ? "" : myName(); }); c.p = myName(); c.t = Date.now(); invCloud(code); $("invF").remove(); invLista(); return toast("Salvo."); }
+      const fs = g("#invFs"); if (fs) { const n = invNum($("invFq").value); if (!(n > 0)) return toast("Digite a quantidade."); if (!(await invConfere(n, fs.dataset.ic))) return; invPesar(fs.dataset.ic, invCol, n); $("invF").remove(); invLista(); toast("Somou " + invFmt(n) + " " + invMed(fs.dataset.ic) + "."); return openScan("inv"); }
+      const es = g("#invEs"); if (es) { const code = es.dataset.ic, antes = invMes()[code] || {}; for (const [col, id] of [["l", "invEl"], ["e", "invEe"]]) { const v = $(id).value.trim(); if (v !== (antes[col] || "") && !(await invConfere(invNum(v), code))) return; } const c = invGuarda(code); [["l", "invEl"], ["e", "invEe"]].forEach(([col, id]) => { const v = $(id).value.trim(); if (v === (c[col] || "")) return; c[col] = v; c.ls = c.ls || {}; c.ls[col] = invNum(v) > 0 ? [v] : []; c.by = c.by || {}; c.by[col] = v === "" ? "" : myName(); }); c.p = myName(); c.t = Date.now(); invCloud(code); $("invF").remove(); invLista(); return toast("Salvo."); }
       if (g("#invXls")) return invExcel();
       if (g("#invCopia")) { const m = invMes(), tsv = ["Código\tDescrição\tLoja\tEstoque\tTotal\tContado por\tMedida"].concat(invAtivos().map(i => { const c = m[i[0]] || {}; return [i[0], i[1], c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "", c.p || "", invMed(i[0])].join("\t"); })).join("\n");
         return (navigator.clipboard ? navigator.clipboard.writeText(tsv) : Promise.reject()).then(() => toast("Copiado. Cole na planilha."), () => toast("Não consegui copiar.")); }
