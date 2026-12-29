@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1057.
+> Última atualização: 29/12/2026 · versão 1058.
+## v1058 (29/12/2026)
+- Inventário: removido «Desfazer último» (item e Resumo). Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1057 (29/12/2026)
 - Inventário: «Da internet» no item (reusa `fotoNetPicker`; nome sem abreviações). Testado com respostas simuladas; sem acesso ao Firebase.
 
