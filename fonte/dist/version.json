@@ -1,1 +1,1 @@
-{"versao":"2026.12.28-1043","nota":"• Perecíveis: no Inventário dá para bipar o produto. Escolha «Contando na loja» ou «no estoque», bipe, digite a quantidade e já abre a câmera para o próximo. Se o código não estiver na lista, o app avisa."}
+{"versao":"2026.12.28-1044","nota":"• Perecíveis: no Inventário, ao bipar etiqueta de balança o app calcula o peso (total da etiqueta ÷ R$/kg) e soma na coluna escolhida. O R$/kg fica guardado para o próximo bip do mesmo produto."}

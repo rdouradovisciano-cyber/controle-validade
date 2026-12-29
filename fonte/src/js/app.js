@@ -4700,9 +4700,22 @@ function invFolha(h) { let f = $("invF"); if (!f) { f = document.createElement("
 function invScan(code) {
   stopScanner(); closeModal(); const it = invAchar(code); sinal(it ? "ok" : "erro");
   if (!it) { invFolha(`<b>Não está na lista do inventário</b><span>Código lido: ${esc(code)}</span><div class="invbt"><button type="button" class="btn" id="invF2">Procurar pelo nome</button><button type="button" class="btn" id="invF1">Bipar outro</button></div>`); return; }
-  const c = ((invC[invMesK()] = invC[invMesK()] || {})[it[0]] = (invC[invMesK()] || {})[it[0]] || { l: "", e: "" });
-  invFolha(`<b>${esc(it[1])}</b><span>${esc(it[0])} · contando em <b>${invCol === "l" ? "Loja" : "Estoque"}</b></span><input id="invFq" inputmode="decimal" placeholder="Quantidade" value="${esc(c[invCol] || "")}" data-ic="${it[0]}"><div class="invbt"><button type="button" class="btn" id="invFs" data-ic="${it[0]}">Salvar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+  const k = invMesK(), c = ((invC[k] = invC[k] || {})[it[0]] = (invC[k] || {})[it[0]] || { l: "", e: "" }), col = invCol === "l" ? "Loja" : "Estoque", d = String(code).replace(/\D/g, "");
+  if (isScale(d)) {   // etiqueta de balança: o código traz o PREÇO total; o peso sai de preço ÷ R$/kg (guardado por item)
+    const sc = parseScale(d), pr = store.get("validamais-inv-preco", {}) || {};
+    if (sc.kg > 0) invEtq = { it: it[0], kg: sc.kg, total: 0, kgPreco: 0 }; else invEtq = { it: it[0], kg: 0, total: sc.total, kgPreco: Number(pr[it[0]]) || 0 };
+    invFolha(`<b>${esc(it[1])}</b><span>${esc(it[0])} · soma em <b>${col}</b> · já tem <b>${esc(c[invCol] || "0")}</b></span>${sc.kg > 0 ? "" : `<span>Etiqueta: total R$ ${invFmt(sc.total).replace(/^(\d+)$/, "$1,00")}</span><input id="invFp" inputmode="decimal" placeholder="R$/kg da etiqueta" value="${invEtq.kgPreco ? String(invEtq.kgPreco).replace(".", ",") : ""}">`}<div id="invFkg" class="invkg"></div><div class="invbt"><button type="button" class="btn" id="invFsoma" data-ic="${it[0]}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+    invEtqCalc(); const fp = $("invFp"); if (fp && !invEtq.kgPreco) fp.focus(); return;
+  }
+  invEtq = null;
+  invFolha(`<b>${esc(it[1])}</b><span>${esc(it[0])} · contando em <b>${col}</b></span><input id="invFq" inputmode="decimal" placeholder="Quantidade" value="${esc(c[invCol] || "")}" data-ic="${it[0]}"><div class="invbt"><button type="button" class="btn" id="invFs" data-ic="${it[0]}">Salvar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
   const q = $("invFq"); q.focus(); q.select();
+}
+let invEtq = null;
+function invEtqCalc() {
+  if (!invEtq) return; const fp = $("invFp"); if (fp) invEtq.kgPreco = invNum(fp.value);
+  const kg = invEtq.kg > 0 ? invEtq.kg : (invEtq.kgPreco > 0 ? Math.round(invEtq.total / invEtq.kgPreco * 1000) / 1000 : 0); invEtq.pesoCalc = kg;
+  const el = $("invFkg"); if (el) el.innerHTML = kg > 0 ? `Peso: <b>${invFmt(kg)} kg</b> <i>(confira com o peso da etiqueta)</i>` : "<i>Digite o R$/kg que está na etiqueta</i>";
 }
 function invPaint() {
   const v = $("invV"); if (!v) return; const feitos = store.get("validamais-inv-feitos", {}) || {}, k = invMesK(), f = feitos[k];
@@ -4721,7 +4734,7 @@ function invPaint() {
 function invAbrir() {
   logAcesso("Inventário");
   let v = $("invV"); if (!v) { v = document.createElement("div"); v.id = "invV"; v.className = "escv invv"; document.body.appendChild(v);
-    v.oninput = e => { const t = e.target; if (t.id === "invBusca") { invQ = t.value; return invLista(); }
+    v.oninput = e => { const t = e.target; if (t.id === "invFp") return invEtqCalc(); if (t.id === "invBusca") { invQ = t.value; return invLista(); }
       if (t.dataset.ic && t.dataset.f) { const k = invMesK(), c = ((invC[k] = invC[k] || {})[t.dataset.ic] = invC[k][t.dataset.ic] || { l: "", e: "" }); c[t.dataset.f] = t.value; const b = v.querySelector('[data-it="' + t.dataset.ic + '"]'); if (b) b.textContent = invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "—"; store.set("validamais-inv-cont", invC); invProg(); } };
     v.onchange = e => { const t = e.target; if (t.id === "invSo") { invSo = t.checked; return invLista(); } if (t.dataset.ic && t.dataset.f) invCloud(t.dataset.ic); };
     v.onclick = e => { if (e.target.closest("#invX")) { document.body.classList.remove("invOn"); return v.remove(); }
@@ -4729,6 +4742,9 @@ function invAbrir() {
       if (e.target.closest("#invBip") || e.target.closest("#invF1")) { const f = $("invF"); if (f) f.remove(); return openScan("inv"); }
       if (e.target.closest("#invF0")) { const f = $("invF"); if (f) f.remove(); return; }
       if (e.target.closest("#invF2")) { const f = $("invF"); if (f) f.remove(); const b = $("invBusca"); if (b) { b.focus(); b.scrollIntoView(); } return; }
+      const so = e.target.closest("#invFsoma"); if (so) { invEtqCalc(); if (!invEtq || !(invEtq.pesoCalc > 0)) return toast("Falta o R$/kg da etiqueta."); const k = invMesK(), c = ((invC[k] = invC[k] || {})[so.dataset.ic] = invC[k][so.dataset.ic] || { l: "", e: "" }); c[invCol] = invFmt(invNum(c[invCol]) + invEtq.pesoCalc);
+        if (invEtq.kgPreco > 0) { const pr = store.get("validamais-inv-preco", {}) || {}; pr[so.dataset.ic] = invEtq.kgPreco; store.set("validamais-inv-preco", pr); }
+        invCloud(so.dataset.ic); $("invF").remove(); invLista(); toast("Somou " + invFmt(invEtq.pesoCalc) + " kg."); return openScan("inv"); }
       const fs = e.target.closest("#invFs"); if (fs) { const k = invMesK(), c = ((invC[k] = invC[k] || {})[fs.dataset.ic] = invC[k][fs.dataset.ic] || { l: "", e: "" }); c[invCol] = $("invFq").value.trim(); invCloud(fs.dataset.ic); $("invF").remove(); invLista(); toast("Salvo."); return openScan("inv"); }
       if (e.target.closest("#invCopia")) { const m = invC[invMesK()] || {}, tsv = ["Código\tDescrição\tLoja\tEstoque\tTotal"].concat(INV_ITENS.map(i => { const c = m[i[0]] || {}; return [i[0], i[1], c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : ""].join("\t"); })).join("\n");
         return (navigator.clipboard ? navigator.clipboard.writeText(tsv) : Promise.reject()).then(() => toast("Copiado. Cole na planilha."), () => toast("Não consegui copiar.")); }
