@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-29T01:52:14.402Z",
+  "itens": [
+   "Perecíveis: no Inventário, a aba Contar mostra só o que já foi contado, com o último em cima. A lista completa fica na aba Faltam. Buscando pelo nome ou código, aparece o produto para contar."
+  ]
+ },
+ {
   "t": "2026-12-29T01:09:56.178Z",
   "itens": [
    "Perecíveis: no Inventário agora tem barra de progresso, cada item mostra quem contou e a que horas, e aparece quem está contando ao mesmo tempo. A contagem aparece para todos na hora."

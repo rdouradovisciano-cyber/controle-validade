@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1046.
+> Última atualização: 28/12/2026 · versão 1047.
+## v1047 (28/12/2026)
+- Inventário, aba Contar: mostra só o que já foi contado (último em cima); com texto na busca mostra qualquer item para contar. A lista completa de pendentes fica em Faltam.
+
 ## v1046 (28/12/2026)
 - Inventário: barra de progresso (%), cada item mostra «por Fulano · hora» em letra fina (campos `p` e `t` em `sh_cfg/inv`), e ficha «● N contando» com os nomes de quem está na aba agora (campo `invAt` no documento do aparelho em `devices`, batimento de 30 s; vale 90 s). Contagem já era simultânea pelo `onSnapshot` de `sh_cfg/inv`. «Copiar para planilha» ganhou a coluna «Contado por».
 

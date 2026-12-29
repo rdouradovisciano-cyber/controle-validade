@@ -4687,9 +4687,10 @@ function invCard(i, m) {
 }
 function invLista() {
   const el = $("invV") && $("invV").querySelector("#list"); if (!el) return; const m = invMes(), q = norm(invQ).trim();
-  const L = INV_ITENS.filter(i => (!q || norm(i[1] + " " + i[0] + " " + i[2]).includes(q)) && (invAba === "todos" || (invAba === "faltam" ? !invCont(m[i[0]]) : invCont(m[i[0]]))));
-  el.innerHTML = L.map(i => invCard(i, m)).join("") || `<p class="invsub" style="text-align:center">${invAba === "faltam" ? "Tudo contado. 🎉" : "Nada por aqui."}</p>`;
-  const lt = $("invV").querySelector(".listtotal"); if (lt) lt.textContent = L.length + (L.length === 1 ? " item" : " itens") + " na lista";
+  let L = INV_ITENS.filter(i => (!q || norm(i[1] + " " + i[0] + " " + i[2]).includes(q)) && (invAba === "todos" ? (q || invCont(m[i[0]])) : invAba === "faltam" ? !invCont(m[i[0]]) : invCont(m[i[0]])));
+  if (invAba === "todos" && !q) L = L.sort((a, b) => ((m[b[0]] || {}).t || 0) - ((m[a[0]] || {}).t || 0));   // Contar: só o que já foi contado, o último em cima
+  el.innerHTML = L.map(i => invCard(i, m)).join("") || `<p class="invsub" style="text-align:center;padding:26px 10px">${invAba === "faltam" ? "Tudo contado. 🎉" : invAba === "todos" ? "Nada contado ainda.<br>Toque no botão de bipar, ou busque o produto, para começar." : "Nada por aqui."}</p>`;
+  const lt = $("invV").querySelector(".listtotal"); if (lt) lt.textContent = L.length ? L.length + (L.length === 1 ? " item" : " itens") + (invAba === "todos" && !q ? " contado" + (L.length === 1 ? "" : "s") : " na lista") : "";
   invProg();
 }
 let invCol = "l";   // coluna que está sendo contada: l = Loja, e = Estoque

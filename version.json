@@ -1,1 +1,1 @@
-{"versao":"2026.12.28-1046","nota":"• Perecíveis: no Inventário agora tem barra de progresso, cada item mostra quem contou e a que horas, e aparece quem está contando ao mesmo tempo. A contagem aparece para todos na hora."}
+{"versao":"2026.12.28-1047","nota":"• Perecíveis: no Inventário, a aba Contar mostra só o que já foi contado, com o último em cima. A lista completa fica na aba Faltam. Buscando pelo nome ou código, aparece o produto para contar."}
