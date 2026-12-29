@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1062.
+> Última atualização: 29/12/2026 · versão 1063.
+## v1063 (29/12/2026)
+- Inventário: Lixeira saiu do topo e ficou pequena no fim do Resumo. Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1062 (29/12/2026)
 - Inventário: ✕ «não precisa contar» (`sh_cfg/inv.rm`), barra «Desfazer» e «Lixeira» (2 dias ou até salvar; depois fica fora até a nova contagem, que traz todos de volta; bipar também traz). Testado com dados simulados; sem acesso ao Firebase.
 

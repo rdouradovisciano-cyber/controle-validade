@@ -4687,7 +4687,7 @@ const invAtivos = () => INV_ITENS.filter(i => !invFora(i[0]));
 const invLixo = () => (invIni() || {}).fim ? [] : INV_ITENS.filter(i => invFora(i[0]) && Date.now() - invRm()[i[0]] < 2 * 864e5);
 function invRmSalva(x) { const k = invMesK(), o = store.get("validamais-inv-rm", {}) || {}; o[k] = { ...(o[k] || {}), ...x }; store.set("validamais-inv-rm", o); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { rm: { [k]: x } }, { merge: true }).catch(e => { console.warn(e); toast("Removido só neste aparelho (a nuvem recusou)."); }); }
 function invTiraItem(code) { invRmSalva({ [code]: Date.now() }); invLista(); invAviso(code); }
-function invVolta(code) { invRmSalva({ [code]: 0 }); const a = $("invUndoBar"); if (a) a.remove(); invLista(); }
+function invVolta(code) { invRmSalva({ [code]: 0 }); const a = $("invUndoBar"); if (a) a.remove(); invAba === "resumo" ? invPaint() : invLista(); }
 function invAviso(code) {   // barra «Desfazer» por alguns segundos
   const v = $("invV"); if (!v) return; let a = $("invUndoBar"); if (a) a.remove(); const it = INV_ITENS.find(i => i[0] === code);
   a = document.createElement("div"); a.id = "invUndoBar"; a.className = "invundo"; a.innerHTML = `<span>${esc(nomeBonito(it ? it[1] : code))} removido</span>${(invIni() || {}).fim ? "" : `<button type="button" data-volta="${code}">Desfazer</button>`}`; v.appendChild(a); setTimeout(() => a.remove(), 8000);
@@ -4744,7 +4744,7 @@ function invLista() {
 // início do balanço do mês, igual para todos (sh_cfg/inv.ini)
 const invIni = () => (store.get("validamais-inv-ini", {}) || {})[invMesK()];
 const invIniTxt = x => new Date(x.t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", " às");
-function invIniPaint() { const el = $("invIni"); if (!el) return; const x = invIni(), m = invMes(), tem = (x && (x.t || x.fim)) || INV_ITENS.some(i => invFora(i[0])) || INV_ITENS.some(i => invCont(m[i[0]])); el.innerHTML = (x && x.t ? `<small>▶ Início: <b>${invIniTxt(x)}</b> · ${esc(x.por || "")}</small>` : `<button type="button" id="invComecar" class="btn">▶ Começar inventário</button>`) + (x && x.fim ? `<small>✅ Salva em <b>${invIniTxt({ t: x.fim })}</b> · ${esc(x.fimPor || "")}</small>` : "") + (invLixo().length ? `<button type="button" id="invLix" class="invcanc">🗑 Lixeira (${invLixo().length})</button>` : "") + (tem ? `<button type="button" id="invCancela" class="invcanc">${x && x.fim ? "＋ Nova contagem" : "✕ Cancelar contagem"}</button>` : ""); }
+function invIniPaint() { const el = $("invIni"); if (!el) return; const x = invIni(), m = invMes(), tem = (x && (x.t || x.fim)) || INV_ITENS.some(i => invFora(i[0])) || INV_ITENS.some(i => invCont(m[i[0]])); el.innerHTML = (x && x.t ? `<small>▶ Início: <b>${invIniTxt(x)}</b> · ${esc(x.por || "")}</small>` : `<button type="button" id="invComecar" class="btn">▶ Começar inventário</button>`) + (x && x.fim ? `<small>✅ Salva em <b>${invIniTxt({ t: x.fim })}</b> · ${esc(x.fimPor || "")}</small>` : "") + (tem ? `<button type="button" id="invCancela" class="invcanc">${x && x.fim ? "＋ Nova contagem" : "✕ Cancelar contagem"}</button>` : ""); }
 async function invCancelar() {   // apaga início e contagens do mês (fotos e R$/kg ficam)
   const k = invMesK(), m = invMes(), cods = INV_ITENS.map(i => i[0]).filter(c => invCont(m[c])), n = cods.length;
   if (!(await askConfirm({ icon: "🗑", title: (invIni() || {}).fim ? "Começar nova contagem?" : "Cancelar a contagem?", text: `Só existe uma contagem: ${n} ${n === 1 ? "item contado será apagado" : "itens contados serão apagados"}, para todos.`, ok: "Apagar", cancel: "Voltar" }))) return;
@@ -4806,7 +4806,7 @@ function invResumo() {
   return `<div class="invmet"><div><i>Contados</i><b>${n} de ${invAtivos().length}</b></div><div><i>Faltam</i><b>${invAtivos().length - n}</b></div><div><i>Total loja (KG)</i><b>${invFmt(tl)}</b></div><div><i>Total estoque (KG)</i><b>${invFmt(te)}</b></div><div class="g"><i>Total geral (KG)</i><b>${invFmt(tl + te)}</b></div></div>
   <div class="invst ${f ? "ok" : ""}" style="margin:10px 2px">${f ? "✅ Contagem salva em " + invDia(f) : "⏳ Contagem em andamento"}</div>
   <p class="invsub" style="margin:6px 2px 0">Cada bip pede o peso e soma. Toque numa pesagem (✕) para apagar. Quem contou fica registrado.</p>
-  <div class="invbt"><button type="button" id="invXls" class="btn">Enviar Excel</button><button type="button" id="invCopia" class="btn">Copiar para planilha</button><button type="button" id="invOk" class="btn">${f ? "Reabrir contagem" : "Salvar contagem"}</button></div>`;
+  <div class="invbt"><button type="button" id="invXls" class="btn">Enviar Excel</button><button type="button" id="invCopia" class="btn">Copiar para planilha</button><button type="button" id="invOk" class="btn">${f ? "Reabrir contagem" : "Salvar contagem"}</button></div><div class="invlixlink"><button type="button" id="invLix">🗑 Lixeira (${invLixo().length})</button></div>`;
 }
 async function invExcel() {
   const m = invMes(), cel = v => { let t = String(v == null ? "" : v); if (/^[=+@-]/.test(t)) t = "'" + t; return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
