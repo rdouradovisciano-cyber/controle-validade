@@ -4406,3 +4406,12 @@ html:root body .invv .invf #invEs{flex:1 0 100%;min-height:56px;font-size:18px;b
 html:root body .invv .invini .invcanc{display:inline-block;margin:8px 0 0;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ln,#2a2f3a);background:transparent;color:inherit;font-size:13px;opacity:.8}
 html:root body .invv .invini small{display:block}
 html:root body.invOn .askbg{z-index:6000!important}
+
+/* v1062: «não precisa contar» + lixeira */
+html:root body .invv article.pitem{position:relative}
+html:root body .invv article.pitem .invx{position:absolute;left:6px;top:6px;width:36px;height:36px;min-height:36px!important;padding:0;border-radius:50%;border:1px solid var(--ln,#2a2f3a);background:rgba(0,0,0,.35);color:#fff;font-size:14px;z-index:2}
+html:root body .invv article.pitem{padding-top:34px!important}
+html:root body .invv .invini .invcanc{margin-left:4px;margin-right:4px}
+html:root body .invv .invundo{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5200;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:#22252e;color:#fff;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+html:root body .invv .invundo button,html:root body .invv .invlixo button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--gold2,#e5c158);color:var(--onGold,#17130a);font-weight:700}
+html:root body .invv .invlixo div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}

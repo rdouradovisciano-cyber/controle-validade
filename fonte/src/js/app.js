@@ -4680,10 +4680,26 @@ const invNum = v => { const n = parseFloat(String(v || "").replace(",", ".")); r
 const invFmt = n => (Math.round(n * 1000) / 1000).toString().replace(".", ",");
 const invCont = c => !!(c && (c.l !== undefined && c.l !== "" || c.e !== undefined && c.e !== ""));
 function invCloud(code) { const k = invMesK(), c = (invC[k] || {})[code] || { l: "", e: "" }; store.set("validamais-inv-cont", invC); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { c: { [k]: { [code]: { l: c.l || "", e: c.e || "", p: c.p || "", t: c.t || 0, by: { l: (c.by || {}).l || "", e: (c.by || {}).e || "" }, ls: { l: (c.ls || {}).l || [], e: (c.ls || {}).e || [] } } } } }, { merge: true }).catch(e => { console.warn(e); toast("Contagem salva só neste aparelho (a nuvem recusou)."); }); }
-function invProg() { const m = invMes(), n = INV_ITENS.filter(i => invCont(m[i[0]])).length, pc = Math.round(n / INV_ITENS.length * 100); const el = $("invProg"); if (el) el.textContent = n + " de " + INV_ITENS.length + " contados"; const t2 = $("invProgT"); if (t2) { const x = invIni() || {}; t2.textContent = x.fim ? "Contagem salva em " + invDia(x.fim) : "Contagem em andamento"; } const bar = $("invV") && $("invV").querySelector(".invbar span"), pt = $("invV") && $("invV").querySelector(".invpct"); if (bar) bar.style.width = pc + "%"; if (pt) pt.textContent = pc + "%"; invQuemPaint(); return n; }
+// «não precisa contar»: sai desta contagem (sh_cfg/inv.rm = { item: hora }, 0 = voltou). A lixeira desfaz por 2 dias ou até salvar a contagem.
+const invRm = () => (store.get("validamais-inv-rm", {}) || {})[invMesK()] || {};
+const invFora = code => invRm()[code] > 0;
+const invAtivos = () => INV_ITENS.filter(i => !invFora(i[0]));
+const invLixo = () => (invIni() || {}).fim ? [] : INV_ITENS.filter(i => invFora(i[0]) && Date.now() - invRm()[i[0]] < 2 * 864e5);
+function invRmSalva(x) { const k = invMesK(), o = store.get("validamais-inv-rm", {}) || {}; o[k] = { ...(o[k] || {}), ...x }; store.set("validamais-inv-rm", o); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { rm: { [k]: x } }, { merge: true }).catch(e => { console.warn(e); toast("Removido só neste aparelho (a nuvem recusou)."); }); }
+function invTiraItem(code) { invRmSalva({ [code]: Date.now() }); invLista(); invAviso(code); }
+function invVolta(code) { invRmSalva({ [code]: 0 }); const a = $("invUndoBar"); if (a) a.remove(); invLista(); }
+function invAviso(code) {   // barra «Desfazer» por alguns segundos
+  const v = $("invV"); if (!v) return; let a = $("invUndoBar"); if (a) a.remove(); const it = INV_ITENS.find(i => i[0] === code);
+  a = document.createElement("div"); a.id = "invUndoBar"; a.className = "invundo"; a.innerHTML = `<span>${esc(nomeBonito(it ? it[1] : code))} removido</span>${(invIni() || {}).fim ? "" : `<button type="button" data-volta="${code}">Desfazer</button>`}`; v.appendChild(a); setTimeout(() => a.remove(), 8000);
+}
+function invLixeira() {
+  const L = invLixo();
+  invFolha(`<b>🗑 Lixeira</b><span>${L.length ? "Fica por 2 dias ou até salvar a contagem." : "Vazia."}</span><div class="invlixo">${L.map(i => `<div><span>${esc(nomeBonito(i[1]))}</span><button type="button" data-volta="${i[0]}">Desfazer</button></div>`).join("")}</div><div class="invbt"><button type="button" class="btn" id="invF0">Fechar</button></div>`);
+}
+function invProg() { const m = invMes(), n = invAtivos().filter(i => invCont(m[i[0]])).length, pc = Math.round(n / invAtivos().length * 100); const el = $("invProg"); if (el) el.textContent = n + " de " + invAtivos().length + " contados"; const t2 = $("invProgT"); if (t2) { const x = invIni() || {}; t2.textContent = x.fim ? "Contagem salva em " + invDia(x.fim) : "Contagem em andamento"; } const bar = $("invV") && $("invV").querySelector(".invbar span"), pt = $("invV") && $("invV").querySelector(".invpct"); if (bar) bar.style.width = pc + "%"; if (pt) pt.textContent = pc + "%"; invQuemPaint(); return n; }
 function invQuemPaint() { invIniPaint();   // parte de cada um nos itens contados (Loja e Estoque por pessoas diferentes = meio item para cada)
   const el = $("invQuem"); if (!el) return; const m = invMes(), pts = {}; let tot = 0;
-  INV_ITENS.forEach(i => { const c = m[i[0]]; if (!invCont(c)) return; let q = [...new Set([(c.by || {}).l, (c.by || {}).e].filter(Boolean))]; if (!q.length) q = c.p ? [c.p] : []; if (!q.length) return; tot++; q.forEach(n => { pts[n] = (pts[n] || 0) + 1 / q.length; }); });
+  invAtivos().forEach(i => { const c = m[i[0]]; if (!invCont(c)) return; let q = [...new Set([(c.by || {}).l, (c.by || {}).e].filter(Boolean))]; if (!q.length) q = c.p ? [c.p] : []; if (!q.length) return; tot++; q.forEach(n => { pts[n] = (pts[n] || 0) + 1 / q.length; }); });
   el.innerHTML = Object.keys(pts).sort((a, b) => pts[b] - pts[a]).map(n => `<span><b>${esc(n)}</b> ${Math.round(pts[n] / tot * 100)}%</span>`).join("");
 }
 let invAba = "todos";   // abas do Inventário: todos (Contar), faltam, contados, resumo
@@ -4715,11 +4731,11 @@ async function invFotoSalva(code, f) {
 }
 function invCard(i, m) {
   const c = m[i[0]] || {}, ct = invCont(c), t = invNum(c.l) + invNum(c.e), nn = norm(i[1]), pr = products.find(x => x.name && norm(x.name) === nn), fl = pr ? fotoLado(pr) : "", fi = invFotoDe(i[0]), lead = `<span class="pi-lead" data-lead="${i[0]}">${fi ? `<img class="invfoto" src="${fi}" alt="Foto do produto">` : fl || `<span class="ico-tile ico-vazio" aria-hidden="true">${ico("cam", "ic")}</span>`}</span>`;
-  return `<article class="pitem ${ct ? "prok" : "prfal"}" data-ic="${i[0]}"><div class="pi-main"><div class="pi-toprow"><span class="pi-tags"></span><span class="pi-dt" title="Número do item">${esc(i[0])}</span></div>${lead}<div class="pi-txt"><b class="pi-nome"><span class="pi-nt">${esc(nomeBonito(i[1]))}</span></b>${ct ? `<small class="pi-sub2"><span class="pi-vc">Loja ${esc(c.l || "0")} · Est. ${esc(c.e || "0")}</span></small>${c.p ? `<small class="invpor">por ${esc(c.p)}${c.t ? " · " + new Date(c.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : ""}</small>` : ""}` : ""}</div>${ct ? `<div class="pi-badge"><b>${invFmt(t)}</b><span>${invMed(i[0])}</span></div>` : ""}</div>${!ct && invAba === "faltam" ? `<button type="button" class="invnt" data-naotem="${i[0]}">Não tem</button>` : ""}</article>`;
+  return `<article class="pitem ${ct ? "prok" : "prfal"}" data-ic="${i[0]}"><div class="pi-main"><div class="pi-toprow"><span class="pi-tags"></span><span class="pi-dt" title="Número do item">${esc(i[0])}</span></div>${lead}<div class="pi-txt"><b class="pi-nome"><span class="pi-nt">${esc(nomeBonito(i[1]))}</span></b>${ct ? `<small class="pi-sub2"><span class="pi-vc">Loja ${esc(c.l || "0")} · Est. ${esc(c.e || "0")}</span></small>${c.p ? `<small class="invpor">por ${esc(c.p)}${c.t ? " · " + new Date(c.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : ""}</small>` : ""}` : ""}</div>${ct ? `<div class="pi-badge"><b>${invFmt(t)}</b><span>${invMed(i[0])}</span></div>` : ""}</div>${!ct && invAba === "faltam" ? `<button type="button" class="invnt" data-naotem="${i[0]}">Não tem</button>` : ""}<button type="button" class="invx" data-tirar="${i[0]}" aria-label="Não precisa contar">✕</button></article>`;
 }
 function invLista() {
   const el = $("invV") && $("invV").querySelector("#list"); if (!el) return; const m = invMes(), q = norm(invQ).trim();
-  let L = INV_ITENS.filter(i => (!q || norm(i[1] + " " + i[0] + " " + i[2]).includes(q)) && (q ? true : invAba === "todos" ? invCont(m[i[0]]) : invAba === "faltam" ? !invCont(m[i[0]]) : invCont(m[i[0]])));
+  let L = invAtivos().filter(i => (!q || norm(i[1] + " " + i[0] + " " + i[2]).includes(q)) && (q ? true : invAba === "todos" ? invCont(m[i[0]]) : invAba === "faltam" ? !invCont(m[i[0]]) : invCont(m[i[0]])));
   if (invAba === "todos" && !q) L = L.sort((a, b) => ((m[b[0]] || {}).t || 0) - ((m[a[0]] || {}).t || 0));   // Contar: só o que já foi contado, o último em cima
   el.innerHTML = L.map(i => invCard(i, m)).join("") || `<p class="invsub" style="text-align:center;padding:26px 10px">${invAba === "faltam" ? "Tudo contado. 🎉" : invAba === "todos" ? "Nada contado ainda.<br>Toque no botão de bipar, ou busque o produto, para começar." : "Nada por aqui."}</p>`;
   const lt = $("invV").querySelector(".listtotal"); if (lt) lt.textContent = L.length ? L.length + (L.length === 1 ? " item" : " itens") + (invAba === "todos" && !q ? " contado" + (L.length === 1 ? "" : "s") : " na lista") : "";
@@ -4728,11 +4744,12 @@ function invLista() {
 // início do balanço do mês, igual para todos (sh_cfg/inv.ini)
 const invIni = () => (store.get("validamais-inv-ini", {}) || {})[invMesK()];
 const invIniTxt = x => new Date(x.t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", " às");
-function invIniPaint() { const el = $("invIni"); if (!el) return; const x = invIni(), m = invMes(), tem = (x && (x.t || x.fim)) || INV_ITENS.some(i => invCont(m[i[0]])); el.innerHTML = (x && x.t ? `<small>▶ Início: <b>${invIniTxt(x)}</b> · ${esc(x.por || "")}</small>` : `<button type="button" id="invComecar" class="btn">▶ Começar inventário</button>`) + (x && x.fim ? `<small>✅ Salva em <b>${invIniTxt({ t: x.fim })}</b> · ${esc(x.fimPor || "")}</small>` : "") + (tem ? `<button type="button" id="invCancela" class="invcanc">${x && x.fim ? "＋ Nova contagem" : "✕ Cancelar contagem"}</button>` : ""); }
+function invIniPaint() { const el = $("invIni"); if (!el) return; const x = invIni(), m = invMes(), tem = (x && (x.t || x.fim)) || INV_ITENS.some(i => invFora(i[0])) || INV_ITENS.some(i => invCont(m[i[0]])); el.innerHTML = (x && x.t ? `<small>▶ Início: <b>${invIniTxt(x)}</b> · ${esc(x.por || "")}</small>` : `<button type="button" id="invComecar" class="btn">▶ Começar inventário</button>`) + (x && x.fim ? `<small>✅ Salva em <b>${invIniTxt({ t: x.fim })}</b> · ${esc(x.fimPor || "")}</small>` : "") + (invLixo().length ? `<button type="button" id="invLix" class="invcanc">🗑 Lixeira (${invLixo().length})</button>` : "") + (tem ? `<button type="button" id="invCancela" class="invcanc">${x && x.fim ? "＋ Nova contagem" : "✕ Cancelar contagem"}</button>` : ""); }
 async function invCancelar() {   // apaga início e contagens do mês (fotos e R$/kg ficam)
   const k = invMesK(), m = invMes(), cods = INV_ITENS.map(i => i[0]).filter(c => invCont(m[c])), n = cods.length;
   if (!(await askConfirm({ icon: "🗑", title: (invIni() || {}).fim ? "Começar nova contagem?" : "Cancelar a contagem?", text: `Só existe uma contagem: ${n} ${n === 1 ? "item contado será apagado" : "itens contados serão apagados"}, para todos.`, ok: "Apagar", cancel: "Voltar" }))) return;
   const vazio = {}; cods.forEach(c => { vazio[c] = { l: "", e: "", p: "", t: Date.now(), by: { l: "", e: "" }, ls: { l: [], e: [] } }; });
+  const volta = {}; INV_ITENS.forEach(i => { if (invFora(i[0])) volta[i[0]] = 0; }); if (Object.keys(volta).length) invRmSalva(volta);   // contagem nova: todos voltam
   invC[k] = { ...(invC[k] || {}), ...vazio }; store.set("validamais-inv-cont", invC);
   if (db && n) V.setDoc(V.doc(db, "sh_cfg", "inv"), { c: { [k]: vazio } }, { merge: true }).catch(e => { console.warn(e); toast("Apagado só neste aparelho (a nuvem recusou)."); });
   invIniSalva({ t: 0, por: "", fim: 0, fimPor: "" }); const f = $("invF"); if (f) f.remove(); invPaint(); toast("Contagem apagada.");
@@ -4743,7 +4760,7 @@ function invSnap(code) { const k = invMesK(); invC[k] = invC[k] || {}; const c =
 function invGuarda(code) { return invSnap(code).c; }
 function invPesagens(c, col) { const L = (c.ls || {})[col] || [], tot = invNum(c[col]); return Math.abs(L.reduce((a, v) => a + invNum(v), 0) - tot) < 0.001 ? L.slice() : (tot > 0 ? [c[col]] : []); }   // contagem antiga sem lista vira 1 pesagem
 function invGrava(code, c, col) { c.p = myName(); c.t = Date.now(); c.by = c.by || {}; c.by[col] = c.p; invCloud(code); }
-function invPesar(code, col, v) { const c = invGuarda(code), L = invPesagens(c, col).concat(invFmt(v)); c.ls = c.ls || {}; c.ls[col] = L; c[col] = invFmt(L.reduce((a, x) => a + invNum(x), 0)); invGrava(code, c, col); }
+function invPesar(code, col, v) { if (invFora(code)) invRmSalva({ [code]: 0 }); const c = invGuarda(code), L = invPesagens(c, col).concat(invFmt(v)); c.ls = c.ls || {}; c.ls[col] = L; c[col] = invFmt(L.reduce((a, x) => a + invNum(x), 0)); invGrava(code, c, col); }
 function invTirar(code, col, i) { const c = invGuarda(code), L = invPesagens(c, col); L.splice(i, 1); c.ls = c.ls || {}; c.ls[col] = L; c[col] = L.length ? invFmt(L.reduce((a, x) => a + invNum(x), 0)) : ""; invGrava(code, c, col); }
 function invNaoTem(code) { const c = invGuarda(code); c.l = "0"; c.e = "0"; c.ls = { l: [], e: [] }; c.p = myName(); c.t = Date.now(); c.by = { l: c.p, e: c.p }; invCloud(code); }
 function invLimpar(code) { const c = invGuarda(code); c.l = ""; c.e = ""; c.ls = { l: [], e: [] }; c.by = { l: "", e: "" }; c.p = ""; c.t = Date.now(); invCloud(code); }
@@ -4784,16 +4801,16 @@ function invEtqCalc() {
   const el = $("invFkg"); if (el) el.innerHTML = kg > 0 ? `Peso: <b>${invFmt(kg)} kg</b> <i>(confira com o peso da etiqueta)</i>` : "<i>Digite o R$/kg que está na etiqueta</i>";
 }
 function invResumo() {
-  const m = invMes(), L = INV_ITENS.filter(i => !INV_UNID.has(i[0])).map(i => m[i[0]] || {}), tl = L.reduce((a, c) => a + invNum(c.l), 0), te = L.reduce((a, c) => a + invNum(c.e), 0), n = invProg();
+  const m = invMes(), L = invAtivos().filter(i => !INV_UNID.has(i[0])).map(i => m[i[0]] || {}), tl = L.reduce((a, c) => a + invNum(c.l), 0), te = L.reduce((a, c) => a + invNum(c.e), 0), n = invProg();
   const x = invIni() || {}, f = x.fim;
-  return `<div class="invmet"><div><i>Contados</i><b>${n} de ${INV_ITENS.length}</b></div><div><i>Faltam</i><b>${INV_ITENS.length - n}</b></div><div><i>Total loja (KG)</i><b>${invFmt(tl)}</b></div><div><i>Total estoque (KG)</i><b>${invFmt(te)}</b></div><div class="g"><i>Total geral (KG)</i><b>${invFmt(tl + te)}</b></div></div>
+  return `<div class="invmet"><div><i>Contados</i><b>${n} de ${invAtivos().length}</b></div><div><i>Faltam</i><b>${invAtivos().length - n}</b></div><div><i>Total loja (KG)</i><b>${invFmt(tl)}</b></div><div><i>Total estoque (KG)</i><b>${invFmt(te)}</b></div><div class="g"><i>Total geral (KG)</i><b>${invFmt(tl + te)}</b></div></div>
   <div class="invst ${f ? "ok" : ""}" style="margin:10px 2px">${f ? "✅ Contagem salva em " + invDia(f) : "⏳ Contagem em andamento"}</div>
   <p class="invsub" style="margin:6px 2px 0">Cada bip pede o peso e soma. Toque numa pesagem (✕) para apagar. Quem contou fica registrado.</p>
   <div class="invbt"><button type="button" id="invXls" class="btn">Enviar Excel</button><button type="button" id="invCopia" class="btn">Copiar para planilha</button><button type="button" id="invOk" class="btn">${f ? "Reabrir contagem" : "Salvar contagem"}</button></div>`;
 }
 async function invExcel() {
   const m = invMes(), cel = v => { let t = String(v == null ? "" : v); if (/^[=+@-]/.test(t)) t = "'" + t; return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
-  const linhas = [["Código", "Descrição", "Medida", "Loja", "Estoque", "Total", "Contado por"]].concat(INV_ITENS.map(i => { const c = m[i[0]] || {}; return [i[0], i[1], invMed(i[0]), c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "", c.p || ""]; }));
+  const linhas = [["Código", "Descrição", "Medida", "Loja", "Estoque", "Total", "Contado por"]].concat(invAtivos().map(i => { const c = m[i[0]] || {}; return [i[0], i[1], invMed(i[0]), c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "", c.p || ""]; }));
   const x = invIni() || {}; if (x.t) linhas.push([], ["Início", invIniTxt(x), x.por || ""]); if (x.fim) linhas.push(["Salva em", invIniTxt({ t: x.fim }), x.fimPor || ""]);
   const nome = `inventario-salsicharia-${invDia(x.fim || Date.now()).split("/").reverse().join("-")}.csv`, blob = new Blob(["\ufeff" + linhas.map(l => l.map(cel).join(";")).join("\r\n")], { type: "text/csv" });
   try { const f = new File([blob], nome, { type: "text/csv" }); if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f], title: "Inventário salsicharia" }); } catch (e) { if (e.name === "AbortError") return; console.warn(e); }
@@ -4856,6 +4873,9 @@ function invAbrir() {
       const ft = g("[data-foto]"); if (ft) return invFotoTirar(ft.dataset.foto);
       const sf = g("[data-semfoto]"); if (sf) { const code = sf.dataset.semfoto; delete invImg[code]; invFotoMarca(code, 0); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Foto removida."); }
       const lp = g("[data-limpar]"); if (lp) { invLimpar(lp.dataset.limpar); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Contagem apagada."); }
+      const tr = g("[data-tirar]"); if (tr) return invTiraItem(tr.dataset.tirar);
+      const vt = g("[data-volta]"); if (vt) { const naFolha = !!vt.closest("#invF"); invVolta(vt.dataset.volta); if (naFolha) invLixeira(); return toast("Voltou para a contagem."); }
+      if (g("#invLix")) return invLixeira();
       const nt = g("[data-naotem]"); if (nt) { invNaoTem(nt.dataset.naotem); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Marcado como zero. Para voltar, abra o item e apague a contagem."); }
       const dl = g("[data-del]"); if (dl) { const [code, col, i] = dl.dataset.del.split("|"); invTirar(code, col, Number(i)); invLista(); if ($("invFq")) { const tv = $("invFq").value; invPesarFolha(code); $("invFq").value = tv; } else invEditar(code); return toast("Pesagem apagada."); }
       const so = g("#invFsoma"); if (so) { invEtqCalc(); if (!invEtq || !(invEtq.pesoCalc > 0)) return toast("Falta o R$/kg da etiqueta."); invPesar(so.dataset.ic, invCol, invEtq.pesoCalc);
@@ -4864,13 +4884,13 @@ function invAbrir() {
       const fs = g("#invFs"); if (fs) { const n = invNum($("invFq").value); if (!(n > 0)) return toast("Digite a quantidade."); invPesar(fs.dataset.ic, invCol, n); $("invF").remove(); invLista(); toast("Somou " + invFmt(n) + " " + invMed(fs.dataset.ic) + "."); return openScan("inv"); }
       const es = g("#invEs"); if (es) { const code = es.dataset.ic, c = invGuarda(code); [["l", "invEl"], ["e", "invEe"]].forEach(([col, id]) => { const v = $(id).value.trim(); if (v === (c[col] || "")) return; c[col] = v; c.ls = c.ls || {}; c.ls[col] = invNum(v) > 0 ? [v] : []; c.by = c.by || {}; c.by[col] = v === "" ? "" : myName(); }); c.p = myName(); c.t = Date.now(); invCloud(code); $("invF").remove(); invLista(); return toast("Salvo."); }
       if (g("#invXls")) return invExcel();
-      if (g("#invCopia")) { const m = invMes(), tsv = ["Código\tDescrição\tLoja\tEstoque\tTotal\tContado por\tMedida"].concat(INV_ITENS.map(i => { const c = m[i[0]] || {}; return [i[0], i[1], c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "", c.p || "", invMed(i[0])].join("\t"); })).join("\n");
+      if (g("#invCopia")) { const m = invMes(), tsv = ["Código\tDescrição\tLoja\tEstoque\tTotal\tContado por\tMedida"].concat(invAtivos().map(i => { const c = m[i[0]] || {}; return [i[0], i[1], c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "", c.p || "", invMed(i[0])].join("\t"); })).join("\n");
         return (navigator.clipboard ? navigator.clipboard.writeText(tsv) : Promise.reject()).then(() => toast("Copiado. Cole na planilha."), () => toast("Não consegui copiar.")); }
       if (g("#invOk")) { const x = invIni() || {}, salvar = !x.fim; invIniSalva({ t: x.t || 0, por: x.por || "", fim: salvar ? Date.now() : 0, fimPor: salvar ? myName().slice(0, 40) : "" }); invPaint(); return toast(salvar ? "Contagem salva." : "Contagem reaberta."); }
       const cd = g("article.pitem[data-ic]"); if (cd) return invEditar(cd.dataset.ic); }; invSegurar(v); }
   document.body.classList.add("invOn"); invPaint(); invPresenca(true);
 }
-if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "inv"), sn => { const c = (sn.exists() && sn.data().c) || {}; Object.keys(c).forEach(k => { invC[k] = { ...(invC[k] || {}), ...c[k] }; }); store.set("validamais-inv-cont", invC); const pr = sn.exists() && sn.data().pr; if (pr) store.set("validamais-inv-preco", { ...(store.get("validamais-inv-preco", {}) || {}), ...pr }); const fo = sn.exists() && sn.data().fo; if (fo) store.set("validamais-inv-fo", { ...invFo(), ...fo }); const ini = sn.exists() && sn.data().ini; if (ini) { store.set("validamais-inv-ini", { ...(store.get("validamais-inv-ini", {}) || {}), ...ini }); invIniPaint(); } const a = document.activeElement; if ($("invV") && !$("invF") && !(a && a.id === "search")) (invAba === "resumo" ? invPaint() : invLista()); }, e => console.warn("inv", e)); } catch (e) { console.warn(e); } }
+if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "inv"), sn => { const c = (sn.exists() && sn.data().c) || {}; Object.keys(c).forEach(k => { invC[k] = { ...(invC[k] || {}), ...c[k] }; }); store.set("validamais-inv-cont", invC); const pr = sn.exists() && sn.data().pr; if (pr) store.set("validamais-inv-preco", { ...(store.get("validamais-inv-preco", {}) || {}), ...pr }); const fo = sn.exists() && sn.data().fo; if (fo) store.set("validamais-inv-fo", { ...invFo(), ...fo }); const rm = sn.exists() && sn.data().rm; if (rm) { const o = store.get("validamais-inv-rm", {}) || {}; Object.keys(rm).forEach(k => { o[k] = { ...(o[k] || {}), ...rm[k] }; }); store.set("validamais-inv-rm", o); } const ini = sn.exists() && sn.data().ini; if (ini) { store.set("validamais-inv-ini", { ...(store.get("validamais-inv-ini", {}) || {}), ...ini }); invIniPaint(); } const a = document.activeElement; if ($("invV") && !$("invF") && !(a && a.id === "search")) (invAba === "resumo" ? invPaint() : invLista()); }, e => console.warn("inv", e)); } catch (e) { console.warn(e); } }
 $("mnInv").onclick = () => { try { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } catch (e) {} invAbrir(); };
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "ocorr-fiscal"), sn => { ocMapa = (sn.exists() && sn.data().i) || {}; ocConta(); if (ocRedesenha) ocRedesenha(); }, e => console.warn("ocorr", e)); } catch (e) { console.warn(e); } } else { ocMapa = store.get(OC_K, {}) || {}; ocConta(); }
 async function labelScan(code, foto) {

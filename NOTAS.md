@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1061.
+> Última atualização: 29/12/2026 · versão 1062.
+## v1062 (29/12/2026)
+- Inventário: ✕ «não precisa contar» (`sh_cfg/inv.rm`), barra «Desfazer» e «Lixeira» (2 dias ou até salvar; depois fica fora até a nova contagem, que traz todos de volta; bipar também traz). Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1061 (29/12/2026)
 - Inventário: uma contagem só, sem prazo (chave fixa «2026-12», preserva o que já foi contado; fim da virada do mês). «Salvar contagem» grava data e nome para todos (`ini.fim/fimPor`); depois vira «Nova contagem» (apaga a anterior). Datas vão no CSV. Testado com dados simulados; sem acesso ao Firebase.
 
