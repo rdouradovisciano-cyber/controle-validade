@@ -24,7 +24,8 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v1050)
+## Estado atual (v1051)
+- Inventário: pesagens separadas, «Não tem», R$/kg na nuvem, Enviar Excel (CSV).
 - Inventário: só a lista da salsicharia (109); 3 materiais em UNID; busca vale em qualquer aba.
 - Inventário: bip soma +1 (v1048); contagem exibida em KG (v1049).
 - Validades: modos Normal/Compacto/Grade; compacto com etiquetas em colunas fixas, foto inteira, vencimento miúdo.

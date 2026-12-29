@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-29T04:13:37.660Z",
+  "itens": [
+   "Perecíveis (Inventário): o bip pede o peso e soma, sem +1 automático.",
+   "Perecíveis (Inventário): botão «Não tem», pesagens separadas (apague só a errada), R$/kg compartilhado entre os celulares e «Enviar Excel»."
+  ]
+ },
+ {
   "t": "2026-12-29T04:07:53.795Z",
   "itens": [
    "Perecíveis: no Inventário, etiqueta de balança, filme e etiqueta de queijos são contados em UNID. A busca, em qualquer aba, procura em toda a lista da salsicharia."
