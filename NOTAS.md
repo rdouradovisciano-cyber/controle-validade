@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 29/12/2026 · versão 1051.
+> Última atualização: 29/12/2026 · versão 1052.
+## v1052 (29/12/2026)
+- Inventário: item não contado não tem mais o selo «FALTA» (atropelava o nome). Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1051 (29/12/2026)
 - Inventário: bip pede o peso (fim do +1 e +1/-1); pesagens separadas em `ls.{l,e}` com ✕; «Não tem» (zera) na aba Faltam e no item; R$/kg compartilhado em `sh_cfg/inv.pr`; «Enviar Excel» (CSV com `;`, ordem do formulário). Testado com dados simulados, sem câmera; sem acesso ao Firebase.
 - Pendente (sugestão 1): a contagem troca sozinha na virada do mês (`invMesK`).
