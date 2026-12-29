@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-29T01:09:56.178Z",
+  "itens": [
+   "Perecíveis: no Inventário agora tem barra de progresso, cada item mostra quem contou e a que horas, e aparece quem está contando ao mesmo tempo. A contagem aparece para todos na hora."
+  ]
+ },
+ {
   "t": "2026-12-29T00:53:14.632Z",
   "itens": [
    "Perecíveis: o Inventário agora tem o mesmo visual da tela inicial, com busca em cima, cartões e barra de baixo. Abas: Contar, Faltam, Contados e Resumo, com o botão de bipar no meio. Toque no cartão para digitar Loja e Estoque."

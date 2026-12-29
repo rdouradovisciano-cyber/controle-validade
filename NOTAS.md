@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 28/12/2026 · versão 1045.
+> Última atualização: 28/12/2026 · versão 1046.
+## v1046 (28/12/2026)
+- Inventário: barra de progresso (%), cada item mostra «por Fulano · hora» em letra fina (campos `p` e `t` em `sh_cfg/inv`), e ficha «● N contando» com os nomes de quem está na aba agora (campo `invAt` no documento do aparelho em `devices`, batimento de 30 s; vale 90 s). Contagem já era simultânea pelo `onSnapshot` de `sh_cfg/inv`. «Copiar para planilha» ganhou a coluna «Contado por».
+
 ## v1045 (28/12/2026)
 - Inventário com o visual da tela inicial: busca no topo, cartões `.pitem` (verde = contado, cinza = falta), barra de baixo própria (`.invtabs`) com abas Contar / Faltam / Contados / Resumo e o botão de bipar no meio. Toque no cartão abre Loja/Estoque (`invEditar`). Resumo: totais, copiar para planilha, marcar como feito. Usa ids repetidos de propósito (`#list`, `#search`, `#fab`, `#moreBtn`) só para herdar o CSS; os eventos ficam no `#invV`.
 

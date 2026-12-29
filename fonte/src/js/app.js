@@ -4677,13 +4677,13 @@ let invC = store.get("validamais-inv-cont", {}) || {}, invQ = "", invSo = false;
 const invNum = v => { const n = parseFloat(String(v || "").replace(",", ".")); return isNaN(n) ? 0 : n; };
 const invFmt = n => (Math.round(n * 1000) / 1000).toString().replace(".", ",");
 const invCont = c => !!(c && (c.l !== undefined && c.l !== "" || c.e !== undefined && c.e !== ""));
-function invCloud(code) { const k = invMesK(), c = (invC[k] || {})[code] || { l: "", e: "" }; store.set("validamais-inv-cont", invC); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { c: { [k]: { [code]: { l: c.l || "", e: c.e || "" } } } }, { merge: true }).catch(e => { console.warn(e); toast("Contagem salva só neste aparelho (a nuvem recusou)."); }); }
-function invProg() { const m = invMes(), n = INV_ITENS.filter(i => invCont(m[i[0]])).length; const el = $("invProg"); if (el) el.textContent = n + " de " + INV_ITENS.length + " contados"; return n; }
+function invCloud(code) { const k = invMesK(), c = (invC[k] || {})[code] || { l: "", e: "" }; store.set("validamais-inv-cont", invC); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { c: { [k]: { [code]: { l: c.l || "", e: c.e || "", p: c.p || "", t: c.t || 0 } } } }, { merge: true }).catch(e => { console.warn(e); toast("Contagem salva só neste aparelho (a nuvem recusou)."); }); }
+function invProg() { const m = invMes(), n = INV_ITENS.filter(i => invCont(m[i[0]])).length, pc = Math.round(n / INV_ITENS.length * 100); const el = $("invProg"); if (el) el.textContent = n + " de " + INV_ITENS.length + " contados"; const t2 = $("invProgT"); if (t2) t2.textContent = "Contagem de " + new Date().toLocaleDateString("pt-BR", { month: "short", year: "2-digit" }).replace(".", "").replace(" de ", "/"); const bar = $("invV") && $("invV").querySelector(".invbar span"), pt = $("invV") && $("invV").querySelector(".invpct"); if (bar) bar.style.width = pc + "%"; if (pt) pt.textContent = pc + "%"; return n; }
 let invAba = "todos";   // abas do Inventário: todos (Contar), faltam, contados, resumo
 const invMes = () => invC[invMesK()] || {};
 function invCard(i, m) {
   const c = m[i[0]] || {}, ct = invCont(c), t = invNum(c.l) + invNum(c.e), nn = norm(i[1]), pr = products.find(x => x.name && norm(x.name) === nn), fl = pr ? fotoLado(pr) : "", lead = `<span class="pi-lead">${fl || `<span class="ico-tile ico-vazio" aria-hidden="true">${ico("cam", "ic")}</span>`}</span>`;
-  return `<article class="pitem ${ct ? "prok" : "prfal"}" data-ic="${i[0]}"><div class="pi-main"><div class="pi-toprow"><span class="pi-tags"></span><span class="pi-dt" title="Número do item">${esc(i[0])}</span></div>${lead}<div class="pi-txt"><b class="pi-nome"><span class="pi-nt">${esc(nomeBonito(i[1]))}</span></b>${ct ? `<small class="pi-sub2"><span class="pi-vc">Loja ${esc(c.l || "0")} · Est. ${esc(c.e || "0")}</span></small>` : ""}</div><div class="pi-badge${ct ? "" : " sv"}"><b>${ct ? invFmt(t) : "—"}</b><span>${ct ? "TOTAL" : "FALTA"}</span></div></div></article>`;
+  return `<article class="pitem ${ct ? "prok" : "prfal"}" data-ic="${i[0]}"><div class="pi-main"><div class="pi-toprow"><span class="pi-tags"></span><span class="pi-dt" title="Número do item">${esc(i[0])}</span></div>${lead}<div class="pi-txt"><b class="pi-nome"><span class="pi-nt">${esc(nomeBonito(i[1]))}</span></b>${ct ? `<small class="pi-sub2"><span class="pi-vc">Loja ${esc(c.l || "0")} · Est. ${esc(c.e || "0")}</span></small>${c.p ? `<small class="invpor">por ${esc(c.p)}${c.t ? " · " + new Date(c.t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : ""}</small>` : ""}` : ""}</div><div class="pi-badge${ct ? "" : " sv"}"><b>${ct ? invFmt(t) : "—"}</b><span>${ct ? "TOTAL" : "FALTA"}</span></div></div></article>`;
 }
 function invLista() {
   const el = $("invV") && $("invV").querySelector("#list"); if (!el) return; const m = invMes(), q = norm(invQ).trim();
@@ -4734,24 +4734,34 @@ function invPaint() {
   const v = $("invV"); if (!v) return; const mes = new Date().toLocaleDateString("pt-BR", { month: "short", year: "2-digit" }).replace(".", "").replace(" de ", "/");
   const tb = (k, t, ic) => `<button type="button" data-aba="${k}" class="${invAba === k ? "on" : ""}"><svg class="ic" aria-hidden="true"><use href="#${ic}"/></svg><span class="tl">${t}</span></button>`;
   const fab = $("fabWrap") ? $("fabWrap").outerHTML.replace(/<div class="fabrow fabnew">.*?<\/div>/, "").replace('id="fabWrap"', "") : "";
-  v.innerHTML = `<header class="topline"><button type="button" class="onchip on" id="invMesChip">📋 Inventário ${esc(mes)}</button><span class="vertop" id="invProg"></span></header>
+  v.innerHTML = `<header class="topline"><span class="vertop" id="invProg"></span><button type="button" class="onchip" id="invOnChip"></button></header>
   <button type="button" id="moreBtn" aria-label="Sair do inventário">✕</button>
   <input id="search" type="search" placeholder="Buscar produto pelo nome ou código" autocomplete="off" aria-label="Buscar produto" value="${esc(invQ)}">
-  <section class="panel">${invAba === "resumo" ? invResumo() : `<div class="invcol" id="invCol"><button type="button" data-col="l" class="${invCol === "l" ? "on" : ""}">Contando na loja</button><button type="button" data-col="e" class="${invCol === "e" ? "on" : ""}">Contando no estoque</button></div><div id="list"></div><p class="listtotal"></p>`}</section>
+  <section class="panel"><div class="invprog"><div class="invbar"><span></span></div><small><span id="invProgT"></span><span class="invpct"></span></small></div>${invAba === "resumo" ? invResumo() : `<div class="invcol" id="invCol"><button type="button" data-col="l" class="${invCol === "l" ? "on" : ""}">Contando na loja</button><button type="button" data-col="e" class="${invCol === "e" ? "on" : ""}">Contando no estoque</button></div><div id="list"></div><p class="listtotal"></p>`}</section>
   <div class="top"><nav class="tabbar invtabs">${tb("todos", "Contar", "i-inv")}${tb("faltam", "Faltam", "i-bus")}${tb("contados", "Contados", "i-s-ok")}${tb("resumo", "Resumo", "i-val")}</nav></div>${fab}`;
   invLista();
-  invProg();
+  invProg(); invOnPaint();
 }
 function invEditar(code) {   // tocar no cartão: digitar Loja e Estoque do item
   const it = INV_ITENS.find(i => i[0] === code); if (!it) return; const c = invMes()[code] || {};
   invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}</span><div class="invq2"><label><i>Loja</i><input id="invEl" inputmode="decimal" placeholder="0" value="${esc(c.l || "")}"></label><label><i>Estoque</i><input id="invEe" inputmode="decimal" placeholder="0" value="${esc(c.e || "")}"></label></div><div class="invbt"><button type="button" class="btn" id="invEs" data-ic="${esc(code)}">Salvar</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+}
+let invOnl = [], invUn = null, invTm = null;
+function invOnPaint() { const c = $("invOnChip"); if (!c) return; const eu = myName(), outros = invOnl.filter(n => n && n !== eu), todos = [eu].concat(outros); c.classList.toggle("on", true); c.textContent = "● " + todos.length + " contando" + (outros.length ? ": " + todos.map(n => n === eu ? "você" : n).join(", ") : ""); }
+function invPresenca(on) {
+  if (!db) { invOnl = []; return invOnPaint(); }
+  const ref = V.doc(db, "devices", myId), beat = () => V.setDoc(ref, { nome: myName(), invAt: on ? Date.now() : 0 }, { merge: true }).catch(() => {});
+  beat(); clearInterval(invTm); if (invUn) { try { invUn(); } catch (e) {} invUn = null; }
+  if (!on) return;
+  invTm = setInterval(beat, 30000);
+  try { invUn = V.onSnapshot(V.query(V.collection(db, "devices"), V.where("lastSeen", ">", V.Timestamp.fromMillis(Date.now() - 6 * 3600000))), sn => { invOnl = sn.docs.filter(d => d.id !== myId).map(d => d.data()).filter(d => d.invAt && Date.now() - d.invAt < 90000).map(d => d.nome || "Aparelho"); invOnPaint(); }, e => console.warn("inv online", e)); } catch (e) { console.warn(e); }
 }
 function invAbrir() {
   logAcesso("Inventário");
   let v = $("invV"); if (!v) { v = document.createElement("div"); v.id = "invV"; v.className = "escv invv invL"; document.body.appendChild(v);
     v.oninput = e => { const t = e.target; if (t.id === "invFp") return invEtqCalc(); if (t.id === "search") { invQ = t.value; return invLista(); } };
     v.onclick = e => { const g = s => e.target.closest(s);
-      if (g("#moreBtn")) { document.body.classList.remove("invOn"); return v.remove(); }
+      if (g("#moreBtn")) { document.body.classList.remove("invOn"); invPresenca(false); return v.remove(); }
       const ab = g("[data-aba]"); if (ab) { invAba = ab.dataset.aba; return invPaint(); }
       const cb = g("[data-col]"); if (cb) { invCol = cb.dataset.col; return invPaint(); }
       if (g("#fab") || g("#invF1")) { const f = $("invF"); if (f) f.remove(); return openScan("inv"); }
@@ -4759,14 +4769,14 @@ function invAbrir() {
       if (g("#invF2")) { const f = $("invF"); if (f) f.remove(); const b = v.querySelector("#search"); if (b) b.focus(); return; }
       const so = g("#invFsoma"); if (so) { invEtqCalc(); if (!invEtq || !(invEtq.pesoCalc > 0)) return toast("Falta o R$/kg da etiqueta."); const k = invMesK(), c = ((invC[k] = invC[k] || {})[so.dataset.ic] = invC[k][so.dataset.ic] || { l: "", e: "" }); c[invCol] = invFmt(invNum(c[invCol]) + invEtq.pesoCalc);
         if (invEtq.kgPreco > 0) { const pr = store.get("validamais-inv-preco", {}) || {}; pr[so.dataset.ic] = invEtq.kgPreco; store.set("validamais-inv-preco", pr); }
-        invCloud(so.dataset.ic); $("invF").remove(); invLista(); toast("Somou " + invFmt(invEtq.pesoCalc) + " kg."); return openScan("inv"); }
-      const fs = g("#invFs"); if (fs) { const k = invMesK(), c = ((invC[k] = invC[k] || {})[fs.dataset.ic] = invC[k][fs.dataset.ic] || { l: "", e: "" }); c[invCol] = $("invFq").value.trim(); invCloud(fs.dataset.ic); $("invF").remove(); invLista(); toast("Salvo."); return openScan("inv"); }
-      const es = g("#invEs"); if (es) { const k = invMesK(), c = ((invC[k] = invC[k] || {})[es.dataset.ic] = invC[k][es.dataset.ic] || { l: "", e: "" }); c.l = $("invEl").value.trim(); c.e = $("invEe").value.trim(); invCloud(es.dataset.ic); $("invF").remove(); invLista(); return toast("Salvo."); }
-      if (g("#invCopia")) { const m = invMes(), tsv = ["Código\tDescrição\tLoja\tEstoque\tTotal"].concat(INV_ITENS.map(i => { const c = m[i[0]] || {}; return [i[0], i[1], c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : ""].join("\t"); })).join("\n");
+        c.p = myName(); c.t = Date.now(); invCloud(so.dataset.ic); $("invF").remove(); invLista(); toast("Somou " + invFmt(invEtq.pesoCalc) + " kg."); return openScan("inv"); }
+      const fs = g("#invFs"); if (fs) { const k = invMesK(), c = ((invC[k] = invC[k] || {})[fs.dataset.ic] = invC[k][fs.dataset.ic] || { l: "", e: "" }); c[invCol] = $("invFq").value.trim(); c.p = myName(); c.t = Date.now(); invCloud(fs.dataset.ic); $("invF").remove(); invLista(); toast("Salvo."); return openScan("inv"); }
+      const es = g("#invEs"); if (es) { const k = invMesK(), c = ((invC[k] = invC[k] || {})[es.dataset.ic] = invC[k][es.dataset.ic] || { l: "", e: "" }); c.l = $("invEl").value.trim(); c.e = $("invEe").value.trim(); c.p = myName(); c.t = Date.now(); invCloud(es.dataset.ic); $("invF").remove(); invLista(); return toast("Salvo."); }
+      if (g("#invCopia")) { const m = invMes(), tsv = ["Código\tDescrição\tLoja\tEstoque\tTotal\tContado por"].concat(INV_ITENS.map(i => { const c = m[i[0]] || {}; return [i[0], i[1], c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "", c.p || ""].join("\t"); })).join("\n");
         return (navigator.clipboard ? navigator.clipboard.writeText(tsv) : Promise.reject()).then(() => toast("Copiado. Cole na planilha."), () => toast("Não consegui copiar.")); }
       if (g("#invOk")) { const o = store.get("validamais-inv-feitos", {}) || {}, k = invMesK(); if (o[k]) delete o[k]; else o[k] = new Date().toLocaleDateString("pt-BR"); store.set("validamais-inv-feitos", o); return invPaint(); }
       const cd = g("article.pitem[data-ic]"); if (cd) return invEditar(cd.dataset.ic); }; }
-  document.body.classList.add("invOn"); invPaint();
+  document.body.classList.add("invOn"); invPaint(); invPresenca(true);
 }
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "inv"), sn => { const c = (sn.exists() && sn.data().c) || {}; Object.keys(c).forEach(k => { invC[k] = { ...(invC[k] || {}), ...c[k] }; }); store.set("validamais-inv-cont", invC); const a = document.activeElement; if ($("invV") && !$("invF") && !(a && a.id === "search")) (invAba === "resumo" ? invPaint() : invLista()); }, e => console.warn("inv", e)); } catch (e) { console.warn(e); } }
 $("mnInv").onclick = () => { try { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } catch (e) {} invAbrir(); };
