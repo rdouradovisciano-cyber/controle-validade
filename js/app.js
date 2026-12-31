@@ -4896,7 +4896,7 @@ async function invScan(code, fromManual, force) {
     // auto-soma quando já dá para calcular o peso (sem perguntar)
     if (kg > 0) {
       invPausa();
-      if (invUltCod && invUltCod !== it[0]) { const ant = INV_ITENS.find(i => i[0] === invUltCod); const ok = await askConfirm({ icon: "⚠️", title: "Produto diferente", text: `Bipou: ${nomeBonito(it[1])}.\nAnterior: ${ant ? nomeBonito(ant[1]) : invUltCod}.\nConfere?`, ok: "Sim, somar", cancel: "Cancelar" }); if (!ok) { if (invContOn && invPausado) { invPausado = false; return openScan("inv"); } return; } }
+      if (invUltCod && invUltCod !== it[0]) { const ant = INV_ITENS.find(i => i[0] === invUltCod); const ok = await askConfirm({ icon: "⚠️", title: "Produto diferente", text: `Bipou: ${nomeBonito(it[1])}.\nAnterior: ${ant ? nomeBonito(ant[1]) : invUltCod}.\nConfere?`, ok: "Sim, continuar", cancel: "Cancelar" }); if (!ok) { if (invContOn && invPausado) { invPausado = false; return openScan("inv"); } return; } }
       if (!(await invConfere(kg, it[0]))) { // valor alto: abre folha para confirmar/ajustar
         invEtq = { it: it[0], kg: sc.kg > 0 ? sc.kg : 0, total: sc.kg > 0 ? 0 : sc.total, kgPreco };
         invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(it[0])} · soma em <b>${colNome}</b> · já tem <b>${esc(c[invCol] || "0")} KG</b></span>${aviso}<div id="invFkg" class="invkg">Peso: <b>${invFmt(kg)} kg</b> <i>(confira — valor alto)</i></div><div class="invbt"><button type="button" class="btn" id="invFsoma" data-ic="${it[0]}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
