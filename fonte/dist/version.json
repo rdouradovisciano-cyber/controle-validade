@@ -1,1 +1,1 @@
-{"versao":"2026.12.31-1078","nota":"• Perecíveis: o app continua no inventário até você tocar em «← Início», mesmo se recarregar ou apertar voltar.\n• Perecíveis: na tela de bipar do inventário há o botão «← Voltar ao inventário»."}
+{"versao":"2026.12.31-1079","nota":"• Perecíveis (Inventário): ao bipar etiqueta com peso (ou com R$/kg já salvo), o app soma automaticamente sem perguntar; só pede R$/kg na 1ª vez quando a etiqueta traz só o preço total.\n• Perecíveis (Inventário): ao bipar, mostra um banner grande com nome/foto, peso somado e total na área."}

@@ -4831,15 +4831,46 @@ function invAchar(code) {   // acha o item do formulário pelo que foi bipado: n
   return null;
 }
 function invFolha(h) { let f = $("invF"); if (!f) { f = document.createElement("div"); f.id = "invF"; f.className = "invf"; $("invV").appendChild(f); } f.innerHTML = h; return f; }
-function invScan(code) {
+let invBanT = 0;
+function invBanner(it, msg, sub) {
+  const v = $("invV"); if (!v) return; let b = $("invBan");
+  const foto = (invFotoDe && invFotoDe(it[0])) || ""; const pr = products.find(x => x.name && norm(x.name) === norm(it[1])); const fl = foto || (pr ? (fotoLado(pr) || "") : "");
+  const img = foto ? `<img src="${foto}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;flex:0 0 56px;background:#eee">` : (pr && fotoDe(pr) ? `<span style="width:56px;height:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:center">${fotoLado(pr)}</span>` : `<span class="ico-tile ico-vazio" aria-hidden="true" style="width:56px;height:56px;flex:0 0 56px">${ico("cam","ic")}</span>`);
+  if (!b) { b = document.createElement("div"); b.id = "invBan"; b.style.cssText = "position:sticky;top:0;z-index:40;margin:8px 0;padding:10px 12px;border-radius:14px;background:#163a2a;color:#eafff3;box-shadow:0 6px 18px rgba(0,0,0,.22);display:flex;gap:10px;align-items:center"; v.insertBefore(b, v.firstChild && v.firstChild.nextSibling ? v.firstChild.nextSibling : null); }
+  b.innerHTML = `${img}<div style="min-width:0"><b style="display:block;font-size:16px;line-height:1.2;white-space:normal">${esc(nomeBonito(it[1]))}</b><small style="display:block;opacity:.85;margin-top:2px">${esc(it[0])}${invBalTxt(it[0])}</small><div style="margin-top:4px;font-size:15px"><b>${esc(msg)}</b>${sub ? ` <span style="opacity:.85">${esc(sub)}</span>` : ""}</div></div>`;
+  b.style.display = "flex"; clearTimeout(invBanT); invBanT = setTimeout(() => { if (b) b.style.display = "none"; }, 2600);
+}
+async function invScan(code) {
   stopScanner(); closeModal(); const it = invAchar(code); sinal(it ? "ok" : "erro");
   if (!it) { invFolha(`<b>Não está na lista do inventário</b><span>Código lido: ${esc(code)}</span>${isScale(String(code).replace(/\D/g, "")) ? `<span>⚖️ Cód. de balança na etiqueta: <b>${Number(parseScale(String(code).replace(/\D/g, "")).item)}</b> (nenhum item da lista tem esse código no cadastro)</span>` : ""}<div class="invbt"><button type="button" class="btn" id="invF2">Procurar pelo nome</button><button type="button" class="btn" id="invF1">Bipar outro</button></div>`); return; }
-  const { c } = invSnap(it[0]), col = invCol === "l" ? "Loja" : "Estoque", d = String(code).replace(/\D/g, ""), outro = invCol === "l" ? "e" : "l", quem = (c.by && c.by[invCol]) || "";
-  const aviso = (quem && quem !== myName()) ? `<small style="color:#a86b00;display:block;margin-top:4px">⚠️ ${esc(col)} já foi contado por ${esc(quem)}. Ao somar, você adiciona na mesma contagem.</small>` : "";
-  if (isScale(d)) {   // etiqueta de balança: o código traz o PREÇO total; o peso sai de preço ÷ R$/kg (guardado por item)
+  const { c } = invSnap(it[0]), colNome = invCol === "l" ? "Loja" : "Estoque", d = String(code).replace(/\D/g, ""), outro = invCol === "l" ? "e" : "l", quem = (c.by && c.by[invCol]) || "";
+  const aviso = (quem && quem !== myName()) ? `<small style="color:#a86b00;display:block;margin-top:4px">⚠️ ${esc(colNome)} já foi contado por ${esc(quem)}. Ao somar, você adiciona na mesma contagem.</small>` : "";
+  if (isScale(d)) {   // etiqueta de balança
     const sc = parseScale(d), pr = store.get("validamais-inv-preco", {}) || {};
-    if (sc.kg > 0) invEtq = { it: it[0], kg: sc.kg, total: 0, kgPreco: 0 }; else invEtq = { it: it[0], kg: 0, total: sc.total, kgPreco: Number(pr[it[0]]) || 0 };
-    invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(it[0])} · soma em <b>${col}</b> · já tem <b>${esc(c[invCol] || "0")} KG</b></span>${aviso}${sc.kg > 0 ? "" : `<span>Etiqueta: total R$ ${invFmt(sc.total).replace(/^(\d+)$/, "$1,00")}</span><input id="invFp" inputmode="decimal" placeholder="R$/kg da etiqueta" value="${invEtq.kgPreco ? String(invEtq.kgPreco).replace(".", ",") : ""}">`}<div id="invFkg" class="invkg"></div><div class="invbt"><button type="button" class="btn" id="invFsoma" data-ic="${it[0]}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+    let kg = sc.kg > 0 ? sc.kg : 0;
+    let kgPreco = Number(pr[it[0]]) || 0;
+    if (!(kg > 0) && sc.total > 0 && !(kgPreco > 0)) { // tenta preço já salvo pelo nome (doação/cadastro)
+      const pk = (typeof precoKg === "function" ? (precoKg(nomeBonito(it[1])) || precoKg(it[1])) : 0);
+      if (pk > 0) kgPreco = pk;
+    }
+    if (!(kg > 0) && sc.total > 0 && kgPreco > 0) kg = Math.round(sc.total / kgPreco * 1000) / 1000;
+    // auto-soma quando já dá para calcular o peso (sem perguntar)
+    if (kg > 0) {
+      if (!(await invConfere(kg, it[0]))) { // valor alto: abre folha para confirmar/ajustar
+        invEtq = { it: it[0], kg: sc.kg > 0 ? sc.kg : 0, total: sc.kg > 0 ? 0 : sc.total, kgPreco };
+        invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(it[0])} · soma em <b>${colNome}</b> · já tem <b>${esc(c[invCol] || "0")} KG</b></span>${aviso}<div id="invFkg" class="invkg">Peso: <b>${invFmt(kg)} kg</b> <i>(confira — valor alto)</i></div><div class="invbt"><button type="button" class="btn" id="invFsoma" data-ic="${it[0]}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+        invEtqCalc(); return;
+      }
+      invPesar(it[0], invCol, kg);
+      if (kgPreco > 0) { const pr2 = store.get("validamais-inv-preco", {}) || {}; pr2[it[0]] = kgPreco; store.set("validamais-inv-preco", pr2); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { pr: { [it[0]]: kgPreco } }, { merge: true }).catch(e => console.warn("inv preço", e)); }
+      const c2 = (invC[invMesK()] || {})[it[0]] || {};
+      invBanner(it, `+ ${invFmt(kg)} kg`, `· ${colNome}: ${c2[invCol] || "0"} kg`);
+      const f = $("invF"); if (f) f.remove();
+      invLista(); toast("Somou " + invFmt(kg) + " kg."); return openScan("inv");
+    }
+    // não deu para calcular o peso (falta R$/kg): pergunta 1 vez e guarda
+    invEtq = { it: it[0], kg: 0, total: sc.total, kgPreco };
+    invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(it[0])} · soma em <b>${colNome}</b> · já tem <b>${esc(c[invCol] || "0")} KG</b></span>${aviso}${sc.kg > 0 ? "" : `<span>Etiqueta: total R$ ${invFmt(sc.total).replace(/^(\d+)$/, "$1,00")}</span><input id="invFp" inputmode="decimal" placeholder="R$/kg da etiqueta" value="${invEtq.kgPreco ? String(invEtq.kgPreco).replace(".", ",") : ""}">`}<div id="invFkg" class="invkg"></div><div class="invbt"><button type="button" class="btn" id="invFsoma" data-ic="${it[0]}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
     invEtqCalc(); const fp = $("invFp"); if (fp && !invEtq.kgPreco) fp.focus(); return;
   }
   invEtq = null;
@@ -4940,9 +4971,11 @@ function invAbrir() {
       const nt = g("[data-naotem]"); if (nt) { invNaoTem(nt.dataset.naotem); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Marcado como zero. Para voltar, abra o item e apague a contagem."); }
       const dl = g("[data-del]"); if (dl) { const [code, col, i] = dl.dataset.del.split("|"); invTirar(code, col, Number(i)); invLista(); if ($("invFq")) { const tv = $("invFq").value; invPesarFolha(code); $("invFq").value = tv; } else invEditar(code); return toast("Pesagem apagada."); }
       const so = g("#invFsoma"); if (so) { invEtqCalc(); if (!invEtq || !(invEtq.pesoCalc > 0)) return toast("Falta o R$/kg da etiqueta."); if (!(await invConfere(invEtq.pesoCalc, so.dataset.ic))) return; invPesar(so.dataset.ic, invCol, invEtq.pesoCalc);
-        if (invEtq.kgPreco > 0) { const pr = store.get("validamais-inv-preco", {}) || {}; pr[so.dataset.ic] = invEtq.kgPreco; store.set("validamais-inv-preco", pr); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { pr: { [so.dataset.ic]: invEtq.kgPreco } }, { merge: true }).catch(e => console.warn("inv preço", e)); }
+        if (invEtq.kgPreco > 0) { const pr = store.get("validamais-inv-preco", {}) || {}; pr[so.dataset.ic] = invEtq.kgPreco; store.set("validamais-inv-preco", pr); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { pr: { [so.dataset.ic]: invEtq.kgPreco } }, { merge: true }).catch(e => console.warn("inv preço", e)); try { const itN = INV_ITENS.find(i => i[0] === so.dataset.ic); if (itN && typeof window.vmPk !== "undefined" && window.vmPk.set) window.vmPk.set(itN[1], invEtq.kgPreco); } catch (e) {} }
+        const itB = INV_ITENS.find(i => i[0] === so.dataset.ic); const c2 = (invC[invMesK()] || {})[so.dataset.ic] || {}; if (itB) invBanner(itB, `+ ${invFmt(invEtq.pesoCalc)} kg`, `· ${(invCol === "l" ? "Loja" : "Estoque")}: ${c2[invCol] || "0"} kg`);
         $("invF").remove(); invLista(); toast("Somou " + invFmt(invEtq.pesoCalc) + " kg."); return openScan("inv"); }
-      const fs = g("#invFs"); if (fs) { const n = invNum($("invFq").value); if (!(n > 0)) return toast("Digite a quantidade."); if (!(await invConfere(n, fs.dataset.ic))) return; invPesar(fs.dataset.ic, invCol, n); $("invF").remove(); invLista(); toast("Somou " + invFmt(n) + " " + invMed(fs.dataset.ic) + "."); return openScan("inv"); }
+      const fs = g("#invFs"); if (fs) { const n = invNum($("invFq").value); if (!(n > 0)) return toast("Digite a quantidade."); if (!(await invConfere(n, fs.dataset.ic))) return; invPesar(fs.dataset.ic, invCol, n); const itB = INV_ITENS.find(i => i[0] === fs.dataset.ic); const c2 = (invC[invMesK()] || {})[fs.dataset.ic] || {}; if (itB) invBanner(itB, `+ ${invFmt(n)} ${invMed(fs.dataset.ic)}`, `· ${(invCol === "l" ? "Loja" : "Estoque")}: ${c2[invCol] || "0"} ${invMed(fs.dataset.ic)}`);
+        $("invF").remove(); invLista(); toast("Somou " + invFmt(n) + " " + invMed(fs.dataset.ic) + "."); return openScan("inv"); }
       const es = g("#invEs"); if (es) { const code = es.dataset.ic, antes = invMes()[code] || {}; for (const [col, id] of [["l", "invEl"], ["e", "invEe"]]) { const v = $(id).value.trim(); if (v !== (antes[col] || "") && !(await invConfere(invNum(v), code))) return; } const c = invGuarda(code); [["l", "invEl"], ["e", "invEe"]].forEach(([col, id]) => { const v = $(id).value.trim(); if (v === (c[col] || "")) return; c[col] = v; c.ls = c.ls || {}; c.ls[col] = invNum(v) > 0 ? [v] : []; c.by = c.by || {}; c.by[col] = v === "" ? "" : myName(); }); c.p = myName(); c.t = Date.now(); invCloud(code); $("invF").remove(); invLista(); return toast("Salvo."); }
       if (g("#invXls")) return invExcel();
       if (g("#invCopia")) { const m = invMes(), tsv = ["Código\tDescrição\tLoja\tEstoque\tTotal\tContado por\tMedida"].concat(invAtivos().map(i => { const c = m[i[0]] || {}; return [i[0], i[1], c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "", c.p || "", invMed(i[0])].join("\t"); })).join("\n");
