@@ -4774,7 +4774,7 @@ function invCard(i, m, bal) {
 function invLista() {
   const el = $("invV") && $("invV").querySelector("#list"); if (!el) return; const m = invMes(), q = norm(invQ).trim();
   const bal = invBalMapa(), col = $("invCol"); if (col) col.style.display = invAba === "inventariantes" && !q ? "none" : "";
-  if (invAba === "inventariantes" && !q) { el.innerHTML = invPessoas(); const n = invPartes().length, lt = $("invV").querySelector(".listtotal"); if (lt) lt.textContent = n ? n + (n === 1 ? " usuário" : " usuários") : ""; invProg(); return; }
+  if (invAba === "inventariantes" && !q) { el.innerHTML = invPessoas() + `<div id="invRecent" class="invrecent" style="margin-top:10px"></div>`; const n = invPartes().length, lt = $("invV").querySelector(".listtotal"); if (lt) lt.textContent = n ? n + (n === 1 ? " usuário" : " usuários") : ""; invProg(); return; }
   let L = invAtivos().filter(i => (!q || norm(i[1] + " " + i[0] + " " + i[2] + " " + (bal[i[0]] || "")).includes(q)) && (q ? true : invAba === "todos" ? invCont(m[i[0]]) : invAba === "faltam" ? !invCont(m[i[0]]) : invCont(m[i[0]])));
   if (invAba === "todos" && !q) L = L.sort((a, b) => ((m[b[0]] || {}).t || 0) - ((m[a[0]] || {}).t || 0));   // Contar: só o que já foi contado, o último em cima
   el.innerHTML = L.map(i => invCard(i, m, bal)).join("") || `<p class="invsub" style="text-align:center;padding:26px 10px">${invAba === "faltam" ? "Tudo contado. 🎉" : invAba === "todos" ? "Nada contado ainda.<br>Toque no botão de bipar, ou busque o produto, para começar." : "Nada por aqui."}</p>`;
@@ -4826,10 +4826,10 @@ async function invConfere(n, code) {
   const it = INV_ITENS.find(i => i[0] === code);
   return !!(await askConfirm({ icon: "⚠️", title: `Tem certeza? ${invFmt(n)} ${invMed(code)}`, text: `${it ? nomeBonito(it[1]) : code}: esse valor está alto. Confira antes de somar.`, ok: "Sim, está certo", cancel: "Corrigir" }));
 }
-function invPesar(code, col, v) { if (invFora(code)) invRmSalva({ [code]: 0 }); const c = invGuarda(code), L = invPesagens(c, col).concat(invFmt(v)); c.ls = c.ls || {}; c.ls[col] = L; c[col] = invFmt(L.reduce((a, x) => a + invNum(x), 0)); invGrava(code, c, col); }
-function invTirar(code, col, i) { const c = invGuarda(code), L = invPesagens(c, col); L.splice(i, 1); c.ls = c.ls || {}; c.ls[col] = L; c[col] = L.length ? invFmt(L.reduce((a, x) => a + invNum(x), 0)) : ""; invGrava(code, c, col); }
-function invNaoTem(code) { const c = invGuarda(code); c.l = "0"; c.e = "0"; c.ls = { l: [], e: [] }; c.p = myName(); c.t = Date.now(); c.by = { l: c.p, e: c.p }; invCloud(code); }
-function invLimpar(code) { const c = invGuarda(code); c.l = ""; c.e = ""; c.ls = { l: [], e: [] }; c.by = { l: "", e: "" }; c.p = ""; c.t = Date.now(); invCloud(code); }
+function invPesar(code, col, v, raw) { if (invFora(code)) invRmSalva({ [code]: 0 }); const c = invGuarda(code), L = invPesagens(c, col).concat(invFmt(v)); c.ls = c.ls || {}; c.ls[col] = L; c.log = c.log || { l: [], e: [] }; c.log[col] = Array.isArray(c.log[col]) ? c.log[col] : []; c.log[col].push({ v: invFmt(v), t: Date.now(), raw: String(raw || ''), por: myName() }); c[col] = invFmt(L.reduce((a, x) => a + invNum(x), 0)); invGrava(code, c, col); }
+function invTirar(code, col, i) { const c = invGuarda(code), L = invPesagens(c, col); const val = L[i]; L.splice(i, 1); c.ls = c.ls || {}; c.ls[col] = L; c.log = c.log || { l: [], e: [] }; const lg = Array.isArray(c.log[col]) ? c.log[col] : []; let p = -1; for (let j = lg.length - 1; j >= 0; j--) { if (Math.abs(invNum(lg[j] && lg[j].v) - invNum(val)) < 0.001) { p = j; break; } } if (p >= 0) lg.splice(p, 1); c.log[col] = lg; c[col] = L.length ? invFmt(L.reduce((a, x) => a + invNum(x), 0)) : ""; invGrava(code, c, col); }
+function invNaoTem(code) { const c = invGuarda(code); c.l = "0"; c.e = "0"; c.ls = { l: [], e: [] }; c.log = { l: [], e: [] }; c.p = myName(); c.t = Date.now(); c.by = { l: c.p, e: c.p }; invCloud(code); }
+function invLimpar(code) { const c = invGuarda(code); c.l = ""; c.e = ""; c.ls = { l: [], e: [] }; c.log = { l: [], e: [] }; c.by = { l: "", e: "" }; c.p = ""; c.t = Date.now(); invCloud(code); }
 function invChips(code, col) { const c = invMes()[code] || {}, L = invPesagens(c, col); return L.length ? `<div class="invchips">${L.map((v, i) => `<button type="button" data-del="${code}|${col}|${i}" aria-label="Apagar ${esc(v)}">${esc(v)} <i>✕</i></button>`).join("")}</div>` : ""; }
 function invPesarFolha(code, aviso) {   // bipou (etiqueta sem preço): digitar o peso direto
   const it = INV_ITENS.find(i => i[0] === code); if (!it) return; const c = invMes()[code] || {}, col = invCol === "l" ? "Loja" : "Estoque", md = invMed(code);
@@ -4902,7 +4902,7 @@ async function invScan(code, fromManual, force) {
         invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(it[0])} · soma em <b>${colNome}</b> · já tem <b>${esc(c[invCol] || "0")} KG</b></span>${aviso}<div id="invFkg" class="invkg">Peso: <b>${invFmt(kg)} kg</b> <i>(confira — valor alto)</i></div><div class="invbt"><button type="button" class="btn" id="invFsoma" data-ic="${it[0]}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
         invEtqCalc(); return;
       }
-      invPesar(it[0], invCol, kg); invRegistra(it[0], invCol, kg); invUltCod = it[0];
+      invPesar(it[0], invCol, kg, code); invRegistra(it[0], invCol, kg); invUltCod = it[0];
       if (kgPreco > 0) { const pr2 = store.get("validamais-inv-preco", {}) || {}; pr2[it[0]] = kgPreco; store.set("validamais-inv-preco", pr2); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { pr: { [it[0]]: kgPreco } }, { merge: true }).catch(e => console.warn("inv preço", e)); }
       const c2 = (invC[invMesK()] || {})[it[0]] || {};
       invBanner(it, `+ ${invFmt(kg)} kg`, `· ${colNome}: ${c2[invCol] || "0"} kg`);
@@ -4946,15 +4946,31 @@ function invPaint() {
   v.innerHTML = `<header class="topline"><span class="vertop" id="invProg"></span><button type="button" class="onchip" id="invOnChip"></button></header>
   <button type="button" id="moreBtn" class="invsair" aria-label="Voltar ao início do app">← Início</button>
   <input id="search" type="search" placeholder="Buscar nome ou código" autocomplete="off" aria-label="Buscar produto" value="${esc(invQ)}">
-  <section class="panel"><div id="invIni" class="invini"></div><div class="invprog"><div class="invbar"><span></span></div><small><span id="invProgT"></span><span class="invpct"></span></small></div><div id="invQuem" class="invquem"></div>${invAba === "resumo" ? invResumo() : `<div class="invcol" id="invCol"><button type="button" data-col="l" class="${invCol === "l" ? "on" : ""}"><b>CONTANDO: LOJA</b><small>toque para trocar</small></button><button type="button" data-col="e" class="${invCol === "e" ? "on" : ""}"><b>CONTANDO: ESTOQUE</b><small>toque para trocar</small></button></div><div id="invRecent" class="invrecent"></div><div id="list"></div><p class="listtotal"></p>`}</section>
+  <section class="panel"><div id="invIni" class="invini"></div>${invAba === "resumo" ? `<div class="invprog"><div class="invbar"><span></span></div><small><span id="invProgT"></span><span class="invpct"></span></small></div>` : `<div class="invtopline"><small id="invProgT"></small></div>`}<div id="invQuem" class="invquem"></div>${invAba === "resumo" ? invResumo() : `<div class="invarea" id="invCol"><span class="invarea-l">Contando em:</span><button type="button" data-col="l" class="${invCol === "l" ? "on" : ""}">Loja</button><button type="button" data-col="e" class="${invCol === "e" ? "on" : ""}">Estoque</button><small class="invarea-h">toque para trocar</small></div><div id="list"></div><p class="listtotal"></p>`}</section>
   <div class="top"><nav class="tabbar invtabs">${tb("todos", "Contar", "i-inv")}${tb("faltam", "Faltam", "i-bus")}${tb("inventariantes", "Usuários", "i-pessoa")}${tb("resumo", "Resumo", "i-val")}</nav></div>${fab}`;
   invLista(); invIniPaint();
   invProg(); invOnPaint();
 }
-function invEditar(code) {   // tocar no cartão: digitar Loja e Estoque do item
+function invLogHtml(code) {
+  const c = invMes()[code] || {}, log = c.log || {};
+  const sec = (col, label) => {
+    const L = Array.isArray(log[col]) ? log[col] : [];
+    if (!L.length) return '';
+    return `<div class="invlog-sec"><b>${label}</b>` + L.slice().reverse().map(e => {
+      const h = e && e.t ? new Date(e.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) : '';
+      const raw = e && e.raw ? String(e.raw) : '';
+      const v = e && e.v ? invFmt(invNum(e.v)) : '';
+      const por = e && e.por ? String(e.por) : '';
+      return `<div class="invlog-row"><span class="invlog-h">${esc(h)}</span><span class="invlog-v">+${esc(v)} ${esc(invMed(code))}</span>${raw?`<span class="invlog-raw">${esc(raw)}</span>`:''}${por?`<span class="invlog-p">${esc(por)}</span>`:''}</div>`;
+    }).join('') + `</div>`;
+  };
+  const a = sec('l','Loja') + sec('e','Estoque');
+  return a ? `<div class="invlog"><div class="invlog-title">Bips registrados</div>${a}</div>` : '';
+}
+function invEditar(code) {   // tocar no cartao: digitar Loja e Estoque do item
   const it = INV_ITENS.find(i => i[0] === code); if (!it) return; const c = invMes()[code] || {}, by = c.by || {};
-  const quem = (by.l && by.e && by.l !== by.e) ? `<small style="color:#a86b00;display:block;margin-top:4px">⚠️ Loja contado por ${esc(by.l)} · Estoque por ${esc(by.e)} (confira se cada área foi contada no lugar certo).</small>` : ((by.l || by.e) ? `<small style="display:block;margin-top:4px;opacity:.75">Contado por ${esc(by.l || by.e)}.</small>` : "");
-  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(code)}</span>${quem}<div class="invq2"><label><i>Loja (${invMed(code)})</i><input id="invEl" inputmode="decimal" placeholder="0" value="${esc(c.l || "")}">${invChips(code, "l")}</label><label><i>Estoque (${invMed(code)})</i><input id="invEe" inputmode="decimal" placeholder="0" value="${esc(c.e || "")}">${invChips(code, "e")}</label></div><div class="invbt"><button type="button" class="btn" id="invEs" data-ic="${esc(code)}">Salvar</button>${invCont(c) ? `<button type="button" class="btn" data-limpar="${esc(code)}">🗑 Apagar contagem</button>` : `<button type="button" class="btn" data-naotem="${esc(code)}">Não tem</button>`}<button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+  const quem = (by.l && by.e && by.l !== by.e) ? `<small style="color:#a86b00;display:block;margin-top:4px">Loja contado por ${esc(by.l)} / Estoque por ${esc(by.e)} (confira se cada área foi contada no lugar certo).</small>` : ((by.l || by.e) ? `<small style="display:block;margin-top:4px;opacity:.75">Contado por ${esc(by.l || by.e)}.</small>` : "");
+  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(code)}</span>${quem}<div class="invq2"><label><i>Loja (${invMed(code)})</i><input id="invEl" inputmode="decimal" placeholder="0" value="${esc(c.l || "")}">${invChips(code, "l")}</label><label><i>Estoque (${invMed(code)})</i><input id="invEe" inputmode="decimal" placeholder="0" value="${esc(c.e || "")}">${invChips(code, "e")}</label></div>${invLogHtml(code)}<div class="invbt"><button type="button" class="btn" id="invEs" data-ic="${esc(code)}">Salvar</button>${invCont(c) ? `<button type="button" class="btn" data-limpar="${esc(code)}">Apagar contagem</button>` : `<button type="button" class="btn" data-naotem="${esc(code)}">Não tem</button>`}<button type="button" class="btn" id="invF0">Cancelar</button></div>`);
   const inp = $(invCol === "l" ? "invEl" : "invEe"); if (inp) { inp.focus(); inp.select(); }
 }
 function invFotoMenu(code) {   // segurar na foto: trocar ou remover
@@ -5015,11 +5031,11 @@ function invAbrir() {
       if (g("#invLix")) return invLixeira();
       const nt = g("[data-naotem]"); if (nt) { invNaoTem(nt.dataset.naotem); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Marcado como zero. Para voltar, abra o item e apague a contagem."); }
       const dl = g("[data-del]"); if (dl) { const [code, col, i] = dl.dataset.del.split("|"); invTirar(code, col, Number(i)); invLista(); if ($("invFq")) { const tv = $("invFq").value; invPesarFolha(code); $("invFq").value = tv; } else invEditar(code); return toast("Pesagem apagada."); }
-      const so = g("#invFsoma"); if (so) { invEtqCalc(); if (!invEtq || !(invEtq.pesoCalc > 0)) return toast("Falta o R$/kg da etiqueta."); if (!(await invConfere(invEtq.pesoCalc, so.dataset.ic))) return; invPesar(so.dataset.ic, invCol, invEtq.pesoCalc); invRegistra(so.dataset.ic, invCol, invEtq.pesoCalc); invUltCod = so.dataset.ic;
+      const so = g("#invFsoma"); if (so) { invEtqCalc(); if (!invEtq || !(invEtq.pesoCalc > 0)) return toast("Falta o R$/kg da etiqueta."); if (!(await invConfere(invEtq.pesoCalc, so.dataset.ic))) return; invPesar(so.dataset.ic, invCol, invEtq.pesoCalc, code); invRegistra(so.dataset.ic, invCol, invEtq.pesoCalc); invUltCod = so.dataset.ic;
         if (invEtq.kgPreco > 0) { const pr = store.get("validamais-inv-preco", {}) || {}; pr[so.dataset.ic] = invEtq.kgPreco; store.set("validamais-inv-preco", pr); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { pr: { [so.dataset.ic]: invEtq.kgPreco } }, { merge: true }).catch(e => console.warn("inv preço", e)); try { const itN = INV_ITENS.find(i => i[0] === so.dataset.ic); if (itN && typeof window.vmPk !== "undefined" && window.vmPk.set) window.vmPk.set(itN[1], invEtq.kgPreco); } catch (e) {} }
         const itB = INV_ITENS.find(i => i[0] === so.dataset.ic); const c2 = (invC[invMesK()] || {})[so.dataset.ic] || {}; if (itB) invBanner(itB, `+ ${invFmt(invEtq.pesoCalc)} kg`, `· ${(invCol === "l" ? "Loja" : "Estoque")}: ${c2[invCol] || "0"} kg`);
         { const paused = invPausado; invPausado = false; $("invF").remove(); invLista(); toast("Somou " + invFmt(invEtq.pesoCalc) + " kg."); if (invContOn && !paused && !$("modal").classList.contains("hidden")) return; return openScan("inv"); } }
-      const fs = g("#invFs"); if (fs) { const n = invNum($("invFq").value); if (!(n > 0)) return toast("Digite a quantidade."); if (!(await invConfere(n, fs.dataset.ic))) return; invPesar(fs.dataset.ic, invCol, n); invRegistra(fs.dataset.ic, invCol, n); invUltCod = fs.dataset.ic; const itB = INV_ITENS.find(i => i[0] === fs.dataset.ic); const c2 = (invC[invMesK()] || {})[fs.dataset.ic] || {}; if (itB) invBanner(itB, `+ ${invFmt(n)} ${invMed(fs.dataset.ic)}`, `· ${(invCol === "l" ? "Loja" : "Estoque")}: ${c2[invCol] || "0"} ${invMed(fs.dataset.ic)}`);
+      const fs = g("#invFs"); if (fs) { const n = invNum($("invFq").value); if (!(n > 0)) return toast("Digite a quantidade."); if (!(await invConfere(n, fs.dataset.ic))) return; invPesar(fs.dataset.ic, invCol, n, code); invRegistra(fs.dataset.ic, invCol, n); invUltCod = fs.dataset.ic; const itB = INV_ITENS.find(i => i[0] === fs.dataset.ic); const c2 = (invC[invMesK()] || {})[fs.dataset.ic] || {}; if (itB) invBanner(itB, `+ ${invFmt(n)} ${invMed(fs.dataset.ic)}`, `· ${(invCol === "l" ? "Loja" : "Estoque")}: ${c2[invCol] || "0"} ${invMed(fs.dataset.ic)}`);
         { const paused = invPausado; invPausado = false; $("invF").remove(); invLista(); toast("Somou " + invFmt(n) + " " + invMed(fs.dataset.ic) + "."); if (invContOn && !paused && !$("modal").classList.contains("hidden")) return; return openScan("inv"); } }
       const es = g("#invEs"); if (es) { const code = es.dataset.ic, antes = invMes()[code] || {}; for (const [col, id] of [["l", "invEl"], ["e", "invEe"]]) { const v = $(id).value.trim(); if (v !== (antes[col] || "") && !(await invConfere(invNum(v), code))) return; } const c = invGuarda(code); [["l", "invEl"], ["e", "invEe"]].forEach(([col, id]) => { const v = $(id).value.trim(); if (v === (c[col] || "")) return; c[col] = v; c.ls = c.ls || {}; c.ls[col] = invNum(v) > 0 ? [v] : []; c.by = c.by || {}; c.by[col] = v === "" ? "" : myName(); }); c.p = myName(); c.t = Date.now(); invCloud(code); $("invF").remove(); invLista(); return toast("Salvo."); }
       if (g("#invXls")) return invExcel();

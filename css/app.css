@@ -4466,3 +4466,23 @@ html:root body .invv.invL #search{padding-right:104px!important}
 .invrec-n{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .invrec-v{font-size:12px;font-weight:700;color:#e5c158;white-space:nowrap}
 .invrec-x{font-size:11px;opacity:.7;text-decoration:underline;white-space:nowrap}
+
+/* v1086 inventário: área compacta */
+.invv .invarea{display:flex;align-items:center;gap:8px;margin:4px 0 10px;padding:6px 4px;font-size:13px;flex-wrap:wrap}
+.invv .invarea-l{opacity:.75;font-size:12px}
+.invv .invarea button{border:1px solid var(--ln,#2a2f3a);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;font-size:13px;min-height:0;opacity:.7}
+.invv .invarea button.on{background:#1f6a45;color:#fff;border-color:#2ea86a;opacity:1;font-weight:700}
+.invv .invarea button[data-col="e"].on{background:#8a5a12;border-color:#e5c158}
+.invv .invarea-h{opacity:.55;font-size:11px}
+
+/* v1086 inventário: log de bips no card */
+.invtopline{margin:2px 0 6px;font-size:12px;opacity:.75}
+.invlog{margin:10px 0 4px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--ln,#2a2f3a);max-height:220px;overflow:auto}
+.invlog-title{font-size:12px;font-weight:700;margin-bottom:6px;opacity:.85}
+.invlog-sec{margin-top:6px}
+.invlog-sec b{font-size:11px;opacity:.7;display:block;margin-bottom:4px}
+.invlog-row{display:flex;gap:8px;align-items:baseline;font-size:11px;padding:3px 0;border-top:1px dashed rgba(255,255,255,.08);flex-wrap:wrap}
+.invlog-h{opacity:.65;min-width:38px}
+.invlog-v{font-weight:700;color:#e5c158}
+.invlog-raw{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;opacity:.8;word-break:break-all}
+.invlog-p{opacity:.6;margin-left:auto}
