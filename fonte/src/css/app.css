@@ -4497,3 +4497,12 @@ html:root body .invv.invL #search{padding-right:12px!important}
 .invscan-area button{border:1px solid var(--ln,#2a2f3a);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font-size:12px;min-height:0;opacity:.65}
 .invscan-area button.on{background:#1f6a45;color:#fff;border-color:#2ea86a;opacity:1;font-weight:700}
 .invscan-area button[data-scan-col="e"].on{background:#8a5a12;border-color:#e5c158}
+
+/* v1092 inventário: peso da caixa (tara) */
+.invbox{margin:8px 0 4px;padding:8px 10px;border-radius:10px;border:1px solid var(--ln,#2a2f3a);background:rgba(255,255,255,.03)}
+.invbox summary{cursor:pointer;font-size:12px;font-weight:700;opacity:.9}
+.invbox-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.invbox-g label i{display:block;font-size:11px;opacity:.75;margin-bottom:2px;font-style:normal}
+.invbox-g input{width:100%}
+.invbox-r{margin-top:8px;font-size:13px}
+.invbox .invbt{margin-top:8px}
