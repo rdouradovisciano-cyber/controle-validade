@@ -4435,3 +4435,6 @@ html:root body .invv .invpes li em{font-style:normal;text-align:right;opacity:.8
 
 /* v1071: foto do cadastro amplia ao tocar */
 #cFotoBox img.pf-img{cursor:zoom-in}
+
+/* v1072: foto sem recorte amplia ao tocar */
+.shrow.shfoto img.shimg{cursor:zoom-in}
