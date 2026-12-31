@@ -1,8 +1,11 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 31/12/2026 · versão 1076.
+> Última atualização: 31/12/2026 · versão 1077.
 > Última atualização: 31/12/2026 · versão 1075.
+## v1077 (31/12/2026)
+- Inventário: etiqueta de balança bipada é reconhecida pelo cód. de balança do cadastro (completo, número do item ou sem o último dígito, se único). Testado com etiquetas simuladas; sem acesso ao Firebase.
+
 ## v1076 (31/12/2026)
 - Inventário: mostra o cód. de balança do cadastro (cartão, folha de contagem e busca). Sem cadastro, não mostra.
 - Saúde: cartão continua aberto quando a contagem no título muda (trocar foto não perde o lugar). Testado no Chrome com dados simulados; sem acesso ao Firebase.

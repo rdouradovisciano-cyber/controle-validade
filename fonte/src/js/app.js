@@ -4819,6 +4819,10 @@ function invPesarFolha(code, aviso) {   // bipou (etiqueta sem preço): digitar 
 function invAchar(code) {   // acha o item do formulário pelo que foi bipado: número do item, EAN ou cadastro do app (EAN / código de balança → código interno)
   const d = String(code).replace(/\D/g, ""); if (!d) return null;
   const por = n => INV_ITENS.find(i => i[0] === String(n));
+  if (isScale(d)) {   // etiqueta da balança: o cód. de balança vem dentro do código lido (com ou sem o último dígito do cadastro)
+    const n = Number(parseScale(d).item), bal = invBalMapa(), acha = f => { const L = INV_ITENS.filter(i => bal[i[0]] && f(String(bal[i[0]])) === n); return L.length === 1 ? L[0] : null; };
+    const b = acha(v => Number(v)) || por(n) || (n > 0 && acha(v => v.length > 1 ? Number(v.slice(0, -1)) : NaN)); if (b) return b;
+  }
   let r = por(Number(d)) || INV_ITENS.find(i => i[2] && i[2].replace(/\D/g, "") === d); if (r) return r;
   const P = products.concat(rawAllAtivos()), pk = isScale(d) ? P.find(p => pluIgual(p, Number(parseScale(d).item))) : P.find(p => p.barcode === d);
   if (pk) { r = por(pk.codigo_doacao) || INV_ITENS.find(i => i[2] && pk.barcode && i[2].replace(/\D/g, "") === String(pk.barcode)); if (r) return r;
@@ -4828,13 +4832,13 @@ function invAchar(code) {   // acha o item do formulário pelo que foi bipado: n
 function invFolha(h) { let f = $("invF"); if (!f) { f = document.createElement("div"); f.id = "invF"; f.className = "invf"; $("invV").appendChild(f); } f.innerHTML = h; return f; }
 function invScan(code) {
   stopScanner(); closeModal(); const it = invAchar(code); sinal(it ? "ok" : "erro");
-  if (!it) { invFolha(`<b>Não está na lista do inventário</b><span>Código lido: ${esc(code)}</span><div class="invbt"><button type="button" class="btn" id="invF2">Procurar pelo nome</button><button type="button" class="btn" id="invF1">Bipar outro</button></div>`); return; }
+  if (!it) { invFolha(`<b>Não está na lista do inventário</b><span>Código lido: ${esc(code)}</span>${isScale(String(code).replace(/\D/g, "")) ? `<span>⚖️ Cód. de balança na etiqueta: <b>${Number(parseScale(String(code).replace(/\D/g, "")).item)}</b> (nenhum item da lista tem esse código no cadastro)</span>` : ""}<div class="invbt"><button type="button" class="btn" id="invF2">Procurar pelo nome</button><button type="button" class="btn" id="invF1">Bipar outro</button></div>`); return; }
   const { c } = invSnap(it[0]), col = invCol === "l" ? "Loja" : "Estoque", d = String(code).replace(/\D/g, ""), outro = invCol === "l" ? "e" : "l", quem = (c.by && c.by[invCol]) || "";
   const aviso = (quem && quem !== myName()) ? `<small style="color:#a86b00;display:block;margin-top:4px">⚠️ ${esc(col)} já foi contado por ${esc(quem)}. Ao somar, você adiciona na mesma contagem.</small>` : "";
   if (isScale(d)) {   // etiqueta de balança: o código traz o PREÇO total; o peso sai de preço ÷ R$/kg (guardado por item)
     const sc = parseScale(d), pr = store.get("validamais-inv-preco", {}) || {};
     if (sc.kg > 0) invEtq = { it: it[0], kg: sc.kg, total: 0, kgPreco: 0 }; else invEtq = { it: it[0], kg: 0, total: sc.total, kgPreco: Number(pr[it[0]]) || 0 };
-    invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])} · soma em <b>${col}</b> · já tem <b>${esc(c[invCol] || "0")} KG</b></span>${aviso}${sc.kg > 0 ? "" : `<span>Etiqueta: total R$ ${invFmt(sc.total).replace(/^(\d+)$/, "$1,00")}</span><input id="invFp" inputmode="decimal" placeholder="R$/kg da etiqueta" value="${invEtq.kgPreco ? String(invEtq.kgPreco).replace(".", ",") : ""}">`}<div id="invFkg" class="invkg"></div><div class="invbt"><button type="button" class="btn" id="invFsoma" data-ic="${it[0]}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+    invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(it[0])} · soma em <b>${col}</b> · já tem <b>${esc(c[invCol] || "0")} KG</b></span>${aviso}${sc.kg > 0 ? "" : `<span>Etiqueta: total R$ ${invFmt(sc.total).replace(/^(\d+)$/, "$1,00")}</span><input id="invFp" inputmode="decimal" placeholder="R$/kg da etiqueta" value="${invEtq.kgPreco ? String(invEtq.kgPreco).replace(".", ",") : ""}">`}<div id="invFkg" class="invkg"></div><div class="invbt"><button type="button" class="btn" id="invFsoma" data-ic="${it[0]}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
     invEtqCalc(); const fp = $("invFp"); if (fp && !invEtq.kgPreco) fp.focus(); return;
   }
   invEtq = null;
