@@ -4445,3 +4445,24 @@ html:root body .invv .pitem .invbal{display:block;margin-top:3px;font-weight:800
 /* v1078: botão «← Início» no inventário */
 html:root body .invv.invL #moreBtn.invsair{width:auto!important;min-width:0!important;height:34px!important;padding:0 12px!important;font-size:14px!important;font-weight:800;white-space:nowrap;border-radius:10px}
 html:root body .invv.invL #search{padding-right:104px!important}
+
+/* v1082 inventário: área óbvia + faltam + últimos bips */
+.invv .invcol{display:flex;gap:8px;margin:8px 0 10px}
+.invv .invcol button{flex:1;min-height:56px;border-radius:14px;border:2px solid var(--ln,#2a2f3a);background:transparent;color:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:.55}
+.invv .invcol button b{font-size:13px;letter-spacing:.02em}
+.invv .invcol button small{font-size:10px;opacity:.8}
+.invv .invcol button[data-col="l"].on{background:#1f6a45;color:#fff;border-color:#2ea86a;opacity:1;box-shadow:0 0 0 2px rgba(46,168,106,.25)}
+.invv .invcol button[data-col="e"].on{background:#8a5a12;color:#fff;border-color:#e5c158;opacity:1;box-shadow:0 0 0 2px rgba(229,193,88,.2)}
+.invv .invfalta{margin:6px 0 8px;padding:10px 12px;border-radius:14px;background:#2a1717;border:1px solid #6a2a2a;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.invv .invfalta b{font-size:24px;line-height:1;color:#ffb3ad}
+.invv .invfalta span{font-size:13px;opacity:.85}
+.invv .invfalta.ok{background:#132a1d;border-color:#1f6a45}
+.invv .invfalta.ok b{color:#9be3b8}
+.invrecent{margin:0 0 10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--ln,#2a2f3a)}
+.invrec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px}
+.invrec-h b{font-size:12px}.invrec-h small{opacity:.65}
+.invrec-list{display:flex;flex-direction:column;gap:6px}
+.invrec{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--ln,#2a2f3a);background:transparent;color:inherit;min-height:0}
+.invrec-n{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.invrec-v{font-size:12px;font-weight:700;color:#e5c158;white-space:nowrap}
+.invrec-x{font-size:11px;opacity:.7;text-decoration:underline;white-space:nowrap}
