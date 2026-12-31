@@ -1595,6 +1595,13 @@ function warmCam() { try { if (scanner || camWarm || !navigator.mediaDevices || 
     .then(st => { if (camWarm === "x") { camWarm = st; camWarmTm = setTimeout(soltaWarm, 5000); } else st.getTracks().forEach(k => k.stop()); }).catch(() => { camWarm = null; }); } catch (e) { camWarm = null; } }
 function soltaWarm() { clearTimeout(camWarmTm); const st = camWarm; camWarm = null; try { if (st && st.getTracks) st.getTracks().forEach(k => { try { k.stop(); } catch {} }); } catch {} }
 document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#fab, #dBarScan, #cBipar, #rAdd, #eScan, #pesBipar")) warmCam(); }, true);
+
+document.addEventListener("click", e => {
+  const sc = e.target.closest && e.target.closest("[data-scan-col]");
+  if (!sc) return;
+  invCol = sc.dataset.scanCol;
+  const sa = $("invScanArea"); if (sa) { sa.querySelectorAll("[data-scan-col]").forEach(b=>b.classList.toggle("on", b.dataset.scanCol===invCol)); sa.style.background = invCol === "e" ? "rgba(138,90,18,.18)" : "rgba(31,106,69,.18)"; sa.style.borderRadius = "10px"; sa.style.padding = "6px 8px"; }
+});
 async function openScan(mode = "loja") {
   scanMode = ["doacao", "etiqueta", "cadastro", "form", "planta", "plantabusca", "inv"].includes(mode) ? mode : "loja";
   { let b = $("invVoltaScan"); if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "invVoltaScan"; b.className = "primary big"; b.textContent = "← Voltar ao inventário"; b.style.cssText = "width:100%;margin:46px 0 10px"; b.onclick = closeModal; $("scannerArea").prepend(b); } b.classList.toggle("hidden", scanMode !== "inv"); }
