@@ -1,8 +1,11 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 31/12/2026 · versão 1077.
+> Última atualização: 31/12/2026 · versão 1078.
 > Última atualização: 31/12/2026 · versão 1075.
+## v1078 (31/12/2026)
+- Inventário: fica aberto (validamais-inv-aberto) até tocar em «← Início»; reabre ao recarregar; botão voltar do celular não sai. Botão «← Voltar ao inventário» na câmera. Testado no Chrome com dados simulados; sem acesso ao Firebase.
+
 ## v1077 (31/12/2026)
 - Inventário: etiqueta de balança bipada é reconhecida pelo cód. de balança do cadastro (completo, número do item ou sem o último dígito, se único). Testado com etiquetas simuladas; sem acesso ao Firebase.
 

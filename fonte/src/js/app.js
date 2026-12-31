@@ -1596,6 +1596,7 @@ function soltaWarm() { clearTimeout(camWarmTm); const st = camWarm; camWarm = nu
 document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("#fab, #dBarScan, #cBipar, #rAdd, #eScan, #pesBipar")) warmCam(); }, true);
 async function openScan(mode = "loja") {
   scanMode = ["doacao", "etiqueta", "cadastro", "form", "planta", "plantabusca", "inv"].includes(mode) ? mode : "loja";
+  { let b = $("invVoltaScan"); if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "invVoltaScan"; b.className = "primary big"; b.textContent = "← Voltar ao inventário"; b.style.cssText = "width:100%;margin:46px 0 10px"; b.onclick = closeModal; $("scannerArea").prepend(b); } b.classList.toggle("hidden", scanMode !== "inv"); }
   if (scanMode !== "form") resetForm(); show({ doacao: "Bipar itens da doação", etiqueta: "Bipar para etiqueta", cadastro: "Bipar para o cadastro", form: "Bipar o produto", planta: "Bipar a planta", plantabusca: "Bipar para achar a planta", inv: "Bipar para contar" }[scanMode] || "Ler código de barras", true);
   $("scanManual").textContent = scanMode === "loja" ? "Digitar código" : scanMode === "form" ? "Voltar ao formulário" : "Cancelar";
   ["retryScan", "torchBtn"].forEach(i => $(i).classList.add("hidden"));
@@ -4871,8 +4872,8 @@ function invPaint() {
   const tb = (k, t, ic) => `<button type="button" data-aba="${k}" class="${invAba === k ? "on" : ""}"><svg class="ic" aria-hidden="true"><use href="#${ic}"/></svg><span class="tl">${t}</span></button>`;
   const fab = $("fabWrap") ? $("fabWrap").outerHTML.replace(/<div class="fabrow fabnew">.*?<\/div>/, "").replace('id="fabWrap"', "") : "";
   v.innerHTML = `<header class="topline"><span class="vertop" id="invProg"></span><button type="button" class="onchip" id="invOnChip"></button></header>
-  <button type="button" id="moreBtn" aria-label="Sair do inventário">✕</button>
-  <input id="search" type="search" placeholder="Buscar produto pelo nome ou código" autocomplete="off" aria-label="Buscar produto" value="${esc(invQ)}">
+  <button type="button" id="moreBtn" class="invsair" aria-label="Voltar ao início do app">← Início</button>
+  <input id="search" type="search" placeholder="Buscar nome ou código" autocomplete="off" aria-label="Buscar produto" value="${esc(invQ)}">
   <section class="panel"><div id="invIni" class="invini"></div><div class="invprog"><div class="invbar"><span></span></div><small><span id="invProgT"></span><span class="invpct"></span></small></div><div id="invQuem" class="invquem"></div>${invAba === "resumo" ? invResumo() : `<div class="invcol" id="invCol"><button type="button" data-col="l" class="${invCol === "l" ? "on" : ""}">Contando na loja</button><button type="button" data-col="e" class="${invCol === "e" ? "on" : ""}">Contando no estoque</button></div><div id="list"></div><p class="listtotal"></p>`}</section>
   <div class="top"><nav class="tabbar invtabs">${tb("todos", "Contar", "i-inv")}${tb("faltam", "Faltam", "i-bus")}${tb("inventariantes", "Usuários", "i-pessoa")}${tb("resumo", "Resumo", "i-val")}</nav></div>${fab}`;
   invLista(); invIniPaint();
@@ -4906,12 +4907,20 @@ function invPresenca(on) {
   invTm = setInterval(beat, 30000);
   try { invUn = V.onSnapshot(V.query(V.collection(db, "devices"), V.where("lastSeen", ">", V.Timestamp.fromMillis(Date.now() - 6 * 3600000))), sn => { invOnl = sn.docs.filter(d => d.id !== myId).map(d => d.data()).filter(d => d.invAt && Date.now() - d.invAt < 90000).map(d => d.nome || "Aparelho"); invOnPaint(); }, e => console.warn("inv online", e)); } catch (e) { console.warn(e); }
 }
+const INV_AB = "validamais-inv-aberto";   // fica no inventário (mesmo se o app recarregar) até tocar em «Início»
+let invHist = false;
+addEventListener("popstate", () => {   // botão voltar do celular: fecha a folha/câmera e continua no inventário
+  if (!document.body.classList.contains("invOn")) { invHist = false; return; }
+  history.pushState({ inv: 1 }, "");
+  if (!$("modal").classList.contains("hidden")) return closeModal(); const f = $("invF"); if (f) f.remove(); });
 function invAbrir() {
   logAcesso("Inventário");
+  try { localStorage.setItem(INV_AB, "1"); } catch (e) {}
+  if (!invHist) { history.pushState({ inv: 1 }, ""); invHist = true; }
   let v = $("invV"); if (!v) { v = document.createElement("div"); v.id = "invV"; v.className = "escv invv invL"; document.body.appendChild(v);
     v.oninput = e => { const t = e.target; if (t.id === "invFp") return invEtqCalc(); if (t.id === "search") { invQ = t.value; if (invAba === "resumo") { invAba = "todos"; invPaint(); const b = v.querySelector("#search"); b.focus(); b.setSelectionRange(invQ.length, invQ.length); return; } return invLista(); } };
     v.onclick = async e => { const g = s => e.target.closest(s);
-      if (g("#moreBtn")) { document.body.classList.remove("invOn"); invPresenca(false); return v.remove(); }
+      if (g("#moreBtn")) { document.body.classList.remove("invOn"); invPresenca(false); try { localStorage.removeItem(INV_AB); } catch (z) {} return v.remove(); }
       const pe = g("[data-pessoa]"); if (pe) { const n = pe.dataset.pessoa; invAberto.has(n) ? invAberto.delete(n) : invAberto.add(n); return invLista(); }
       const ab = g("[data-aba]"); if (ab) { invAba = ab.dataset.aba; return invPaint(); }
       const cb = g("[data-col]"); if (cb) { invCol = cb.dataset.col; return invPaint(); }
@@ -4944,6 +4953,7 @@ function invAbrir() {
 }
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "inv"), sn => { const c = (sn.exists() && sn.data().c) || {}; Object.keys(c).forEach(k => { invC[k] = { ...(invC[k] || {}), ...c[k] }; }); store.set("validamais-inv-cont", invC); const pr = sn.exists() && sn.data().pr; if (pr) store.set("validamais-inv-preco", { ...(store.get("validamais-inv-preco", {}) || {}), ...pr }); const fo = sn.exists() && sn.data().fo; if (fo) store.set("validamais-inv-fo", { ...invFo(), ...fo }); const rm = sn.exists() && sn.data().rm; if (rm) { const o = store.get("validamais-inv-rm", {}) || {}; Object.keys(rm).forEach(k => { o[k] = { ...(o[k] || {}), ...rm[k] }; }); store.set("validamais-inv-rm", o); } const ini = sn.exists() && sn.data().ini; if (ini) { store.set("validamais-inv-ini", { ...(store.get("validamais-inv-ini", {}) || {}), ...ini }); invIniPaint(); } const a = document.activeElement; if ($("invV") && !$("invF") && !(a && a.id === "search")) (invAba === "resumo" ? invPaint() : invLista()); }, e => console.warn("inv", e)); } catch (e) { console.warn(e); } }
 $("mnInv").onclick = () => { try { $("moreMenu").classList.add("hidden"); $("moreBg").classList.add("hidden"); } catch (e) {} invAbrir(); };
+setTimeout(() => { try { if (SETOR === PER && localStorage.getItem(INV_AB)) invAbrir(); } catch (e) { console.warn(e); } }, 0);
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "ocorr-fiscal"), sn => { ocMapa = (sn.exists() && sn.data().i) || {}; ocConta(); if (ocRedesenha) ocRedesenha(); }, e => console.warn("ocorr", e)); } catch (e) { console.warn(e); } } else { ocMapa = store.get(OC_K, {}) || {}; ocConta(); }
 async function labelScan(code, foto) {
   stopScanner(); closeModal();

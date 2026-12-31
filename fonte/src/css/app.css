@@ -4441,3 +4441,7 @@ html:root body .invv .invpes li em{font-style:normal;text-align:right;opacity:.8
 
 /* v1076: cód. de balança no inventário */
 html:root body .invv .pitem .invbal{display:block;margin-top:3px;font-weight:800;font-size:13px}
+
+/* v1078: botão «← Início» no inventário */
+html:root body .invv.invL #moreBtn.invsair{width:auto!important;min-width:0!important;height:34px!important;padding:0 12px!important;font-size:14px!important;font-weight:800;white-space:nowrap;border-radius:10px}
+html:root body .invv.invL #search{padding-right:104px!important}
