@@ -11,11 +11,11 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=1088">
+<link rel="stylesheet" href="css/app.css?v=1089">
 <title>Valida+ | Controle de validade</title>
-<script src="js/tema.js?v=1088"></script>
+<script src="js/tema.js?v=1089"></script>
 <script>try{if(sessionStorage.getItem("vm-aberto"))document.documentElement.classList.add("sem-splash")}catch(e){}</script>
-<!-- const APP_VERSION = "2026.12.31-1088" -->
+<!-- const APP_VERSION = "2026.12.31-1089" -->
 </head>
 <body data-tab="Loja">
 <div id="splash" role="status" aria-live="polite"><div class="sp-ring" id="spRing"><img src="apple-touch-icon.png" alt=""></div><b>Valida+</b><em id="spPct">0%</em><span class="sp-bar"><i id="spFill"></i></span><small id="spMsg">Iniciando…</small></div>
@@ -234,7 +234,7 @@ try{var S=JSON.parse(localStorage.getItem("vm-snap")||"null"),G=function(k){retu
 <div id="toast" class="toast hidden" role="status"></div>
 <div id="modal" class="modal hidden"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <div class="sheethead"><button type="button" id="backModal" class="secondary" aria-label="Voltar">←</button><h2 id="modalTitle">Cadastrar produto</h2><button id="closeModal" class="secondary" aria-label="Fechar"><svg class="ic ti only" aria-hidden="true"><use href="#i-fechar"/></svg></button></div>
-<div id="scannerArea" class="hidden"><div id="reader"></div><p id="scanMsg" class="note"></p><div class="wrow" id="manualRow" style="margin:6px 0 10px"><input id="manualCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" enterkeyhint="go" autocomplete="off" placeholder="Digite o código de barras"><button type="button" class="primary" id="manualGo" style="min-width:76px">OK</button></div>
+<div id="scannerArea" class="hidden"><div id="reader"></div><div id="invScanArea" class="hidden invscan-area" aria-label="Área da contagem"><span class="invscan-lbl">Área:</span><button type="button" data-scan-col="l">Loja</button><button type="button" data-scan-col="e">Estoque</button></div><p id="scanMsg" class="note"></p><div class="wrow" id="manualRow" style="margin:6px 0 10px"><input id="manualCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="20" enterkeyhint="go" autocomplete="off" placeholder="Digite o código de barras"><button type="button" class="primary" id="manualGo" style="min-width:76px">OK</button></div>
 <div id="nmBox"><input id="nmBusca" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ou procure pelo nome" aria-label="Procurar produto pelo nome"><div id="nmRes" class="hidden"></div></div>
 <div class="toolbar"><button class="secondary hidden" id="torchBtn"><svg class="ic ti" aria-hidden="true"><use href="#i-lanterna"/></svg>Lanterna</button><button class="primary hidden" id="retryScan">Tentar novamente</button><button class="secondary" id="scanManual">Digitar código</button></div></div>
 <form id="productForm"><input type="hidden" id="docId"><p class="note hidden" id="loteInfo"></p><button type="button" class="secondary hidden" id="loteEdit" style="width:100%;margin-bottom:6px">Editar dados do produto</button><div class="formgrid">
@@ -249,16 +249,16 @@ try{var S=JSON.parse(localStorage.getItem("vm-snap")||"null"),G=function(k){retu
 </div>
 </div><div class="toolbar" style="margin-top:14px"><button class="primary" type="submit">Salvar produto</button><button class="primary" type="button" id="saveLote">＋ Salvar e adicionar outro lote</button><button class="primary" type="button" id="saveNext">Salvar e bipar próximo</button><button class="secondary" type="button" id="cancelForm">Cancelar</button></div><div class="toolbar" style="margin-top:6px"><button class="danger hidden" type="button" id="excluirProd">🗑 Excluir produto (só Admin)</button></div></form>
 </section></div>
-<script src="js/config.js?v=1088"></script>
+<script src="js/config.js?v=1089"></script>
 <script src="vendor.js"></script>
-<script src="js/version.js?v=1088"></script>
-<script src="js/login.js?v=1088"></script>
-<script src="js/app.js?v=1088"></script>
-<script src="js/nav.js?v=1088"></script>
-<script src="js/operador.js?v=1088"></script>
-<script src="js/teclado.js?v=1088"></script>
-<script src="js/menu.js?v=1088"></script>
-<script src="js/status.js?v=1088"></script>
-<script src="js/inventario.js?v=1088"></script>
-<script src="js/doacao-busca.js?v=1088"></script>
+<script src="js/version.js?v=1089"></script>
+<script src="js/login.js?v=1089"></script>
+<script src="js/app.js?v=1089"></script>
+<script src="js/nav.js?v=1089"></script>
+<script src="js/operador.js?v=1089"></script>
+<script src="js/teclado.js?v=1089"></script>
+<script src="js/menu.js?v=1089"></script>
+<script src="js/status.js?v=1089"></script>
+<script src="js/inventario.js?v=1089"></script>
+<script src="js/doacao-busca.js?v=1089"></script>
 </body></html>
