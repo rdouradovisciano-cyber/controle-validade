@@ -540,12 +540,15 @@ async function fidbCarrega() {
 function fidbGrava(ch) {   // ch: [[chave, dado|null]]
   try { if (!FIDB.db || !ch.length) return; const st = FIDB.db.transaction("f", "readwrite").objectStore("f"); ch.forEach(([k, d]) => d ? st.put(d, k) : st.delete(k)); } catch (e) { console.warn("fotos-cache", e); }
 }
+// v1073: quando a foto foi salva, por quem e se substituiu outra (campos em, por, tr do documento da foto)
+const fotoMeta = {};
+function fotoQuando(k) { const m = fotoMeta[k]; if (!m || !m.em) return "sem data registrada"; return new Date(m.em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", " às") + (m.por ? " · " + m.por : "") + (m.tr === true ? " · foi trocada" : m.tr === false ? " · primeira foto" : ""); }
 function fotosTodas() {
   if (fotosOuvindo) return; fotosOuvindo = true;
   if (!db) { const m = store.get(FTK, {}); Object.keys(m).forEach(k => { fotoCache[k] = m[k]; }); fotosPronto = true; return; }
   const t0 = Date.now();
   try { V.onSnapshot(V.query(V.collection(db, "sh_cfg"), V.where("d", ">=", "data:")), { includeMetadataChanges: true }, sn => {   // com metadata: avisa também quando só a origem muda (cache → servidor)
-    const gr = []; sn.docChanges().forEach(c => { const d = c.type === "removed" ? "" : (c.doc.data().d || ""); if (fotoCache[c.doc.id] !== d) { fotoCache[c.doc.id] = d; gr.push([c.doc.id, d || null]); } }); fidbGrava(gr);
+    const gr = []; sn.docChanges().forEach(c => { const x = c.type === "removed" ? null : c.doc.data(), d = x ? (x.d || "") : ""; if (x) fotoMeta[c.doc.id] = { em: x.em, por: x.por, tr: x.tr, n: x.n }; else delete fotoMeta[c.doc.id]; if (fotoCache[c.doc.id] !== d) { fotoCache[c.doc.id] = d; gr.push([c.doc.id, d || null]); } }); fidbGrava(gr);
     if (!sn.metadata.fromCache || Date.now() - t0 > 6000) fotosPronto = true;
     fotoIcones(); try { saudeRepinta && saudeRepinta(); } catch (e) {}
     try { if (curTab === "Etiquetas" && flvLike()) renderLabels(); } catch (e) {}   // v501: foto chegou, repinta a lista de etiquetas
@@ -681,15 +684,15 @@ const fotoContornaOpc = async (file, ehGaleria) => (ehRenato() && ehGaleria) ? f
 async function fotoSalva(id, file, semLog) {
   const p = products.find(x => x.id === id); if (!p || !file) return; const k = fotoK(p.name), fotoTinha = !!fotoCache[k];
   let gOrig = fotoGaleria; { const g = fotoGaleria; fotoGaleria = false; file = await fotoContornaOpc(file, g); if (!file) return; }
-  try { const d = await fotoReduz(file); fotoCache[k] = d;
-    if (db) await V.setDoc(V.doc(db, "sh_cfg", k), { d, n: p.name.slice(0, 120), por: myName().slice(0, 40), em: Date.now() }); else { const m = store.get(FTK, {}); m[k] = d; store.set(FTK, m); }
+  try { const d = await fotoReduz(file); fotoCache[k] = d; const meta = { n: p.name.slice(0, 120), por: myName().slice(0, 40), em: Date.now(), tr: fotoTinha }; fotoMeta[k] = meta;
+    if (db) await V.setDoc(V.doc(db, "sh_cfg", k), { d, ...meta }); else { const m = store.get(FTK, {}); m[k] = d; store.set(FTK, m); }
     fotoPaint(id); toast("Foto salva para todos os lotes deste produto."); if (!semLog) logAtv("foto", `${p.name} · ${gOrig ? "imagem da galeria/internet" : "tirada na câmera"}${fotoTinha ? " (trocou a existente)" : " (foto nova)"}`); }
   catch (e) { console.warn(e); delete fotoCache[k]; fotoPaint(id); toast("Não consegui salvar a foto."); }
 }
 async function fotoGravaNome(name, file) {   // grava a foto pelo nome (usado no cadastro, antes de existir o id)
   file = await fotoContornaOpc(file, true); if (!file) return false;
-  const k = fotoK(name); try { const d = await fotoReduz(file); fotoCache[k] = d;
-    if (db) await V.setDoc(V.doc(db, "sh_cfg", k), { d, n: name.slice(0, 120), por: myName().slice(0, 40), em: Date.now() }); else { const m = store.get(FTK, {}); m[k] = d; store.set(FTK, m); } return true; }
+  const k = fotoK(name), tinha = !!fotoCache[k]; try { const d = await fotoReduz(file); fotoCache[k] = d; const meta = { n: name.slice(0, 120), por: myName().slice(0, 40), em: Date.now(), tr: tinha }; fotoMeta[k] = meta;
+    if (db) await V.setDoc(V.doc(db, "sh_cfg", k), { d, ...meta }); else { const m = store.get(FTK, {}); m[k] = d; store.set(FTK, m); } return true; }
   catch (e) { console.warn(e); delete fotoCache[k]; return false; }
 }
 // v508: ao trocar o nome do produto, a foto (guardada pelo nome) vai junto para o nome novo, se o novo ainda não tiver foto
@@ -709,8 +712,8 @@ function fotoCasar(SS) {
 function fotoMove(de, para) {
   try { if (!de || !para) return; const ko = fotoK(de), kn = fotoK(para); if (ko === kn) return;
     let d = fotoCache[ko]; if (d === undefined && !db) d = (store.get(FTK, {}))[ko] || ""; if (!d || fotoCache[kn]) return;
-    fotoCache[kn] = d;
-    if (db) V.setDoc(V.doc(db, "sh_cfg", kn), { d, n: String(para).slice(0, 120), por: myName().slice(0, 40), em: Date.now() }).catch(e => { console.warn(e); delete fotoCache[kn]; }); else { const m = store.get(FTK, {}); m[kn] = d; store.set(FTK, m); }
+    fotoCache[kn] = d; const o = fotoMeta[ko] || {}, meta = { n: String(para).slice(0, 120), por: o.por || myName().slice(0, 40), em: o.em || Date.now() }; if (typeof o.tr === "boolean") meta.tr = o.tr; fotoMeta[kn] = meta;
+    if (db) V.setDoc(V.doc(db, "sh_cfg", kn), { d, ...meta }).catch(e => { console.warn(e); delete fotoCache[kn]; }); else { const m = store.get(FTK, {}); m[kn] = d; store.set(FTK, m); }
     fotoIcones(); } catch (e) { console.warn(e); }
 }
 async function fotoApaga(id) {
@@ -3210,7 +3213,9 @@ function saudeCalc() {
       const certos = [...silTrocados.entries()].filter(([k]) => nomes.has(k) && fotoCache[k] && silCache.get(fotoCache[k])).map(([k, v]) => `<div class="shrow shfoto shokrow"><img class="shimg sil" src="${v}" alt=""><div class="shn2"><b>${esc(nomeBonito(nomes.get(k)))}</b><small class="note okt">✓ Deu certo: agora só com o produto</small></div></div>`);
       if (comFoto.length) sec.push({ t: `${nomeSS}: foto sem recorte (${ruins.length}${pend ? ", conferindo mais " + pend : ""})`, d: "O recorte dessas fotos não ficou limpo (sobra fundo branco, fundo colorido ou com sombra, produto branco, foto muito cortada). Vale também para os pesáveis: elas continuam aparecendo quadradas nas Validades e nos Pesáveis. Toque em «✓ OK» se a foto está boa assim (ela some da lista). Para ficarem só com o produto, troque por uma foto com fundo branco liso: toque em «📷 Foto» ou procure uma imagem nova em 🔎.", n: ruins.length, todos: true,
         it: certos.concat(ruins.map(n => { const k = fotoK(n), eans = eanDe[k] ? [...eanDe[k]] : [], busca = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent((eans[0] || "") + " " + n + " fundo branco");
-          return `<div class="shrow shfoto"><img class="shimg" src="${esc(fotoCache[k])}" alt=""><div class="shn2"><b>${esc(nomeBonito(n))}</b><small class="note">${pluDe[k] ? `pesável · balança ${esc(pluDe[k])} · ` : ""}foto quadrada (sem recorte)</small></div><span class="shbts"><button type="button" class="shact" data-a="fok" data-n="${esc(n)}" aria-label="Está certo assim">✓ OK</button><a class="shact" href="${esc(busca)}" target="_blank" rel="noopener" aria-label="Procurar imagem com fundo branco">🔎</a><button type="button" class="shact pri" data-foto="${esc(n)}">📷 Foto</button></span></div>`; })) }); }
+          return `<div class="shrow shfoto"><img class="shimg" src="${esc(fotoCache[k])}" alt=""><div class="shn2"><b>${esc(nomeBonito(n))}</b><small class="note">${pluDe[k] ? `pesável · balança ${esc(pluDe[k])} · ` : ""}foto quadrada (sem recorte)<br>📅 ${esc(fotoQuando(k))}</small></div><span class="shbts"><button type="button" class="shact" data-a="fok" data-n="${esc(n)}" aria-label="Está certo assim">✓ OK</button><a class="shact" href="${esc(busca)}" target="_blank" rel="noopener" aria-label="Procurar imagem com fundo branco">🔎</a><button type="button" class="shact pri" data-foto="${esc(n)}">📷 Foto</button></span></div>`; })) }); }
+    if (SS === PER) { const rec = Object.keys(fotoMeta).filter(k => k.startsWith("foto-") && fotoCache[k] && fotoMeta[k].em).sort((a, b) => fotoMeta[b].em - fotoMeta[a].em).slice(0, 30);
+      if (rec.length) sec.push({ t: "Fotos: quando foram salvas", d: "As 30 mais recentes. A data é de quando a foto foi salva no app. Toque na foto para ampliar. Fotos antigas não dizem se foram trocadas.", n: 0, todos: true, it: rec.map(k => `<div class="shrow shfoto"><img class="shimg" src="${esc(fotoCache[k])}" alt=""><div class="shn2"><b>${esc(nomeBonito(fotoMeta[k].n || k.slice(5)))}</b><small class="note">📅 ${esc(fotoQuando(k))}</small></div></div>`) }); }
     const sabe = !db || fotosPronto, nFot = [...nomes.keys()].filter(k => fotoCache[k]).length;
     const sem = sabe ? [...nomes.entries()].filter(([k]) => !fotoCache[k]).map(([, n]) => n).sort((x, y) => x.localeCompare(y, "pt-BR")) : [];
     if (!sabe) sec.push({ t: nomeSS + " sem foto", d: fotosErro ? "Não consegui ler as fotos da nuvem agora. Feche e abra de novo; se continuar, avise." : "Conferindo as fotos na nuvem… a lista aparece sozinha em instantes.", n: 1, it: ["<small class=\"note\">Aguarde um instante…</small>"] });

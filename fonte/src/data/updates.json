@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-31T12:41:59.154Z",
+  "itens": [
+   "Saúde do app: mostra quando cada foto foi salva, por quem e se foi trocada."
+  ]
+ },
+ {
   "t": "2026-12-31T12:24:49.084Z",
   "itens": [
    "Na lista «foto sem recorte», toque na foto atual para ampliar."

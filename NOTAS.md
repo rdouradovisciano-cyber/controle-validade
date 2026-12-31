@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 31/12/2026 · versão 1072.
+> Última atualização: 31/12/2026 · versão 1073.
+## v1073 (31/12/2026)
+- Saúde do app: data/autor da foto e se foi trocada (campo `tr` no documento da foto, a partir desta versão); seção «Fotos: quando foram salvas» (30 mais recentes, Perecíveis e FLV) e data na lista «sem recorte». Testado com dados simulados; sem acesso ao Firebase.
+
 ## v1072 (31/12/2026)
 - Lista «foto sem recorte»: tocar na foto amplia. Testado no Chrome com dados simulados; sem acesso ao Firebase.
 
