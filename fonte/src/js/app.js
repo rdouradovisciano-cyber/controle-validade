@@ -2633,14 +2633,15 @@ function ocrNome(t) { const v = String(t).toLowerCase().replace(/(^|\s)(\p{L})/g
 async function cadFotoLer(file, semOcr) {
   const box = $("cFotoBox"); cFotoFile = file; box.hidden = false;
   let thumb = ""; try { thumb = await fotoReduz(file); } catch (e) {}
-  const per = false;
-  const cab = `<img class="pf-img" src="${thumb}" alt="Foto do produto"><div class="cfi"><b id="cFotoSt">Lendo o rótulo…</b><div id="cFotoOp"></div><small class="muted">${cadEdit ? "Esta será a nova foto do produto. Toque em «Salvar alterações» para guardar." : "Esta foto fica salva no produto."}</small></div>`;
+  const semLer = semOcr || SETOR === PER;   // v1070: nos Perecíveis o nome é digitado (sem leitura de rótulo); o código de barras da foto continua sendo lido
+  const cab = `<img class="pf-img" src="${thumb}" alt="Foto do produto"><div class="cfi"><b id="cFotoSt">${semLer ? "Foto escolhida" : "Lendo o rótulo…"}</b><div id="cFotoOp"></div><small class="muted">${cadEdit ? "Esta será a nova foto do produto. Toque em «Salvar alterações» para guardar." : "Esta foto fica salva no produto."}</small></div>`;
   box.innerHTML = cab;
   const st = t => { const e = $("cFotoSt"); if (e) e.textContent = t; };
-  if (semOcr) { st("Foto escolhida"); return; }
+  if (semOcr) return;
   try {   // código de barras na mesma foto
     if (V.Html5Qrcode && !$("cEan").value.trim()) { const r = new V.Html5Qrcode("cReadTmp", { verbose: false }); try { const txt = await r.scanFile(file, false); const d = String(txt || "").replace(/\D/g, ""); if (/^\d{8,13}$/.test(d) && !isScale(d)) { $("cEan").value = d; $("cEan").dispatchEvent(new Event("input")); toast("Código de barras lido: " + d); } } catch (e) {} try { r.clear(); } catch (e) {} }
   } catch (e) {}
+  if (semLer) return;
   try {
     const w = await ocrCarrega(), img = await ocrImg(file), { data } = await w.recognize(img), nomes = ocrNomes(data);
     if (!nomes.length) { st("Não consegui ler o nome. Digite acima."); return; }
@@ -2683,7 +2684,7 @@ function fotoNetPicker(nome, ean, onPick) {
 $("cFotoIn").onchange = () => { const f = $("cFotoIn").files && $("cFotoIn").files[0]; if (f) cadFotoLer(f, SETOR === FIS); $("cFotoIn").value = ""; };
 $("cFotoBox").onclick = e => { const b = e.target.closest("[data-ocr]"); if (b) { $("cNome").value = ocrNome(b.dataset.ocr); $("cNome").dispatchEvent(new Event("input")); } };
 const CAD_FOTO_TXT = "📷 Foto do produto (lê o nome do rótulo)";
-function cadFotoZera() { cFotoFile = null; const b = $("cFotoBox"); if (b) { b.hidden = true; b.innerHTML = ""; } const bt = $("cFotoBtn"); if (bt) bt.textContent = SETOR === FIS ? "📷 Tirar foto" : CAD_FOTO_TXT; }
+function cadFotoZera() { cFotoFile = null; const b = $("cFotoBox"); if (b) { b.hidden = true; b.innerHTML = ""; } const bt = $("cFotoBtn"); if (bt) bt.textContent = SETOR === FIS ? "📷 Tirar foto" : SETOR === PER ? "📷 Foto do produto" : CAD_FOTO_TXT; }
 function cFormMostra(v) { $("cForm").classList.toggle("aberto", v); if (SETOR === FIS) { $("cForm").classList.toggle("fisopen", v); if (v) $("cMais").open = true; } }   // v954: no Fiscal o PLU fica sempre visível (sem caixa vazia)   // v903 (FLV): o formulário só aparece ao tocar em «＋ Novo» ou ao editar
 $("cNovo").onclick = () => { cFormMostra(true); $("cMais").open = true; $("cCancela").hidden = false; $("cNome").focus(); window.scrollTo(0, 0); };
 $("cRevBtn").onclick = () => { const x = cadGroups().find(y => y.k === cadEdit); if (!x) return; const on = !revOn(x.name); revSet(x.name, on); $("cRevBtn").textContent = on ? "🚩 Tirar marca de revisar" : "🚩 Marcar para revisar"; cadPaint(); toast(on ? "Marcado para revisar." : "Marca de revisão removida."); };
