@@ -1,8 +1,12 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 22/12/2026 · versão 1011.
+> Última atualização: 31/12/2026 · versão 1076.
 > Última atualização: 31/12/2026 · versão 1075.
+## v1076 (31/12/2026)
+- Inventário: mostra o cód. de balança do cadastro (cartão, folha de contagem e busca). Sem cadastro, não mostra.
+- Saúde: cartão continua aberto quando a contagem no título muda (trocar foto não perde o lugar). Testado no Chrome com dados simulados; sem acesso ao Firebase.
+
 ## v1075 (31/12/2026)
 - Cadastros: salvar ou cancelar a edição volta ao mesmo ponto da lista (`cadGuardaPos`/`cadVoltaPos`). Testado no Chrome com 30 produtos simulados; sem acesso ao Firebase.
 
