@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 31/12/2026 · versão 1074.
+> Última atualização: 31/12/2026 · versão 1075.
+## v1075 (31/12/2026)
+- Cadastros: salvar ou cancelar a edição volta ao mesmo ponto da lista (`cadGuardaPos`/`cadVoltaPos`). Testado no Chrome com 30 produtos simulados; sem acesso ao Firebase.
+
 ## v1074 (31/12/2026)
 - Saúde: só mostra foto TROCADA (seção «Fotos trocadas»; nada se não houve troca). Testado com dados simulados; sem acesso ao Firebase.
 

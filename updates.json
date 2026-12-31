@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-31T12:58:09.123Z",
+  "itens": [
+   "Cadastros: ao salvar ou cancelar a edição, a lista volta para onde você estava."
+  ]
+ },
+ {
   "t": "2026-12-31T12:45:08.987Z",
   "itens": [
    "Saúde do app: a informação de foto aparece só quando ela foi trocada («Fotos trocadas»)."

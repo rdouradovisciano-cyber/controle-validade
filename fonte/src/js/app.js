@@ -2730,7 +2730,7 @@ $("cEan").oninput = () => { const v = $("cEan").value.replace(/\D/g, "").slice(0
 const cMaisAuto = () => { const d = $("cMais"); if (d && ($("cPlu").value || $("cDon").value)) d.open = true; };   // v674: «Mais códigos» abre sozinho quando há PLU/interno
 $("cPlu").oninput = () => { $("cPlu").value = $("cPlu").value.replace(/\D/g, "").slice(0, 6); };
 $("cDon").oninput = () => { $("cDon").value = $("cDon").value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12); };
-$("cBusca").oninput = cadPaint; $("cCancela").onclick = cadReset;
+$("cBusca").oninput = cadPaint; $("cCancela").onclick = () => { const pos = cadPos; cadPos = null; cadReset(); cadVoltaPos(pos); };
 // v1008: busca sempre à vista (fica no topo ao rolar) com ✕ para limpar e começar outra; tocar no campo seleciona o texto para trocar na hora
 { const i = $("cBusca"), w = document.createElement("div"); w.className = "cbwrap"; i.parentNode.insertBefore(w, i); w.appendChild(i);
   const x = document.createElement("button"); x.type = "button"; x.id = "cBuscaX"; x.className = "cbx hidden"; x.setAttribute("aria-label", "Limpar a busca e pesquisar outro"); x.textContent = "✕"; w.appendChild(x);
@@ -2764,7 +2764,8 @@ $("cSalvar").onclick = async () => {
     toast("«" + name + "» cadastrado.");
   }
   if (cFotoFile) fotoGravaNome(name, cFotoFile).then(ok => ok && toast("Foto salva no produto."));
-  cadReset(); $("cForm").classList.remove("fisopen", "perSel"); setTimeout(cadPaint, db ? 600 : 0);
+  const pos = cadPos, nk = mine.length ? cadKey({ ...mine[0], ...f }) : null; cadPos = null;
+  cadReset(); $("cForm").classList.remove("fisopen", "perSel"); setTimeout(cadPaint, db ? 600 : 0); if (nk != null) cadVoltaPos(pos, nk);
 };
 {
   const pf = () => { $("cSetorF").innerHTML = [["", "Todos"], ["FLV", "🥬 FLV"], [PER, "🧀 Perecíveis"]].map(([k, t]) => `<button type="button" data-fs="${esc(k)}" class="${k === fSet ? "on" : ""}">${t}</button>`).join(""); };
@@ -2860,7 +2861,12 @@ $("cLista").onclick = e => { { const fx = e.target.closest("[data-fatdel]"); if 
   if (b.dataset.crev !== undefined) { const x = cadGroups().find(y => y.k === b.dataset.crev); if (!x) return; const on = !revOn(x.name); revSet(x.name, on); cadPaint(); toast(on ? "Marcado para revisar." : "Marca de revisão removida."); return; }
   if (b.dataset.ced !== undefined) { const x = cadGroups().find(y => y.k === b.dataset.ced); if (x) cadAbrir(x); return; }
   const x = cadGroups().find(y => y.k === b.dataset.cdel); if (x) cadExcluir(x); };
-function cadAbrir(x) { cadEdit = x.k;
+// v1075: depois de salvar (ou cancelar) a edição, a lista volta para onde estava
+let cadPos = null;
+const cadLinha = k => { const el = [...$("cLista").querySelectorAll("[data-ced],[data-cdet]")].find(n => n.dataset.ced === k || n.dataset.cdet === k); return el ? el.closest(".cadrow,.cadtb") || el : null; };
+function cadGuardaPos(k) { const el = cadLinha(k); cadPos = el && el.getBoundingClientRect().height ? { k, top: el.getBoundingClientRect().top, y: window.scrollY } : null; }
+function cadVoltaPos(pos, k) { if (!pos) return; const ir = () => { const el = cadLinha(k || pos.k); if (el) window.scrollBy(0, el.getBoundingClientRect().top - pos.top); else window.scrollTo(0, pos.y); }; requestAnimationFrame(ir); setTimeout(ir, 700); }
+function cadAbrir(x) { cadGuardaPos(x.k); cadEdit = x.k;
   cFormMostra(true); $("cNome").value = x.name; $("cEan").value = x.barcode; $("cPlu").value = x.plu; $("cDon").value = x.don; cMaisAuto(); $("cEanN").textContent = x.barcode.length + "/13";
   cadForm(true); $("cTitulo").textContent = "Editando cadastro"; $("cSalvar").textContent = "Salvar alterações"; $("cCancela").hidden = false; $("cEditAcoes").hidden = false; $("cRevBtn").textContent = revOn(x.name) ? "🚩 Tirar marca de revisar" : "🚩 Marcar para revisar";
   { cFotoFile = null; const d = fotoCache[fotoK(x.name)] || "", box = $("cFotoBox"); box.hidden = !d; box.innerHTML = d ? `<img class="pf-img" src="${d}" alt="Foto atual do produto"><div class="cfi"><b>Foto atual do produto</b><small class="muted">Para trocar, toque em «Trocar foto» e depois em «Salvar alterações».</small></div>` : ""; $("cFotoBtn").textContent = d ? (SETOR === FIS ? "📷 Trocar foto" : "📷 Trocar foto do produto") : (SETOR === FIS ? "📷 Tirar foto" : CAD_FOTO_TXT); }   // mostra a foto que o produto já tem e deixa trocar
