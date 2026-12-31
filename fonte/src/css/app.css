@@ -4432,3 +4432,6 @@ html:root body .invv .invpes small{grid-column:1/-1;font-size:13px;opacity:.75}
 html:root body .invv .invpes ul{list-style:none;margin:0;padding:0 14px 10px}
 html:root body .invv .invpes li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--ln,#2a2f3a);font-size:14px}
 html:root body .invv .invpes li em{font-style:normal;text-align:right;opacity:.8;white-space:nowrap}
+
+/* v1071: foto do cadastro amplia ao tocar */
+#cFotoBox img.pf-img{cursor:zoom-in}

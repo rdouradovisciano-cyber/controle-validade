@@ -2682,7 +2682,7 @@ function fotoNetPicker(nome, ean, onPick) {
     st.textContent = "Toque na foto para usar:"; g.innerHTML = l.map(o => `<button type="button" class="fnit" data-fnu="${esc(o.u)}" title="${esc(o.t || "")}"><img src="${esc(o.u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.fnit').remove()"></button>`).join(""); });
 }
 $("cFotoIn").onchange = () => { const f = $("cFotoIn").files && $("cFotoIn").files[0]; if (f) cadFotoLer(f, SETOR === FIS); $("cFotoIn").value = ""; };
-$("cFotoBox").onclick = e => { const b = e.target.closest("[data-ocr]"); if (b) { $("cNome").value = ocrNome(b.dataset.ocr); $("cNome").dispatchEvent(new Event("input")); } };
+$("cFotoBox").onclick = e => { const im = e.target.closest("img.pf-img"); if (im && im.getAttribute("src")) return fotoZoom(im.getAttribute("src")); const b = e.target.closest("[data-ocr]"); if (b) { $("cNome").value = ocrNome(b.dataset.ocr); $("cNome").dispatchEvent(new Event("input")); } };
 const CAD_FOTO_TXT = "📷 Foto do produto (lê o nome do rótulo)";
 function cadFotoZera() { cFotoFile = null; const b = $("cFotoBox"); if (b) { b.hidden = true; b.innerHTML = ""; } const bt = $("cFotoBtn"); if (bt) bt.textContent = SETOR === FIS ? "📷 Tirar foto" : SETOR === PER ? "📷 Foto do produto" : CAD_FOTO_TXT; }
 function cFormMostra(v) { $("cForm").classList.toggle("aberto", v); if (SETOR === FIS) { $("cForm").classList.toggle("fisopen", v); if (v) $("cMais").open = true; } }   // v954: no Fiscal o PLU fica sempre visível (sem caixa vazia)   // v903 (FLV): o formulário só aparece ao tocar em «＋ Novo» ou ao editar

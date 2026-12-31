@@ -24,7 +24,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v1070)
+## Estado atual (v1071)
 - Perecíveis: cadastro sem leitura de rótulo.
 - Inventário: abas Contar, Faltam, Usuários, Resumo.
 - Inventário: ✕ remove item da contagem, com lixeira.

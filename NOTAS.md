@@ -2,7 +2,10 @@
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
 > Última atualização: 22/12/2026 · versão 1011.
-> Última atualização: 31/12/2026 · versão 1070.
+> Última atualização: 31/12/2026 · versão 1071.
+## v1071 (31/12/2026)
+- Cadastro: tocar na foto (ao editar) amplia. Testado no Chrome com dados simulados; sem acesso ao Firebase.
+
 ## v1070 (31/12/2026)
 - Perecíveis: cadastro sem leitura de rótulo (OCR); nome digitado. Foto e leitura do código de barras na foto continuam; FLV sem mudança. Testado no Chrome com dados simulados; sem acesso ao Firebase.
 
