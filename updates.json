@@ -1,5 +1,11 @@
 [
  {
+  "t": "2026-12-31T12:45:08.987Z",
+  "itens": [
+   "Saúde do app: a informação de foto aparece só quando ela foi trocada («Fotos trocadas»)."
+  ]
+ },
+ {
   "t": "2026-12-31T12:41:59.154Z",
   "itens": [
    "Saúde do app: mostra quando cada foto foi salva, por quem e se foi trocada."
