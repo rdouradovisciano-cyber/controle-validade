@@ -1610,7 +1610,7 @@ async function openScan(mode = "loja") {
   if (scanMode !== "form") resetForm(); show({ doacao: "Bipar itens da doação", etiqueta: "Bipar para etiqueta", cadastro: "Bipar para o cadastro", form: "Bipar o produto", planta: "Bipar a planta", plantabusca: "Bipar para achar a planta", inv: "Bipar para contar" }[scanMode] || "Ler código de barras", true);
   $("scanManual").textContent = scanMode === "loja" ? "Digitar código" : scanMode === "form" ? "Voltar ao formulário" : "Cancelar";
   ["retryScan", "torchBtn"].forEach(i => $(i).classList.add("hidden"));
-  $("scanMsg").textContent = scanMode === "inv" ? "Aponte para a etiqueta. A leitura é contínua." : "Centralize o código de barras na moldura. Se não ler, digite o código abaixo."; $("manualCode").value = ""; $("nmBusca").value = ""; nmBusca();
+  $("scanMsg").textContent = scanMode === "inv" ? "Aponte para a etiqueta. A leitura é contínua." : "Centralize o código de barras na moldura. Se não ler, digite o código abaixo."; $("manualCode").value = ""; $("nmBusca").value = ""; nmBusca(); invContaPaint();
   await stopScanner();
   const F = V.Html5QrcodeSupportedFormats, s = new V.Html5Qrcode("reader", { verbose: false,
     formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF],
@@ -4807,7 +4807,7 @@ let invCol = "l";   // coluna que está sendo contada: l = Loja, e = Estoque
 const invContOn = true; // inventário: leitura contínua automática (só celular/câmera)
 let invLastScan = { code: "", t: 0 }, invDupT = 0, invPausado = false;
 let invRecent = [], invLastSum = null, invUltCod = "", invLido = "";   // invLido = último código bipado
-function invRegistra(code, col, n) { const it = INV_ITENS.find(i => i[0] === code); invLastSum = { code, col, n, med: invMed(code), nome: it ? nomeBonito(it[1]) : code, ts: Date.now() }; invRecent.unshift({ ...invLastSum }); if (invRecent.length > 5) invRecent.length = 5; }
+function invRegistra(code, col, n) { const it = INV_ITENS.find(i => i[0] === code); invLastSum = { code, col, n, med: invMed(code), nome: it ? nomeBonito(it[1]) : code, ts: Date.now() }; invRecent.unshift({ ...invLastSum }); if (invRecent.length > 5) invRecent.length = 5; invContaPaint(); }
 function invDesfazRec(idx) { const r = invRecent[idx]; if (!r) return; const c = invGuarda(r.code); const L = invPesagens(c, r.col); let pos = -1; for (let i = L.length - 1; i >= 0; i--) if (Math.abs(invNum(L[i]) - Number(r.n)) < 0.001) { pos = i; break; } if (pos >= 0) invTirar(r.code, r.col, pos); invRecent.splice(idx, 1); invLastSum = invRecent[0] || null; invLista(); toast("Desfeito: " + r.nome); }
 function invMoveUltimo() { const r = invLastSum; if (!r) return toast("Nada para mover."); const de = r.col, para = de === "l" ? "e" : "l"; const c = invGuarda(r.code); const L = invPesagens(c, de); let pos = -1; for (let i = L.length - 1; i >= 0; i--) if (Math.abs(invNum(L[i]) - Number(r.n)) < 0.001) { pos = i; break; } if (pos < 0) return toast("Não achei essa pesagem para mover."); const lm = ((c.log || {})[de] || []).slice().reverse().find(e => Math.abs(invNum(e && e.v) - Number(r.n)) < 0.001), raw = lm ? lm.raw : ""; invTirar(r.code, de, pos); invPesar(r.code, para, r.n, raw); r.col = para; invLastSum = { ...r }; const rr = invRecent.find(x => x.ts === r.ts && x.code === r.code); if (rr) rr.col = para; invLista(); toast("Movido para " + (para === "l" ? "Loja" : "Estoque") + "."); }
 const invPluMap = () => store.get("validamais-inv-plu", {}) || {};
@@ -4844,6 +4844,15 @@ function invEtqN(code, col) {   // quantas das pesagens vieram de etiqueta bipad
 }
 const invEtqTxt = (code, col) => { const n = invEtqN(code, col); return n ? n + (n === 1 ? " etiqueta" : " etiquetas") : ""; };
 const invEtqSuf = (code, col) => { const t = invEtqTxt(code, col); return t ? " · " + t : ""; };
+function invContaPaint() {   // contador grande na câmera: peças (etiquetas) do último item somado
+  let el = $("invConta"); const rd = $("reader");
+  const r = scanMode === "inv" ? invLastSum : null, n = r ? invEtqN(r.code, r.col) : 0;
+  if (!n) { if (el) el.style.display = "none"; return; }
+  if (!el) { if (!rd) return; el = document.createElement("div"); el.id = "invConta"; el.setAttribute("aria-live", "polite"); el.style.cssText = "display:flex;align-items:center;gap:14px;margin:0 0 8px;padding:8px 14px;border-radius:14px;color:#fff"; rd.parentNode.insertBefore(el, rd); }
+  const c = invMes()[r.code] || {};
+  el.style.background = r.col === "e" ? "#6a4a12" : "#163a2a"; el.style.display = "flex";
+  el.innerHTML = `<b style="font-size:48px;line-height:1">${n}</b><div style="min-width:0"><b style="display:block;font-size:16px">${n === 1 ? "peça" : "peças"} · ${esc(c[r.col] || "0")} ${esc(r.med)}</b><span style="display:block;font-size:13px;opacity:.85">${esc(r.nome)} · ${r.col === "l" ? "Loja" : "Estoque"}</span></div>`;
+}
 function invChips(code, col) { const c = invMes()[code] || {}, L = invPesagens(c, col); return L.length ? `<div class="invchips">${L.map((v, i) => `<button type="button" data-del="${code}|${col}|${i}" aria-label="Apagar ${esc(v)}">${esc(v)} <i>✕</i></button>`).join("")}</div>` : ""; }
 function invMesPrev(k){ const m=String(k||invMesK()).match(/^(d{4})-(d{2})$/); if(!m) return ''; let y=+m[1], mo=+m[2]-1; if(mo<1){mo=12;y--;} return y+'-'+String(mo).padStart(2,'0'); }
 function invPrevTxt(code){ const pk=invMesPrev(invMesK()); const prev=(invC[pk]||{})[code]; if(!prev) return ''; const t=invNum(prev.l)+invNum(prev.e); if(!(t>0) && !invCont(prev)) return ''; const md=invMed(code); const cur=invNum((invMes()[code]||{}).l)+invNum((invMes()[code]||{}).e); const delta = (invCont(invMes()[code]||{}) ? cur - t : null); const d = delta===null? '' : (delta===0? ' (igual)' : ' (' + (delta>0?'+':'') + invFmt(Math.round(delta*1000)/1000) + ' ' + md + ')'); return '<small style="display:block;margin-top:4px;opacity:.8">Mês anterior: <b>' + esc(invFmt(t)) + ' ' + esc(md) + '</b>' + esc(d) + '</small>'; }
