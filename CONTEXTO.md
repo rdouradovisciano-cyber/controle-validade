@@ -3,6 +3,8 @@
 **Dono/Admin:** Renato (loja). Pedidos curtos em português, muitas vezes com print do celular.
 **Como responder:** português, curto, direto. Quantidades simples e arredondadas (principalmente em receitas). Quando ele pedir ideias de visual, mostrar imagens (mockups) antes de aplicar e deixá-lo escolher. Ele costuma pedir reverter coisas — manter versões pequenas e fáceis de desfazer.
 
+**Publicação:** correções pedidas pelo Renato devem ser publicadas direto, sem perguntar (pedido em 01/01/2027). Ideias de visual continuam sendo mostradas antes de aplicar.
+
 ## O app
 PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Admin) e **FLV**; também Pesáveis, Plantas, Doação, Etiquetas, Histórico.
 - Código-fonte: `fonte/src` — `js/app.js` (enorme, uma IIFE), `js/menu.js`, `js/tema.js`, `css/app.css` (camadas de `!important` acrescentadas por versão, as últimas vencem), `index.html`, `data/updates.json`, `version.json`.
@@ -24,7 +26,8 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v1078)
+## Estado atual (v1094)
+- Validades: etiqueta «ACABOU/até» mostra só dia/mês.
 - Inventário permanece aberto até «← Início».
 - Inventário reconhece cód. de balança na etiqueta bipada.
 - Inventário mostra cód. de balança (vem do cadastro).

@@ -1,8 +1,11 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 31/12/2026 · versão 1078.
-> Última atualização: 31/12/2026 · versão 1075.
+> Última atualização: 01/01/2027 · versão 1094.
+## v1094 (01/01/2027)
+- Validades: etiqueta «ACABOU/até» sem o ano e «ACABOU» menor, para não cortar no cartão. Testado no Chrome com produtos simulados; sem acesso ao Firebase.
+- v1079 a v1093: ver `updates.json` (não registradas aqui).
+
 ## v1078 (31/12/2026)
 - Inventário: fica aberto (validamais-inv-aberto) até tocar em «← Início»; reabre ao recarregar; botão voltar do celular não sai. Botão «← Voltar ao inventário» na câmera. Testado no Chrome com dados simulados; sem acesso ao Firebase.
 
