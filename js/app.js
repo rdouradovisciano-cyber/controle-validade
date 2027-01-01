@@ -4717,7 +4717,7 @@ const invExc = code => invVer(code) ? `<span class="invex" role="img" aria-label
 function invVerSalva(x) { const k = invMesK(), o = store.get("validamais-inv-ver", {}) || {}; o[k] = { ...(o[k] || {}), ...x }; store.set("validamais-inv-ver", o); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { ver: { [k]: x } }, { merge: true }).catch(e => { console.warn(e); toast("Aviso salvo só neste aparelho (a nuvem recusou)."); }); }
 function invItemMenu(code) {   // segurar no item (fora da foto)
   const it = INV_ITENS.find(i => i[0] === code); if (!it) return;
-  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(code)}</span><div class="invbt"><button type="button" class="btn" data-verif="${code}">${invVer(code) ? "Tirar o aviso de verificar" : "❗ Verificar"}</button><button type="button" class="btn" data-tirar="${code}">🚫 Não entra na contagem</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(code)}</span><div class="invbt"><button type="button" class="btn" data-verif="${code}">${invVer(code) ? "Tirar o aviso de verificar" : "❗ Verificar"}</button><button type="button" class="btn" data-trocafoto="${code}">📷 Trocar foto (não condiz)</button><button type="button" class="btn" data-tirar="${code}">🚫 Não entra na contagem</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
 }
 async function invTiraItem(code) {
   const it = INV_ITENS.find(i => i[0] === code); if (!it) return;
@@ -5095,6 +5095,7 @@ function invAbrir() {
       const sf = g("[data-semfoto]"); if (sf) { const code = sf.dataset.semfoto; delete invImg[code]; invFotoMarca(code, 0); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Foto removida."); }
       const lp = g("[data-limpar]"); if (lp) { invLimpar(lp.dataset.limpar); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Contagem apagada."); }
       const zr = g("[data-zerar]"); if (zr) return invZerar(zr.dataset.zerar);
+      const tf = g("[data-trocafoto]"); if (tf) return invFotoMenu(tf.dataset.trocafoto);
       const vf = g("[data-verif]"); if (vf) { const cv = vf.dataset.verif; invVerSalva({ [cv]: invVer(cv) ? 0 : Date.now() }); const f = $("invF"); if (f) f.remove(); return invLista(); }
       const tr = g("[data-tirar]"); if (tr) { if (tr.closest("#invF")) $("invF").remove(); return invTiraItem(tr.dataset.tirar); }
       const vt = g("[data-volta]"); if (vt) { const naFolha = !!vt.closest("#invF"); invVolta(vt.dataset.volta); if (naFolha) invLixeira(); return toast("Voltou para a contagem."); }
