@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 01/01/2027 · versão 1097.
+> Última atualização: 01/01/2027 · versão 1098.
+## v1098 (01/01/2027)
+- App aberto direto no inventário não criava o ⋮: o «← Início» usava o mesmo id `moreBtn` (agora `invSair`). Reproduzido e testado no Chrome com dados simulados; sem acesso ao Firebase.
+
 ## v1097 (01/01/2027)
 - Inventário: bug grave: `invPausa` zerava o anti-repetição e a mesma etiqueta na câmera somava de novo a cada reabertura. Agora `invSomado` bloqueia a última etiqueta somada até outra ser lida; botão «É outra peça, somar» (`#invOutra`). Reproduzido e testado no Chrome com leituras simuladas, sem câmera real; sem acesso ao Firebase.
 

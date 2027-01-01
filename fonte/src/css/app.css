@@ -4336,7 +4336,7 @@ body.invOn #modal{z-index:5200}
 /* v1045: Inventário com o mesmo visual da tela inicial */
 .invL{background:radial-gradient(120% 55% at 12% 0%,#3a2f63,#17132e 42%,#0a0912)!important;padding:calc(52px + env(safe-area-inset-top)) 12px 110px!important;color:var(--ink)}
 .invL .topline{display:flex;gap:6px;align-items:center;margin:0 0 6px}
-.invL #moreBtn{position:fixed!important;top:calc(env(safe-area-inset-top) + 6px);right:10px;z-index:5400;font-size:18px!important}
+.invL #invSair{border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;line-height:1;position:fixed!important;top:calc(env(safe-area-inset-top) + 6px);right:10px;z-index:5400;font-size:18px!important}
 .invL #search{z-index:5400}
 .invL .invtabs{position:fixed;left:0;right:0;bottom:0;z-index:5350;display:flex;gap:4px;padding:5px 14px calc(4px + env(safe-area-inset-bottom));background:rgba(14,10,24,.96);border-top:1px solid rgba(255,255,255,.08)}
 .invL .invtabs button{flex:1 1 0;min-width:0;min-height:34px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.7);font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
@@ -4444,7 +4444,7 @@ html:root body .invv .invpes li em{font-style:normal;text-align:right;opacity:.8
 html:root body .invv .pitem .invbal{display:block;margin-top:3px;font-weight:800;font-size:13px}
 
 /* v1078: botão «← Início» no inventário */
-html:root body .invv.invL #moreBtn.invsair{width:auto!important;min-width:0!important;height:34px!important;padding:0 12px!important;font-size:14px!important;font-weight:800;white-space:nowrap;border-radius:10px}
+html:root body .invv.invL #invSair{width:auto!important;min-width:0!important;height:34px!important;padding:0 12px!important;font-size:14px!important;font-weight:800;white-space:nowrap;border-radius:10px}
 html:root body .invv.invL #search{padding-right:104px!important}
 
 /* v1082 inventário: área óbvia + faltam + últimos bips */
@@ -4489,7 +4489,7 @@ html:root body .invv.invL #search{padding-right:104px!important}
 .invlog-p{opacity:.6;margin-left:auto}
 
 /* v1087 fix: botao Inicio do inventario sem sobrepor busca */
-html:root body .invv #moreBtn.invsair{position:static!important;top:auto!important;right:auto!important;z-index:auto!important;display:inline-flex!important;align-items:center;justify-content:center;margin:4px 0 6px 0!important;width:auto!important;min-width:0!important;height:34px!important;padding:0 12px!important}
+html:root body .invv #invSair{position:static!important;top:auto!important;right:auto!important;z-index:auto!important;display:inline-flex!important;align-items:center;justify-content:center;margin:4px 0 6px 0!important;width:auto!important;min-width:0!important;height:34px!important;padding:0 12px!important}
 html:root body .invv.invL #search{padding-right:12px!important}
 
 /* v1088 inventário: área discreta no modo câmera */

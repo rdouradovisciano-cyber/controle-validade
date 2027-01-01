@@ -4995,7 +4995,7 @@ function invPaint() {
   const tb = (k, t, ic) => `<button type="button" data-aba="${k}" class="${invAba === k ? "on" : ""}"><svg class="ic" aria-hidden="true"><use href="#${ic}"/></svg><span class="tl">${t}</span></button>`;
   const fab = $("fabWrap") ? $("fabWrap").outerHTML.replace(/<div class="fabrow fabnew">.*?<\/div>/, "").replace('id="fabWrap"', "") : "";
   v.innerHTML = `<header class="topline"><span class="vertop" id="invProg"></span><button type="button" class="onchip" id="invOnChip"></button></header>
-  <button type="button" id="moreBtn" class="invsair" aria-label="Voltar ao início do app">← Início</button>
+  <button type="button" id="invSair" class="invsair" aria-label="Voltar ao início do app">← Início</button>
   <input id="search" type="search" placeholder="Buscar nome ou código" autocomplete="off" aria-label="Buscar produto" value="${esc(invQ)}">
   <section class="panel"><div id="invIni" class="invini"></div>${invAba === "resumo" ? `<div class="invprog"><div class="invbar"><span></span></div><small><span id="invProgT"></span><span class="invpct"></span></small></div>` : `<div class="invtopline"><small id="invProgT"></small></div>`}<div id="invQuem" class="invquem"></div>${invAba === "resumo" ? invResumo() : `<div id="list"></div><p class="listtotal"></p>`}</section>
   <div class="top"><nav class="tabbar invtabs">${tb("todos", "Contar", "i-inv")}${tb("faltam", "Faltam", "i-bus")}${tb("inventariantes", "Usuários", "i-pessoa")}${tb("resumo", "Resumo", "i-val")}</nav></div>${fab}`;
@@ -5059,7 +5059,7 @@ function invAbrir() {
   let v = $("invV"); if (!v) { v = document.createElement("div"); v.id = "invV"; v.className = "escv invv invL"; document.body.appendChild(v);
     v.oninput = e => { const t = e.target; if (t.id === "invFp") return invEtqCalc(); if (t.id === "invVq") return invVincLista(t.value); if (t.id === "search") { invQ = t.value; if (invAba === "resumo") { invAba = "todos"; invPaint(); const b = v.querySelector("#search"); b.focus(); b.setSelectionRange(invQ.length, invQ.length); return; } return invLista(); } };
     v.onclick = async e => { const g = s => e.target.closest(s);
-      if (g("#moreBtn")) { invSomado = ""; invRep = false; invPausado = false; invLastScan = { code: "", t: 0 }; document.body.classList.remove("invOn"); invPresenca(false); try { localStorage.removeItem(INV_AB); } catch (z) {} return v.remove(); }
+      if (g("#invSair")) { invSomado = ""; invRep = false; invPausado = false; invLastScan = { code: "", t: 0 }; document.body.classList.remove("invOn"); invPresenca(false); try { localStorage.removeItem(INV_AB); } catch (z) {} return v.remove(); }
       const pe = g("[data-pessoa]"); if (pe) { const n = pe.dataset.pessoa; invAberto.has(n) ? invAberto.delete(n) : invAberto.add(n); return invLista(); }
       const ab = g("[data-aba]"); if (ab) { invAba = ab.dataset.aba; return invPaint(); }
       const sc = g("[data-scan-col]"); if (sc) { invCol = sc.dataset.scanCol; const sa=$("invScanArea"); if(sa){ sa.querySelectorAll("[data-scan-col]").forEach(b=>b.classList.toggle("on", b.dataset.scanCol===invCol)); sa.style.background = invCol === "e" ? "rgba(138,90,18,.18)" : "rgba(31,106,69,.18)"; sa.style.borderRadius = "10px"; sa.style.padding = "6px 8px"; } return; }
