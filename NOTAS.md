@@ -1,7 +1,11 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 01/01/2027 · versão 1094.
+> Última atualização: 01/01/2027 · versão 1095.
+## v1095 (01/01/2027)
+- Inventário: contagem de etiquetas (`invEtqN`, Loja/Estoque) no aviso do bip, na folha de pesar, no cartão e na edição. Não conta caixa nem valor digitado no cartão.
+- Corrigido `code is not defined` em «Somar e bipar próximo» (agora `invLido`). Testado no Chrome com bips simulados; sem acesso ao Firebase.
+
 ## v1094 (01/01/2027)
 - Validades: etiqueta «ACABOU/até» sem o ano e «ACABOU» menor, para não cortar no cartão. Testado no Chrome com produtos simulados; sem acesso ao Firebase.
 - v1079 a v1093: ver `updates.json` (não registradas aqui).
