@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 01/01/2027 · versão 1102.
+> Última atualização: 01/01/2027 · versão 1103.
+## v1103 (01/01/2027)
+- Inventário: `invFesta` (confete e tela ao passar de «falta» para zero) e `invPdf` (jsPDF + autoTable, também no Resumo). Testado no Chrome com dados simulados; compartilhamento nativo não testado; sem acesso ao Firebase.
+
 ## v1102 (01/01/2027)
 - Inventário: «Trocar foto (não condiz)» no menu de segurar o item (abre `invFotoMenu`). Testado no Chrome com dados simulados; sem acesso ao Firebase.
 

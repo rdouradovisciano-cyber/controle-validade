@@ -4734,7 +4734,7 @@ function invLixeira() {
 }
 function invRecentPaint() { const el = $("invRecent"); if (!el) return; if (!invRecent.length) { el.innerHTML = ""; el.style.display = "none"; return; } el.style.display = ""; el.innerHTML = `<div class="invrec-h"><b>Últimos bips</b><small>toque para desfazer</small></div><div class="invrec-list">${invRecent.slice(0, 3).map((r, i) => `<button type="button" class="invrec" data-rmrec="${i}"><span class="invrec-n">${esc(r.nome)}</span><span class="invrec-v">+${esc(invFmt(r.n))} ${esc(r.med)} · ${r.col === "l" ? "Loja" : "Est."}</span><span class="invrec-x">desfazer</span></button>`).join("")}</div>`; }
 function invProg() { const m = invMes(), total = invAtivos().length, n = invAtivos().filter(i => invCont(m[i[0]])).length, faltam = total - n, pc = Math.round(n / total * 100); const el = $("invProg"); if (el) el.textContent = "Faltam " + faltam + " de " + total; const t2 = $("invProgT"); if (t2) { const x = invIni() || {}; if (x.fim) t2.textContent = "Contagem salva em " + invDia(x.fim); else { let s = n + " contados"; if (x.t) { const min = Math.max(1, Math.round((Date.now() - x.t) / 60000)), ritmo = n / min, hh = Math.floor(min / 60), mm = min % 60; s += " · " + (hh ? hh + "h " + mm + "min" : mm + " min") + " · " + invFmt(Math.round(ritmo * 10) / 10) + " itens/min"; } t2.textContent = s; } }
-  const bar = $("invV") && $("invV").querySelector(".invbar span"), pt = $("invV") && $("invV").querySelector(".invpct"); if (bar) bar.style.width = pc + "%"; if (pt) pt.textContent = pc + "%"; invQuemPaint(); invRecentPaint(); return n; }
+  const bar = $("invV") && $("invV").querySelector(".invbar span"), pt = $("invV") && $("invV").querySelector(".invpct"); if (bar) bar.style.width = pc + "%"; if (pt) pt.textContent = pc + "%"; invQuemPaint(); invRecentPaint(); if (total && faltam === 0 && invFaltavam > 0) setTimeout(invFesta, 350); invFaltavam = faltam; return n; }
 function invPartes() {   // parte de cada um nos itens contados (Loja e Estoque por pessoas diferentes = meio item para cada)
   const m = invMes(), P = {}; let tot = 0;
   invAtivos().forEach(i => { const c = m[i[0]]; if (!invCont(c)) return; const by = c.by || {}; let q = [...new Set([by.l, by.e].filter(Boolean))]; if (!q.length && c.p) q = [c.p]; if (!q.length) return; tot++;
@@ -4997,7 +4997,39 @@ function invResumo() {
   return `<div class="invmet"><div><i>Contados</i><b>${n} de ${invAtivos().length}</b></div><div><i>Faltam</i><b>${invAtivos().length - n}</b></div><div><i>Total loja (KG)</i><b>${invFmt(tl)}</b></div><div><i>Total estoque (KG)</i><b>${invFmt(te)}</b></div><div class="g"><i>Total geral (KG)</i><b>${invFmt(tl + te)}</b></div></div>
   <div class="invst ${f ? "ok" : ""}" style="margin:10px 2px">${f ? "✅ Contagem salva em " + invDia(f) : "⏳ Contagem em andamento"}</div>
   <p class="invsub" style="margin:6px 2px 0">Cada bip pede o peso e soma. Toque numa pesagem (✕) para apagar. Quem contou fica registrado.</p>
-  <div class="invbt"><button type="button" id="invXls" class="btn">Enviar Excel</button><button type="button" id="invCopia" class="btn">Copiar para planilha</button><button type="button" id="invOk" class="btn">${f ? "Reabrir contagem" : "Salvar contagem"}</button></div><div class="invlixlink"><button type="button" id="invLix">🗑 Lixeira (${invLixo().length})</button></div>`;
+  <div class="invbt"><button type="button" id="invPdfBt" class="btn">Criar PDF</button><button type="button" id="invXls" class="btn">Enviar Excel</button><button type="button" id="invCopia" class="btn">Copiar para planilha</button><button type="button" id="invOk" class="btn">${f ? "Reabrir contagem" : "Salvar contagem"}</button></div><div class="invlixlink"><button type="button" id="invLix">🗑 Lixeira (${invLixo().length})</button></div>`;
+}
+async function invPdf() {   // a mesma tabela do inventário, preenchida
+  try {
+    const m = invMes(), x = invIni() || {}, L = invAtivos(), pdf = V.jsPDF(), soma = col => L.filter(i => !INV_UNID.has(i[0])).reduce((a, i) => a + invNum((m[i[0]] || {})[col]), 0), tl = soma("l"), te = soma("e");
+    pdf.setFontSize(15); pdf.text("Inventário — Salsicharia", 14, 16); pdf.setFontSize(9);
+    pdf.text(`${x.t ? "Início: " + invIniTxt(x) + "   " : ""}${x.fim ? "Salva em: " + invIniTxt({ t: x.fim }) : "Gerado em: " + invIniTxt({ t: Date.now() })}   ·   ${L.filter(i => invCont(m[i[0]])).length} de ${L.length} itens`, 14, 22);
+    V.autoTable(pdf, { startY: 27, styles: { fontSize: 8, cellPadding: 1.6 }, headStyles: { fillColor: [22, 101, 52] }, footStyles: { fillColor: [226, 238, 229], textColor: [20, 83, 45] }, showFoot: "lastPage",
+      columnStyles: { 3: { halign: "right" }, 4: { halign: "right" }, 5: { halign: "right", fontStyle: "bold" } },
+      head: [["Código", "Descrição", "Medida", "Loja", "Estoque", "Total", "Contado por"]],
+      body: L.map(i => { const c = m[i[0]] || {}; return [i[0], i[1] + (invVer(i[0]) ? "  (VERIFICAR)" : ""), invMed(i[0]), c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "", c.p || ""]; }),
+      foot: [["", "TOTAL (KG)", "", invFmt(tl), invFmt(te), invFmt(tl + te), ""]] });
+    const nome = `inventario-salsicharia-${invDia(x.fim || Date.now()).split("/").reverse().join("-")}.pdf`, blob = pdf.output("blob");
+    try { const f = new File([blob], nome, { type: "application/pdf" }); if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f], title: "Inventário salsicharia" }); } catch (e) { if (e.name === "AbortError") return; console.warn(e); }
+    download(blob, nome); toast("PDF baixado.");
+  } catch (e) { console.warn("inv pdf", e); toast("Não consegui gerar o PDF."); }
+}
+let invFaltavam = null;   // quantos faltavam na última pintura: a festa só quando passa de «falta» para zero
+function invFesta() {
+  if (!$("invV") || $("invFesta")) return;
+  if (!$("modal").classList.contains("hidden")) closeModal(); const f = $("invF"); if (f) f.remove(); invPausado = false;
+  const m = invMes(), x = invIni() || {}, L = invAtivos(), soma = col => L.filter(i => !INV_UNID.has(i[0])).reduce((a, i) => a + invNum((m[i[0]] || {})[col]), 0), tl = soma("l"), te = soma("e"), nv = L.filter(i => invVer(i[0])).length;
+  const cores = ["#f3d87a", "#2ea86a", "#e5484d", "#6ea8fe", "#f08ad0"], calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const conf = calmo ? "" : Array.from({ length: 60 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${cores[i % 5]};animation-delay:${((i * 13) % 12) / 10}s;animation-duration:${2.2 + ((i * 7) % 14) / 10}s"></i>`).join("");
+  const el = document.createElement("div"); el.id = "invFesta"; el.className = "invfesta"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Inventário completo");
+  el.innerHTML = `<div class="conf" aria-hidden="true">${conf}</div><div class="cx"><div class="ok" aria-hidden="true">✓</div><h2>Inventário completo!</h2><p>${L.length} de ${L.length} itens contados</p>
+    <div class="tt"><span>Loja<b>${invFmt(tl)} KG</b></span><span>Estoque<b>${invFmt(te)} KG</b></span><span class="g">Total<b>${invFmt(tl + te)} KG</b></span></div>
+    ${nv ? `<p class="av">! ${nv} ${nv === 1 ? "item marcado" : "itens marcados"} para verificar</p>` : ""}
+    <button type="button" class="pri" data-f="pdf">Criar PDF</button><button type="button" data-f="salvar"${x.fim ? " disabled" : ""}>${x.fim ? "Contagem salva ✓" : "Salvar contagem"}</button><button type="button" data-f="xls">Enviar Excel</button><button type="button" class="fim" data-f="x">Voltar ao inventário</button></div>`;
+  document.body.appendChild(el); try { navigator.vibrate && navigator.vibrate([60, 60, 120]); } catch (z) {}
+  el.onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; const a = b.dataset.f;
+    if (a === "pdf") return invPdf(); if (a === "xls") return invExcel(); if (a === "x") return el.remove();
+    const y = invIni() || {}; invIniSalva({ t: y.t || 0, por: y.por || "", fim: Date.now(), fimPor: myName().slice(0, 40) }); invPaint(); b.disabled = true; b.textContent = "Contagem salva ✓"; toast("Contagem salva."); };
 }
 async function invExcel() {
   const m = invMes(), cel = v => { let t = String(v == null ? "" : v); if (/^[=+@-]/.test(t)) t = "'" + t; return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
@@ -5076,7 +5108,7 @@ function invAbrir() {
   let v = $("invV"); if (!v) { v = document.createElement("div"); v.id = "invV"; v.className = "escv invv invL"; document.body.appendChild(v);
     v.oninput = e => { const t = e.target; if (t.id === "invFp") return invEtqCalc(); if (t.id === "invVq") return invVincLista(t.value); if (t.id === "search") { invQ = t.value; if (invAba === "resumo") { invAba = "todos"; invPaint(); const b = v.querySelector("#search"); b.focus(); b.setSelectionRange(invQ.length, invQ.length); return; } return invLista(); } };
     v.onclick = async e => { const g = s => e.target.closest(s);
-      if (g("#invSair")) { invSomado = ""; invRep = false; invPausado = false; invLastScan = { code: "", t: 0 }; document.body.classList.remove("invOn"); invPresenca(false); try { localStorage.removeItem(INV_AB); } catch (z) {} return v.remove(); }
+      if (g("#invSair")) { invFaltavam = null; invSomado = ""; invRep = false; invPausado = false; invLastScan = { code: "", t: 0 }; document.body.classList.remove("invOn"); invPresenca(false); try { localStorage.removeItem(INV_AB); } catch (z) {} return v.remove(); }
       const pe = g("[data-pessoa]"); if (pe) { const n = pe.dataset.pessoa; invAberto.has(n) ? invAberto.delete(n) : invAberto.add(n); return invLista(); }
       const ab = g("[data-aba]"); if (ab) { invAba = ab.dataset.aba; return invPaint(); }
       const sc = g("[data-scan-col]"); if (sc) { invCol = sc.dataset.scanCol; const sa=$("invScanArea"); if(sa){ sa.querySelectorAll("[data-scan-col]").forEach(b=>b.classList.toggle("on", b.dataset.scanCol===invCol)); sa.style.background = invCol === "e" ? "rgba(138,90,18,.18)" : "rgba(31,106,69,.18)"; sa.style.borderRadius = "10px"; sa.style.padding = "6px 8px"; } return; }
@@ -5113,6 +5145,7 @@ function invAbrir() {
       if (g("#invXls")) return invExcel();
       if (g("#invCopia")) { const m = invMes(), tsv = ["Código\tDescrição\tLoja\tEstoque\tTotal\tContado por\tMedida"].concat(invAtivos().map(i => { const c = m[i[0]] || {}; return [i[0], i[1], c.l || "", c.e || "", invCont(c) ? invFmt(invNum(c.l) + invNum(c.e)) : "", c.p || "", invMed(i[0])].join("\t"); })).join("\n");
         return (navigator.clipboard ? navigator.clipboard.writeText(tsv) : Promise.reject()).then(() => toast("Copiado. Cole na planilha."), () => toast("Não consegui copiar.")); }
+      if (g("#invPdfBt")) return invPdf();
       if (g("#invOk")) { const x = invIni() || {}, salvar = !x.fim; invIniSalva({ t: x.t || 0, por: x.por || "", fim: salvar ? Date.now() : 0, fimPor: salvar ? myName().slice(0, 40) : "" }); invPaint(); return toast(salvar ? "Contagem salva." : "Contagem reaberta."); }
       const cd = g("article[data-ic]"); if (cd) return invEditar(cd.dataset.ic); }; invSegurar(v); }
   document.body.classList.add("invOn"); invPaint(); invPresenca(true);

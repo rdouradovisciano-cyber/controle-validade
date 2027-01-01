@@ -4525,3 +4525,22 @@ html:root body .invv .invlin.feito .tx b{text-decoration:line-through}
 /* inventário: aviso «verificar» e segurar no item */
 html:root body .invv article[data-ic]{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 html:root body .invv .invex{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f5a524;color:#1a1200;font-size:15px;font-weight:900;line-height:1}
+/* inventário completo: festa e PDF */
+.invfesta{position:fixed;inset:0;z-index:7000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,9,12,.94);color:#f4efe8;overflow:auto}
+.invfesta .conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.invfesta .conf i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:0;animation:invCai 3s linear 2 forwards}
+@keyframes invCai{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(105vh) rotate(560deg)}}
+.invfesta .cx{position:relative;width:100%;max-width:360px;margin:auto;text-align:center;display:flex;flex-direction:column;gap:10px}
+.invfesta .ok{width:96px;height:96px;margin:0 auto;border-radius:50%;background:#2ea86a;color:#fff;font-size:56px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:invPula .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes invPula{from{transform:scale(0)}to{transform:scale(1)}}
+.invfesta h2{margin:4px 0 0;font-size:26px;color:#f3d87a}
+.invfesta p{margin:0;font-size:14px;opacity:.8}
+.invfesta .av{color:#f5a524;opacity:1;font-weight:700}
+.invfesta .tt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.invfesta .tt span{display:block;background:rgba(255,255,255,.07);border-radius:12px;padding:8px;font-size:12px}
+.invfesta .tt span.g{grid-column:1/-1;border:1px solid rgba(243,216,122,.5)}
+.invfesta .tt b{display:block;font-size:20px}
+html:root body .invfesta button{min-height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#f4efe8;font-size:16px;font-weight:700}
+html:root body .invfesta button.pri{background:#f3d87a;border-color:#f3d87a;color:#1a1408}
+html:root body .invfesta button.fim{border:0;opacity:.75;font-weight:500}
+@media (prefers-reduced-motion:reduce){.invfesta .ok{animation:none}}
