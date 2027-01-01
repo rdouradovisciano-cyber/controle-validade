@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 01/01/2027 · versão 1100.
+> Última atualização: 01/01/2027 · versão 1101.
+## v1101 (01/01/2027)
+- Inventário: segurar no item (fora da foto) abre `invItemMenu`: Verificar (`sh_cfg/inv.ver`, marca `.invex`) ou Não entra na contagem (`invTiraItem`). Segurar na foto continua trocando a foto. Testado no Chrome com dados simulados; sem acesso ao Firebase.
+
 ## v1100 (01/01/2027)
 - Inventário, aba Faltam: `invLinha` (linha compacta); lista todos os itens ativos, contado com `.feito` (cinza, riscado, ✓). Testado no Chrome com dados simulados; sem acesso ao Firebase.
 

@@ -4518,6 +4518,10 @@ html:root body .invv .invlin .tx small{display:block;font-size:12px;font-weight:
 html:root body .invv .invlin button{flex:none;height:36px;min-height:36px!important;border-radius:18px;border:1px solid rgba(140,135,170,.4);background:transparent;color:inherit;font-size:12px;padding:0 10px;margin:0;width:auto!important}
 html:root body .invv .invlin button.tr{width:36px!important;padding:0;opacity:.7}
 html:root body .invv .invlin .ok{flex:none;width:28px;height:28px;border-radius:50%;background:#8d8a99;color:#0b0a14;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;margin-right:4px}
-html:root body .invv article.invlin.feito{filter:grayscale(1);background:transparent;border-color:rgba(140,135,170,.14)}
+html:root body .invv .invlin.feito>:not(.invex){filter:grayscale(1)}
+html:root body .invv article.invlin.feito{background:transparent;border-color:rgba(140,135,170,.14)}
 html:root body .invv .invlin.feito :is(.pi-lead,.tx){opacity:.45}
 html:root body .invv .invlin.feito .tx b{text-decoration:line-through}
+/* inventário: aviso «verificar» e segurar no item */
+html:root body .invv article[data-ic]{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html:root body .invv .invex{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f5a524;color:#1a1200;font-size:15px;font-weight:900;line-height:1}

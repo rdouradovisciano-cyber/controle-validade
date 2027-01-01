@@ -26,7 +26,8 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v1100)
+## Estado atual (v1101)
+- Inventário: segurar no item = Verificar / Não entra na contagem.
 - Inventário, Faltam: compacta, contado fica marcado (opção A escolhida pelo Renato).
 - Inventário: «Desfazer» na câmera.
 - Inventário: «← Início» tem id `invSair` (`moreBtn` é só o ⋮).
