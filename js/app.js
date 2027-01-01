@@ -4807,7 +4807,7 @@ let invCol = "l";   // coluna que está sendo contada: l = Loja, e = Estoque
 const invContOn = true; // inventário: leitura contínua automática (só celular/câmera)
 let invLastScan = { code: "", t: 0 }, invDupT = 0, invPausado = false;
 let invRecent = [], invLastSum = null, invUltCod = "", invLido = "";   // invLido = último código bipado
-let invSomado = "", invSomadoT = 0, invRep = false;   // última etiqueta SOMADA: não soma de novo sozinha, só pelo botão «É outra peça»
+let invSomado = "", invSomadoT = 0, invRep = false, invPula = "", invPulaT = 0;   // última etiqueta SOMADA: não soma de novo sozinha, só pelo botão «É outra peça»
 function invRegistra(code, col, n) { const it = INV_ITENS.find(i => i[0] === code); invLastSum = { code, col, n, med: invMed(code), nome: it ? nomeBonito(it[1]) : code, ts: Date.now() }; invRecent.unshift({ ...invLastSum }); if (invRecent.length > 5) invRecent.length = 5; invContaPaint(); }
 function invDesfazRec(idx) { const r = invRecent[idx]; if (!r) return; const c = invGuarda(r.code); const L = invPesagens(c, r.col); let pos = -1; for (let i = L.length - 1; i >= 0; i--) if (Math.abs(invNum(L[i]) - Number(r.n)) < 0.001) { pos = i; break; } if (pos >= 0) invTirar(r.code, r.col, pos); invRecent.splice(idx, 1); invLastSum = invRecent[0] || null; invLista(); toast("Desfeito: " + r.nome); }
 function invMoveUltimo() { const r = invLastSum; if (!r) return toast("Nada para mover."); const de = r.col, para = de === "l" ? "e" : "l"; const c = invGuarda(r.code); const L = invPesagens(c, de); let pos = -1; for (let i = L.length - 1; i >= 0; i--) if (Math.abs(invNum(L[i]) - Number(r.n)) < 0.001) { pos = i; break; } if (pos < 0) return toast("Não achei essa pesagem para mover."); const lm = ((c.log || {})[de] || []).slice().reverse().find(e => Math.abs(invNum(e && e.v) - Number(r.n)) < 0.001), raw = lm ? lm.raw : ""; invTirar(r.code, de, pos); invPesar(r.code, para, r.n, raw); r.col = para; invLastSum = { ...r }; const rr = invRecent.find(x => x.ts === r.ts && x.code === r.code); if (rr) rr.col = para; invLista(); toast("Movido para " + (para === "l" ? "Loja" : "Estoque") + "."); }
@@ -4849,10 +4849,11 @@ function invContaPaint() {   // contador grande na câmera: peças (etiquetas) d
   let el = $("invConta"); const rd = $("reader");
   const r = scanMode === "inv" ? invLastSum : null, n = r ? invEtqN(r.code, r.col) : 0;
   if (!n) { if (el) el.style.display = "none"; return; }
-  if (!el) { if (!rd) return; el = document.createElement("div"); el.id = "invConta"; el.setAttribute("aria-live", "polite"); el.style.cssText = "display:flex;align-items:center;gap:14px;margin:0 0 8px;padding:8px 14px;border-radius:14px;color:#fff"; rd.parentNode.insertBefore(el, rd); }
+  if (!el) { if (!rd) return; el = document.createElement("div"); el.id = "invConta"; el.setAttribute("aria-live", "polite"); el.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 8px;padding:8px 14px;border-radius:14px;color:#fff"; rd.parentNode.insertBefore(el, rd); }
   const c = invMes()[r.code] || {};
   el.style.background = r.col === "e" ? "#6a4a12" : "#163a2a"; el.style.display = "flex";
-  el.innerHTML = `<b style="font-size:48px;line-height:1">${n}</b><div style="min-width:0"><b style="display:block;font-size:16px">${n === 1 ? "peça" : "peças"} · ${esc(c[r.col] || "0")} ${esc(r.med)}</b><span style="display:block;font-size:13px;opacity:.85">${esc(r.nome)} · ${r.col === "l" ? "Loja" : "Estoque"}</span></div>` + (invRep && invSomado ? `<button type="button" id="invOutra" style="margin-left:auto;flex:0 0 auto;min-height:52px;max-width:130px;border:0;border-radius:12px;background:#f3d87a;color:#1a1408;font:800 14px/1.2 inherit;font-family:inherit;padding:8px 10px">É outra peça, somar</button>` : "");
+  el.innerHTML = `<b style="font-size:48px;line-height:1">${n}</b><div style="min-width:0"><b style="display:block;font-size:16px">${n === 1 ? "peça" : "peças"} · ${esc(c[r.col] || "0")} ${esc(r.med)}</b><span style="display:block;font-size:13px;opacity:.85">${esc(r.nome)} · ${r.col === "l" ? "Loja" : "Estoque"}</span></div>` + (invRep && invSomado ? `<button type="button" id="invOutra" style="margin-left:auto;flex:0 0 auto;min-height:52px;max-width:130px;border:0;border-radius:12px;background:#f3d87a;color:#1a1408;font:800 14px/1.2 inherit;font-family:inherit;padding:8px 10px">É outra peça, somar</button>` : "") + `<button type="button" id="invUndo" style="flex:1 0 100%;min-height:44px;border:1px solid rgba(255,255,255,.4);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font:700 14px/1.2 inherit;font-family:inherit">↶ Desfazer +${esc(invFmt(r.n))} ${esc(r.med)}</button>`;
+  $("invUndo").onclick = () => { const raw = invSomado; invDesfazRec(0); invPula = raw; invPulaT = Date.now(); invContaPaint(); };
   const bt = $("invOutra"); if (bt) bt.onclick = () => { const raw = invSomado; invRep = false; bt.remove(); invScan(raw, false, true); };
 }
 function invChips(code, col) { const c = invMes()[code] || {}, L = invPesagens(c, col); return L.length ? `<div class="invchips">${L.map((v, i) => `<button type="button" data-del="${code}|${col}|${i}" aria-label="Apagar ${esc(v)}">${esc(v)} <i>✕</i></button>`).join("")}</div>` : ""; }
@@ -4917,6 +4918,7 @@ async function invScan(code, fromManual, force) {
   const raw = String(code).replace(/\D/g, "");
   // proteção contra bip duplicado (leitor disparou 2x na mesma etiqueta ou câmera repetiu o quadro)
   const agora = Date.now(), cont = invContOn && scanMode === "inv" && !$("modal").classList.contains("hidden");
+  if (!force && !fromManual && raw && raw === invPula && agora - invPulaT < 3000) { invPulaT = agora; return; }   // desfeita e ainda na câmera: não volta sozinha
   if (!force && !fromManual && raw && raw === invSomado) {   // a câmera lê sem parar: a etiqueta já somada espera o toque no botão
     if (!invRep && agora - invSomadoT >= 1800) { invRep = true; invContaPaint(); }
     return;

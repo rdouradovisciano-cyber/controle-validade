@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 01/01/2027 · versão 1098.
+> Última atualização: 01/01/2027 · versão 1099.
+## v1099 (01/01/2027)
+- Inventário: `#invUndo` na câmera (desfaz o último lançamento; a etiqueta desfeita não volta sozinha enquanto estiver na frente, `invPula`). Testado no Chrome com leituras simuladas, sem câmera real; sem acesso ao Firebase.
+
 ## v1098 (01/01/2027)
 - App aberto direto no inventário não criava o ⋮: o «← Início» usava o mesmo id `moreBtn` (agora `invSair`). Reproduzido e testado no Chrome com dados simulados; sem acesso ao Firebase.
 
