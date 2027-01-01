@@ -4807,6 +4807,7 @@ let invCol = "l";   // coluna que está sendo contada: l = Loja, e = Estoque
 const invContOn = true; // inventário: leitura contínua automática (só celular/câmera)
 let invLastScan = { code: "", t: 0 }, invDupT = 0, invPausado = false;
 let invRecent = [], invLastSum = null, invUltCod = "", invLido = "";   // invLido = último código bipado
+let invSomado = "", invSomadoT = 0, invRep = false;   // última etiqueta SOMADA: não soma de novo sozinha, só pelo botão «É outra peça»
 function invRegistra(code, col, n) { const it = INV_ITENS.find(i => i[0] === code); invLastSum = { code, col, n, med: invMed(code), nome: it ? nomeBonito(it[1]) : code, ts: Date.now() }; invRecent.unshift({ ...invLastSum }); if (invRecent.length > 5) invRecent.length = 5; invContaPaint(); }
 function invDesfazRec(idx) { const r = invRecent[idx]; if (!r) return; const c = invGuarda(r.code); const L = invPesagens(c, r.col); let pos = -1; for (let i = L.length - 1; i >= 0; i--) if (Math.abs(invNum(L[i]) - Number(r.n)) < 0.001) { pos = i; break; } if (pos >= 0) invTirar(r.code, r.col, pos); invRecent.splice(idx, 1); invLastSum = invRecent[0] || null; invLista(); toast("Desfeito: " + r.nome); }
 function invMoveUltimo() { const r = invLastSum; if (!r) return toast("Nada para mover."); const de = r.col, para = de === "l" ? "e" : "l"; const c = invGuarda(r.code); const L = invPesagens(c, de); let pos = -1; for (let i = L.length - 1; i >= 0; i--) if (Math.abs(invNum(L[i]) - Number(r.n)) < 0.001) { pos = i; break; } if (pos < 0) return toast("Não achei essa pesagem para mover."); const lm = ((c.log || {})[de] || []).slice().reverse().find(e => Math.abs(invNum(e && e.v) - Number(r.n)) < 0.001), raw = lm ? lm.raw : ""; invTirar(r.code, de, pos); invPesar(r.code, para, r.n, raw); r.col = para; invLastSum = { ...r }; const rr = invRecent.find(x => x.ts === r.ts && x.code === r.code); if (rr) rr.col = para; invLista(); toast("Movido para " + (para === "l" ? "Loja" : "Estoque") + "."); }
@@ -4834,10 +4835,10 @@ async function invConfere(n, code) {
   const it = INV_ITENS.find(i => i[0] === code);
   return !!(await askConfirm({ icon: "⚠️", title: `Tem certeza? ${invFmt(n)} ${invMed(code)}`, text: `${it ? nomeBonito(it[1]) : code}: esse valor está alto. Confira antes de somar.`, ok: "Sim, está certo", cancel: "Corrigir" }));
 }
-function invPesar(code, col, v, raw) { if (invFora(code)) invRmSalva({ [code]: 0 }); const c = invGuarda(code), L = invPesagens(c, col).concat(invFmt(v)); c.ls = c.ls || {}; c.ls[col] = L; c.log = c.log || { l: [], e: [] }; c.log[col] = Array.isArray(c.log[col]) ? c.log[col] : []; c.log[col].push({ v: invFmt(v), t: Date.now(), raw: String(raw || ''), por: myName() }); c[col] = invFmt(L.reduce((a, x) => a + invNum(x), 0)); invGrava(code, c, col); }
-function invTirar(code, col, i) { const c = invGuarda(code), L = invPesagens(c, col); const val = L[i]; L.splice(i, 1); c.ls = c.ls || {}; c.ls[col] = L; c.log = c.log || { l: [], e: [] }; const lg = Array.isArray(c.log[col]) ? c.log[col] : []; let p = -1; for (let j = lg.length - 1; j >= 0; j--) { if (Math.abs(invNum(lg[j] && lg[j].v) - invNum(val)) < 0.001) { p = j; break; } } if (p >= 0) lg.splice(p, 1); c.log[col] = lg; c[col] = L.length ? invFmt(L.reduce((a, x) => a + invNum(x), 0)) : ""; invGrava(code, c, col); }
+function invPesar(code, col, v, raw) { if (invFora(code)) invRmSalva({ [code]: 0 }); const c = invGuarda(code), L = invPesagens(c, col).concat(invFmt(v)); c.ls = c.ls || {}; c.ls[col] = L; c.log = c.log || { l: [], e: [] }; c.log[col] = Array.isArray(c.log[col]) ? c.log[col] : []; c.log[col].push({ v: invFmt(v), t: Date.now(), raw: String(raw || ''), por: myName() }); c[col] = invFmt(L.reduce((a, x) => a + invNum(x), 0)); invGrava(code, c, col); const d = String(raw || ""); if (/^\d+$/.test(d)) { invSomado = d; invSomadoT = Date.now(); invRep = false; } }
+function invTirar(code, col, i) { invSomado = ""; invRep = false; const c = invGuarda(code), L = invPesagens(c, col); const val = L[i]; L.splice(i, 1); c.ls = c.ls || {}; c.ls[col] = L; c.log = c.log || { l: [], e: [] }; const lg = Array.isArray(c.log[col]) ? c.log[col] : []; let p = -1; for (let j = lg.length - 1; j >= 0; j--) { if (Math.abs(invNum(lg[j] && lg[j].v) - invNum(val)) < 0.001) { p = j; break; } } if (p >= 0) lg.splice(p, 1); c.log[col] = lg; c[col] = L.length ? invFmt(L.reduce((a, x) => a + invNum(x), 0)) : ""; invGrava(code, c, col); }
 function invNaoTem(code) { const c = invGuarda(code); c.l = "0"; c.e = "0"; c.ls = { l: [], e: [] }; c.log = { l: [], e: [] }; c.p = myName(); c.t = Date.now(); c.by = { l: c.p, e: c.p }; invCloud(code); }
-function invLimpar(code) { const c = invGuarda(code); c.l = ""; c.e = ""; c.ls = { l: [], e: [] }; c.log = { l: [], e: [] }; c.by = { l: "", e: "" }; c.p = ""; c.t = Date.now(); invCloud(code); }
+function invLimpar(code) { invSomado = ""; invRep = false; const c = invGuarda(code); c.l = ""; c.e = ""; c.ls = { l: [], e: [] }; c.log = { l: [], e: [] }; c.by = { l: "", e: "" }; c.p = ""; c.t = Date.now(); invCloud(code); }
 function invEtqN(code, col) {   // quantas das pesagens vieram de etiqueta bipada (fora: caixa e digitado no cartão)
   const c = invMes()[code] || {}, lg = (c.log || {})[col], livres = (Array.isArray(lg) ? lg : []).slice();
   return invPesagens(c, col).reduce((n, v) => { const j = livres.findIndex(e => Math.abs(invNum(e && e.v) - invNum(v)) < 0.001); if (j < 0) return n; const e = livres.splice(j, 1)[0]; return /^\d+$/.test(String(e.raw || "")) ? n + 1 : n; }, 0);
@@ -4851,7 +4852,8 @@ function invContaPaint() {   // contador grande na câmera: peças (etiquetas) d
   if (!el) { if (!rd) return; el = document.createElement("div"); el.id = "invConta"; el.setAttribute("aria-live", "polite"); el.style.cssText = "display:flex;align-items:center;gap:14px;margin:0 0 8px;padding:8px 14px;border-radius:14px;color:#fff"; rd.parentNode.insertBefore(el, rd); }
   const c = invMes()[r.code] || {};
   el.style.background = r.col === "e" ? "#6a4a12" : "#163a2a"; el.style.display = "flex";
-  el.innerHTML = `<b style="font-size:48px;line-height:1">${n}</b><div style="min-width:0"><b style="display:block;font-size:16px">${n === 1 ? "peça" : "peças"} · ${esc(c[r.col] || "0")} ${esc(r.med)}</b><span style="display:block;font-size:13px;opacity:.85">${esc(r.nome)} · ${r.col === "l" ? "Loja" : "Estoque"}</span></div>`;
+  el.innerHTML = `<b style="font-size:48px;line-height:1">${n}</b><div style="min-width:0"><b style="display:block;font-size:16px">${n === 1 ? "peça" : "peças"} · ${esc(c[r.col] || "0")} ${esc(r.med)}</b><span style="display:block;font-size:13px;opacity:.85">${esc(r.nome)} · ${r.col === "l" ? "Loja" : "Estoque"}</span></div>` + (invRep && invSomado ? `<button type="button" id="invOutra" style="margin-left:auto;flex:0 0 auto;min-height:52px;max-width:130px;border:0;border-radius:12px;background:#f3d87a;color:#1a1408;font:800 14px/1.2 inherit;font-family:inherit;padding:8px 10px">É outra peça, somar</button>` : "");
+  const bt = $("invOutra"); if (bt) bt.onclick = () => { const raw = invSomado; invRep = false; bt.remove(); invScan(raw, false, true); };
 }
 function invChips(code, col) { const c = invMes()[code] || {}, L = invPesagens(c, col); return L.length ? `<div class="invchips">${L.map((v, i) => `<button type="button" data-del="${code}|${col}|${i}" aria-label="Apagar ${esc(v)}">${esc(v)} <i>✕</i></button>`).join("")}</div>` : ""; }
 function invMesPrev(k){ const m=String(k||invMesK()).match(/^(d{4})-(d{2})$/); if(!m) return ''; let y=+m[1], mo=+m[2]-1; if(mo<1){mo=12;y--;} return y+'-'+String(mo).padStart(2,'0'); }
@@ -4915,6 +4917,10 @@ async function invScan(code, fromManual, force) {
   const raw = String(code).replace(/\D/g, "");
   // proteção contra bip duplicado (leitor disparou 2x na mesma etiqueta ou câmera repetiu o quadro)
   const agora = Date.now(), cont = invContOn && scanMode === "inv" && !$("modal").classList.contains("hidden");
+  if (!force && !fromManual && raw && raw === invSomado) {   // a câmera lê sem parar: a etiqueta já somada espera o toque no botão
+    if (!invRep && agora - invSomadoT >= 1800) { invRep = true; invContaPaint(); }
+    return;
+  }
   if (!force && raw && raw === invLastScan.code && (agora - invLastScan.t) < 1800) {
     if (cont) { if ((agora - invDupT) > 3000) { invDupT = agora; toast("Bip repetido ignorado (mesma etiqueta)."); } }
     else toast("Bip repetido ignorado (mesma etiqueta).");
@@ -5053,7 +5059,7 @@ function invAbrir() {
   let v = $("invV"); if (!v) { v = document.createElement("div"); v.id = "invV"; v.className = "escv invv invL"; document.body.appendChild(v);
     v.oninput = e => { const t = e.target; if (t.id === "invFp") return invEtqCalc(); if (t.id === "invVq") return invVincLista(t.value); if (t.id === "search") { invQ = t.value; if (invAba === "resumo") { invAba = "todos"; invPaint(); const b = v.querySelector("#search"); b.focus(); b.setSelectionRange(invQ.length, invQ.length); return; } return invLista(); } };
     v.onclick = async e => { const g = s => e.target.closest(s);
-      if (g("#moreBtn")) { invPausado = false; invLastScan = { code: "", t: 0 }; document.body.classList.remove("invOn"); invPresenca(false); try { localStorage.removeItem(INV_AB); } catch (z) {} return v.remove(); }
+      if (g("#moreBtn")) { invSomado = ""; invRep = false; invPausado = false; invLastScan = { code: "", t: 0 }; document.body.classList.remove("invOn"); invPresenca(false); try { localStorage.removeItem(INV_AB); } catch (z) {} return v.remove(); }
       const pe = g("[data-pessoa]"); if (pe) { const n = pe.dataset.pessoa; invAberto.has(n) ? invAberto.delete(n) : invAberto.add(n); return invLista(); }
       const ab = g("[data-aba]"); if (ab) { invAba = ab.dataset.aba; return invPaint(); }
       const sc = g("[data-scan-col]"); if (sc) { invCol = sc.dataset.scanCol; const sa=$("invScanArea"); if(sa){ sa.querySelectorAll("[data-scan-col]").forEach(b=>b.classList.toggle("on", b.dataset.scanCol===invCol)); sa.style.background = invCol === "e" ? "rgba(138,90,18,.18)" : "rgba(31,106,69,.18)"; sa.style.borderRadius = "10px"; sa.style.padding = "6px 8px"; } return; }
