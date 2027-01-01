@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 01/01/2027 · versão 1099.
+> Última atualização: 01/01/2027 · versão 1100.
+## v1100 (01/01/2027)
+- Inventário, aba Faltam: `invLinha` (linha compacta); lista todos os itens ativos, contado com `.feito` (cinza, riscado, ✓). Testado no Chrome com dados simulados; sem acesso ao Firebase.
+
 ## v1099 (01/01/2027)
 - Inventário: `#invUndo` na câmera (desfaz o último lançamento; a etiqueta desfeita não volta sozinha enquanto estiver na frente, `invPula`). Testado no Chrome com leituras simuladas, sem câmera real; sem acesso ao Firebase.
 

@@ -4507,3 +4507,17 @@ html:root body .invv.invL #search{padding-right:12px!important}
 .invbox-g input{width:100%}
 .invbox-r{margin-top:8px;font-size:13px}
 .invbox .invbt{margin-top:8px}
+
+/* inventário: aba Faltam compacta */
+html:root body .invv article.invlin{display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:7px 8px;border-radius:12px;border:1px solid rgba(140,135,170,.28);background:rgba(140,135,170,.08);cursor:pointer}
+html:root body .invv .invlin .pi-lead{flex:0 0 40px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:9px;position:static;margin:0;padding:0}
+html:root body .invv .invlin .pi-lead :is(img,.ico-tile,.ico-foto){width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;max-width:40px!important;max-height:40px!important;margin:0!important;object-fit:cover;font-size:16px!important}
+html:root body .invv .invlin .tx{flex:1;min-width:0;text-align:left}
+html:root body .invv .invlin .tx b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+html:root body .invv .invlin .tx small{display:block;font-size:12px;font-weight:300;opacity:.7;letter-spacing:.3px;margin-top:1px}
+html:root body .invv .invlin button{flex:none;height:36px;min-height:36px!important;border-radius:18px;border:1px solid rgba(140,135,170,.4);background:transparent;color:inherit;font-size:12px;padding:0 10px;margin:0;width:auto!important}
+html:root body .invv .invlin button.tr{width:36px!important;padding:0;opacity:.7}
+html:root body .invv .invlin .ok{flex:none;width:28px;height:28px;border-radius:50%;background:#8d8a99;color:#0b0a14;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;margin-right:4px}
+html:root body .invv article.invlin.feito{filter:grayscale(1);background:transparent;border-color:rgba(140,135,170,.14)}
+html:root body .invv .invlin.feito :is(.pi-lead,.tx){opacity:.45}
+html:root body .invv .invlin.feito .tx b{text-decoration:line-through}
