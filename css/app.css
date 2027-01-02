@@ -4544,3 +4544,12 @@ html:root body .invfesta button{min-height:46px;border-radius:23px;border:1px so
 html:root body .invfesta button.pri{background:#f3d87a;border-color:#f3d87a;color:#1a1408}
 html:root body .invfesta button.fim{border:0;opacity:.75;font-weight:500}
 @media (prefers-reduced-motion:reduce){.invfesta .ok{animation:none}}
+
+/* inventário: contagens arquivadas no Resumo */
+.invarq{margin:10px 2px;padding:10px;border:1px solid var(--ln,#2a2f3a);border-radius:12px;background:rgba(255,255,255,.03)}
+.invarq>b{font-size:13px}
+.invarq-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.invarq-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.invarq-t{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.invarq-t small{opacity:.75}
+.invarq-row .btn{padding:6px 10px;font-size:12px}
