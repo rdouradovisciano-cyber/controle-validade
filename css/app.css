@@ -4564,3 +4564,6 @@ html:root body .invv .invlin.feito :is(.pi-lead,.tx){opacity:.55}
 html:root body .invv .invlin.feito .tx b{text-decoration:none;font-weight:600}
 html:root body .invv .invlin .ok{background:#1f9d55;color:#fff}
 html:root body .invv .invlin button.zr{width:36px!important;padding:0;opacity:.75;font-size:14px}
+
+/* toast acima da câmera do inventário */
+body.invOn .toast,body.invOn #toast{z-index:7000!important}

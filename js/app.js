@@ -4942,12 +4942,12 @@ async function invScan(code, fromManual, force) {
   const agora = Date.now(), cont = invContOn && scanMode === "inv" && !$("modal").classList.contains("hidden");
   if (!force && !fromManual && raw && raw === invPula && agora - invPulaT < 3000) { invPulaT = agora; return; }   // desfeita e ainda na câmera: não volta sozinha
   if (!force && !fromManual && raw && raw === invSomado) {   // a câmera lê sem parar: a etiqueta já somada espera o toque no botão
-    if (!invRep && agora - invSomadoT >= 1800) { invRep = true; invContaPaint(); toast("Mesmo código já somado. Toque em \"Somar\" para contar de novo."); }
-    else if ((agora - invDupT) > 2500) { invDupT = agora; toast("Código igual ao anterior (já somado)."); }
+    if (!invRep && agora - invSomadoT >= 1800) { invRep = true; invContaPaint(); if (cont) stopScanner(); toast("Mesmo código já somado. Toque em \"Somar\" para contar de novo."); }
+    else if ((agora - invDupT) > 2500) { invDupT = agora; if (cont) stopScanner(); toast("Código igual ao anterior (já somado)."); if (cont) setTimeout(() => { if (invContOn && scanMode === "inv" && $("modal") && !$("modal").classList.contains("hidden") && !invPausado && !invRep) openScan("inv"); }, 2200); }
     return;
   }
   if (!force && raw && raw === invLastScan.code && (agora - invLastScan.t) < 1800) {
-    if ((agora - invDupT) > 2500) { invDupT = agora; toast("Código igual ao anterior (bip repetido ignorado)."); }
+    if ((agora - invDupT) > 2500) { invDupT = agora; if (cont) stopScanner(); toast("Código igual ao anterior (bip repetido ignorado)."); if (cont) setTimeout(() => { if (invContOn && scanMode === "inv" && $("modal") && !$("modal").classList.contains("hidden") && !invPausado) openScan("inv"); }, 1800); }
     return;
   }
   const invMesmoCod = !!(raw && raw === invLastScan.code);
