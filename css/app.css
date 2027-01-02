@@ -4594,3 +4594,15 @@ html:root body .invpk img{display:block;width:100%;max-width:340px;height:auto;m
 html:root body .invpk small{display:block;margin-top:8px;font-size:15px}
 html:root body input#invFp.invpkin{border:3px solid #ffcf33!important;font-size:20px!important;font-weight:800}
 html:root[data-tema="light"] body .invpk b{color:#8a6400}
+
+/* v1120: item fora da lista, com ressalva */
+html:root body .invx{margin:12px 0 4px;padding:10px;border:2px solid #e0a100;border-radius:14px}
+html:root body .invx>b{display:block;color:#e0a100;margin-bottom:6px}
+html:root body .invxl{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(224,161,0,.3)}
+html:root body .invxl span{flex:1;min-width:0}
+html:root body .invxl small{display:block;opacity:.75;font-size:12px}
+html:root body .invxl em{font-style:normal;font-weight:800;text-align:right;white-space:nowrap}
+html:root body .invxl button{background:none;border:0;color:inherit;font-size:18px;padding:6px 8px}
+html:root body input.invxin,html:root body select.invxin{width:100%;box-sizing:border-box;margin-top:8px;font-size:17px;padding:12px;border-radius:12px}
+html:root body .invxq{display:flex;gap:8px}
+html:root body .invxq select.invxin{width:auto}

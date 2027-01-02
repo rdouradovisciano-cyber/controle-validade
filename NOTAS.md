@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1119.
+> Última atualização: 02/01/2027 · versão 1120.
+## v1120 (02/01/2027) — fora da lista, com ressalva
+Pedido do Renato. Botão no aviso FORA DA LISTA; dados em `sh_cfg/inv.x` (`invXtra*`). Separado do total e do progresso; entra em Contar, Resumo, PDF, Excel, Copiar e arquivo; «Cancelar contagem» apaga. Testado com dados simulados (sem Firebase).
+
 ## v1119 (02/01/2027) — pedido do preço do KG bem claro
 Pedido do Renato. `.invpk` na folha do inventário, com `INV_ETQ_IMG` (recorte da foto que ele mandou, R$/kg marcado). Testado com dados simulados (total 60,04 ÷ 76,98 = 0,78 kg).
 
