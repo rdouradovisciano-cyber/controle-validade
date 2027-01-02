@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1116.
+> Última atualização: 02/01/2027 · versão 1117.
+## v1117 (02/01/2027) — TESTE: R$ 69,98/kg no inventário
+Pedido do Renato. `INV_PRECO_TESTE = 69.98` (app.js) vale para etiquetas que trazem só o total; preços salvos não são lidos nem gravados. Para desligar: `INV_PRECO_TESTE = 0`. Pesos somados no teste ficam na contagem até serem apagados. Testado com dados simulados (R$ 10,00 → 0,143 kg).
+
 ## v1116 (02/01/2027) — fotos nas Etiquetas
 `etqFoto` agora vale também em Perecíveis (só foto do nome exato); `fotoIcones` e `tab("Etiquetas")` repintam a lista (antes, foto que chegava depois do 1º desenho não aparecia). Testado com dados simulados (sem Firebase).
 

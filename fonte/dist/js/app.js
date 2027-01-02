@@ -4954,6 +4954,7 @@ function invBanner(it, msg, sub, col) {
   b.innerHTML = `${img}<div style="min-width:0;flex:1"><b style="display:block;font-size:16px;line-height:1.2;white-space:normal">${esc(nomeBonito(it[1]))}${areaTag}</b><small style="display:block;opacity:.85;margin-top:2px">${esc(it[0])}${invBalTxt(it[0])}</small><div style="margin-top:4px;font-size:15px"><b>${esc(msg)}</b>${sub ? ` <span style="opacity:.85">${esc(sub)}</span>` : ""}</div></div>${mover}`;
   b.style.display = "flex"; clearTimeout(invBanT); invBanT = setTimeout(() => { if (b) b.style.display = "none"; }, 4200);
 }
+const INV_PRECO_TESTE = 69.98;   // TESTE pedido pelo Renato (02/01/2027): R$/kg fixo no inventário; os preços salvos não são alterados. 0 = desliga
 async function invScan(code, fromManual, force) {
   invLido = String(code);
   const raw = String(code).replace(/\D/g, "");
@@ -4997,7 +4998,7 @@ async function invScan(code, fromManual, force) {
   if (isScale(d)) {   // etiqueta de balança
     const sc = parseScale(d), pr = store.get("validamais-inv-preco", {}) || {};
     let kg = sc.kg > 0 ? sc.kg : 0;
-    let kgPreco = Number(pr[it[0]]) || 0;
+    let kgPreco = INV_PRECO_TESTE || Number(pr[it[0]]) || 0;
     if (!(kg > 0) && sc.total > 0 && !(kgPreco > 0)) { // tenta preço já salvo pelo nome (doação/cadastro)
       const pk = (typeof precoKg === "function" ? (precoKg(nomeBonito(it[1])) || precoKg(it[1])) : 0);
       if (pk > 0) kgPreco = pk;
@@ -5013,9 +5014,9 @@ async function invScan(code, fromManual, force) {
         invEtqCalc(); return;
       }
       invPesar(it[0], invCol, kg, code); invRegistra(it[0], invCol, kg); invUltCod = it[0];
-      if (kgPreco > 0) { const pr2 = store.get("validamais-inv-preco", {}) || {}; pr2[it[0]] = kgPreco; store.set("validamais-inv-preco", pr2); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { pr: { [it[0]]: kgPreco } }, { merge: true }).catch(e => console.warn("inv preço", e)); }
+      if (kgPreco > 0 && !INV_PRECO_TESTE) { const pr2 = store.get("validamais-inv-preco", {}) || {}; pr2[it[0]] = kgPreco; store.set("validamais-inv-preco", pr2); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { pr: { [it[0]]: kgPreco } }, { merge: true }).catch(e => console.warn("inv preço", e)); }
       const c2 = (invC[invMesK()] || {})[it[0]] || {};
-      invBanner(it, `+ ${invFmt(kg)} kg`, `· ${colNome}: ${c2[invCol] || "0"} kg${invEtqSuf(it[0], invCol)}`);
+      invBanner(it, `+ ${invFmt(kg)} kg`, `${INV_PRECO_TESTE && !(sc.kg > 0) ? "· TESTE R$ " + brl(INV_PRECO_TESTE) + "/kg " : ""}· ${colNome}: ${c2[invCol] || "0"} kg${invEtqSuf(it[0], invCol)}`);
       const f = $("invF"); if (f) f.remove();
       const paused = invPausado; invPausado = false; invLista(); toast("Somou " + invFmt(kg) + " kg."); if (invContOn && !paused && !$("modal").classList.contains("hidden")) return; return openScan("inv");
     }
@@ -5193,7 +5194,7 @@ function invAbrir() {
       const nt = g("[data-naotem]"); if (nt) { invNaoTem(nt.dataset.naotem); const f = $("invF"); if (f) f.remove(); invLista(); return toast("Marcado como zero. Para voltar, abra o item e apague a contagem."); }
       const dl = g("[data-del]"); if (dl) { const [code, col, i] = dl.dataset.del.split("|"); invTirar(code, col, Number(i)); invLista(); if ($("invFq")) { const tv = $("invFq").value; invPesarFolha(code); $("invFq").value = tv; } else invEditar(code); return toast("Pesagem apagada."); }
       const so = g("#invFsoma"); if (so) { invEtqCalc(); if (!invEtq || !(invEtq.pesoCalc > 0)) return toast("Falta o R$/kg da etiqueta."); if (!(await invConfere(invEtq.pesoCalc, so.dataset.ic))) return; invPesar(so.dataset.ic, invCol, invEtq.pesoCalc, invLido); invRegistra(so.dataset.ic, invCol, invEtq.pesoCalc); invUltCod = so.dataset.ic;
-        if (invEtq.kgPreco > 0) { const pr = store.get("validamais-inv-preco", {}) || {}; pr[so.dataset.ic] = invEtq.kgPreco; store.set("validamais-inv-preco", pr); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { pr: { [so.dataset.ic]: invEtq.kgPreco } }, { merge: true }).catch(e => console.warn("inv preço", e)); try { const itN = INV_ITENS.find(i => i[0] === so.dataset.ic); if (itN && typeof window.vmPk !== "undefined" && window.vmPk.set) window.vmPk.set(itN[1], invEtq.kgPreco); } catch (e) {} }
+        if (invEtq.kgPreco > 0 && !INV_PRECO_TESTE) { const pr = store.get("validamais-inv-preco", {}) || {}; pr[so.dataset.ic] = invEtq.kgPreco; store.set("validamais-inv-preco", pr); if (db) V.setDoc(V.doc(db, "sh_cfg", "inv"), { pr: { [so.dataset.ic]: invEtq.kgPreco } }, { merge: true }).catch(e => console.warn("inv preço", e)); try { const itN = INV_ITENS.find(i => i[0] === so.dataset.ic); if (itN && typeof window.vmPk !== "undefined" && window.vmPk.set) window.vmPk.set(itN[1], invEtq.kgPreco); } catch (e) {} }
         const itB = INV_ITENS.find(i => i[0] === so.dataset.ic); const c2 = (invC[invMesK()] || {})[so.dataset.ic] || {}; if (itB) invBanner(itB, `+ ${invFmt(invEtq.pesoCalc)} kg`, `· ${(invCol === "l" ? "Loja" : "Estoque")}: ${c2[invCol] || "0"} kg${invEtqSuf(so.dataset.ic, invCol)}`);
         { const paused = invPausado; invPausado = false; $("invF").remove(); invLista(); toast("Somou " + invFmt(invEtq.pesoCalc) + " kg."); if (invContOn && !paused && !$("modal").classList.contains("hidden")) return; return openScan("inv"); } }
       const fc = g("#invFsCaixa"); if (fc) { const bruto = invNum($("invBruto") && $("invBruto").value), tara = invNum($("invTara") && $("invTara").value); const n = Math.round((bruto - tara) * 1000) / 1000; if (!(bruto > 0)) return toast("Digite o peso bruto."); if (!(n > 0)) return toast("Líquido inválido (confira tara)."); invTaraSet(fc.dataset.ic, $("invTara") ? $("invTara").value : ""); if (!(await invConfere(n, fc.dataset.ic))) return; invPesar(fc.dataset.ic, invCol, n, "caixa"); invRegistra(fc.dataset.ic, invCol, n); invUltCod = fc.dataset.ic; const itB = INV_ITENS.find(i => i[0] === fc.dataset.ic); const c2 = (invC[invMesK()] || {})[fc.dataset.ic] || {}; if (itB) invBanner(itB, `+ ${invFmt(n)} ${invMed(fc.dataset.ic)}`, `· ${(invCol === "l" ? "Loja" : "Estoque")}: ${c2[invCol] || "0"} ${invMed(fc.dataset.ic)} (caixa)`); const f = $("invF"); if (f) f.remove(); const paused = invPausado; invPausado = false; invLista(); if (invContOn && !paused && !$("modal").classList.contains("hidden")) return; return openScan("inv"); }
