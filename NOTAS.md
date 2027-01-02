@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1118.
+> Última atualização: 02/01/2027 · versão 1119.
+## v1119 (02/01/2027) — pedido do preço do KG bem claro
+Pedido do Renato. `.invpk` na folha do inventário, com `INV_ETQ_IMG` (recorte da foto que ele mandou, R$/kg marcado). Testado com dados simulados (total 60,04 ÷ 76,98 = 0,78 kg).
+
 ## v1118 (02/01/2027) — teste de preço fixo desligado
 No aparelho o peso saiu errado (peso = total ÷ R$/kg). `INV_PRECO_TESTE = 0`.
 

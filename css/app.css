@@ -4586,3 +4586,11 @@ html:root body[data-setor="FLV"] header.topline .marca b{color:#e6c34c;margin-le
 html:root body[data-setor="FLV"] header.topline .marca img{display:block;border-radius:9px}
 html:root[data-tema="light"] body[data-setor="FLV"] header.topline .marca{color:#1a1d26}
 html:root[data-tema="light"] body[data-setor="FLV"] header.topline .marca b{color:#9a7412}
+
+/* v1119: pedido do preço do KG bem visível, com a foto da etiqueta */
+html:root body .invpk{display:block;margin:10px 0 8px;padding:10px;border:3px solid #ffcf33;border-radius:14px;text-align:center}
+html:root body .invpk b{display:block;font-size:22px;font-weight:900;color:#ffcf33;margin-bottom:8px}
+html:root body .invpk img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:8px}
+html:root body .invpk small{display:block;margin-top:8px;font-size:15px}
+html:root body input#invFp.invpkin{border:3px solid #ffcf33!important;font-size:20px!important;font-weight:800}
+html:root[data-tema="light"] body .invpk b{color:#8a6400}
