@@ -2067,6 +2067,22 @@ $("dLista").addEventListener("click", e => {
 const dBase = n => String(n || "").replace(/\s+(kg|un)$/i, "").trim();
 const dFamKey = n => norm(dBase(n).split(/\s+/)[0] || "");
 const dTitle = w => w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : "";
+// v1104: FLV: 6 grupos fixos por família (a ordem dos testes importa: só a 1ª regra que bater vale)
+const DGRUPOS = [
+  ["Maçãs", /^(maca|pera|uva|pessego|ameixa|nectarina|caqui|kiwi|morango|mirtilo|amora|framboesa|cereja|figo|roma|lichia|pitaya|physalis)s?\b/],
+  ["Cítricos", /^(laranja|limao|limoes|lima|tangerina|mexerica|ponkan|ponca|murcote|bergamota|toranja|grapefruit)s?\b/],
+  ["Tropical", /^(banana|abacaxi|manga|mamao|papaya|maracuja|goiaba|abacate|avocado|coco|caju|carambola|acerola|graviola|atemoia|pinha|jaca)s?\b/],
+  ["Melões", /^(melao|meloes|melancia)s?\b/],
+  ["Legumes", /^(batata|cebola|alho(?![ -]por)|cenoura|beterraba|mandioca|mandioquinha|aipim|macaxeira|inhame|cara|gengibre|tomate|pimentao|pimentoes|pimenta|pepino|abobrinha|abobora|moranga|chuchu|berinjela|beringela|jilo|quiabo|vagem|ervilha|milho|maxixe|rabanete|nabo)s?\b/],
+  ["Verduras", /^(alface|couve|repolho|brocolis|rucula|agriao|espinafre|acelga|almeirao|chicoria|escarola|salsa|salsinha|salsao|aipo|coentro|cebolinha|cheiro|hortela|manjericao|alecrim|mostarda|broto|alho[ -]por|erva)s?\b/]];
+function dGrupos(rank) {
+  const g = DGRUPOS.map(([w]) => ({ k: "g:" + norm(w), w, v: new Map() }));
+  const por = (o, d) => { const nk = norm(dBase(o.n)), i = DGRUPOS.findIndex(x => x[1].test(nk)); if (i >= 0 && !g[i].v.has(nk)) g[i].v.set(nk, { n: o.n, c: o.c || "", u: o.u, d }); };
+  rank.forEach(o => { if (o.d > 0) por(o, o.d); });
+  products.forEach(p => { if (p && p.name && (!p.category || p.category === "FLV")) por({ n: p.name, c: p.codigo_doacao, u: unitOf(p.name) }, -1); });
+  const vazio = g.map(f => !f.v.size); rank.forEach(o => { const i = DGRUPOS.findIndex(x => x[1].test(norm(dBase(o.n)))); if (vazio[i]) por(o, o.d); });   // sugestões padrão só onde não há nada cadastrado
+  return g.filter(f => f.v.size).map(f => ({ ...f, list: [...f.v.values()].sort((a, b) => b.d - a.d || a.n.localeCompare(b.n, "pt-BR")) }));
+}
 function dTop6Render(){ const box=$("dTop6"); if(!box) return; let rank=[]; try{ const hd=store.get("validamais-doculto",{}), recs=(db?topDb:store.get(HK,[])).filter(r=>r&&!hd[r._id||(typeof r.em==="number"?String(r.em):"")]), m=new Map();
     recs.forEach(r=>{ const seen=new Set(); (r.itens||[]).forEach(i=>{ const k=norm(i.nome)+"|"+i.unidade, o=m.get(k)||{n:i.nome,u:i.unidade,c:i.cod||"",d:0,q:0}; if(!seen.has(k)){ o.d++; seen.add(k); } o.q+=Number(i.qtd)||0; if(i.cod) o.c=i.cod; m.set(k,o); }); });
     rank=[...m.values()].sort((a,b)=>b.d-a.d||b.q-a.q); }catch(e){}
@@ -2077,6 +2093,7 @@ function dTop6Render(){ const box=$("dTop6"); if(!box) return; let rank=[]; try{
   top.forEach(f=>{ let cat=""; try{ const p0=products.find(p=>norm(dBase(p.name))===[...f.v.keys()][0]); cat=p0&&p0.category||""; }catch(e){}
     try{ products.forEach(p=>{ if(!p||!p.name||dFamKey(p.name)!==f.k) return; if(cat&&p.category&&p.category!==cat) return; const nk=norm(dBase(p.name)); if(f.v.has(nk)) return; if(f.v.size>=8) return; f.v.set(nk,{n:p.name,c:p.codigo_doacao||"",u:unitOf(p.name),d:-1}); }); }catch(e){}
     f.list=[...f.v.values()].sort((a,b)=>b.d-a.d||a.n.localeCompare(b.n,"pt-BR")); });
+  if(SETOR==="FLV") top=dGrupos(rank);
   box._auto=top; const cfg=dBalCfg(); if(cfg) top=cfg.map(c=>({k:norm(c.w),w:c.w,list:c.v.map(o=>({n:o.n,c:o.c||"",u:o.u||"kg",d:0}))}));
   top=top.map(f=>({...f,w:balNome(f.w)}));
   const ed=!!window.dEditBal; box.classList.toggle("vazio",!top.length&&!ed); box._f=top; const op=ed?-1:box._open;
@@ -2109,7 +2126,7 @@ function pkTag(n) { const s = String(n || ""), m = s.match(/(\d+(?:[.,]\d+)?)\s*
   if (m) return `<span class="pk">📦 ${m[1].replace(".", ",")}${m[2].toLowerCase()}</span>`;
   return /\b(pacote|pct|bandeja|saco|caixa|embalad[oa]s?|unid(ade)?s?)\b/i.test(s) ? '<span class="pk">📦</span>' : ""; }
 // v882: desenhos das bancas (pelo nome do balão) e troca única dos nomes antigos
-const BQ_SLOTS = { tropical: [/banana/, /abacaxi/, /manga/], melao: [/melao/, /melancia/, /melao/], meloes: [/melao/, /melancia/, /melao/], exoticos: [/kiwi/, /pitaya|pera|uva/, /coco/], tomate: [/tomate/, /tomate/, /tomate/], tomates: [/tomate/, /tomate/, /tomate/], legumes: [/batata/, /cenoura|beterraba|abobrinha/, /cebola/], citricos: [/laranja/, /limao|limoes/, /lima\b|tangerina|mexerica|ponkan/] };
+const BQ_SLOTS = { tropical: [/banana/, /abacaxi/, /manga/], melao: [/melao/, /melancia/, /melao/], meloes: [/melao/, /melancia/, /melao/], exoticos: [/kiwi/, /pitaya|pera|uva/, /coco/], tomate: [/tomate/, /tomate/, /tomate/], tomates: [/tomate/, /tomate/, /tomate/], legumes: [/batata/, /cenoura|beterraba|abobrinha/, /cebola/], citricos: [/laranja/, /limao|limoes/, /lima\b|tangerina|mexerica|ponkan/], macas: [/maca/, /pera/, /uva/], verduras: [/alface/, /couve|brocolis/, /repolho|cheiro|rucula/] };
 function bqFoto(ph) { const s = silPronto(ph); return { src: s, cl: s !== ph ? " sil" : (silPend.has(ph) ? " silw" : "") }; }   // v989: foto recortada (sem fundo/círculo); enquanto o recorte não fica pronto fica invisível e silPatch() troca depois
 function bqFotos(w, itens) {   // v988: fotos que já existem de cada item do atalho, no lugar dos emojis (esquerda, centro, direita); vazio = fica o emoji
   const sl = BQ_SLOTS[norm(String(w || "")).trim()]; if (!sl || !Array.isArray(itens)) return [null, null, null];
@@ -2118,7 +2135,7 @@ function bqFotos(w, itens) {   // v988: fotos que já existem de cada item do at
   out.forEach((v, i) => { if (!v) { const o = com.find(x => !usado.has(x.f)); if (o) { usado.add(o.f); out[i] = o.f; } } });
   return out; }
 function balBanca(w, itens) { const ft = bqFotos(w, itens), e = (a, b, c) => { const m = [a, b, c].map((x, i) => ft[i] ? (() => { const q = bqFoto(ft[i]); return `<i class="bqf${i === 1 ? " bqc" : ""}${q.cl}"><img class="bi-img" src="${q.src}" alt="" decoding="async"></i>`; })() : `<i>${x}</i>`); return `<span class="bi bq">${m[0]}${m[2]}${m[1]}</span>`; }, pitaya = '<svg width="1em" height="1em" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l3 5 6-3-2 7 5 3-5 2c0 7-3 10-7 10s-7-3-7-10l-5-2 5-3-2-7 6 3z" fill="#e0297e"/><path d="M6 7l3 7M26 7l-3 7M16 5v7M4 17l6 1M28 17l-6 1" stroke="#7cbf4a" stroke-width="2" stroke-linecap="round"/></svg>';
-  switch (norm(String(w || "")).trim()) { case "tropical": return e("🍌", "🍍", "🥭"); case "melao": case "meloes": return e("🍈", "🍉", "🍈"); case "exoticos": return e("🥝", pitaya, "🥥"); case "tomate": case "tomates": return e("🍅", "🍅", "🍅"); case "legumes": return e("🥔", "🥕", "🧅"); case "citricos": return e("🍊", "🍋", "🍋‍🟩"); }
+  switch (norm(String(w || "")).trim()) { case "macas": return e("🍎", "🍐", "🍇"); case "verduras": return e("🥬", "🥦", "🥬"); case "tropical": return e("🍌", "🍍", "🥭"); case "melao": case "meloes": return e("🍈", "🍉", "🍈"); case "exoticos": return e("🥝", pitaya, "🥥"); case "tomate": case "tomates": return e("🍅", "🍅", "🍅"); case "legumes": return e("🥔", "🥕", "🧅"); case "citricos": return e("🍊", "🍋", "🍋‍🟩"); }
   return ""; }
 // v884: os nomes antigos viram os das bancas direto na tela e no editor, sem depender da nuvem
 function balNome(w) { const N = { "banana": "Tropical", "bananas": "Tropical", "pera": "Exóticos", "pera willians": "Exóticos", "pera williams": "Exóticos", "cebola": "Legumes", "limao": "Cítricos", "limoes": "Cítricos", "limao taiti": "Cítricos" };
@@ -2131,9 +2148,9 @@ function balIco(w, fb, soft) { const ph = balFoto(w) || (fb ? balFoto(fb) : "");
   const q = balBanca(w); if (q) return q;
   return `<span class="bi bl">${esc((String(w || "?").trim().charAt(0) || "?").toUpperCase())}</span>`; }
 // atalhos (balões) da aba de baixo: o que o Admin deixa aqui vale para todos os aparelhos (sh_cfg/atalhos)
-function dBalSave(c) { store.set("validamais-dbal", c || null); if (db) V.setDoc(V.doc(db, "sh_cfg", "atalhos"), { l: c || [], em: Date.now() }).catch(e => { console.warn(e); toast("Atalhos salvos só neste aparelho (a nuvem recusou)."); }); }
-function dBalCfg(){ const v=store.get("validamais-dbal",null); return Array.isArray(v)&&v.length?v.map(b=>({...b,w:balNome(b.w)})):null; }
-function dBalEnsure(){ let c=dBalCfg(); if(c) return c; const a=$("dTop6")._auto||[]; c=a.map(f=>({w:dTitle(f.w),v:f.list.map(o=>({n:o.n,c:o.c||"",u:o.u||"kg"}))})); store.set("validamais-dbal",c); return c; }
+function dBalSave(c) { if (c && SETOR === "FLV") c = c.map(b => ({ ...b, g: 6 })); store.set("validamais-dbal", c || null); if (db) V.setDoc(V.doc(db, "sh_cfg", "atalhos"), { l: c || [], em: Date.now() }).catch(e => { console.warn(e); toast("Atalhos salvos só neste aparelho (a nuvem recusou)."); }); }
+function dBalCfg(){ const v=store.get("validamais-dbal",null); return Array.isArray(v)&&v.length&&(SETOR!=="FLV"||v.some(b=>b.g))?v.map(b=>({...b,w:balNome(b.w)})):null; }
+function dBalEnsure(){ let c=dBalCfg(); if(c) return c; const a=$("dTop6")._auto||[]; c=a.map(f=>({g:6,w:dTitle(f.w),v:f.list.map(o=>({n:o.n,c:o.c||"",u:o.u||"kg"}))})); store.set("validamais-dbal",c); return c; }
 let dbIdx=-1, dbDraft=null;
 function dBalOpen(i){ const c=dBalEnsure(); dbIdx=i; dbDraft=i>=0?JSON.parse(JSON.stringify(c[i])):{w:"",v:[]};
   $("dbTit").textContent=i>=0?"Editar balão":"Novo balão"; $("dbNome").value=dbDraft.w; $("dbBusca").value=""; $("dbSug").innerHTML=""; $("dbExcluir").style.display=i>=0?"":"none"; dbRender(); dbMvUpd(); $("dBalModal").classList.remove("hidden"); }

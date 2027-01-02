@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 01/01/2027 · versão 1103.
+> Última atualização: 02/01/2027 · versão 1112.
+## v1112 (02/01/2027) — FLV: atalhos da Doação em 6 grupos
+Pedido do usuário. `DGRUPOS`/`dGrupos` (app.js): Maçãs (com peras, uvas, frutas pequenas), Cítricos, Tropical, Melões, Legumes (com tomate), Verduras, pelo começo do nome. Atalhos editados antes deixam de valer no FLV; editar continua funcionando (itens salvos levam `g:6`). Nome fora das regras só aparece na busca. Testado com dados simulados (sem Firebase). v1104–v1111 foram publicadas por outra sessão (ver `git log`).
+
 ## v1103 (01/01/2027)
 - Inventário: `invFesta` (confete e tela ao passar de «falta» para zero) e `invPdf` (jsPDF + autoTable, também no Resumo). Testado no Chrome com dados simulados; compartilhamento nativo não testado; sem acesso ao Firebase.
 
