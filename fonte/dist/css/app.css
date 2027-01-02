@@ -4628,3 +4628,8 @@ html:root[data-tema="light"] body .invcxl .cxs{color:#8a6400}
 html:root body #eLista .crw .pvl{display:block;font-weight:300!important;font-size:12.5px!important;line-height:1.5;opacity:.75;white-space:nowrap;background:none!important;border:0!important;padding:1px 0}
 html:root body #eLista .crw .pvl.vz{opacity:.45}
 html:root body #eLista .crw .pvl{order:9}
+
+/* v1126: preço na Saúde do app */
+html:root body #saudeModal .shpv input{width:96px;min-width:0;margin:0;padding:10px 8px;font-size:17px;text-align:center;border-radius:10px}
+html:root body #saudeModal .shpv .shbts{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;gap:8px;flex:none}
+html:root body #saudeModal .shpv .shbts button{margin:0;width:auto}

@@ -3259,6 +3259,13 @@ function saudeCalc() {
       it: sem.map(n => { const k = fotoK(n), eans = eanDe[k] ? [...eanDe[k]] : [], busca = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent((eans[0] || "") + " " + n);
         const cod = eans.length ? eans.map(e => `<button type="button" class="shcod" data-copia="${esc(e)}" title="Toque para copiar">EAN ${esc(e)} <i>⧉</i></button>`).join("") : (pluDe[k] ? `<span class="shcod sem">sem EAN · balança ${esc(pluDe[k])}</span>` : `<span class="shcod sem">sem código de barras</span>`);
         return `<div class="shrow shfoto"><div class="shn2"><b>${esc(nomeBonito(n))}</b>${cod}</div><span class="shbts"><a class="shact" href="${esc(busca)}" target="_blank" rel="noopener" aria-label="Procurar imagem na internet">🔎</a><button type="button" class="shact pri" data-foto="${esc(n)}">📷 Foto</button></span></div>`; }) }); });
+  // v1126: FLV sem preço (Admin): digita aqui mesmo; vale o que aparece nas Etiquetas
+  if (PERFIL === "Admin") { const m = new Map(), poe = n => { const k = n && pvChave(n); if (k && !m.has(k)) m.set(k, n); };
+    rawAllAtivos().forEach(p => { if (setSet(p) === "FLV" && !p.retirado) poe(p.name); });
+    (SETOR === "FLV" ? labels : store.get(EK_FLV, []) || []).forEach(l => poe(l.nome));
+    const sp = [...m.values()].filter(n => !(pvDe(n) && pvDe(n).p > 0)).sort((a, b) => a.localeCompare(b, "pt-BR"));
+    sec.push({ t: "FLV sem preço", d: "Digite o preço de hoje e toque em Salvar. Ele aparece nas Etiquetas, com a data.", n: sp.length, todos: true,
+      it: sp.map(n => `<div class="shrow shpv"><div class="shn2"><b>${esc(nomeBonito(n))}</b></div><span class="shbts"><input data-pvi="${esc(n)}" inputmode="decimal" autocomplete="off" placeholder="R$/${unitOf(n) === "un" ? "un" : "kg"}" aria-label="Preço de ${esc(n)}"><button type="button" class="shact pri" data-pvsalva="${esc(n)}">Salvar</button></span></div>`) }); }
   const fora = {}; products.forEach(p => { if (p.category && !CATS.includes(p.category)) fora[p.category] = (fora[p.category] || 0) + 1; });
   sec.push({ t: "Categoria fora da lista", d: "Produtos com uma categoria que o app não conhece.", n: Object.keys(fora).length, it: Object.keys(fora).map(c => esc(c) + " (" + fora[c] + ")") });
   return sec;
@@ -3356,6 +3363,7 @@ function saudeAbrir() {
   const bg = document.createElement("div"); bg.className = "modal"; bg.id = "saudeModal";
   const cloud = $("syncState") ? $("syncState").textContent : "";
   const paint = () => { const sec = saudeCalc(), probs = sec.filter(s => s.n).length, loc = saudeLocal(), y = bg.querySelector(".sheet") ? bg.querySelector(".sheet").scrollTop : 0, run = bg.querySelector("#shRes") ? bg.querySelector("#shRes").innerHTML : "";
+    const dig = [...bg.querySelectorAll("[data-pvi]")].map(i => [i.dataset.pvi, i.value, i === document.activeElement]);
     bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Saúde do app"><div class="sheethead"><h2>🩺 Saúde do app</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
     <p class="note">Setor <b>${esc(SETOR)}</b> · ${cadGroups().length} cadastros · ${db ? "Firebase ligado" : "modo local"}${cloud && db ? " · " + esc(cloud) : ""}</p>
     <div class="shsum ${probs ? "aten" : "ok"}"><span class="shsi">${probs ? "⚠" : "✓"}</span><span>${probs ? probs + (probs === 1 ? " ponto" : " pontos") + " de atenção" : "Nada para corrigir"}<small>${sec.length - probs} em ordem</small></span></div>
@@ -3368,11 +3376,14 @@ function saudeAbrir() {
     <div class="shc info${shAberto("Memória e armazenamento", false) ? " open" : ""}" data-sht="Memória e armazenamento"><button type="button" class="shch" data-shtog="1"><span class="shb info">ⓘ</span><b>Memória e armazenamento</b><i class="shchev" aria-hidden="true">›</i></button><div class="shbody"><div id="shMem">${memHtml || '<small class="note">Calculando…</small>'}</div></div></div>
     <div class="shc info${shAberto("Autoteste da nuvem", false) ? " open" : ""}" data-sht="Autoteste da nuvem"><button type="button" class="shch" data-shtog="1"><span class="shb info">☁</span><b>Autoteste da nuvem</b><i class="shchev" aria-hidden="true">›</i></button><div class="shbody"><small class="note">Cria um item de teste em cada setor, altera, apaga e diz se o Firebase aceitou. Não deixa nada para trás.</small>
       <button type="button" class="primary big" id="shRun" style="margin-top:10px">Rodar autoteste</button><div id="shRes" class="shit">${run}</div></div></div></section>`;
+    dig.forEach(([k, v, foco]) => { const i = [...bg.querySelectorAll("[data-pvi]")].find(x => x.dataset.pvi === k); if (i) { i.value = v; if (foco) i.focus({ preventScroll: true }); } });
     bg.querySelector(".sheet").scrollTop = y; };
   saudeRepinta = () => { if (bg.isConnected) paint(); else saudeRepinta = null; };
   paint(); document.body.appendChild(bg); memCalc().then(h => { memHtml = h; const m = bg.querySelector("#shMem"); if (m) m.innerHTML = h; });
+  bg.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches("[data-pvi]")) { e.preventDefault(); const b = [...bg.querySelectorAll("[data-pvsalva]")].find(x => x.dataset.pvsalva === e.target.dataset.pvi); b && b.click(); } });
   bg.onkeydown = e => { if (e.key === "Enter" && e.target.matches && e.target.matches("[data-sci]")) { e.preventDefault(); const b = [...bg.querySelectorAll("[data-scsalva]")].find(x => x.dataset.scsalva === e.target.dataset.sci); b && b.click(); } };
   bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) { bg.remove(); return; }
+    const ps = e.target.closest("[data-pvsalva]"); if (ps) { const n = ps.dataset.pvsalva, i = [...bg.querySelectorAll("[data-pvi]")].find(x => x.dataset.pvi === n), v = pvValor(i && i.value); if (!v) { toast("Digite o preço, por exemplo 8,99."); i && i.focus(); return; } i.value = ""; pvGrava(n, v); toast("Preço salvo."); paint(); return; }
     if (e.target.closest("[data-fislotes]")) { const lf = products.filter(x => x.category === FIS && x.expiry); askConfirm({ icon: "🧹", title: "Apagar lotes do Fiscal?", text: lf.length + " lote(s) com validade na categoria Fiscal.", sub: "Cadastros de FLV e Perecíveis não são mexidos.", ok: "Apagar", cancel: "Cancelar" }).then(ok => { if (!ok) return; logAtv("removeu", lf.length + " lote(s) criados por engano no Fiscal"); if (db) lf.forEach(x => V.deleteDoc(V.doc(db, "products", x.id)).catch(er => console.warn(er))); else { products = products.filter(x => !(x.category === FIS && x.expiry)); persist(); render(); } toast("Lotes apagados."); }); return; }
     if (e.target.closest("[data-liberar]")) { const k = ["validamais-atv"].concat(db ? ["validamais-plantas-fotos", "validamais-fotos-per"] : []); askConfirm({ icon: "🧹", title: "Liberar espaço?", text: "Apaga só cópias de fotos e o histórico de atividade deste aparelho.", sub: db ? "Fotos e dados continuam na nuvem. Cadastros, validades e configurações não são mexidos." : "Sem nuvem: as fotos locais ficam. Só os históricos são apagados.", ok: "Liberar", cancel: "Cancelar" }).then(ok => { if (!ok) return; k.forEach(x => { try { localStorage.removeItem(x); } catch (er) {} }); memCalc().then(h => { memHtml = h; const m = bg.querySelector("#shMem"); if (m) m.innerHTML = h; }); toast("Espaço liberado."); }); return; }
     const tg = e.target.closest("[data-shtog]"); if (tg) { const c = tg.closest(".shc"), ab = c.classList.toggle("open"); tg.setAttribute("aria-expanded", ab); const m = store.get(SH_AB, {}) || {}; m[shChave(c.dataset.sht)] = ab; store.set(SH_AB, m); return; }
@@ -3421,19 +3432,21 @@ function pvLinha(n) {
   return `<span class="pvl${tem ? "" : " vz"}"${flvAdmin() ? ` data-pv="${esc(n)}" role="button" aria-label="Preço de ${esc(n)}: ${esc(t)}"` : ""}>${esc(t)}</span>`;
 }
 const pvRepinta = () => { try { renderLabels(); } catch (e) {} };
+function pvGrava(n, p) { const h = new Date(), d = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, "0")}-${String(h.getDate()).padStart(2, "0")}`; store.set(PVDK, { ...(store.get(PVDK, {}) || {}), [pvChave(n)]: { p, d } }); if (db && !flvAdmin()) flvPub(false, true); pvRepinta(); }
+const pvValor = t => { const x = String(t || "").trim(), v = Math.round(Number(x.includes(",") ? x.replace(/\./g, "").replace(",", ".") : x) * 100) / 100; return v > 0 && v <= 9999 ? v : 0; };
 function pvEditar(n) {
   const x = pvDe(n), bg = document.createElement("div"); bg.className = "modal"; bg.id = "pvModal";
   bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Preço do dia"><div class="sheethead"><h2>${esc(nomeBonito(n))}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
     <label for="pvIn">Preço de hoje (R$ por ${unitOf(n) === "un" ? "unidade" : "kg"})</label><input id="pvIn" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${x && x.p > 0 ? x.p.toFixed(2).replace(".", ",") : ""}">
     <div class="toolbar" style="margin-top:12px"><button type="button" class="primary big" data-ok>Salvar</button>${x && x.p > 0 ? '<button type="button" class="secondary" data-rm>Apagar preço</button>' : ""}</div></section>`;
   document.body.appendChild(bg); const inp = bg.querySelector("#pvIn"); inp.focus(); inp.select();
-  const grava = p => { const h = new Date(), d = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, "0")}-${String(h.getDate()).padStart(2, "0")}`; store.set(PVDK, { ...(store.get(PVDK, {}) || {}), [pvChave(n)]: { p, d } }); bg.remove(); pvRepinta(); };
+  const grava = p => { pvGrava(n, p); bg.remove(); };
   bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) return bg.remove(); if (e.target.closest("[data-rm]")) { grava(0); return toast("Preço apagado."); }
-    if (e.target.closest("[data-ok]")) { const v = Math.round(Number(inp.value.trim().replace(/\./g, inp.value.includes(",") ? "" : ".").replace(",", ".")) * 100) / 100; if (!(v > 0) || v > 9999) return toast("Digite o preço, por exemplo 8,99."); grava(v); toast("Preço salvo."); } };
+    if (e.target.closest("[data-ok]")) { const v = pvValor(inp.value); if (!v) return toast("Digite o preço, por exemplo 8,99."); grava(v); toast("Preço salvo."); } };
   inp.onkeydown = e => { if (e.key === "Enter") bg.querySelector("[data-ok]").click(); };
 }
 const flvMonta = () => { const o = {}; Object.entries(FLVCFG).forEach(([n, [k]]) => { const v = store.get(k, null); if (v !== null) o[n] = v; }); return o; };
-function flvPub(aviso) { clearTimeout(flvTm); flvTm = setTimeout(() => { if (!db || !flvAdmin()) return; flvEm = Date.now();
+function flvPub(aviso, forca) { clearTimeout(flvTm); flvTm = setTimeout(() => { if (!db || !(flvAdmin() || (forca && PERFIL === "Admin"))) return; flvEm = Date.now();
   V.setDoc(V.doc(db, "sh_cfg", "flv-cfg"), { j: JSON.stringify(flvMonta()), em: flvEm }).then(() => { if (aviso) toast("Suas configurações do FLV foram copiadas para todos do FLV."); }).catch(e => { console.warn("flv-cfg", e); toast("Não consegui enviar as configurações do FLV para a nuvem."); }); }, 800); }
 const _flvSet = store.set.bind(store); store.set = (k, v) => { const r = _flvSet(k, v); if (FLVKEYS.has(k) && db && flvAdmin()) flvPub(false); return r; };
 function flvAplica(sn) { try {

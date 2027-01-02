@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1125.
+> Última atualização: 02/01/2027 · versão 1127.
+## v1127 (02/01/2027) — Saúde do app: FLV sem preço
+Pedido do Renato. Seção em `saudeCalc` (só Admin): produtos do FLV + nomes das etiquetas sem `pvenda`; salva ali (`pvGrava`, publica `flv-cfg` mesmo fora do setor FLV). Testado com dados simulados (sem Firebase).
+
 ## v1125 (02/01/2027) — Etiquetas: último em primeiro
 Pedido do Renato. Sai a ordem P→M→G; `renderLabels` ordena do mais novo ao mais antigo, e bipar de novo leva o item ao topo. Testado com dados simulados.
 
