@@ -4639,3 +4639,4 @@ html:root body #saudeModal .shpv{flex-wrap:wrap!important}
 html:root body #saudeModal .shpv .shn2{flex:1;min-width:0}
 html:root body #saudeModal .shpv .pvplu{display:block;font-weight:300;font-size:13px;opacity:.75}
 html:root body #saudeModal .shpv .pvbc{flex:0 0 100%;display:block;width:100%;max-width:230px;height:auto;margin:6px auto 2px;border-radius:6px}
+html:root body .plv [data-pzera]{width:100%;margin-top:14px;min-height:46px}

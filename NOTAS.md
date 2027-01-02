@@ -1,7 +1,12 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1128.
+> Última atualização: 02/01/2027 · versão 1129.
+## v1129 — Plantas: zerar datas de rega
+
+- Botão na ficha da planta e no fim da lista (todas), com confirmação e «Desfazer». Marca `zr` para o preenchimento antigo de 25/11 não voltar.
+- Testado com dados simulados (sem acesso ao Firebase).
+
 ## v1128 (02/01/2027) — códigos na lista «FLV sem preço»
 Pedido do Renato (interpretado como essa lista). `pvBarras` desenha EAN-13/UPC-A/EAN-8 válidos; código de balança em letra fina. Testado com dados simulados; leitura com leitor real não testada.
 

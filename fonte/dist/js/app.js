@@ -3941,7 +3941,7 @@ function plAjusta() { if (store.get(PL_AJ_K, false)) return; store.set(PL_AJ_K, 
 // v622: o Renato começou na quarta-feira 25/11/2026 e todas as plantas já tinham sido regadas naquele dia — as que estão sem data de rega ficam como «regadas em 25/11» (uma vez só; quem já tem data não muda)
 const PL_INI_K = "validamais-plantas-v622", PL_INI_DIA = "2026-11-25";
 function plInicio() { if (store.get(PL_INI_K, false) || !plL.length) return; store.set(PL_INI_K, true); let m = 0;
-  plL.forEach(p => { if (p.u) return; p.u = PL_INI_DIA; p.h = [PL_INI_DIA]; delete p.ad; m++; });
+  plL.forEach(p => { if (p.u || p.zr) return; p.u = PL_INI_DIA; p.h = [PL_INI_DIA]; delete p.ad; m++; });
   if (m) { plSalva(); plPaint(); plBadge(); plAvisaCache(); toast(m + (m === 1 ? " planta marcada" : " plantas marcadas") + " como regadas na quarta, 25/11."); } }
 function plGaranteNovas() { plAjusta(); plInicio(); if (store.get(PL_NOVAS_K, false)) return; store.set(PL_NOVAS_K, true);
   let add = 0;
@@ -3980,6 +3980,14 @@ async function plTodasHoje() { const l = plDevidas(); if (!l.length) return;
   if (!(await askConfirm({ icon: "💧", title: "Marcar como regadas hoje?", text: l.length + (l.length === 1 ? " planta" : " plantas") + " para regar", sub: "Use se já regaram hoje de manhã.", ok: "Marcar", cancel: "Cancelar" }))) return;
   const sn = l.map(([d, p]) => [p.id, plSnap(p)]), hj = plIso(plHoje()); l.forEach(([d, p]) => plMarca(p, hj)); plSalva(); plRep();
   toast(l.length + (l.length === 1 ? " planta marcada" : " plantas marcadas") + " como regadas hoje.", "Desfazer", () => { sn.forEach(([id, x]) => { const q = plL.find(y => y.id === id); if (q) { q.u = x.u; q.h = x.h; if (x.ad) q.ad = x.ad; else delete q.ad; } }); plSalva(); plRep(); }); }
+// v1129: zerar as datas de rega (uma planta ou todas), com confirmação e «Desfazer»; `zr` impede o preenchimento antigo de 25/11 de voltar
+const plTemRega = p => !!(p.u || p.ad || (Array.isArray(p.h) && p.h.length));
+async function plZerar(id) { const alvo = plL.filter(p => (!id || p.id === id) && plTemRega(p)); if (!alvo.length) return;
+  if (!(await askConfirm({ icon: "🗑️", title: id ? "Zerar as datas de rega?" : "Zerar as regas de todas?", text: id ? plNome(alvo[0]) : alvo.length + (alvo.length === 1 ? " planta" : " plantas"), sub: "Apaga a última rega, o histórico e o adiamento. As plantas continuam cadastradas.", ok: "Zerar", cancel: "Cancelar" }))) return;
+  const ids = alvo.map(p => p.id), sn = [];
+  plL.forEach(q => { if (!ids.includes(q.id)) return; sn.push([q.id, plSnap(q)]); q.u = ""; q.h = []; q.zr = 1; delete q.ad; });
+  plSalva(); plRep(); if (id && $("plM")) plDetalhe(id);
+  toast(sn.length === 1 ? "Datas de rega zeradas." : "Datas de rega de " + sn.length + " plantas zeradas.", "Desfazer", () => { sn.forEach(([i, x]) => { const q = plL.find(y => y.id === i); if (!q) return; q.u = x.u; q.h = x.h; delete q.zr; if (x.ad) q.ad = x.ad; else delete q.ad; }); plSalva(); plRep(); if (id && $("plM")) plDetalhe(id); }); }
 // v615: terra ainda úmida no teste do dedo → empurra a próxima rega para amanhã (pode repetir quantos dias precisar)
 function plAdia(id) { const p = plL.find(x => x.id === id); if (!p) return; const s = plSnap(p), a = plHoje(); a.setDate(a.getDate() + 1); p.ad = plIso(a);
   plSalva(); plRep(); plFecha();
@@ -4015,7 +4023,7 @@ function plPaint() { const v = $("plV"); if (!v) return;
   $("plRes").innerHTML = `<span class="atr"><b>${tot.atr}</b> atrasada${tot.atr === 1 ? "" : "s"}</span><span class="hj"><b>${tot.hj}</b> hoje</span><span><b>${tot.prox}</b> próxima${tot.prox === 1 ? "" : "s"}</span>`;
   const sec = (t, a) => a.length ? `<div class="plgh">${t}<small>${a.length}</small></div>` + a.map(x => plCard(x[0], x[1])).join("") : "";
   $("plLista").innerHTML = !plL.length ? `<div class="plvazio"><p>Nenhuma planta cadastrada ainda.</p><button type="button" class="primary big" data-pseed="1">Adicionar as plantas da loja</button><p class="note">Orquídea, zamioculca, poinsétia, pinheiro de Natal, jiboia e samambaia, já com a rotina de rega. Depois você muda foto, local e quantidade.</p><button type="button" class="secondary big" data-pnew="1">＋ Cadastrar uma planta</button></div>`
-    : !L.length ? `<p class="note">Nenhuma planta encontrada.</p>` : sec("Atrasadas", g.atr) + sec("Regar hoje", g.hj) + sec("Próximas", g.prox);
+    : !L.length ? `<p class="note">Nenhuma planta encontrada.</p>` : sec("Atrasadas", g.atr) + sec("Regar hoje", g.hj) + sec("Próximas", g.prox) + (!q && plL.some(plTemRega) ? `<button type="button" class="secondary plbig plundo" data-pzera="1">${ico("lixo")}Zerar datas de rega (todas)</button>` : "");
   const dev = tot.atr + tot.hj;
   if ($("plGuia")) $("plGuia").innerHTML = !plL.length ? "" : (dev ? `<div class="plg dia"><span><b>Hoje: regar ${dev} planta${dev > 1 ? "s" : ""}</b>Teste do dedo (2 cm): seca, regue. Úmida, «Ainda úmida».</span><button type="button" class="secondary" data-ptodas="1">Já regadas hoje</button></div>` : `<div class="plg ok"><b>Nada para regar hoje</b><span>Dê uma olhada nas folhas e na terra de vez em quando.</span></div>`);
   const sup = notifSuporte(), perm = sup ? Notification.permission : "unsupported", on = store.get(PL_ONK, false) && perm === "granted";
@@ -4040,12 +4048,14 @@ function plDetalhe(id) { const p = plL.find(x => x.id === id); if (!p) return;
     <div class="toolbar plbar"><button type="button" class="primary big" id="plMr">${ico("gota")}Reguei agora</button></div>
     <button type="button" class="secondary plbig" id="plMad">Ainda úmida: adiar 1 dia</button>
     ${p.u ? `<button type="button" class="secondary plbig plundo" id="plMun">${ico("lixo")}Retirar rega</button>` : ""}
+    ${plTemRega(p) ? `<button type="button" class="secondary plbig plundo" id="plMz">${ico("lixo")}Zerar datas de rega</button>` : ""}
     <label for="plMdt">Regou em outro dia</label><div class="plurow"><input type="date" id="plMdt" value="${plIso(plHoje())}" max="${plIso(plHoje())}"><button type="button" class="secondary" id="plMd">Registrar</button></div>
     <button type="button" class="secondary plbig" id="plMe">${ico("lapis")}Editar planta</button><button type="button" class="secondary plbig" id="plMcare">${ico("bus")}Buscar cuidados na internet</button><button type="button" class="secondary plbig" id="plMnet">${ico("bus")}Buscar foto na internet</button></section>`;
   $("plMx").onclick = plFecha;
   $("plMr").onclick = () => plAnimaRega($("plMr"), () => { plFecha(); plRegou(id); });
   $("plMad").onclick = () => plAdia(id);
   if ($("plMun")) $("plMun").onclick = () => plRetiraRega(id);
+  if ($("plMz")) $("plMz").onclick = () => plZerar(id);
   $("plMd").onclick = () => { const v = $("plMdt").value; if (!plData(v)) return toast("Escolha a data."); plFecha(); plRegou(id, v); };
   $("plMe").onclick = () => plForm(id);
   $("plMcare").onclick = () => plCuidadosNet([p.e, p.n].filter(Boolean).join(" "));
@@ -4129,6 +4139,7 @@ function plAbrir() { if (!ehRenato()) return; plInicia(); plFotosInicia(); if (!
       if (e.target.closest("[data-ptodas]")) return plTodasHoje();
       const ad = e.target.closest("[data-pad]"); if (ad) return plAdia(ad.dataset.pad);
       if (e.target.closest("[data-pseed]")) return plSemeia();
+      if (e.target.closest("[data-pzera]")) return plZerar();
       if (e.target.closest("#plNew") || e.target.closest("[data-pnew]")) return plForm(null);
       if (a) return plAviso(a.dataset.pav);
       if (r) return plAnimaRega(r, () => plRegou(r.dataset.pr));
