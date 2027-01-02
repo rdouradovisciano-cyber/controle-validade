@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1113.
+> Última atualização: 02/01/2027 · versão 1114.
+## v1114 (02/01/2027) — «voltar» legível nos atalhos
+`.dt6 .dback`: a cor clara com `!important` vencia o texto escuro sobre o dourado. Testado com dados simulados.
+
 ## v1113 (02/01/2027) — FLV: atalhos sem Verduras
 Pedido do usuário. Sai Verduras; Legumes (tomate, pimentão, pepino, abobrinha…) separa de Raízes (batata, cebola, alho, cenoura, mandioca…). Marca de atalho editado agora é `g:7`. Testado com dados simulados (sem Firebase).
 
