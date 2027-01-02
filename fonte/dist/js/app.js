@@ -1097,7 +1097,7 @@ function stopScanner() {                                  // volta na hora; a c�
   scanBusy = scanBusy.then(() => liberaCamera(s)).catch(() => {});
   return scanBusy;
 }
-function closeModal() { stopScanner(); $("modal").classList.add("hidden"); resetForm(); const pm = document.getElementById("plM"); if (pm) pm.style.display = ""; $("modal").classList.remove("plscan"); }   // v823: volta a mostrar a ficha da planta escondida durante o bipe
+function closeModal() { stopScanner(); const ov=$("invDupOverlay"); if(ov){ ov.classList.remove("on"); ov.innerHTML=""; } $("modal").classList.add("hidden"); resetForm(); const pm = document.getElementById("plM"); if (pm) pm.style.display = ""; $("modal").classList.remove("plscan"); }   // v823: volta a mostrar a ficha da planta escondida durante o bipe
 function openForm(code = "") { resetForm(); show("Cadastrar produto"); $("barcode").value = code; fillKnown(code); $("name").focus(); }
 function achaEan(code) { return products.find(p => p.barcode === code) || rawAllAtivos().find(p => p.barcode === code && setSet(p) === (SETOR === PER ? PER : "FLV")); }   // inclui os itens escondidos nesta visão (ex.: KÓRIN x FLV)
 function fillKnown(code) {
@@ -1603,6 +1603,7 @@ document.addEventListener("click", e => {
   const sa = $("invScanArea"); if (sa) { sa.querySelectorAll("[data-scan-col]").forEach(b=>b.classList.toggle("on", b.dataset.scanCol===invCol)); sa.style.background = invCol === "e" ? "rgba(138,90,18,.18)" : "rgba(31,106,69,.18)"; sa.style.borderRadius = "10px"; sa.style.padding = "6px 8px"; }
 });
 async function openScan(mode = "loja") {
+  { const ov=$("invDupOverlay"); if(ov){ ov.classList.remove("on"); ov.innerHTML=""; } }
   scanMode = ["doacao", "etiqueta", "cadastro", "form", "planta", "plantabusca", "inv"].includes(mode) ? mode : "loja";
   if (scanMode === "inv") invCol = "l"; // padrão Loja; Estoque é ajuste rápido quando aparecer
   { let b = $("invVoltaScan"); if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "invVoltaScan"; b.className = "primary big"; b.textContent = "← Voltar ao inventário"; b.style.cssText = "width:100%;margin:46px 0 10px"; b.onclick = closeModal; $("scannerArea").prepend(b); } b.classList.toggle("hidden", scanMode !== "inv"); }
@@ -4946,14 +4947,21 @@ async function invScan(code, fromManual, force) {
     stopScanner();
     if (raw === invSomado && !invRep && agora - invSomadoT >= 1800) { invRep = true; invContaPaint(); }
     const msg = (raw === invSomado && invRep)
-      ? "Mesmo código já somado. Toque em \"Somar\" para contar outra peça, ou Continuar."
-      : "Mesma etiqueta/código lido de novo. A câmera foi pausada.";
-    const jaMostrou = (agora - invDupT) < 1500;
+      ? "Mesmo código/etiqueta já somado. Quer somar outra peça igual?"
+      : "Mesma etiqueta/código lido de novo. Quer somar mesmo assim?";
+    const jaMostrou = (agora - invDupT) < 1200;
     invDupT = agora;
+    const retomar = () => { invLastScan = { code: "", t: 0 }; invDupT = 0; const ov=$("invDupOverlay"); if(ov){ ov.classList.remove("on"); ov.innerHTML=""; } const sm2=$("scanMsg"); if(sm2) sm2.textContent = "Aponte para a etiqueta. A leitura é contínua."; if (scanMode === "inv" && !invPausado && $("modal") && !$("modal").classList.contains("hidden")) openScan("inv"); };
+    const somarMesmo = () => { const ov=$("invDupOverlay"); if(ov){ ov.classList.remove("on"); ov.innerHTML=""; } const sm2=$("scanMsg"); if(sm2) sm2.textContent = "Aponte para a etiqueta. A leitura é contínua."; invLastScan = { code: "", t: 0 }; invDupT = 0; invScan(code, fromManual, true); };
     if (!jaMostrou) {
-      const sm = $("scanMsg"); if (sm) sm.innerHTML = '<div style="background:#7a1020;color:#fff;border:2px solid #ff5a6e;border-radius:12px;padding:12px 14px;margin:6px 0"><b style="display:block;font-size:17px">⚠️ Código igual / etiqueta igual</b><span style="display:block;margin-top:4px;font-size:14px">' + esc(msg) + '</span><button type="button" id="invDupCont" class="btn" style="margin-top:10px;background:#fff;color:#7a1020;font-weight:800">Continuar bipando</button></div>';
-      toast(msg, "Continuar", () => { invLastScan = { code: "", t: 0 }; invDupT = 0; const sm2=$("scanMsg"); if(sm2) sm2.textContent = "Aponte para a etiqueta. A leitura é contínua."; if (scanMode === "inv" && !invPausado && $("modal") && !$("modal").classList.contains("hidden")) openScan("inv"); });
-      setTimeout(()=>{ const b=$("invDupCont"); if(b) b.onclick=()=>{ invLastScan={code:"",t:0}; invDupT=0; const sm2=$("scanMsg"); if(sm2) sm2.textContent="Aponte para a etiqueta. A leitura é contínua."; if (scanMode === "inv" && !invPausado && $("modal") && !$("modal").classList.contains("hidden")) openScan("inv"); }; },0);
+      let ov = $("invDupOverlay");
+      if (!ov) { ov = document.createElement("div"); ov.id = "invDupOverlay"; const sa=$("scannerArea"); if (sa) sa.appendChild(ov); }
+      ov.innerHTML = '<b>⚠️ Código igual / etiqueta igual</b><p>' + esc(msg) + '</p><div class="row"><button type="button" class="btn sim" id="invDupSim">Sim, somar e continuar</button><button type="button" class="btn nao" id="invDupNao">Não, continuar</button></div>';
+      ov.classList.add("on");
+      const sm = $("scanMsg"); if (sm) sm.textContent = "Câmera pausada: código/etiqueta igual.";
+      const bs = $("invDupSim"); if (bs) bs.onclick = somarMesmo;
+      const bn = $("invDupNao"); if (bn) bn.onclick = retomar;
+      toast("Código/etiqueta igual. Câmera pausada.");
     }
     return;
   }

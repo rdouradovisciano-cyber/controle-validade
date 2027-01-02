@@ -4567,3 +4567,14 @@ html:root body .invv .invlin button.zr{width:36px!important;padding:0;opacity:.7
 
 /* toast acima da câmera do inventário */
 body.invOn .toast,body.invOn #toast{z-index:7000!important}
+
+/* aviso de código/etiqueta igual sobre o visor da câmera */
+#scannerArea{position:relative}
+#invDupOverlay{display:none;position:absolute;left:8px;right:8px;top:8px;z-index:30;background:#7a1020;color:#fff;border:2px solid #ff5a6e;border-radius:14px;padding:14px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+#invDupOverlay.on{display:block}
+#invDupOverlay b{display:block;font-size:18px;line-height:1.2}
+#invDupOverlay p{margin:6px 0 0;font-size:14px;line-height:1.35}
+#invDupOverlay .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#invDupOverlay .btn{min-height:44px;border-radius:10px;font-weight:800}
+#invDupOverlay .btn.sim{background:#fff;color:#7a1020;border:0}
+#invDupOverlay .btn.nao{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
