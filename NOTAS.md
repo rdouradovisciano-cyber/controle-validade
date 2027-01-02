@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1122.
+> Última atualização: 02/01/2027 · versão 1123.
+## v1123 (02/01/2027) — FLV: preço do dia
+Pedido do Renato. `pvLinha`/`pvEditar` (app.js): `validamais-pvenda` = {nome: {p, d}}, sincroniza por `sh_cfg/flv-cfg` (só o Admin publica); p=0 apaga. Aparece nas variedades da Doação e na lista de Etiquetas; não entra em cálculo de peso. Testado com dados simulados (sem Firebase).
+
 ## v1122 (02/01/2027) — «Por CX» (caixa fechada)
 Pedido do Renato. `invCxForm`/`invCxCalc`: uma linha por peso de caixa (caixas × peso), Loja ou Estoque; cada linha vira uma pesagem com `raw` «2 cx × 20 KG». Testado com dados simulados (2×20 + 1×18,5 = 58,5 KG).
 

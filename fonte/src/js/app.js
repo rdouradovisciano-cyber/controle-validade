@@ -2103,13 +2103,14 @@ function dTop6Render(){ const box=$("dTop6"); if(!box) return; let rank=[]; try{
   if(op!=null&&op>=0&&top[op]){ const f=top[op];
     $("dT6L").textContent="⭐ "+dTitle(f.w).toUpperCase()+" — QUAL?";
     $("dT6").classList.add("var");
-    $("dT6").innerHTML=f.list.map((o,i)=>{ const same=dFamKey(o.n)===f.k, rest=(same?dBase(o.n).split(/\s+/).slice(1).join(" "):dBase(o.n)); return `<button type="button" data-tv="${i}">${balIco(o.n, f.w)}${pkTag(o.n)}${esc(rest?dTitle(rest.split(" ")[0])+(rest.includes(" ")?" "+rest.split(" ").slice(1).join(" ").toLowerCase():""):"Comum")}<small>${uDe(o)}</small></button>`; }).join("")+`<button type="button" class="dback" data-tback="1">← voltar</button>`;
+    $("dT6").innerHTML=f.list.map((o,i)=>{ const same=dFamKey(o.n)===f.k, rest=(same?dBase(o.n).split(/\s+/).slice(1).join(" "):dBase(o.n)); return `<button type="button" data-tv="${i}">${balIco(o.n, f.w)}${pkTag(o.n)}${esc(rest?dTitle(rest.split(" ")[0])+(rest.includes(" ")?" "+rest.split(" ").slice(1).join(" ").toLowerCase():""):"Comum")}<small>${uDe(o)}</small>${pvLinha(o.n)}</button>`; }).join("")+`<button type="button" class="dback" data-tback="1">← voltar</button>`;
   } else { box._open=-1; { const tg=!ed; $("dT6L").textContent=ed?"✎ TOQUE NUM ATALHO PARA EDITAR":"⭐ ATALHOS "+(colp?"▴":"▾"); $("dT6L").classList.toggle("tg",tg); if(tg){ $("dT6L").setAttribute("role","button"); $("dT6L").tabIndex=0; $("dT6L").setAttribute("aria-label",colp?"Mostrar atalhos":"Recolher atalhos"); } else { $("dT6L").removeAttribute("role"); $("dT6L").removeAttribute("tabindex"); $("dT6L").removeAttribute("aria-label"); } } $("dT6").classList.remove("var");
     $("dT6").innerHTML=top.map((f,i)=>`<button type="button" class="${ed?"ed":""}" data-t6="${i}">${balIcoTop(f.w, f.list)}${esc(dTitle(f.w))}<small>${f.list.length>1?f.list.length+" tipos"+(ed?"":" ›"):(f.list[0]?f.list[0].u:"")}</small></button>`).join("")+(ed&&top.length<9?'<button type="button" class="dnew" data-tnew="1">＋ Novo</button>':""); } }
 function dPickVar(o){ const box=$("dTop6"); box._open=-1; buzz(); const p=products.find(x=>norm(dBase(x.name))===norm(dBase(o.n)))||prodFor(o.n); selectProd(p?p.name:o.n,o.c||"",uDe(o)); }
 $("dT6").onclick=e=>{ const box=$("dTop6"), f=box._f||[];
   if(window.dEditBal){ if(e.target.closest("[data-tnew]")) return dBalOpen(-1); const b=e.target.closest("[data-t6]"); if(b) dBalOpen(Number(b.dataset.t6)); return; }
   if(e.target.closest("[data-tback]")){ box._open=-1; dTop6Render(); return; }
+  const pv=e.target.closest("[data-pv]"); if(pv){ pvEditar(pv.dataset.pv); return; }
   const v=e.target.closest("[data-tv]"); if(v){ const o=(f[box._open]||{list:[]}).list[Number(v.dataset.tv)]; if(o) dPickVar(o); return; }
   const b=e.target.closest("[data-t6]"); if(!b) return; const fam=f[Number(b.dataset.t6)]; if(!fam) return;
   if(fam.list.length>1){ buzz(); box._open=Number(b.dataset.t6); dTop6Render(); } else dPickVar(fam.list[0]); };
@@ -3409,10 +3410,29 @@ if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "notas"), sn => { notasNuvem = 
 if (db) { try { V.onSnapshot(V.doc(db, "sh_cfg", "nomes_ok"), sn => { if (sn.exists() && Array.isArray(sn.data().l)) { nomesOk = new Set(sn.data().l); store.set(NOK_K, [...nomesOk]); try { saudeRepinta && saudeRepinta(); } catch (e) {} } }, e => console.warn("nomes_ok", e)); } catch (e) { console.warn(e); } }
 // v829: configurações do FLV na nuvem (sh_cfg/flv-cfg): o Admin ajusta (balança, doação e etiquetas dos cartões) e vale para todos do FLV na hora.
 // Na 1ª vez, o que o Admin já tem neste aparelho é publicado («copiar as minhas configurações»). Os demais aparelhos do FLV só recebem.
-const FLVCFG = { tara: ["validamais-tara", "o"], precokg: ["validamais-precokg", "m"], dunid: ["validamais-dunid", "m"], dnomes: ["validamais-dnomes", "m"], ocultas: ["validamais-notas-ocultas", "l"], etqUni: ["validamais-etq-uni", "m"] };
+const FLVCFG = { tara: ["validamais-tara", "o"], precokg: ["validamais-precokg", "m"], dunid: ["validamais-dunid", "m"], dnomes: ["validamais-dnomes", "m"], ocultas: ["validamais-notas-ocultas", "l"], etqUni: ["validamais-etq-uni", "m"], pvenda: ["validamais-pvenda", "m"] };
 const FLVKEYS = new Set(Object.values(FLVCFG).map(x => x[0]));
 let flvTm = 0, flvEm = 0, flvVisto = false;
 const flvAdmin = () => PERFIL === "Admin" && SETOR === "FLV";
+// v1123: FLV — preço do dia digitado pelo Admin, com a data; letra fina no cartão. p = 0 apaga (os mapas do FLV só juntam)
+const PVDK = "validamais-pvenda", pvChave = n => norm(dBase(n)), pvDe = n => (store.get(PVDK, {}) || {})[pvChave(n)];
+function pvLinha(n) {
+  if (SETOR !== "FLV") return ""; const x = pvDe(n), tem = x && x.p > 0; if (!tem && !flvAdmin()) return "";
+  const t = tem ? `R$ ${x.p.toFixed(2).replace(".", ",")}/${unitOf(n) === "un" ? "un" : "kg"} · ${x.d.slice(8, 10)}/${x.d.slice(5, 7)}` : "+ preço";
+  return `<span class="pvl${tem ? "" : " vz"}"${flvAdmin() ? ` data-pv="${esc(n)}" role="button" aria-label="Preço de ${esc(n)}: ${esc(t)}"` : ""}>${esc(t)}</span>`;
+}
+const pvRepinta = () => { try { renderLabels(); } catch (e) {} try { if ($("dT6")) dTop6Render(); } catch (e) {} };
+function pvEditar(n) {
+  const x = pvDe(n), bg = document.createElement("div"); bg.className = "modal"; bg.id = "pvModal";
+  bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Preço do dia"><div class="sheethead"><h2>${esc(nomeBonito(n))}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>
+    <label for="pvIn">Preço de hoje (R$ por ${unitOf(n) === "un" ? "unidade" : "kg"})</label><input id="pvIn" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${x && x.p > 0 ? x.p.toFixed(2).replace(".", ",") : ""}">
+    <div class="toolbar" style="margin-top:12px"><button type="button" class="primary big" data-ok>Salvar</button>${x && x.p > 0 ? '<button type="button" class="secondary" data-rm>Apagar preço</button>' : ""}</div></section>`;
+  document.body.appendChild(bg); const inp = bg.querySelector("#pvIn"); inp.focus(); inp.select();
+  const grava = p => { const h = new Date(), d = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, "0")}-${String(h.getDate()).padStart(2, "0")}`; store.set(PVDK, { ...(store.get(PVDK, {}) || {}), [pvChave(n)]: { p, d } }); bg.remove(); pvRepinta(); };
+  bg.onclick = e => { if (e.target === bg || e.target.closest("[data-x]")) return bg.remove(); if (e.target.closest("[data-rm]")) { grava(0); return toast("Preço apagado."); }
+    if (e.target.closest("[data-ok]")) { const v = Math.round(Number(inp.value.trim().replace(/\./g, inp.value.includes(",") ? "" : ".").replace(",", ".")) * 100) / 100; if (!(v > 0) || v > 9999) return toast("Digite o preço, por exemplo 8,99."); grava(v); toast("Preço salvo."); } };
+  inp.onkeydown = e => { if (e.key === "Enter") bg.querySelector("[data-ok]").click(); };
+}
 const flvMonta = () => { const o = {}; Object.entries(FLVCFG).forEach(([n, [k]]) => { const v = store.get(k, null); if (v !== null) o[n] = v; }); return o; };
 function flvPub(aviso) { clearTimeout(flvTm); flvTm = setTimeout(() => { if (!db || !flvAdmin()) return; flvEm = Date.now();
   V.setDoc(V.doc(db, "sh_cfg", "flv-cfg"), { j: JSON.stringify(flvMonta()), em: flvEm }).then(() => { if (aviso) toast("Suas configurações do FLV foram copiadas para todos do FLV."); }).catch(e => { console.warn("flv-cfg", e); toast("Não consegui enviar as configurações do FLV para a nuvem."); }); }, 800); }
@@ -3424,7 +3444,7 @@ function flvAplica(sn) { try {
   let mudou = false;
   Object.entries(FLVCFG).forEach(([n, [k, t]]) => { if (c[n] == null) return; const cur = store.get(k, null), novo = t === "m" ? { ...(cur || {}), ...c[n] } : c[n];   // mapas: o que o Admin definiu vale; o que só existe aqui continua
     if (JSON.stringify(cur) !== JSON.stringify(novo)) { _flvSet(k, novo); mudou = true; } });
-  if (mudou) { try { render(); } catch (e) {} try { taraRefresh(); } catch (e) {} }
+  if (mudou) { try { render(); } catch (e) {} try { taraRefresh(); } catch (e) {} try { pvRepinta(); } catch (e) {} }
 } catch (e) { console.warn("flv-cfg", e); } }
 function flvIniciar() { try { V.onSnapshot(V.doc(db, "sh_cfg", "flv-cfg"), flvAplica, e => console.warn("flv-cfg", e)); } catch (e) { console.warn(e); } }
 if (db) flvIniciar();
@@ -4525,7 +4545,7 @@ function renderLabels() {
   const mapaE = codMapa(), infoE = labels.map(l => ({ rev: revOn(l.nome), dup: dupLabel(l, mapaE) }));
   filtBar($("eFilt"), eFiltro, infoE.filter(o => o.rev).length, infoE.filter(o => o.dup.length).length);
   const ord = { P: 0, M: 1, G: 2 };   // lista única: primeiro os P, depois M, depois G (mantém a ordem de inclusão dentro de cada tamanho)
-  $("eLista").innerHTML = labels.length ? labels.map((l, i) => ({ l, i })).sort((a, b) => SETOR === FIS ? b.i - a.i : (ord[a.l.tam || "M"] - ord[b.l.tam || "M"]) || (a.i - b.i)).filter(({ i }) => !eFiltro || (eFiltro === "rev" ? infoE[i].rev : infoE[i].dup.length)).map(({ l, i }) => `<div class="crwrap"><div class="crw${l.ok ? " done" : ""}${infoE[i].rev ? " rv" : ""}" data-li="${i}"><button type="button" class="lchk" data-lchk="${i}" role="checkbox" aria-checked="${l.ok ? "true" : "false"}" aria-label="Já colocada para impressão: ${esc(l.nome)}">${l.ok ? "✓" : ""}</button>${etqFoto(l)}${etqProdFoto(l)}<div class="crl"><div class="ccode${(l.code || "").length > 14 ? " long" : ""}">${l.code ? esc(l.code) : "SEM CÓDIGO"}${l.orig && l.orig !== l.code ? ` <span class="unib">unificado</span>` : ""}${infoE[i].rev ? ` <span class="rvtag">🚩 revisar</span>` : ""}${infoE[i].dup.length ? ` <span class="duptag" data-dupi="${i}">⚠ repetido</span>` : ""}</div><div class="cname">${esc(l.nome)}</div>${flvLike() && SETOR !== FIS ? `<div class="ctam"><span class="tbadge">${(l.tam || "P") === "P" ? "P serrilhado" : l.tam}</span></div>` : ""}</div>${SETOR === FIS ? "" : `<div class="crr"><div class="cqty"><span class="cq-x">×</span><b class="cq-n">${l.qtd}</b><small class="cq-l">${l.qtd === 1 ? "etiqueta" : "etiquetas"}</small>${SETOR !== "FLV" && (l.tam || "M") !== "M" ? `<span class="tbadge">${l.tam}</span>` : ""}</div></div>`}<button type="button" class="crx" data-ldrop="${i}" aria-label="Remover etiqueta: ${esc(l.nome)}">✕</button></div></div>`).join("") : '<p class="empty">Nenhum item na lista.</p>';
+  $("eLista").innerHTML = labels.length ? labels.map((l, i) => ({ l, i })).sort((a, b) => SETOR === FIS ? b.i - a.i : (ord[a.l.tam || "M"] - ord[b.l.tam || "M"]) || (a.i - b.i)).filter(({ i }) => !eFiltro || (eFiltro === "rev" ? infoE[i].rev : infoE[i].dup.length)).map(({ l, i }) => `<div class="crwrap"><div class="crw${l.ok ? " done" : ""}${infoE[i].rev ? " rv" : ""}" data-li="${i}"><button type="button" class="lchk" data-lchk="${i}" role="checkbox" aria-checked="${l.ok ? "true" : "false"}" aria-label="Já colocada para impressão: ${esc(l.nome)}">${l.ok ? "✓" : ""}</button>${etqFoto(l)}${etqProdFoto(l)}<div class="crl"><div class="ccode${(l.code || "").length > 14 ? " long" : ""}">${l.code ? esc(l.code) : "SEM CÓDIGO"}${l.orig && l.orig !== l.code ? ` <span class="unib">unificado</span>` : ""}${infoE[i].rev ? ` <span class="rvtag">🚩 revisar</span>` : ""}${infoE[i].dup.length ? ` <span class="duptag" data-dupi="${i}">⚠ repetido</span>` : ""}</div><div class="cname">${esc(l.nome)}</div>${pvLinha(l.nome)}${flvLike() && SETOR !== FIS ? `<div class="ctam"><span class="tbadge">${(l.tam || "P") === "P" ? "P serrilhado" : l.tam}</span></div>` : ""}</div>${SETOR === FIS ? "" : `<div class="crr"><div class="cqty"><span class="cq-x">×</span><b class="cq-n">${l.qtd}</b><small class="cq-l">${l.qtd === 1 ? "etiqueta" : "etiquetas"}</small>${SETOR !== "FLV" && (l.tam || "M") !== "M" ? `<span class="tbadge">${l.tam}</span>` : ""}</div></div>`}<button type="button" class="crx" data-ldrop="${i}" aria-label="Remover etiqueta: ${esc(l.nome)}">✕</button></div></div>`).join("") : '<p class="empty">Nenhum item na lista.</p>';
   fisHomeDesenha();
   fitCodigos(); setTimeout(fitCodigos, 350);   // v523: o código nunca fica cortado
 }
@@ -5522,6 +5542,7 @@ $("eLista").onclick = e => {
   const di = e.target.closest("[data-dupi]"); if (di) { const l = labels[Number(di.dataset.dupi)]; if (l) toast("⚠ " + dupTxt(dupLabel(l))); return; }
   const dd = e.target.closest("[data-ldrop]"); if (dd) { const l = labels[Number(dd.dataset.ldrop)]; if (l) labelDropMany([l]); return; }   // ✕: remove já, com «Desfazer»
   const dp = e.target.closest("[data-ldup]"); if (dp) { labelDup(Number(dp.dataset.ldup)); return; }
+  const pv = e.target.closest("[data-pv]"); if (pv) { e.stopPropagation(); pvEditar(pv.dataset.pv); return; }
   const k = e.target.closest("[data-lchk]"); if (k) { const l = labels[Number(k.dataset.lchk)]; if (l) { l.ok = !l.ok; store.set(EK, labels); renderLabels(); } return; }
   // edição da etiqueta agora abre apenas ao segurar o item (ver long-press abaixo); clique simples não abre mais
 };

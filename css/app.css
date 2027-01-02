@@ -4623,3 +4623,8 @@ html:root body .invcxl input{min-width:0;flex:1;width:0;margin:0!important;font-
 html:root body .invcxl i{font-style:normal;font-weight:800}
 html:root body .invcxl .cxs{flex:none;min-width:56px;text-align:right;color:#ffcf33}
 html:root[data-tema="light"] body .invcxl .cxs{color:#8a6400}
+
+/* v1123: preço do dia no FLV — letra fina, sem destaque */
+html:root body #eLista .crw .pvl,html:root body #dT6 .pvl{display:block;font-weight:300!important;font-size:12.5px!important;line-height:1.5;opacity:.75;white-space:nowrap;background:none!important;border:0!important;padding:1px 0}
+html:root body #eLista .crw .pvl.vz,html:root body #dT6 .pvl.vz{opacity:.45}
+html:root body #eLista .crw .pvl{order:9}
