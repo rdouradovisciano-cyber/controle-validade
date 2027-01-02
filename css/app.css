@@ -4615,3 +4615,11 @@ html:root body .invsel b{display:block;font-size:19px;line-height:1.25}
 html:root[data-tema="light"] body .invsel small{color:#8a6400}
 html:root body #invV:has(#invF) #list{padding-bottom:60vh}
 html:root body #invV:has(#invF) #list article.sel{border:3px solid #ffcf33!important;box-shadow:0 0 16px rgba(255,207,51,.55)!important;background:rgba(255,207,51,.18)!important;scroll-margin-top:76px}
+
+/* v1122: por caixa */
+html:root body #invV .invcxbt{border:2px solid #ffcf33!important}
+html:root body .invcxl{display:flex;align-items:center;gap:8px;margin-top:8px}
+html:root body .invcxl input{min-width:0;flex:1;width:0;margin:0!important;font-size:19px;padding:12px 6px;text-align:center;border-radius:12px}
+html:root body .invcxl i{font-style:normal;font-weight:800}
+html:root body .invcxl .cxs{flex:none;min-width:56px;text-align:right;color:#ffcf33}
+html:root[data-tema="light"] body .invcxl .cxs{color:#8a6400}

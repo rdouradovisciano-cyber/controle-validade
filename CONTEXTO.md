@@ -26,7 +26,8 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v1121)
+## Estado atual (v1122)
+- Inventário: botão «Por CX» na folha do item (caixas × peso).
 - Inventário: itens fora da lista entram «com ressalva» (`sh_cfg/inv.x`).
 - Etiquetas: foto do produto em FLV e Perecíveis.
 - FLV: ícone + «ValidaMais» no topo (`.marca`).

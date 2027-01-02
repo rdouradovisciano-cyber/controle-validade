@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1121.
+> Última atualização: 02/01/2027 · versão 1122.
+## v1122 (02/01/2027) — «Por CX» (caixa fechada)
+Pedido do Renato. `invCxForm`/`invCxCalc`: uma linha por peso de caixa (caixas × peso), Loja ou Estoque; cada linha vira uma pesagem com `raw` «2 cx × 20 KG». Testado com dados simulados (2×20 + 1×18,5 = 58,5 KG).
+
 ## v1121 (02/01/2027) — item selecionado visível
 Pedido do Renato. `invMarcaSel` (chamada por `invFolha`): selo + foto na folha e cartão `.sel` rolado para a vista. Testado com dados simulados (sem Firebase).
 

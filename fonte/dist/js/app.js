@@ -4922,6 +4922,25 @@ function invPrevBase(code){ const pk=invMesPrev(invMesK()); const prev=(invC[pk]
 function invPrevTxt(code){ const prev=invPrevBase(code); if(!prev) return ''; const t=invNum(prev.l)+invNum(prev.e); if(!(t>0) && !invCont(prev)) return ''; const md=invMed(code); const cur=invNum((invMes()[code]||{}).l)+invNum((invMes()[code]||{}).e); const delta = (invCont(invMes()[code]||{}) ? cur - t : null); const d = delta===null? '' : (delta===0? ' (igual)' : ' (' + (delta>0?'+':'') + invFmt(Math.round(delta*1000)/1000) + ' ' + md + ')'); return '<small style="display:block;margin-top:4px;opacity:.8">Contagem anterior: <b>' + esc(invFmt(t)) + ' ' + esc(md) + '</b>' + esc(d) + '</small>'; }
 function invTaraGet(code){ const t=store.get('validamais-inv-tara',{})||{}; return { item: t[code]||'', last: t.__last||'' }; }
 function invTaraSet(code,val){ const t=store.get('validamais-inv-tara',{})||{}; if(val) { t[code]=val; t.__last=val; } store.set('validamais-inv-tara',t); }
+// v1122: «Por CX» (caixa fechada): quantas caixas × kg de cada uma; caixas com outro peso entram em outra linha
+const invCxBt = code => `<div class="invbt"><button type="button" class="btn invcxbt" data-cx="${esc(code)}">📦 Por CX (caixa fechada)</button></div>`;
+const invCxLinha = md => `<div class="invcxl"><input class="cxq" inputmode="numeric" placeholder="Caixas" aria-label="Quantas caixas"><i>×</i><input class="cxk" inputmode="decimal" placeholder="${md} por caixa" aria-label="${md} por caixa"><b class="cxs">0</b></div>`;
+function invCxForm(code) {
+  const it = INV_ITENS.find(i => i[0] === code); if (!it) return; const md = invMed(code), c = invMes()[code] || {};
+  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>📦 Caixa fechada · já tem Loja <b>${esc(c.l || "0")}</b> · Estoque <b>${esc(c.e || "0")}</b> ${md}</span>
+    <select id="invCxCol" class="invxin" aria-label="Somar em"><option value="l"${invCol === "l" ? " selected" : ""}>Somar na Loja</option><option value="e"${invCol === "e" ? " selected" : ""}>Somar no Estoque</option></select>
+    <div id="invCxL" data-md="${md}">${invCxLinha(md)}</div>
+    <div class="invbt"><button type="button" class="btn" id="invCxMais">➕ Caixa com outro peso</button></div>
+    <div id="invCxT" class="invkg">Total: <b>0 ${md}</b></div>
+    <div class="invbt"><button type="button" class="btn" id="invCxOk" data-ic="${esc(code)}">Somar</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+  const q = $("invCxL").querySelector(".cxq"); if (q) q.focus();
+}
+function invCxCalc() {   // devolve as linhas preenchidas por inteiro; ruim = linha pela metade ou número quebrado de caixas
+  const box = $("invCxL"); if (!box) return null; const md = box.dataset.md, L = []; let ruim = false, total = 0;
+  box.querySelectorAll(".invcxl").forEach(l => { const a = l.querySelector(".cxq").value.trim(), b = l.querySelector(".cxk").value.trim(), q = invNum(a), k = invNum(b), v = Math.round(q * k * 1000) / 1000;
+    l.querySelector(".cxs").textContent = v > 0 ? invFmt(v) : "0"; if (!a && !b) return; if (!(q > 0) || !(k > 0) || !Number.isInteger(q)) { ruim = true; return; } L.push({ q, k, v }); total += v; });
+  total = Math.round(total * 1000) / 1000; $("invCxT").innerHTML = `Total: <b>${invFmt(total)} ${md}</b>`; return { L, total, ruim, md };
+}
 function invPesarFolha(code, aviso) {   // bipou (etiqueta sem preco): digitar o peso direto
   const it = INV_ITENS.find(i => i[0] === code); if (!it) return; const c = invMes()[code] || {}, col = invCol === "l" ? "Loja" : "Estoque", md = invMed(code);
   const tara = invTaraGet(code); const taraVal = tara.item || tara.last || '';
@@ -4934,6 +4953,7 @@ function invPesarFolha(code, aviso) {   // bipou (etiqueta sem preco): digitar o
     <div class="invbox-r" id="invLiq">Líquido: <b>0 ${md}</b></div>
     <div class="invbt"><button type="button" class="btn" id="invFsCaixa" data-ic="${code}">Somar líquido da caixa</button></div>
   </details>
+  ${invCxBt(code)}
   <div class="invbt"><button type="button" class="btn" id="invFs" data-ic="${code}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Fechar</button></div>`);
   const calc = () => { const b=invNum($("invBruto")&&$("invBruto").value), t=invNum($("invTara")&&$("invTara").value), liq=Math.max(0, Math.round((b-t)*1000)/1000); const el=$("invLiq"); if(el) el.innerHTML = `Líquido: <b>${invFmt(liq)} ${md}</b>` + (t>0&&b>0&&b<=t?` <span style="color:#b42318">(confira bruto/tara)</span>`:''); };
   const b1=$("invBruto"), t1=$("invTara"); if(b1) b1.addEventListener('input',calc); if(t1) t1.addEventListener('input',calc); calc();
@@ -4961,7 +4981,7 @@ function invPausa() {   // pausa o leitor contínuo enquanto aparece uma folha o
 function invFolha(h) { invPausa(); let f = $("invF"); if (!f) { f = document.createElement("div"); f.id = "invF"; f.className = "invf"; $("invV").appendChild(f); } f.innerHTML = h; invMarcaSel(f); return f; }
 // v1121: com a folha de um item aberta, mostra qual é: foto e selo na folha, e o cartão dele destacado na lista
 function invMarcaSel(f) {
-  const v = $("invV"), b = f.querySelector("#invEs, #invFs, #invFsoma, [data-verif]"), code = b ? (b.dataset.ic || b.dataset.verif) : "";
+  const v = $("invV"), b = f.querySelector("#invEs, #invFs, #invFsoma, #invCxOk, [data-verif]"), code = b ? (b.dataset.ic || b.dataset.verif) : "";
   v.querySelectorAll("#list [data-ic].sel").forEach(el => el.classList.remove("sel"));
   const it = code && INV_ITENS.find(i => i[0] === code); if (!it) return;
   const card = v.querySelector(`#list article[data-ic="${code}"]`), nome = f.querySelector("b");
@@ -5052,7 +5072,7 @@ async function invScan(code, fromManual, force) {
     }
     // não deu para calcular o peso (falta R$/kg): pergunta 1 vez e guarda
     invEtq = { it: it[0], kg: 0, total: sc.total, kgPreco };
-    invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(it[0])} · soma em <b>${colNome}</b> · já tem <b>${esc(c[invCol] || "0")} KG</b>${invEtqSuf(it[0], invCol)}</span>${aviso}${sc.kg > 0 ? "" : `<div class="invpk"><b>👇 DIGITE O PREÇO DO KG</b><img src="${INV_ETQ_IMG}" alt="Na etiqueta, o preço do kg é o número ao lado de R$/kg, acima do total"><small>É o número ao lado de <strong>R$/kg</strong>. Não é o TOTAL (R$ ${brl(sc.total)}).</small></div><input id="invFp" class="invpkin" inputmode="decimal" aria-label="Preço do KG" placeholder="Preço do KG (R$/kg)" value="${invEtq.kgPreco ? String(invEtq.kgPreco).replace(".", ",") : ""}">`}<div id="invFkg" class="invkg"></div><div class="invbt"><button type="button" class="btn" id="invFsoma" data-ic="${it[0]}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+    invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(it[0])} · soma em <b>${colNome}</b> · já tem <b>${esc(c[invCol] || "0")} KG</b>${invEtqSuf(it[0], invCol)}</span>${aviso}${sc.kg > 0 ? "" : `<div class="invpk"><b>👇 DIGITE O PREÇO DO KG</b><img src="${INV_ETQ_IMG}" alt="Na etiqueta, o preço do kg é o número ao lado de R$/kg, acima do total"><small>É o número ao lado de <strong>R$/kg</strong>. Não é o TOTAL (R$ ${brl(sc.total)}).</small></div><input id="invFp" class="invpkin" inputmode="decimal" aria-label="Preço do KG" placeholder="Preço do KG (R$/kg)" value="${invEtq.kgPreco ? String(invEtq.kgPreco).replace(".", ",") : ""}">`}<div id="invFkg" class="invkg"></div>${invCxBt(it[0])}<div class="invbt"><button type="button" class="btn" id="invFsoma" data-ic="${it[0]}">Somar e bipar próximo</button><button type="button" class="btn" id="invF0">Cancelar</button></div>`);
     invEtqCalc(); const fp = $("invFp"); if (fp && !invEtq.kgPreco) fp.focus(); return;
   }
   invEtq = null;
@@ -5166,7 +5186,7 @@ function invLogHtml(code) {
 function invEditar(code) {   // tocar no cartao: digitar Loja e Estoque do item
   const it = INV_ITENS.find(i => i[0] === code); if (!it) return; const c = invMes()[code] || {}, by = c.by || {};
   const quem = (by.l && by.e && by.l !== by.e) ? `<small style="color:#a86b00;display:block;margin-top:4px">Loja contado por ${esc(by.l)} / Estoque por ${esc(by.e)} (confira se cada área foi contada no lugar certo).</small>` : ((by.l || by.e) ? `<small style="display:block;margin-top:4px;opacity:.75">Contado por ${esc(by.l || by.e)}.</small>` : "");
-  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(code)}</span>${quem}${invPrevTxt(code)}<div class="invq2"><label><i>Loja (${invMed(code)})${invEtqSuf(code, "l")}</i><input id="invEl" inputmode="decimal" placeholder="0" value="${esc(c.l || "")}">${invChips(code, "l")}</label><label><i>Estoque (${invMed(code)})${invEtqSuf(code, "e")}</i><input id="invEe" inputmode="decimal" placeholder="0" value="${esc(c.e || "")}">${invChips(code, "e")}</label></div>${invLogHtml(code)}<div class="invbt"><button type="button" class="btn" id="invEs" data-ic="${esc(code)}">Salvar</button>${invCont(c) ? `<button type="button" class="btn" data-limpar="${esc(code)}">Apagar contagem</button>` : `<button type="button" class="btn" data-naotem="${esc(code)}">Não tem</button>`}<button type="button" class="btn" id="invF0">Cancelar</button></div>`);
+  invFolha(`<b>${esc(nomeBonito(it[1]))}</b><span>${esc(it[0])}${invBalTxt(code)}</span>${quem}${invPrevTxt(code)}<div class="invq2"><label><i>Loja (${invMed(code)})${invEtqSuf(code, "l")}</i><input id="invEl" inputmode="decimal" placeholder="0" value="${esc(c.l || "")}">${invChips(code, "l")}</label><label><i>Estoque (${invMed(code)})${invEtqSuf(code, "e")}</i><input id="invEe" inputmode="decimal" placeholder="0" value="${esc(c.e || "")}">${invChips(code, "e")}</label></div>${invLogHtml(code)}${invCxBt(code)}<div class="invbt"><button type="button" class="btn" id="invEs" data-ic="${esc(code)}">Salvar</button>${invCont(c) ? `<button type="button" class="btn" data-limpar="${esc(code)}">Apagar contagem</button>` : `<button type="button" class="btn" data-naotem="${esc(code)}">Não tem</button>`}<button type="button" class="btn" id="invF0">Cancelar</button></div>`);
 }
 function invFotoMenu(code) {   // segurar na foto: trocar ou remover
   const it = INV_ITENS.find(i => i[0] === code); if (!it) return;
@@ -5201,7 +5221,7 @@ function invAbrir() {
   try { localStorage.setItem(INV_AB, "1"); } catch (e) {}
   if (!invHist) { history.pushState({ inv: 1 }, ""); invHist = true; }
   let v = $("invV"); if (!v) { v = document.createElement("div"); v.id = "invV"; v.className = "escv invv invL"; document.body.appendChild(v);
-    v.oninput = e => { const t = e.target; if (t.id === "invFp") return invEtqCalc(); if (t.id === "invVq") return invVincLista(t.value); if (t.id === "search") { invQ = t.value; if (invAba === "resumo") { invAba = "todos"; invPaint(); const b = v.querySelector("#search"); b.focus(); b.setSelectionRange(invQ.length, invQ.length); return; } return invLista(); } };
+    v.oninput = e => { const t = e.target; if (t.id === "invFp") return invEtqCalc(); if (t.matches(".cxq, .cxk")) return invCxCalc(); if (t.id === "invVq") return invVincLista(t.value); if (t.id === "search") { invQ = t.value; if (invAba === "resumo") { invAba = "todos"; invPaint(); const b = v.querySelector("#search"); b.focus(); b.setSelectionRange(invQ.length, invQ.length); return; } return invLista(); } };
     v.onclick = async e => { const g = s => e.target.closest(s);
       if (g("#invSair")) { invFaltavam = null; invSomado = ""; invRep = false; invPausado = false; invLastScan = { code: "", t: 0 }; document.body.classList.remove("invOn"); invPresenca(false); try { localStorage.removeItem(INV_AB); } catch (z) {} return v.remove(); }
       const pe = g("[data-pessoa]"); if (pe) { const n = pe.dataset.pessoa; invAberto.has(n) ? invAberto.delete(n) : invAberto.add(n); return invLista(); }
@@ -5215,6 +5235,12 @@ function invAbrir() {
       const rr = g("[data-rmrec]"); if (rr) { return invDesfazRec(Number(rr.dataset.rmrec)); }
       const vc = g("#invVinc"); if (vc) { invPendPlu = { plu: vc.dataset.plu, raw: vc.dataset.raw }; invFolha(`<b>Vincular PLU ${esc(vc.dataset.plu)}</b><span>Busque e toque no item certo. Depois disso, esse PLU será reconhecido.</span><input id="invVq" type="search" placeholder="Buscar item pelo nome ou código" autocomplete="off" style="margin-top:8px"><div id="invVlist"></div><div class="invbt"><button type="button" class="btn" id="invF0">Cancelar</button></div>`); setTimeout(() => { const iq = $("invVq"); if (iq) { iq.focus(); } invVincLista(""); }, 50); return; }
       const vi = g("[data-vincitem]"); if (vi) { if (!invPendPlu) return; const codeItem = vi.dataset.vincitem; invPluSave(invPendPlu.plu, codeItem); const raw = invPendPlu.raw; invPendPlu = null; invPausado = false; invLastScan = { code: "", t: 0 }; const f = $("invF"); if (f) f.remove(); toast("PLU vinculado."); if (raw) return invScan(raw, true, true); return; }
+      const cx = g("[data-cx]"); if (cx) return invCxForm(cx.dataset.cx);
+      if (g("#invCxMais")) { const box = $("invCxL"); box.insertAdjacentHTML("beforeend", invCxLinha(box.dataset.md)); return box.lastElementChild.querySelector(".cxq").focus(); }
+      const co = g("#invCxOk"); if (co) { const r = invCxCalc(), code = co.dataset.ic, col = $("invCxCol").value; if (r.ruim) return toast("Confira as linhas: caixas inteiras e o peso de cada caixa."); if (!r.L.length) return toast("Digite quantas caixas e o peso de cada uma.");
+        if (!(await invConfere(r.total, code))) return; if (!$("invCxOk")) return;
+        r.L.forEach(x => { invPesar(code, col, x.v, `${x.q} cx × ${invFmt(x.k)} ${r.md}`); invRegistra(code, col, x.v); }); invUltCod = code;
+        $("invF").remove(); invAba === "resumo" ? invPaint() : invLista(); toast(`Somou ${invFmt(r.total)} ${r.md} (${r.L.reduce((a, x) => a + x.q, 0)} cx) ${col === "l" ? "na Loja" : "no Estoque"}.`); if (invContOn && invPausado) { invPausado = false; return openScan("inv"); } return; }
       const xa = g("#invXadd"); if (xa) return invXtraForm(xa.dataset.raw);
       const xo = g("#invXok"); if (xo) { const n = $("invXn").value.trim().slice(0, 60), q = invNum($("invXq").value), med = $("invXm").value; if (!n) return toast("Digite o nome do produto."); if (!(q > 0)) return toast("Digite o peso ou a quantidade.");
         if (q > 100 && !(await askConfirm({ icon: "⚠️", title: `Tem certeza? ${invFmt(q)} ${med}`, text: `${n}: esse valor está alto.`, ok: "Sim, está certo", cancel: "Corrigir" }))) return;
