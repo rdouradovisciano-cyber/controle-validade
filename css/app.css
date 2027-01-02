@@ -4553,3 +4553,14 @@ html:root body .invfesta button.fim{border:0;opacity:.75;font-weight:500}
 .invarq-t{display:flex;flex-direction:column;gap:2px;font-size:12px}
 .invarq-t small{opacity:.75}
 .invarq-row .btn{padding:6px 10px;font-size:12px}
+
+/* inventário: abas Contar/Faltam - compactas, faltam destacados, contados com check verde */
+html:root body .invv article.invlin{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);opacity:1}
+html:root body .invv article.invlin .tx b{font-weight:700}
+html:root body .invv article.invlin .tx small{opacity:.82}
+html:root body .invv article.invlin.feito{background:rgba(255,255,255,.02);border-color:rgba(140,135,170,.14)}
+html:root body .invv .invlin.feito>:not(.invex){filter:none}
+html:root body .invv .invlin.feito :is(.pi-lead,.tx){opacity:.55}
+html:root body .invv .invlin.feito .tx b{text-decoration:none;font-weight:600}
+html:root body .invv .invlin .ok{background:#1f9d55;color:#fff}
+html:root body .invv .invlin button.zr{width:36px!important;padding:0;opacity:.75;font-size:14px}

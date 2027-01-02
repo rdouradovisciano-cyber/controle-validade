@@ -1,1 +1,1 @@
-{"versao":"2026.12.31-1104","nota":"• Perecíveis (Inventário): ao salvar/finalizar, a contagem é arquivada e fica disponível no Resumo (com download).\n• Perecíveis (Inventário): aviso claro quando o mesmo código é bipado de novo (\"código igual ao anterior\")."}
+{"versao":"2026.12.31-1105","nota":"• Perecíveis (Inventário): aba Contar com cartões compactos (igual Faltam); na Faltam, itens pendentes mais destacados e contados com ✓ verde.\n• Perecíveis (Inventário): contagem arquivada no Resumo ao salvar/finalizar; aviso quando o mesmo código é bipado de novo."}
