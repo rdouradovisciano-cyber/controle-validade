@@ -526,7 +526,7 @@ function famFotos() { if (famMemo.p === products && famMemo.n === products.lengt
   const m = new Map(); products.forEach(p => { if (!p || !p.name) return; const d = fotoCache[fotoK(p.name)]; if (!d) return; const k = dFamKey(p.name); if (k && !m.has(k)) m.set(k, d); });
   famMemo = { p: products, n: products.length, v: fotoVer, m }; return m; }
 function balFoto(w) { if (!iconesOn() || !w) return ""; const ex = fotoCache[fotoK(w)]; if (ex) return ex; const k = dFamKey(w); return k ? (famFotos().get(k) || "") : ""; }
-function fotoIcones() { clearTimeout(fotoIcTimer); fotoIcTimer = setTimeout(() => { fotoVer++; try { fotosPatchLista(); } catch (e) { try { render(); } catch (x) {} } try { if (SETOR === FIS || (curTab === "Cadastros" && !(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)))) cadPaint(); } catch (e) {} try { if ($("dTop6")) renderDon(); } catch (e) {} try { if ($("pesLista") && $("pesLista").children.length) renderPesaveis(); } catch (e) {} }, 60); }
+function fotoIcones() { clearTimeout(fotoIcTimer); fotoIcTimer = setTimeout(() => { fotoVer++; try { fotosPatchLista(); } catch (e) { try { render(); } catch (x) {} } try { if (SETOR === FIS || (curTab === "Cadastros" && !(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)))) cadPaint(); } catch (e) {} try { if ($("dTop6")) renderDon(); } catch (e) {} try { if ($("eLista")) renderLabels(); } catch (e) {} try { if ($("pesLista") && $("pesLista").children.length) renderPesaveis(); } catch (e) {} }, 60); }
 // v517: fotos guardadas no aparelho (IndexedDB): aparecem na hora ao abrir; a nuvem só atualiza o que mudou
 const FIDB = { db: null };
 const idbReq = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
@@ -2020,6 +2020,7 @@ function tab(t) {
   const tAnt = document.body.dataset.tab; document.body.dataset.tab = t; document.body.dataset.grp = t;
   if (t === "Doacao" && typeof dView === "function") dView("lista");
   if (t === "Pesaveis" && typeof renderPesaveis === "function") renderPesaveis();
+  if (t === "Etiquetas") renderLabels();
   // v487: ao abrir Pesáveis a busca NÃO recebe foco (o teclado só abre quando a pessoa toca na busca)
 }
 function dCodTxt(i) {   // kg: código interno · un: código de barras (ou, sem ele, o interno); nunca o de balança
@@ -4514,8 +4515,8 @@ function etqFixEan() {
   if (mud) store.set(EK, labels);
 }
 function etqFoto(l) {   // v501: no FLV cada etiqueta da lista mostra a foto do produto (foto exata ou da mesma família)
-  if (SETOR !== "FLV" || !iconesOn()) return "";
-  const d = balFoto(l.nome);
+  if (SETOR === FIS || !iconesOn()) return "";   // v1116: Perecíveis também (só a foto do nome exato, para não trocar um queijo por outro)
+  const d = SETOR === PER ? fotoDe({ name: l.nome }) : balFoto(l.nome);
   const s = d ? silPronto(d) : "", sl = d && s !== d, sw = d && !sl && silEspera(d);
   return `<span class="elead${sl ? " sil" : ""}${sw ? " silw" : ""}">${d ? `<img class="ico-img" src="${s}" alt="" decoding="async">` : icoVazio()}</span>`; }
 function renderLabels() {

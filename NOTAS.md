@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1115.
+> Última atualização: 02/01/2027 · versão 1116.
+## v1116 (02/01/2027) — fotos nas Etiquetas
+`etqFoto` agora vale também em Perecíveis (só foto do nome exato); `fotoIcones` e `tab("Etiquetas")` repintam a lista (antes, foto que chegava depois do 1º desenho não aparecia). Testado com dados simulados (sem Firebase).
+
 ## v1115 (02/01/2027) — FLV: marca no topo
 Pedido do usuário: `header.topline .marca` (ícone + «ValidaMais»), só com `data-setor=FLV`, alinhada ao ⋮; muda a decisão da v925 só no FLV. Testado com dados simulados.
 
