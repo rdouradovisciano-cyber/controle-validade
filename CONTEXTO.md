@@ -26,8 +26,8 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v1112)
-- FLV: atalhos da Doação = 6 grupos fixos (`DGRUPOS`): Maçãs, Cítricos, Tropical, Melões, Legumes, Verduras.
+## Estado atual (v1113)
+- FLV: atalhos da Doação = 6 grupos fixos (`DGRUPOS`): Maçãs, Cítricos, Tropical, Melões, Legumes, Raízes (sem verduras, o Renato não usa).
 - Inventário: tela de 100% e «Criar PDF».
 - Inventário: menu do item também troca a foto.
 - Inventário: segurar no item = Verificar / Não entra na contagem.

@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1112.
+> Última atualização: 02/01/2027 · versão 1113.
+## v1113 (02/01/2027) — FLV: atalhos sem Verduras
+Pedido do usuário. Sai Verduras; Legumes (tomate, pimentão, pepino, abobrinha…) separa de Raízes (batata, cebola, alho, cenoura, mandioca…). Marca de atalho editado agora é `g:7`. Testado com dados simulados (sem Firebase).
+
 ## v1112 (02/01/2027) — FLV: atalhos da Doação em 6 grupos
 Pedido do usuário. `DGRUPOS`/`dGrupos` (app.js): Maçãs (com peras, uvas, frutas pequenas), Cítricos, Tropical, Melões, Legumes (com tomate), Verduras, pelo começo do nome. Atalhos editados antes deixam de valer no FLV; editar continua funcionando (itens salvos levam `g:6`). Nome fora das regras só aparece na busca. Testado com dados simulados (sem Firebase). v1104–v1111 foram publicadas por outra sessão (ver `git log`).
 
