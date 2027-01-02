@@ -4578,3 +4578,11 @@ body.invOn .toast,body.invOn #toast{z-index:7000!important}
 #invDupOverlay .btn{min-height:44px;border-radius:10px;font-weight:800}
 #invDupOverlay .btn.sim{background:#fff;color:#7a1020;border:0}
 #invDupOverlay .btn.nao{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+
+/* FLV: ícone e nome do app no canto de cima, na mesma altura do ⋮ (rola junto com a página) */
+html:root header.topline .marca{display:none}
+html:root body[data-setor="FLV"] header.topline .marca{display:flex;align-items:center;gap:8px;position:absolute;left:12px;top:-40px;height:34px;font-size:19px;font-weight:800;letter-spacing:.2px;color:#f4f1e8;pointer-events:none;white-space:nowrap}
+html:root body[data-setor="FLV"] header.topline .marca b{color:#e6c34c;margin-left:-8px}
+html:root body[data-setor="FLV"] header.topline .marca img{display:block;border-radius:9px}
+html:root[data-tema="light"] body[data-setor="FLV"] header.topline .marca{color:#1a1d26}
+html:root[data-tema="light"] body[data-setor="FLV"] header.topline .marca b{color:#9a7412}
