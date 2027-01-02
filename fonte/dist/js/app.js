@@ -3210,6 +3210,18 @@ function listaPluAbrir(repinta) {
 const ST_NOME = "__AUTOTESTE__";
 const setSet = p => { const d = setorDe(p); return d === PER ? PER : d === FIS ? FIS : "FLV"; };   // v924: produto cadastrado pelo Fiscal não é do FLV (antes entrava nas listas/duplicados do FLV)
 const SCI_OK = "validamais-sem-interno-ok";   // v699: produtos do FLV que o Renato marcou OK (ficam fora da lista «sem código interno»)
+// v1128: desenho do código de barras (EAN-13, UPC-A e EAN-8) para a lista «FLV sem preço»; "" se o número não for válido
+function pvBarras(cod) {
+  let c = String(cod || "").replace(/\s/g, ""); if (!/^(\d{8}|\d{12}|\d{13})$/.test(c)) return "";
+  const dv = [...c.slice(0, -1)].reverse().reduce((a, d, i) => a + Number(d) * (i % 2 ? 1 : 3), 0); if ((10 - dv % 10) % 10 !== Number(c.slice(-1))) return "";
+  const L = ["0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011", "0110111", "0001011"], R = L.map(x => [...x].map(b => b === "1" ? "0" : "1").join("")), G = R.map(x => [...x].reverse().join(""));
+  let bits = "101";
+  if (c.length === 8) bits += [...c.slice(0, 4)].map(d => L[d]).join("") + "01010" + [...c.slice(4)].map(d => R[d]).join("") + "101";
+  else { const e = c.length === 12 ? "0" + c : c, par = ["LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL", "LGGLGL"][e[0]];
+    bits += [...e.slice(1, 7)].map((d, i) => (par[i] === "L" ? L : G)[d]).join("") + "01010" + [...e.slice(7)].map(d => R[d]).join("") + "101"; }
+  let r = ""; for (let i = 0; i < bits.length; i++) if (bits[i] === "1") { let j = i; while (bits[j] === "1") j++; r += `<rect x="${10 + i}" y="4" width="${j - i}" height="44"/>`; i = j - 1; }
+  return `<svg class="pvbc" viewBox="0 0 ${bits.length + 20} 62" role="img" aria-label="Código de barras ${c}"><rect width="100%" height="100%" fill="#fff"/><g fill="#000" shape-rendering="crispEdges">${r}</g><text x="50%" y="59" text-anchor="middle" font-size="10" fill="#000">${c}</text></svg>`;
+}
 function saudeCalc() {
   const grupos = cadGroups(), sec = [], atual = SETOR === PER ? PER : "FLV";
   const lk = (n, set, ean) => `<button type="button" class="shn" data-sn="${esc(n)}" data-ss="${esc(set)}">${esc(n)}</button>`;
@@ -3260,12 +3272,12 @@ function saudeCalc() {
         const cod = eans.length ? eans.map(e => `<button type="button" class="shcod" data-copia="${esc(e)}" title="Toque para copiar">EAN ${esc(e)} <i>⧉</i></button>`).join("") : (pluDe[k] ? `<span class="shcod sem">sem EAN · balança ${esc(pluDe[k])}</span>` : `<span class="shcod sem">sem código de barras</span>`);
         return `<div class="shrow shfoto"><div class="shn2"><b>${esc(nomeBonito(n))}</b>${cod}</div><span class="shbts"><a class="shact" href="${esc(busca)}" target="_blank" rel="noopener" aria-label="Procurar imagem na internet">🔎</a><button type="button" class="shact pri" data-foto="${esc(n)}">📷 Foto</button></span></div>`; }) }); });
   // v1126: FLV sem preço (Admin): digita aqui mesmo; vale o que aparece nas Etiquetas
-  if (PERFIL === "Admin") { const m = new Map(), poe = n => { const k = n && pvChave(n); if (k && !m.has(k)) m.set(k, n); };
-    rawAllAtivos().forEach(p => { if (setSet(p) === "FLV" && !p.retirado) poe(p.name); });
-    (SETOR === "FLV" ? labels : store.get(EK_FLV, []) || []).forEach(l => poe(l.nome));
-    const sp = [...m.values()].filter(n => !(pvDe(n) && pvDe(n).p > 0)).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  if (PERFIL === "Admin") { const m = new Map(), poe = (n, ean, plu) => { const k = n && pvChave(n); if (!k) return; const o = m.get(k) || m.set(k, { n, ean: "", plu: "" }).get(k); ean = String(ean || "").trim(); plu = String(plu || "").trim(); if (!o.ean && pvBarras(ean)) o.ean = ean; if (!o.plu && plu) o.plu = plu; };
+    rawAllAtivos().forEach(p => { if (setSet(p) === "FLV" && !p.retirado) poe(p.name, p.barcode, p.codigo_balanca); });
+    (SETOR === "FLV" ? labels : store.get(EK_FLV, []) || []).forEach(l => { const c = String(l.orig || l.code || ""), barra = !!pvBarras(c); poe(l.nome, barra ? c : "", barra ? "" : c); });
+    const sp = [...m.values()].filter(o => !(pvDe(o.n) && pvDe(o.n).p > 0)).sort((a, b) => a.n.localeCompare(b.n, "pt-BR"));
     sec.push({ t: "FLV sem preço", d: "Digite o preço de hoje e toque em Salvar. Ele aparece nas Etiquetas, com a data.", n: sp.length, todos: true,
-      it: sp.map(n => `<div class="shrow shpv"><div class="shn2"><b>${esc(nomeBonito(n))}</b></div><span class="shbts"><input data-pvi="${esc(n)}" inputmode="decimal" autocomplete="off" placeholder="R$/${unitOf(n) === "un" ? "un" : "kg"}" aria-label="Preço de ${esc(n)}"><button type="button" class="shact pri" data-pvsalva="${esc(n)}">Salvar</button></span></div>`) }); }
+      it: sp.map(({ n, ean, plu }) => `<div class="shrow shpv"><div class="shn2"><b>${esc(nomeBonito(n))}</b>${plu ? `<span class="pvplu">balança ${esc(plu)}</span>` : ""}</div><span class="shbts"><input data-pvi="${esc(n)}" inputmode="decimal" autocomplete="off" placeholder="R$/${unitOf(n) === "un" ? "un" : "kg"}" aria-label="Preço de ${esc(n)}"><button type="button" class="shact pri" data-pvsalva="${esc(n)}">Salvar</button></span>${ean ? pvBarras(ean) : ""}</div>`) }); }
   const fora = {}; products.forEach(p => { if (p.category && !CATS.includes(p.category)) fora[p.category] = (fora[p.category] || 0) + 1; });
   sec.push({ t: "Categoria fora da lista", d: "Produtos com uma categoria que o app não conhece.", n: Object.keys(fora).length, it: Object.keys(fora).map(c => esc(c) + " (" + fora[c] + ")") });
   return sec;

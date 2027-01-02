@@ -26,7 +26,7 @@ PWA em JavaScript puro (sem framework). Setores: **Perecíveis** (padrão do Adm
 - CSS: sempre prefixar `html:root body …` e usar `!important` para ganhar das camadas antigas.
 - Conferir variáveis `const` (TDZ) ao mover código dentro de funções grandes.
 
-## Estado atual (v1127)
+## Estado atual (v1128)
 - Saúde do app: «FLV sem preço» com digitação direta.
 - Etiquetas: lista do mais novo ao mais antigo.
 - FLV: preço do dia manual com data (`validamais-pvenda`), só nas Etiquetas (o Renato não quer na Doação).

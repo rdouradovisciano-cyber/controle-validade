@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1127.
+> Última atualização: 02/01/2027 · versão 1128.
+## v1128 (02/01/2027) — códigos na lista «FLV sem preço»
+Pedido do Renato (interpretado como essa lista). `pvBarras` desenha EAN-13/UPC-A/EAN-8 válidos; código de balança em letra fina. Testado com dados simulados; leitura com leitor real não testada.
+
 ## v1127 (02/01/2027) — Saúde do app: FLV sem preço
 Pedido do Renato. Seção em `saudeCalc` (só Admin): produtos do FLV + nomes das etiquetas sem `pvenda`; salva ali (`pvGrava`, publica `flv-cfg` mesmo fora do setor FLV). Testado com dados simulados (sem Firebase).
 
