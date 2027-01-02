@@ -2103,14 +2103,13 @@ function dTop6Render(){ const box=$("dTop6"); if(!box) return; let rank=[]; try{
   if(op!=null&&op>=0&&top[op]){ const f=top[op];
     $("dT6L").textContent="⭐ "+dTitle(f.w).toUpperCase()+" — QUAL?";
     $("dT6").classList.add("var");
-    $("dT6").innerHTML=f.list.map((o,i)=>{ const same=dFamKey(o.n)===f.k, rest=(same?dBase(o.n).split(/\s+/).slice(1).join(" "):dBase(o.n)); return `<button type="button" data-tv="${i}">${balIco(o.n, f.w)}${pkTag(o.n)}${esc(rest?dTitle(rest.split(" ")[0])+(rest.includes(" ")?" "+rest.split(" ").slice(1).join(" ").toLowerCase():""):"Comum")}<small>${uDe(o)}</small>${pvLinha(o.n)}</button>`; }).join("")+`<button type="button" class="dback" data-tback="1">← voltar</button>`;
+    $("dT6").innerHTML=f.list.map((o,i)=>{ const same=dFamKey(o.n)===f.k, rest=(same?dBase(o.n).split(/\s+/).slice(1).join(" "):dBase(o.n)); return `<button type="button" data-tv="${i}">${balIco(o.n, f.w)}${pkTag(o.n)}${esc(rest?dTitle(rest.split(" ")[0])+(rest.includes(" ")?" "+rest.split(" ").slice(1).join(" ").toLowerCase():""):"Comum")}<small>${uDe(o)}</small></button>`; }).join("")+`<button type="button" class="dback" data-tback="1">← voltar</button>`;
   } else { box._open=-1; { const tg=!ed; $("dT6L").textContent=ed?"✎ TOQUE NUM ATALHO PARA EDITAR":"⭐ ATALHOS "+(colp?"▴":"▾"); $("dT6L").classList.toggle("tg",tg); if(tg){ $("dT6L").setAttribute("role","button"); $("dT6L").tabIndex=0; $("dT6L").setAttribute("aria-label",colp?"Mostrar atalhos":"Recolher atalhos"); } else { $("dT6L").removeAttribute("role"); $("dT6L").removeAttribute("tabindex"); $("dT6L").removeAttribute("aria-label"); } } $("dT6").classList.remove("var");
     $("dT6").innerHTML=top.map((f,i)=>`<button type="button" class="${ed?"ed":""}" data-t6="${i}">${balIcoTop(f.w, f.list)}${esc(dTitle(f.w))}<small>${f.list.length>1?f.list.length+" tipos"+(ed?"":" ›"):(f.list[0]?f.list[0].u:"")}</small></button>`).join("")+(ed&&top.length<9?'<button type="button" class="dnew" data-tnew="1">＋ Novo</button>':""); } }
 function dPickVar(o){ const box=$("dTop6"); box._open=-1; buzz(); const p=products.find(x=>norm(dBase(x.name))===norm(dBase(o.n)))||prodFor(o.n); selectProd(p?p.name:o.n,o.c||"",uDe(o)); }
 $("dT6").onclick=e=>{ const box=$("dTop6"), f=box._f||[];
   if(window.dEditBal){ if(e.target.closest("[data-tnew]")) return dBalOpen(-1); const b=e.target.closest("[data-t6]"); if(b) dBalOpen(Number(b.dataset.t6)); return; }
   if(e.target.closest("[data-tback]")){ box._open=-1; dTop6Render(); return; }
-  const pv=e.target.closest("[data-pv]"); if(pv){ pvEditar(pv.dataset.pv); return; }
   const v=e.target.closest("[data-tv]"); if(v){ const o=(f[box._open]||{list:[]}).list[Number(v.dataset.tv)]; if(o) dPickVar(o); return; }
   const b=e.target.closest("[data-t6]"); if(!b) return; const fam=f[Number(b.dataset.t6)]; if(!fam) return;
   if(fam.list.length>1){ buzz(); box._open=Number(b.dataset.t6); dTop6Render(); } else dPickVar(fam.list[0]); };
@@ -3421,7 +3420,7 @@ function pvLinha(n) {
   const t = tem ? `R$ ${x.p.toFixed(2).replace(".", ",")}/${unitOf(n) === "un" ? "un" : "kg"} · ${x.d.slice(8, 10)}/${x.d.slice(5, 7)}` : "+ preço";
   return `<span class="pvl${tem ? "" : " vz"}"${flvAdmin() ? ` data-pv="${esc(n)}" role="button" aria-label="Preço de ${esc(n)}: ${esc(t)}"` : ""}>${esc(t)}</span>`;
 }
-const pvRepinta = () => { try { renderLabels(); } catch (e) {} try { if ($("dT6")) dTop6Render(); } catch (e) {} };
+const pvRepinta = () => { try { renderLabels(); } catch (e) {} };
 function pvEditar(n) {
   const x = pvDe(n), bg = document.createElement("div"); bg.className = "modal"; bg.id = "pvModal";
   bg.innerHTML = `<section class="sheet" role="dialog" aria-modal="true" aria-label="Preço do dia"><div class="sheethead"><h2>${esc(nomeBonito(n))}</h2><button type="button" class="secondary" data-x aria-label="Fechar">✕</button></div>

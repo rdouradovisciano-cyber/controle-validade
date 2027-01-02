@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1123.
+> Última atualização: 02/01/2027 · versão 1124.
+## v1124 (02/01/2027) — preço só nas Etiquetas
+Pedido do Renato: sai o preço das variedades da Doação. Testado com dados simulados.
+
 ## v1123 (02/01/2027) — FLV: preço do dia
 Pedido do Renato. `pvLinha`/`pvEditar` (app.js): `validamais-pvenda` = {nome: {p, d}}, sincroniza por `sh_cfg/flv-cfg` (só o Admin publica); p=0 apaga. Aparece nas variedades da Doação e na lista de Etiquetas; não entra em cálculo de peso. Testado com dados simulados (sem Firebase).
 
