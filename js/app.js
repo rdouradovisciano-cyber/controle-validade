@@ -4954,7 +4954,7 @@ function invBanner(it, msg, sub, col) {
   b.innerHTML = `${img}<div style="min-width:0;flex:1"><b style="display:block;font-size:16px;line-height:1.2;white-space:normal">${esc(nomeBonito(it[1]))}${areaTag}</b><small style="display:block;opacity:.85;margin-top:2px">${esc(it[0])}${invBalTxt(it[0])}</small><div style="margin-top:4px;font-size:15px"><b>${esc(msg)}</b>${sub ? ` <span style="opacity:.85">${esc(sub)}</span>` : ""}</div></div>${mover}`;
   b.style.display = "flex"; clearTimeout(invBanT); invBanT = setTimeout(() => { if (b) b.style.display = "none"; }, 4200);
 }
-const INV_PRECO_TESTE = 69.98;   // TESTE pedido pelo Renato (02/01/2027): R$/kg fixo no inventário; os preços salvos não são alterados. 0 = desliga
+const INV_PRECO_TESTE = 0;   // teste de preço fixo desligado (v1118): deu peso errado
 async function invScan(code, fromManual, force) {
   invLido = String(code);
   const raw = String(code).replace(/\D/g, "");

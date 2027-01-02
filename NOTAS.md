@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1117.
+> Última atualização: 02/01/2027 · versão 1118.
+## v1118 (02/01/2027) — teste de preço fixo desligado
+No aparelho o peso saiu errado (peso = total ÷ R$/kg). `INV_PRECO_TESTE = 0`.
+
 ## v1117 (02/01/2027) — TESTE: R$ 69,98/kg no inventário
 Pedido do Renato. `INV_PRECO_TESTE = 69.98` (app.js) vale para etiquetas que trazem só o total; preços salvos não são lidos nem gravados. Para desligar: `INV_PRECO_TESTE = 0`. Pesos somados no teste ficam na contagem até serem apagados. Testado com dados simulados (R$ 10,00 → 0,143 kg).
 
