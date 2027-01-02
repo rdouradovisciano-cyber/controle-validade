@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1120.
+> Última atualização: 02/01/2027 · versão 1121.
+## v1121 (02/01/2027) — item selecionado visível
+Pedido do Renato. `invMarcaSel` (chamada por `invFolha`): selo + foto na folha e cartão `.sel` rolado para a vista. Testado com dados simulados (sem Firebase).
+
 ## v1120 (02/01/2027) — fora da lista, com ressalva
 Pedido do Renato. Botão no aviso FORA DA LISTA; dados em `sh_cfg/inv.x` (`invXtra*`). Separado do total e do progresso; entra em Contar, Resumo, PDF, Excel, Copiar e arquivo; «Cancelar contagem» apaga. Testado com dados simulados (sem Firebase).
 

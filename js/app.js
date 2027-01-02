@@ -4958,7 +4958,17 @@ function invAchar(code) {   // acha o item do formulário pelo que foi bipado: n
 function invPausa() {   // pausa o leitor contínuo enquanto aparece uma folha ou confirmação
   if (invContOn && scanMode === "inv" && !$("modal").classList.contains("hidden")) { stopScanner(); $("modal").classList.add("hidden"); invPausado = true; invLastScan = { code: "", t: 0 }; }
 }
-function invFolha(h) { invPausa(); let f = $("invF"); if (!f) { f = document.createElement("div"); f.id = "invF"; f.className = "invf"; $("invV").appendChild(f); } f.innerHTML = h; return f; }
+function invFolha(h) { invPausa(); let f = $("invF"); if (!f) { f = document.createElement("div"); f.id = "invF"; f.className = "invf"; $("invV").appendChild(f); } f.innerHTML = h; invMarcaSel(f); return f; }
+// v1121: com a folha de um item aberta, mostra qual é: foto e selo na folha, e o cartão dele destacado na lista
+function invMarcaSel(f) {
+  const v = $("invV"), b = f.querySelector("#invEs, #invFs, #invFsoma, [data-verif]"), code = b ? (b.dataset.ic || b.dataset.verif) : "";
+  v.querySelectorAll("#list [data-ic].sel").forEach(el => el.classList.remove("sel"));
+  const it = code && INV_ITENS.find(i => i[0] === code); if (!it) return;
+  const card = v.querySelector(`#list article[data-ic="${code}"]`), nome = f.querySelector("b");
+  const img = (card && card.querySelector(".pi-lead img")), src = invFotoDe(code) || (img && img.getAttribute("src")) || fotoDe({ name: it[1] }) || "";
+  if (nome) { const cab = document.createElement("div"); cab.className = "invsel"; cab.innerHTML = `${src ? `<img src="${src}" alt="">` : ""}<div><small>✔ ITEM SELECIONADO</small></div>`; f.insertBefore(cab, f.firstChild); cab.lastChild.appendChild(nome); }
+  if (card) { card.classList.add("sel"); card.scrollIntoView({ block: "start", behavior: "smooth" }); }
+}
 let invBanT = 0;
 function invBanner(it, msg, sub, col) {
   const v = $("invV"); if (!v) return; let b = $("invBan");
