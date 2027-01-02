@@ -1,7 +1,10 @@
 # NOTAS DO PROJETO — Valida+
 
 > Leia este arquivo no começo de toda conversa nova. Sem dados pessoais de propósito (o repositório é público).
-> Última atualização: 02/01/2027 · versão 1124.
+> Última atualização: 02/01/2027 · versão 1125.
+## v1125 (02/01/2027) — Etiquetas: último em primeiro
+Pedido do Renato. Sai a ordem P→M→G; `renderLabels` ordena do mais novo ao mais antigo, e bipar de novo leva o item ao topo. Testado com dados simulados.
+
 ## v1124 (02/01/2027) — preço só nas Etiquetas
 Pedido do Renato: sai o preço das variedades da Doação. Testado com dados simulados.
 
