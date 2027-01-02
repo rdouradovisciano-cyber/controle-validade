@@ -4945,13 +4945,18 @@ async function invScan(code, fromManual, force) {
     stopScanner();
     if (!invRep && agora - invSomadoT >= 1800) { invRep = true; invContaPaint(); }
     invDupT = agora;
-    toast(invRep ? "Mesmo código já somado. Toque em \"Somar\" para contar outra peça, ou Continuar." : "Código igual ao anterior (já somado).", "Continuar", () => { invLastScan = { code: "", t: 0 }; invDupT = 0; if (scanMode === "inv" && !invPausado && $("modal") && !$("modal").classList.contains("hidden")) openScan("inv"); });
+    const msg = invRep ? "Mesmo código já somado. Toque em \"Somar\" para contar outra peça, ou Continuar." : "Código igual ao anterior (já somado).";
+    const sm = $("scanMsg"); if (sm) sm.innerHTML = '<div style="background:#7a1020;color:#fff;border:2px solid #ff5a6e;border-radius:12px;padding:12px 14px;margin:6px 0"><b style="display:block;font-size:17px">⚠️ Código igual</b><span style="display:block;margin-top:4px;font-size:14px">' + esc(msg) + '</span><button type="button" id="invDupCont" class="btn" style="margin-top:10px;background:#fff;color:#7a1020;font-weight:800">Continuar bipando</button></div>';
+    toast(msg, "Continuar", () => { invLastScan = { code: "", t: 0 }; invDupT = 0; const sm2=$("scanMsg"); if(sm2) sm2.textContent = "Aponte para a etiqueta. A leitura é contínua."; if (scanMode === "inv" && !invPausado && $("modal") && !$("modal").classList.contains("hidden")) openScan("inv"); });
+    setTimeout(()=>{ const b=$("invDupCont"); if(b) b.onclick=()=>{ invLastScan={code:"",t:0}; invDupT=0; const sm2=$("scanMsg"); if(sm2) sm2.textContent="Aponte para a etiqueta. A leitura é contínua."; if (scanMode === "inv" && !invPausado && $("modal") && !$("modal").classList.contains("hidden")) openScan("inv"); }; },0);
     return;
   }
   if (!force && raw && raw === invLastScan.code && (agora - invLastScan.t) < 1800) {
     stopScanner();
     invDupT = agora;
-    toast("Código igual ao anterior (bip repetido ignorado).", "Continuar", () => { invLastScan = { code: "", t: 0 }; invDupT = 0; if (scanMode === "inv" && !invPausado && $("modal") && !$("modal").classList.contains("hidden")) openScan("inv"); });
+    const sm = $("scanMsg"); if (sm) sm.innerHTML = '<div style="background:#7a1020;color:#fff;border:2px solid #ff5a6e;border-radius:12px;padding:12px 14px;margin:6px 0"><b style="display:block;font-size:17px">⚠️ Código igual</b><span style="display:block;margin-top:4px;font-size:14px">Mesma etiqueta/código lido de novo. A câmera foi pausada.</span><button type="button" id="invDupCont" class="btn" style="margin-top:10px;background:#fff;color:#7a1020;font-weight:800">Continuar bipando</button></div>';
+    toast("Código igual ao anterior (bip repetido ignorado).", "Continuar", () => { invLastScan = { code: "", t: 0 }; invDupT = 0; const sm2=$("scanMsg"); if(sm2) sm2.textContent = "Aponte para a etiqueta. A leitura é contínua."; if (scanMode === "inv" && !invPausado && $("modal") && !$("modal").classList.contains("hidden")) openScan("inv"); });
+    setTimeout(()=>{ const b=$("invDupCont"); if(b) b.onclick=()=>{ invLastScan={code:"",t:0}; invDupT=0; const sm2=$("scanMsg"); if(sm2) sm2.textContent="Aponte para a etiqueta. A leitura é contínua."; if (scanMode === "inv" && !invPausado && $("modal") && !$("modal").classList.contains("hidden")) openScan("inv"); }; },0);
     return;
   }
   const invMesmoCod = !!(raw && raw === invLastScan.code);
